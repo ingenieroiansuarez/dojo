@@ -33,6 +33,11 @@ export const MEDIA_TYPES: Record<string, { kind: MediaKind; family: Family }> = 
   'video/quicktime': { kind: 'video', family: 'quicktime' },
 };
 
+/** The allowlist entry of a Content-Type; never an inherited property such as `constructor`. */
+export function mediaSpec(type: string): { kind: MediaKind; family: Family } | undefined {
+  return Object.hasOwn(MEDIA_TYPES, type) ? MEDIA_TYPES[type] : undefined;
+}
+
 export class MediaRejected extends Error {
   constructor(readonly reason: 'type' | 'mismatch' | 'too_large' | 'malformed' | 'empty') {
     super(`media ${reason}`);
@@ -66,7 +71,7 @@ export interface CheckedMedia {
 /** Validates an upload and returns the bytes to store (photos without metadata). */
 export function checkMedia(contentType: string | undefined, raw: Buffer): CheckedMedia {
   const type = (contentType ?? '').split(';')[0]!.trim().toLowerCase();
-  const spec = MEDIA_TYPES[type];
+  const spec = mediaSpec(type);
   if (!spec) throw new MediaRejected('type');
   if (raw.byteLength === 0) throw new MediaRejected('empty');
   if (raw.byteLength > MEDIA_LIMITS[spec.kind]) throw new MediaRejected('too_large');

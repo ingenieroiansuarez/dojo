@@ -432,6 +432,8 @@ export class MyJournalController {
     @Req() req: WithRequestId,
   ): Promise<void> {
     const files = await this.db.withContext({ accountId: actor.accountId }, async (c) => {
+      // Same lock as media uploads: an upload in flight commits first and its key is listed here.
+      await c.query('SELECT 1 FROM journal_entry WHERE id = $1 FOR UPDATE', [id]);
       const keys = (
         await c.query<{ storage_key: string }>(
           'SELECT storage_key FROM journal_media WHERE entry_id = $1',

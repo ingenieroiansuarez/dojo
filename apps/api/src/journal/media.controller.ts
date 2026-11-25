@@ -24,7 +24,14 @@ import { AuditService } from '../platform/audit.service';
 import { TEACHING } from '../progress/shared';
 import { StorageService, subjectOwner } from '../storage/storage.service';
 import { guarded } from './journal.controller';
-import { checkMedia, MEDIA_LIMITS, MEDIA_TYPES, MediaRejected, type MediaKind } from './media';
+import {
+  checkMedia,
+  MEDIA_LIMITS,
+  MEDIA_TYPES,
+  mediaSpec,
+  MediaRejected,
+  type MediaKind,
+} from './media';
 
 export interface JournalMedia {
   media_id: string;
@@ -68,6 +75,7 @@ const EXT: Record<string, string> = {
 
 /** Reads the raw request body, refusing anything over `limit` bytes. */
 async function readBody(req: Request, limit: number): Promise<Buffer> {
+  if (!Number.isInteger(limit) || limit <= 0) throw tooLarge(0);
   const declared = Number(req.headers['content-length']);
   if (Number.isFinite(declared) && declared > limit) throw tooLarge(limit);
   const chunks: Buffer[] = [];
@@ -143,7 +151,8 @@ export class MyJournalMediaController {
   ): Promise<JournalMedia> {
     this.enabled();
     const type = (req.headers['content-type'] ?? '').split(';')[0]!.trim().toLowerCase();
-    const spec = MEDIA_TYPES[type];
+    // Own properties only: `constructor` or `__proto__` must not reach readBody without a limit.
+    const spec = mediaSpec(type);
     if (!spec) throw rejected(new MediaRejected('type'));
     let checked;
     try {

@@ -123,6 +123,8 @@ describe('journal media checks (D03-07)', () => {
     expect(reason(() => checkMedia('image/jpeg', png()))).toBe('mismatch');
     expect(reason(() => checkMedia('image/png', Buffer.from('<html><script>')))).toBe('mismatch');
     expect(reason(() => checkMedia('text/html', Buffer.from('<html>')))).toBe('type');
+    for (const t of ['constructor', '__proto__', 'hasOwnProperty'])
+      expect(reason(() => checkMedia(t, jpeg()))).toBe('type');
     expect(reason(() => checkMedia('image/svg+xml', Buffer.from('<svg/>')))).toBe('type');
     expect(reason(() => checkMedia(undefined, jpeg()))).toBe('type');
     expect(reason(() => checkMedia('image/jpeg', Buffer.alloc(0)))).toBe('empty');

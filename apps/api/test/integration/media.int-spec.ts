@@ -141,6 +141,9 @@ describe('E02-03 diary media: photos, voice and short video (D03-07)', () => {
       422,
     );
     await upload('demo-student', id, 'text/html', Buffer.from('<html>')).expect(415);
+    // Inherited names are not types: they are refused before any byte is read.
+    for (const type of ['constructor', '__proto__', 'toString'])
+      await upload('demo-student', id, type, Buffer.alloc(1024)).expect(415);
     await upload('demo-student', id, 'image/svg+xml', Buffer.from('<svg/>')).expect(415);
     await upload('demo-student', id, 'image/jpeg', Buffer.alloc(0)).expect(422);
     await upload(
@@ -298,6 +301,51 @@ describe('E02-03 diary media: photos, voice and short video (D03-07)', () => {
     // At most 6 per entry.
     for (let i = 0; i < 5; i++) await upload('demo-student', id, 'audio/ogg', voice()).expect(201);
     await upload('demo-student', id, 'audio/ogg', voice()).expect(422);
+  });
+
+  it('one upload at a time per person, so the quota holds across entries', async () => {
+    const student = persona('demo-student');
+    const [a, b] = [await entry('demo-student'), await entry('demo-student')];
+    const insert = (entryId: string) =>
+      `INSERT INTO journal_media (id, entry_id, identity_id, kind, content_type, byte_size, sha256,
+                                  storage_key, created_by)
+       VALUES ('${randomUUID()}', '${entryId}', '${student.identity!.id}', 'photo', 'image/jpeg', 10,
+               '${'b'.repeat(64)}',
+               'subjects/${student.identity!.id}/journal-media/${randomUUID()}',
+               '${student.accountId}')`;
+    await asRuntime({ accountId: student.accountId }, async (holder) => {
+      await holder.query(insert(a));
+      await expect(
+        asRuntime({ accountId: student.accountId }, (c) =>
+          c.query("SET LOCAL lock_timeout = '200ms'").then(() => c.query(insert(b))),
+        ),
+      ).rejects.toThrow(/lock timeout/);
+      // Another person is not held up.
+      const guardian = persona('demo-guardian');
+      const minorEntry = await entry('demo-guardian', {
+        identity_id: MINOR_A,
+        kind: 'diary',
+        rounds: [],
+        notes: 'x',
+      });
+      await asRuntime({ accountId: guardian.accountId }, (c) =>
+        c.query("SET LOCAL lock_timeout = '200ms'").then(() =>
+          c.query(
+            `INSERT INTO journal_media (id, entry_id, identity_id, kind, content_type, byte_size,
+                                        sha256, storage_key, created_by)
+             VALUES ($1, $2, $3, 'photo', 'image/jpeg', 10, $4, $5, $6)`,
+            [
+              randomUUID(),
+              minorEntry,
+              MINOR_A,
+              'c'.repeat(64),
+              `subjects/${MINOR_A}/journal-media/${randomUUID()}`,
+              guardian.accountId,
+            ],
+          ),
+        ),
+      );
+    });
   });
 
   it('minors: the guardian keeps the media, in the minor’s own space', async () => {

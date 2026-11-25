@@ -56,3 +56,9 @@ test('media: only listed types within the limit of their kind; m4a is sent as au
   });
   assert.deepEqual(mediaUpload({ type: 'image/jpeg', size: 0 }), { error: 'empty' });
 });
+
+test('media: inherited property names are not types', async () => {
+  const { mediaUpload } = await import('../lib/journal.ts');
+  for (const type of ['constructor', '__proto__', 'toString'])
+    assert.deepEqual(mediaUpload({ type, size: 10 }), { error: 'type' });
+});

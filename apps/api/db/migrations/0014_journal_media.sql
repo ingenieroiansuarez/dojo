@@ -62,6 +62,9 @@ BEGIN
   IF (SELECT count(*) FROM journal_media m WHERE m.entry_id = NEW.entry_id) >= 6 THEN
     RAISE EXCEPTION 'at most 6 media per entry' USING ERRCODE = 'check_violation';
   END IF;
+  -- One upload at a time per person, so two concurrent uploads to different entries cannot both
+  -- pass the quota before either commits (the entry lock only covers one entry).
+  PERFORM pg_advisory_xact_lock(hashtextextended('journal_media:' || NEW.identity_id::text, 0));
   IF (SELECT coalesce(sum(m.byte_size), 0) FROM journal_media m
        WHERE m.identity_id = NEW.identity_id) + NEW.byte_size > 200 * 1048576 THEN
     RAISE EXCEPTION 'media quota exceeded' USING ERRCODE = 'check_violation';

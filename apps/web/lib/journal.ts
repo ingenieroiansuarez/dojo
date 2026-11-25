@@ -80,7 +80,7 @@ export function mediaUpload(file: {
   size: number;
 }): { contentType: string } | { error: 'type' | 'size' | 'empty' } {
   const type = file.type.split(';')[0]!.trim().toLowerCase();
-  const spec = MEDIA_TYPES[type];
+  const spec = Object.hasOwn(MEDIA_TYPES, type) ? MEDIA_TYPES[type] : undefined;
   if (!spec) return { error: 'type' };
   if (file.size === 0) return { error: 'empty' };
   if (file.size > spec.maxBytes) return { error: 'size' };
