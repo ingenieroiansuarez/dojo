@@ -20,6 +20,15 @@ import { MeController } from './me/me.controller';
 import { AuditService } from './platform/audit.service';
 import { IdempotencyService } from './platform/idempotency.service';
 import { OutboxService } from './platform/outbox.service';
+import {
+  EvaluationsController,
+  GoalsController,
+  PromotionsController,
+  RankSchemesController,
+  RubricsController,
+  StudentProgressController,
+} from './progress/academy-progress.controller';
+import { MyProgressController } from './progress/my-progress.controller';
 import { StorageService } from './storage/storage.service';
 import { CheckInController } from './sessions/checkin.controller';
 import { AttendanceController, SessionsController } from './sessions/sessions.controller';
@@ -49,6 +58,13 @@ export class AppModule implements NestModule {
         AttendanceController,
         CurriculaController,
         CheckInController,
+        RankSchemesController,
+        RubricsController,
+        EvaluationsController,
+        PromotionsController,
+        GoalsController,
+        StudentProgressController,
+        MyProgressController,
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },

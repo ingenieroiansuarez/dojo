@@ -4,7 +4,7 @@ D01-02,E03-01,BJJ primero; arquitectura multidisciplina,PENDING,
 D01-03,E01-01,Estudiantes activos y antiguos,PENDING,
 D01-04,E01-01,"Invitación, QR y solicitud de ingreso",PARTIAL,"PR #8: invitación con secreto de un uso (solo hash), canje idempotente que crea afiliación requested; apps/api/test/integration/identity.int-spec.ts. Rama foundation/e01-01-invite-qr: web /academia/invitaciones crea la invitación y muestra QR (qrcode 1.5.4) y enlace con el secreto en el fragmento; /unirse envía la solicitud; sesión en el servidor (ADR-015); GET /v1/academies; apps/web/test/join-link.test.mjs, apps/api/test/integration/academies.int-spec.ts y recorrido en navegador (Playwright local). Falta escaneo en la app móvil y prueba E2E en CI"
 D01-05,E01-01,Menores supervisados por padres,PARTIAL,"PR #8 + rama foundation/e01-01-consents: vínculo acudiente verificado por staff, revocable por el acudiente o por el staff (motivo codificado, auditado); consentimiento versionado minor_tenant_participation otorgado solo por el acudiente; sin él el tenant no ve ni aprueba al menor (RLS); revocación inmediata con evento consent.revoked; apps/api/test/integration/consents.int-spec.ts. Textos ficticios pendientes de revisión legal"
-D01-06,E01-05,Graduaciones por maestros e instructores autorizados,PENDING,
+D01-06,E01-05,Graduaciones por maestros e instructores autorizados,PARTIAL,"PR E02-02 (backend): graduación propuesta por staff docente sobre una evaluación oficial y decidida solo por un maestro emisor del tenant (RLS has_tenant_role), nunca por el propio alumno, nunca hacia abajo; aprobada es inmutable y emite promotion.approved; apps/api/test/integration/progress.int-spec.ts. Falta firma VC (E01-03) y revocación doble (E01-05)."
 D01-07,E01-02,Historial previo autodeclarado distinguible del verificado,PENDING,
 D01-08,E02-03,"Seguimiento completo de sparring, objetivos y estadísticas",PENDING,
 D01-09,E03-01,"Contenido propio, autorizado e IA revisada",PENDING,
@@ -29,12 +29,12 @@ D02-13,E01-01,"Exalumnos conservan identidad, historia, biblioteca básica y com
 D02-14,E01-03,"Exportación abierta, PDF y verificación independiente",PENDING,
 D03-01,E02-01,"QR, registro manual y validación del maestro",PARTIAL,"PR E02-01 parte 1: QR rotatorio (códigos de 60 s como máximo, solo con check-in abierto), check-in manual con motivo de lista cerrada y corrección versionada por instructor/owner; apps/api/test/integration/sessions.int-spec.ts. Falta: estado pending con validación del maestro, escaneo desde la app móvil."
 D03-02,E02-01,Currículo universal y propio de academia,PARTIAL,"PR E02-01 parte 2: currículos universales (globales, solo lectura, sintéticos en el seed) y de academia (borrador editable, publicado fijo, archivado), copia con based_on, unidades con técnicas de @mas/knowledge-content; apps/api/test/integration/curricula.int-spec.ts. Falta: edición de currículos universales por el rol editor con revisión (E03)."
-D03-03,E02-02,Autoevaluación y validación oficial diferenciadas,PENDING,
-D03-04,E02-02,"Evaluaciones formales, indicadores y aprobación del maestro",PENDING,
+D03-03,E02-02,Autoevaluación y validación oficial diferenciadas,PARTIAL,"PR E02-02 (backend): autoevaluación del adulto (kind self, privada salvo que la comparta) separada de la evaluación oficial; una autoevaluación nunca respalda una graduación; progress.int-spec.ts. Falta UI."
+D03-04,E02-02,"Evaluaciones formales, indicadores y aprobación del maestro",PARTIAL,"PR E02-02 (backend): evaluación oficial append-only con todos los criterios puntuados (trigger diferido), comentario y evidencia; aprobación de graduaciones por maestro emisor; progress.int-spec.ts. Falta UI y evidencia multimedia."
 D03-05,E02-03,"Sparring completo: posiciones, resultados opcionales y objetivos",PENDING,
 D03-06,E02-03,Sparring privado por defecto; compartir con autorización,PENDING,
 D03-07,E02-03,"Diario con texto, foto, video, voz y etiquetas",PENDING,
-D03-08,E02-02,"Objetivos personales, del maestro y sugeridos por IA",PENDING,
+D03-08,E02-02,"Objetivos personales, del maestro y sugeridos por IA",PARTIAL,"PR E02-02 (backend): objetivos personales (sin tenant, invisibles para la academia) y del maestro (visibles al alumno, solo el staff los cierra); progress.int-spec.ts. Falta UI y objetivos sugeridos por IA (Sensei, E03)."
 D03-09,E02-03,Estadísticas completas y perfil técnico,PENDING,
 D03-10,E04-04,"Insignias, misiones y desafíos cooperativos sin afectar graduaciones",PENDING,
 D03-11,E02-04,Competencias verificadas e integraciones viables,PENDING,
@@ -43,8 +43,8 @@ D03-13,E02-01,"Planificador de currículo, sesiones, materiales y evaluaciones",
 D03-14,E02-04,Panel parental completo y comunicación supervisada,PENDING,
 D03-15,E02-03,Importar entrenamientos diferenciando procedencia y verificación,PENDING,
 D03-16,E02-03,Perfil común Gi/No-Gi y métricas por modalidad,PENDING,
-D03-17,E02-02,"Rúbricas configurables de ejecución, comprensión y aplicación",PENDING,
-D03-18,E02-02,Indicadores de graduación privados del maestro,PENDING,
+D03-17,E02-02,"Rúbricas configurables de ejecución, comprensión y aplicación",PARTIAL,"PR E02-02 (backend): rúbricas por academia con 1-30 criterios de ejecución, comprensión o aplicación y escala 2-10; publicadas inmutables, nueva versión por based_on; progress.int-spec.ts. Falta UI."
+D03-18,E02-02,Indicadores de graduación privados del maestro,PARTIAL,"PR E02-02 (backend): recomendación y nota privadas en tabla aparte visible solo al staff docente (RLS, ni alumno, ni acudiente, ni recepción, ni auditoría); GET /v1/students/{id}/progress con asistencias desde el último grado, días en el grado y última recomendación; progress.int-spec.ts. Falta UI."
 D04-01,E03-01,Enciclopedia universal de artes marciales empezando por BJJ,PENDING,
 D04-02,E08-02,Más de 1000 técnicas y variantes por fases,PARTIAL,"packages/knowledge-content/data/catalog: 390 entradas candidatas; sin texto ni revisión"
 D04-03,E03-01,"ES, EN, PT extensibles",PARTIAL,"packages/knowledge-content: ES/EN/PT en fichas y artículos; traducciones sin revisión lingüística"

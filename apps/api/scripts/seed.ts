@@ -71,6 +71,31 @@ async function main(): Promise<void> {
     await db.query('ALTER TABLE curriculum_unit ENABLE TRIGGER curriculum_unit_guard');
     await db.query('DELETE FROM curriculum WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM curriculum WHERE id = $1 AND is_synthetic', [universalId]);
+    // Evaluations, scores, private indicators and rubric criteria are append-only or frozen for
+    // every role, and decided promotions are history; the demo reset is the one sanctioned
+    // rewrite, for demo tenants only and inside this transaction (E02-02).
+    await db.query("SELECT set_config('app.demo_reset', 'on', true)");
+    await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM goal WHERE tenant_id = ANY($1)', [demoTenants]);
+    // Personal goals have no tenant: they are deleted for the demo identities only.
+    const demoIdentities = [
+      ...(data.personas as Persona[]).flatMap((p) => (p.identity ? [p.identity.id] : [])),
+      ...data.managedIdentities.map((m) => m.id),
+    ];
+    await db.query('DELETE FROM goal WHERE tenant_id IS NULL AND identity_id = ANY($1)', [
+      demoIdentities,
+    ]);
+    for (const [table, trigger] of [
+      ['evaluation_private', 'evaluation_private_append_only'],
+      ['evaluation_score', 'evaluation_score_append_only'],
+      ['evaluation', 'evaluation_append_only'],
+      ['rubric_criterion', 'rubric_criterion_guard'],
+    ] as const) {
+      await db.query(`ALTER TABLE ${table} DISABLE TRIGGER ${trigger}`);
+      await db.query(`DELETE FROM ${table} WHERE tenant_id = ANY($1)`, [demoTenants]);
+      await db.query(`ALTER TABLE ${table} ENABLE TRIGGER ${trigger}`);
+    }
+    await db.query('DELETE FROM rubric WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
@@ -275,6 +300,98 @@ async function main(): Promise<void> {
          SELECT $1, $2, af.id, 'confirmed', 'manual', 'other', $3
            FROM affiliation af WHERE af.tenant_id = $1 AND af.identity_id = $4`,
         [o.id, `${o.id.slice(0, 2)}${a.sessionIdSuffix}`, recorder.accountId, p.identity.id],
+      );
+    }
+    // E02-02: a synthetic rubric per demo academy and, in tenant A, one official evaluation with
+    // its private indicator, an approved graduation decided by the master and an instructor goal.
+    const ev = data.evaluations;
+    const account = (key: string) => {
+      const p = (data.personas as Persona[]).find((x) => x.key === key);
+      if (!p) throw new Error(`Unknown persona ${key}`);
+      return p;
+    };
+    for (const o of data.organizations) {
+      const rubricId = `${o.id.slice(0, 2)}${ev.rubric.idSuffix}`;
+      const creator = (data.personas as Persona[]).find(
+        (p) => p.tenant === o.key && (p.roles as string[]).includes('owner'),
+      );
+      if (!creator) throw new Error(`No owner for ${o.key}`);
+      await db.query(
+        `INSERT INTO rubric (id, tenant_id, academy_id, title, description, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [rubricId, o.id, o.academy.id, ev.rubric.title, ev.rubric.description, creator.accountId],
+      );
+      for (const [i, cr] of ev.rubric.criteria.entries())
+        await db.query(
+          `INSERT INTO rubric_criterion (tenant_id, rubric_id, position, dimension, title, description, scale_max)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [o.id, rubricId, i + 1, cr.dimension, cr.title, cr.description, cr.scale_max],
+        );
+    }
+    {
+      const se = ev.seedEvaluation;
+      const student = account(se.persona);
+      const o = org(student.tenant);
+      const rubricId = `${o.id.slice(0, 2)}${ev.rubric.idSuffix}`;
+      const affiliationId = (
+        await db.query<{ id: string }>(
+          'SELECT id FROM affiliation WHERE tenant_id = $1 AND identity_id = $2',
+          [o.id, student.identity!.id],
+        )
+      ).rows[0]!.id;
+      const evaluationId = (
+        await db.query<{ id: string }>(
+          `INSERT INTO evaluation (tenant_id, affiliation_id, rubric_id, kind, comment, evaluator_account_id)
+           VALUES ($1, $2, $3, 'official', $4, $5) RETURNING id`,
+          [o.id, affiliationId, rubricId, se.comment, account(se.evaluator).accountId],
+        )
+      ).rows[0]!.id;
+      await db.query(
+        `INSERT INTO evaluation_score (evaluation_id, tenant_id, rubric_id, criterion_id, score)
+         SELECT $1, $2, $3, c.id, ($4::int[])[c.position]
+           FROM rubric_criterion c WHERE c.rubric_id = $3`,
+        [evaluationId, o.id, rubricId, se.scores],
+      );
+      await db.query(
+        `INSERT INTO evaluation_private (evaluation_id, tenant_id, recommendation, created_by)
+         VALUES ($1, $2, $3, $4)`,
+        [evaluationId, o.id, se.recommendation, account(se.evaluator).accountId],
+      );
+      const sp = ev.seedPromotion;
+      const promotionId = (
+        await db.query<{ id: string }>(
+          `INSERT INTO promotion (tenant_id, affiliation_id, identity_id, discipline_code, evaluation_id,
+                                  scheme_code, level_code, stripes, proposed_by)
+           VALUES ($1, $2, $3, 'bjj', $4, $5, $6, $7, $8) RETURNING id`,
+          [
+            o.id,
+            affiliationId,
+            student.identity!.id,
+            evaluationId,
+            sp.scheme,
+            sp.level,
+            sp.stripes,
+            account(sp.proposedBy).accountId,
+          ],
+        )
+      ).rows[0]!.id;
+      await db.query(
+        `UPDATE promotion SET status = 'approved', decided_by = $2, decided_at = now(),
+                version = version + 1 WHERE id = $1`,
+        [promotionId, account(sp.decidedBy).accountId],
+      );
+      const sg = ev.seedGoal;
+      await db.query(
+        `INSERT INTO goal (identity_id, tenant_id, affiliation_id, source, title, technique_refs, created_by)
+         VALUES ($1, $2, $3, 'instructor', $4, $5, $6)`,
+        [
+          student.identity!.id,
+          o.id,
+          affiliationId,
+          sg.title,
+          sg.technique_refs,
+          account(sg.createdBy).accountId,
+        ],
       );
     }
     await db.query('COMMIT');

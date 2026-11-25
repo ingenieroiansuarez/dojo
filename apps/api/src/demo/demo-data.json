@@ -70,6 +70,19 @@
       "roles": ["owner"]
     },
     {
+      "key": "demo-master",
+      "accountId": "1a000000-0000-4000-8000-000000000008",
+      "name": "Maestro emisor ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["instructor", "master_issuer"],
+      "identity": {
+        "id": "2a000000-0000-4000-8000-000000000008",
+        "minor": false,
+        "affiliation": "approved",
+        "primary": true
+      }
+    },
+    {
       "key": "demo-platform_admin",
       "accountId": "1a000000-0000-4000-8000-000000000005",
       "name": "Superadmin demo",
@@ -198,6 +211,55 @@
       "title": "Fundamentos BJJ de la academia (demo)",
       "planSessionIdSuffix": "000000-0000-4000-8000-0000000000d1",
       "planUnitPosition": 1
+    }
+  },
+  "evaluations": {
+    "_note": "Synthetic rubric and progress for the demo. Not a real academy's grading criteria.",
+    "rubric": {
+      "idSuffix": "000000-0000-4000-8000-0000000000e1",
+      "title": "Rúbrica de fundamentos (demo)",
+      "description": "Rúbrica sintética de ejemplo para cinturón blanco. Sin revisión de un instructor.",
+      "criteria": [
+        {
+          "dimension": "execution",
+          "title": "Escapes de montada",
+          "description": "Ejecuta upa y codo-rodilla con control de la cadera.",
+          "scale_max": 5
+        },
+        {
+          "dimension": "comprehension",
+          "title": "Jerarquía de posiciones",
+          "description": "Explica por qué una posición es mejor que otra.",
+          "scale_max": 5
+        },
+        {
+          "dimension": "application",
+          "title": "Aplicación en rola",
+          "description": "Usa los escapes en sparring controlado.",
+          "scale_max": 5
+        }
+      ]
+    },
+    "seedEvaluation": {
+      "persona": "demo-student",
+      "evaluator": "demo-instructor",
+      "scores": [3, 4, 2],
+      "comment": "Buen avance en los escapes; falta llevarlos a la rola.",
+      "recommendation": "progressing"
+    },
+    "seedPromotion": {
+      "persona": "demo-student",
+      "proposedBy": "demo-instructor",
+      "decidedBy": "demo-master",
+      "scheme": "bjj_adult",
+      "level": "white",
+      "stripes": 2
+    },
+    "seedGoal": {
+      "persona": "demo-student",
+      "createdBy": "demo-instructor",
+      "title": "Escapar de la montada en 3 rolas seguidas",
+      "technique_refs": ["T045", "T067"]
     }
   }
 }

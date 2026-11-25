@@ -376,3 +376,37 @@ Deuda:
 - Mostrar el plan al alumno en su historial.
 
 Cierre de E02-01: pasa a DONE porque su criterio de aceptación (check-in dinámico, replay y manual) está probado en integración (`sessions.int-spec.ts`, `curricula.int-spec.ts`, CI verde en los PR #15 a #17). Sus dependientes directos E02-02 y E02-03 pasan a READY. D03-01, D03-02 y D03-13 siguen PARTIAL en la trazabilidad con lo que falta. Deuda que queda de E02-01: escaneo desde la app móvil, flujo `pending` con validación del maestro, cancelar o editar sesiones, permisos por sede y la deuda de currículo listada arriba.
+
+## Sesión 2026-11-25 · E02-02 parte 1: rúbricas, evaluaciones, objetivos y graduaciones (rama `claude/project-thread-h5wcmi`)
+Cubre en backend D03-03, D03-04, D03-08 (sin IA), D03-17, D03-18 y la parte de aprobación de D01-06 (US02, US06). La interfaz web va en el PR siguiente; E02-02 sigue READY hasta entonces.
+
+Decisión de Ian (tarjeta, 2026-11-25): un maestro emisor puede aprobar una graduación aunque él mismo la haya propuesto. Nadie propone ni decide su propia graduación.
+
+Hecho:
+- Migración `0010_evaluation_graduation.sql`:
+  - `app.has_tenant_role()`: las políticas comprueban el rol docente (owner, instructor, master_issuer) en la base, no solo en la API, para ocultar datos privados incluso a recepción.
+  - Catálogo global `rank_scheme`/`rank_level`: BJJ adultos (blanco a negro) y juvenil (blanco a verde-negro), solo estructura; los clientes traducen los códigos.
+  - `rubric` y `rubric_criterion`: publicada al crearse e inmutable (los criterios solo se insertan en la misma transacción); nueva versión con `based_on`; archivar con versión. Cada criterio tiene dimensión (ejecución, comprensión, aplicación) y escala 2-10.
+  - `evaluation` (`official` o `self`), `evaluation_score` y `evaluation_private`, las tres append-only. Un trigger diferido exige al confirmar que todos los criterios estén puntuados. La parte privada (recomendación y nota) solo la lee el staff docente del tenant; el alumno, el acudiente, recepción y otros tenants no la ven, ni siquiera por SQL directo. La auditoría no la incluye.
+  - `goal`: personales (sin tenant, nunca visibles a la academia) y del maestro (visibles al alumno; solo el staff los cierra). Abierto → logrado o descartado, con versión.
+  - `promotion`: propuesta por staff docente sobre una evaluación oficial del mismo alumno, decidida solo por un `master_issuer`. El trigger fija el grado anterior al aprobar y rechaza bajar o repetir grado (se permite pasar de juvenil a adulto). Los grados juveniles son solo para menores. Una propuesta pendiente por alumno y disciplina. Las graduaciones decididas no se borran (solo el reinicio demo).
+  - Menores: sin consentimiento vigente del acudiente nadie del tenant ve ni escribe sus evaluaciones, objetivos o graduaciones (políticas RESTRICTIVE).
+- API (OpenAPI 0.12.0):
+  - `GET /v1/rank-schemes`; `GET/POST /v1/rubrics`, `GET /v1/rubrics/{id}`, `POST /v1/rubrics/{id}/archive`;
+  - `GET/POST /v1/evaluations`, `GET /v1/evaluations/{id}` (con la parte privada, solo staff docente);
+  - `GET/POST /v1/promotions`, `POST /v1/promotions/{id}/decision` (solo maestro emisor; emite `promotion.approved`, evento nuevo en el catálogo);
+  - `POST /v1/goals`, `POST /v1/goals/{id}/close`;
+  - `GET /v1/students/{id}/progress`: grado actual e indicadores privados (asistencias desde el último grado, días en el grado, última recomendación, porcentaje por dimensión). Son datos para que decida una persona; nada asciende a partir de ellos.
+  - Lado del alumno: `GET /v1/me/progress` (grados, graduaciones aprobadas, evaluaciones sin parte privada y objetivos, también de menores a cargo), `GET /v1/me/rubrics`, `POST /v1/me/self-assessments` (solo adultos, privada salvo que la comparta), `POST /v1/me/goals` y `/close`. Los creates del alumno usan un id generado por el cliente, así reintentar devuelve lo mismo.
+- Seed: persona nueva `demo-master` (instructor y maestro emisor), una rúbrica sintética por academia, y en el tenant A una evaluación oficial del alumno demo, su graduación aprobada a blanco con 2 franjas y un objetivo del maestro.
+
+Evidencia:
+- `progress.int-spec.ts` (7 pruebas): rúbricas (idempotencia, versión, archivo, aislamiento, criterios congelados por SQL); evaluaciones (puntajes incompletos o fuera de escala, parte privada visible al maestro y ausente para el alumno y la auditoría); RLS directa (parte privada invisible para el alumno incluso dentro del tenant, append-only, evaluación incompleta falla al confirmar, nadie evalúa en nombre de otro); autoevaluaciones (privada o compartida, acudiente 403, nunca respalda una graduación); graduaciones (mismo grado 409, franjas o esquema inválidos 422, una pendiente, el alumno no ve la propuesta, instructor y owner 403 al decidir, maestro aprueba y rechaza, evento outbox, nadie se gradúa a sí mismo, el trigger impide bajar, no se borra); objetivos; progreso con indicadores y menor sin consentimiento → 404, con consentimiento grado juvenil aprobado.
+- `pnpm test:integration` → 108/108 dos veces, en la base actualizada desde 0009 sembrada y en una base nueva. `format:check`, `lint`, `typecheck`, `build`, `test` y simulador Python → OK.
+
+Deuda:
+- Interfaz web (siguiente PR) y móvil.
+- Evidencia multimedia en evaluaciones; corregir o anular una evaluación (hoy es append-only sin anulación).
+- Objetivos sugeridos por IA (E03, Sensei); compartir objetivos personales con el maestro.
+- Esquemas de grado propios de cada academia o federación; el grado de otras academias no se ve desde el tenant (portabilidad verificada en E01-02).
+- Firma de la graduación como credencial (E01-03) y revocación doble (E01-05).
