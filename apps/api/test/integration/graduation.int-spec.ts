@@ -258,6 +258,23 @@ describe('E02-02 goals and graduations', () => {
         ]),
       );
       expect(seen.rows[0]).toMatchObject({ level_code: 'blue', stripes: 0 });
+      // Approvals in two academies for the same person and discipline run one after the other.
+      const student = persona('demo-student').identity!.id;
+      await asRuntime(asB, async (holder) => {
+        await holder.query('SELECT app.lock_rank($1, $2)', [student, 'bjj']);
+        await asRuntime({ accountId: persona('demo-master').accountId, tenantId: TENANT_A }, (c) =>
+          c
+            .query("SET LOCAL lock_timeout = '200ms'")
+            .then(() => c.query('SELECT app.lock_rank($1, $2)', [student, 'judo'])),
+        );
+        await expect(
+          asRuntime({ accountId: persona('demo-master').accountId, tenantId: TENANT_A }, (c) =>
+            c
+              .query("SET LOCAL lock_timeout = '200ms'")
+              .then(() => c.query('SELECT app.lock_rank($1, $2)', [student, 'bjj'])),
+          ),
+        ).rejects.toThrow(/lock timeout/);
+      });
       // Nobody writes a rank on record by hand, not even a master of the tenant.
       await expect(
         asRuntime({ accountId: persona('demo-master').accountId, tenantId: TENANT_A }, (c) =>

@@ -180,6 +180,12 @@ LANGUAGE sql STABLE AS $$
 $$;
 GRANT EXECUTE ON FUNCTION app.current_rank(uuid, text) TO mas_runtime;
 
+-- Transaction-scoped lock on an identity's rank in a discipline (released at commit or rollback).
+CREATE FUNCTION app.lock_rank(identity uuid, discipline text) RETURNS void LANGUAGE sql AS $$
+  SELECT pg_advisory_xact_lock(hashtextextended('rank:' || identity::text || ':' || discipline, 0))
+$$;
+GRANT EXECUTE ON FUNCTION app.lock_rank(uuid, text) TO mas_runtime;
+
 CREATE FUNCTION app.promotion_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
   subject_account uuid; minor boolean; lvl record; cur record;
@@ -235,6 +241,9 @@ BEGIN
   IF NEW.status = 'approved' THEN
     -- Must be higher than the rank on record: same scheme and a later belt or more stripes, or the
     -- move from a youth scheme to the adult one. Never down, never sideways.
+    -- One approval at a time per identity and discipline, across academies, until commit: a
+    -- concurrent approval elsewhere waits and then reads this one's rank_record.
+    PERFORM app.lock_rank(NEW.identity_id, NEW.discipline_code);
     SELECT * INTO cur FROM app.current_rank(NEW.identity_id, NEW.discipline_code);
     IF FOUND THEN
       SELECT l.position, s.audience INTO lvl FROM rank_level l JOIN rank_scheme s ON s.code = l.scheme_code

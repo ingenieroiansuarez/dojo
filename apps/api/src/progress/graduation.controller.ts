@@ -334,6 +334,8 @@ export class PromotionsController {
       if (p.subject_account === actor.accountId)
         throw new ProblemException(HttpStatus.FORBIDDEN, 'Nobody decides their own promotion');
       if (decision === 'approve') {
+        // Same lock as promotion_guard: concurrent approvals in two academies run one after the other.
+        await c.query('SELECT app.lock_rank($1, $2)', [p.identity_id, p.discipline_code]);
         const cur = await currentRank(c, p.identity_id, p.discipline_code);
         const lvl = (
           await c.query<{ position: number; audience: string }>(
