@@ -1,5 +1,5 @@
 # Estado del proyecto
-- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation en curso (E00-01 y E00-02 en revisión).
+- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation en curso (E00-01 y E00-02 mergeadas en PR #1; E00-03 en revisión).
 - Simulador Python y prototipo HTML siguen siendo de alcance limitado. No hay APK, testnet real ni deployment.
 - Estado de tareas: ver `20_ROADMAP/backlog.csv`; evidencia por decisión en `20_ROADMAP/traceability.csv`.
 - Bloqueos (no bloquean foundation local): permiso MAS y activos oficiales; hardware objetivo Android; proveedor auth y passkeys (ADR-010); spikes Matrix E2EE y GLB; benchmark modelos y redes; sandbox y claves; costos cloud dentro de USD 30; revisor experto de contenido técnico.
@@ -42,3 +42,28 @@ Siguiente: merge de la PR con CI verde → E00-03 y E00-04.
 - Comandos: `node --test "test/**/*.test.mjs"` → 14/14; `node scripts/validate.mjs` → válido; 0 documentos elegibles para RAG (nada revisado).
 - Bloqueo: revisión de instructor autorizado (muestra mínima en `packages/knowledge-content/docs/REVIEW_GUIDE.md`).
 - Riesgo: reglas IBJJF cambian el 2027-01-01; tabla de técnicas ilegales extraída automáticamente, pendiente de cotejo.
+
+## Sesión 2026-11-25 · E00-03 (rama `foundation/e00-03`)
+PR #1 mergeada sin CI ejecutado (Actions bloqueado por facturación); E00-01/E00-02 pasan a DONE con esa salvedad.
+
+Hecho:
+- Migración `0002_outbox_audit_idempotency.sql`: `audit_log` y `outbox_replay` append-only (trigger para todo rol), `outbox`, `inbox` (PK consumer+event_id), `idempotency_key` (PK actor+scope+key, huella sha256), columnas de decisión en `affiliation` y trigger de máquina de estados con versión +1.
+- Rol `mas_worker` (login `mas_outbox` desde `DATABASE_WORKER_URL`) solo para el relay; runtime solo INSERT en audit/outbox y sin lectura.
+- Primera escritura gobernada `POST /v1/affiliations/{id}/decision` (owner/instructor): Idempotency-Key obligatoria, versión optimista, auditoría y evento `affiliation.approved` en la misma transacción.
+- Catálogo de eventos en `@mas/contracts`, verificado contra `07_API_CONTRACTS/event_catalog.json`. OpenAPI 0.3.0.
+- Relay con SKIP LOCKED, backoff exponencial, DLQ y replay auditado (ADR-014). Storage local con tokens HMAC por tenant.
+- Access log JSON con `X-Request-Id` y tenant seudónimo; sin tokens, ids ni nombres.
+
+Comandos y resultados (local):
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` → OK.
+- `pnpm test` → api 22/22, contracts 4/4, web 2/2, mobile 2/2, knowledge-content 15/15. `python -m unittest discover -s 18_TESTING` → OK.
+- `pnpm db:migrate` + `pnpm db:seed` → OK. `pnpm test:integration` → 47/47, tres corridas seguidas estables.
+- Smoke HTTP real: decisión 200, reintento con la misma clave 200 con `Idempotency-Replayed: true`, worker publicó el evento.
+
+Hallazgo corregido: `INSERT ... RETURNING` en outbox exigía SELECT al runtime; el id ahora se genera en la app para mantener el outbox de solo escritura.
+
+No verificado aquí: CI (facturación de Actions), gitleaks, Foundry.
+
+Deuda: storage solo sistema de archivos (S3/MinIO pendiente); consumidores de eventos simulados; Redis/BullMQ diferido (ADR-014); la decisión de afiliación todavía no notifica al solicitante ni cubre guardian (E01-01).
+
+Siguiente: E00-04 (tokens, i18n ES/EN/PT, navegación base, roles demo) y luego E00-05.

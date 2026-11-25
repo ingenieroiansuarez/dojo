@@ -1,6 +1,10 @@
 import { loadConfig } from '../../src/config/config';
 
-const base = { DATABASE_URL: 'postgres://u:p@127.0.0.1/db', AUTH_DEMO_SECRET: 'x'.repeat(40) };
+const base = {
+  DATABASE_URL: 'postgres://u:p@127.0.0.1/db',
+  AUTH_DEMO_SECRET: 'x'.repeat(40),
+  STORAGE_SIGNING_SECRET: 'y'.repeat(40),
+};
 
 describe('loadConfig', () => {
   it('accepts a safe local configuration', () => {

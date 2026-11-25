@@ -5,15 +5,27 @@
       "key": "org-demo-a",
       "id": "0a000000-0000-4000-8000-000000000001",
       "name": "MAS (concepto no oficial)",
-      "academy": { "id": "0a000000-0000-4000-8000-0000000000a1", "name": "Academia demo A" },
-      "branch": { "id": "0a000000-0000-4000-8000-0000000000b1", "name": "Sede demo A" }
+      "academy": {
+        "id": "0a000000-0000-4000-8000-0000000000a1",
+        "name": "Academia demo A"
+      },
+      "branch": {
+        "id": "0a000000-0000-4000-8000-0000000000b1",
+        "name": "Sede demo A"
+      }
     },
     {
       "key": "org-demo-b",
       "id": "0b000000-0000-4000-8000-000000000001",
       "name": "Academia ficticia B",
-      "academy": { "id": "0b000000-0000-4000-8000-0000000000a1", "name": "Academia demo B" },
-      "branch": { "id": "0b000000-0000-4000-8000-0000000000b1", "name": "Sede demo B" }
+      "academy": {
+        "id": "0b000000-0000-4000-8000-0000000000a1",
+        "name": "Academia demo B"
+      },
+      "branch": {
+        "id": "0b000000-0000-4000-8000-0000000000b1",
+        "name": "Sede demo B"
+      }
     }
   ],
   "personas": [
@@ -95,6 +107,20 @@
         "minor": false,
         "affiliation": "approved",
         "primary": true
+      }
+    },
+    {
+      "key": "demo-applicant",
+      "accountId": "1a000000-0000-4000-8000-000000000007",
+      "name": "Aspirante ficticio A",
+      "tenant": "org-demo-a",
+      "roles": [],
+      "identity": {
+        "id": "2a000000-0000-4000-8000-000000000007",
+        "minor": false,
+        "affiliation": "requested",
+        "primary": false,
+        "affiliationId": "3a000000-0000-4000-8000-000000000007"
       }
     }
   ],

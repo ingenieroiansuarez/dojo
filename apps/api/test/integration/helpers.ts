@@ -1,4 +1,13 @@
+import 'reflect-metadata';
+import { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { Client } from 'pg';
+import { AppModule } from '../../src/app.module';
+import type { LogSink } from '../../src/common/access-log';
+import { loadConfig } from '../../src/config/config';
 import data from '../../src/demo/demo-data.json';
 
 export const TENANT_A = data.organizations[0]!.id;
@@ -61,6 +70,34 @@ export async function asRuntimeWithTemporaryGrant<T>(
     return await fn(c);
   } finally {
     await c.query('ROLLBACK').catch(() => undefined);
+    await c.end();
+  }
+}
+
+/** Boots the real Nest app against the integration database with throwaway secrets. */
+export async function createTestApp(sink: LogSink = () => undefined): Promise<INestApplication> {
+  const config = loadConfig({
+    MAS_ENV: 'test',
+    DATABASE_URL: runtimeUrl(),
+    AUTH_DEMO_SECRET: 'integration-'.repeat(4),
+    STORAGE_SIGNING_SECRET: 'integration-storage-'.repeat(3),
+    STORAGE_DIR: mkdtempSync(join(tmpdir(), 'mas-storage-')),
+  });
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule.forRoot(config, sink)],
+  }).compile();
+  const app = moduleRef.createNestApplication();
+  await app.init();
+  return app;
+}
+
+/** Runs a query as the migration (owner) role. Test setup/inspection only. */
+export async function asOwner<T>(fn: (c: Client) => Promise<T>): Promise<T> {
+  const c = new Client({ connectionString: process.env.DATABASE_MIGRATION_URL });
+  await c.connect();
+  try {
+    return await fn(c);
+  } finally {
     await c.end();
   }
 }

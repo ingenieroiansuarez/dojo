@@ -29,6 +29,17 @@ curl -s 127.0.0.1:3001/v1/me/contexts -H "Authorization: Bearer $T"
 curl -s 127.0.0.1:3001/v1/students -H "Authorization: Bearer $T" -H 'X-Tenant-Id: 0a000000-0000-4000-8000-000000000001'
 ```
 
+Decidir una afiliación (escritura gobernada: idempotencia, auditoría y outbox en una transacción):
+
+```bash
+curl -s -XPOST 127.0.0.1:3001/v1/affiliations/3a000000-0000-4000-8000-000000000007/decision \
+  -H "Authorization: Bearer $T" -H 'X-Tenant-Id: 0a000000-0000-4000-8000-000000000001' \
+  -H "Idempotency-Key: $(node -p 'crypto.randomUUID()')" -H 'content-type: application/json' \
+  -d '{"decision":"approve","expected_version":1}'
+```
+
+Outbox (ADR-014): `pnpm --filter @mas/api worker` publica eventos pendientes con el rol `mas_worker` (login de `DATABASE_WORKER_URL`); los consumidores de V0 son simulados. Eventos muertos: `pnpm --filter @mas/api outbox:replay <event_id> <quien> "<motivo>"` (queda en `outbox_replay`). Storage local firmado en `STORAGE_DIR` (por defecto `.data/storage`, fuera de git) con `STORAGE_SIGNING_SECRET`.
+
 Personas demo: `apps/api/src/demo/demo-data.json`. Todo es sintético; el login demo no es autenticación de producción (ADR-010).
 
 Estructura: `apps/api` (NestJS), `apps/web` (Next.js), `apps/mobile` (Expo), `packages/contracts` (tipos compartidos), `contracts/` (Solidity, solo testnet), carpetas `00_`–`21_` = handoff canónico.

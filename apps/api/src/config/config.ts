@@ -7,6 +7,16 @@ export interface AppConfig {
   port: number;
   databaseUrl: string;
   demoAuthSecret: Uint8Array;
+  storageDir: string;
+  storageSigningSecret: Uint8Array;
+}
+
+function secretFrom(name: string, value: string | undefined): Uint8Array {
+  const v = value ?? '';
+  if (v.length < 32 || v.startsWith('replace-with')) {
+    throw new Error(`${name} must be a random value of at least 32 characters`);
+  }
+  return new TextEncoder().encode(v);
 }
 
 /** Fails fast on unsafe configuration. V0/V1 have no production environment (ACCEPTANCE_CRITERIA). */
@@ -19,10 +29,6 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
   }
   const databaseUrl = source.DATABASE_URL;
   if (!databaseUrl) throw new Error('DATABASE_URL is required');
-  const secret = source.AUTH_DEMO_SECRET ?? '';
-  if (secret.length < 32 || secret.startsWith('replace-with')) {
-    throw new Error('AUTH_DEMO_SECRET must be a random value of at least 32 characters');
-  }
   const port = Number(source.API_PORT ?? 3001);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('API_PORT is invalid');
   return {
@@ -30,7 +36,9 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     host: source.API_HOST ?? '127.0.0.1',
     port,
     databaseUrl,
-    demoAuthSecret: new TextEncoder().encode(secret),
+    demoAuthSecret: secretFrom('AUTH_DEMO_SECRET', source.AUTH_DEMO_SECRET),
+    storageDir: source.STORAGE_DIR ?? '.data/storage',
+    storageSigningSecret: secretFrom('STORAGE_SIGNING_SECRET', source.STORAGE_SIGNING_SECRET),
   };
 }
 

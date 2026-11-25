@@ -16,6 +16,27 @@ function required(name: string): string {
   return v;
 }
 
+/** Login role: non-owner, no BYPASSRLS, member of exactly one group role. */
+async function provisionLogin(
+  client: Client,
+  user: string,
+  password: string,
+  group: string,
+): Promise<void> {
+  if (!/^[a-z_][a-z0-9_]{2,62}$/.test(user)) throw new Error(`Invalid role name for ${group}`);
+  const ident = client.escapeIdentifier(user);
+  const pwd = client.escapeLiteral(password);
+  const exists = await client.query('SELECT 1 FROM pg_roles WHERE rolname = $1', [user]);
+  const attrs = 'LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE INHERIT';
+  await client.query(
+    exists.rowCount
+      ? `ALTER ROLE ${ident} ${attrs} PASSWORD ${pwd}`
+      : `CREATE ROLE ${ident} ${attrs} PASSWORD ${pwd}`,
+  );
+  await client.query(`GRANT ${client.escapeIdentifier(group)} TO ${ident}`);
+  console.log(`${group} login ${user} ready`);
+}
+
 async function main(): Promise<void> {
   const migrationUrl = required('DATABASE_MIGRATION_URL');
   const runtime = new URL(required('DATABASE_URL'));
@@ -63,18 +84,15 @@ async function main(): Promise<void> {
       }
     }
 
-    // Runtime login role: non-owner, no BYPASSRLS, member of mas_runtime only.
-    const ident = client.escapeIdentifier(runtimeUser);
-    const pwd = client.escapeLiteral(runtimePassword);
-    const exists = await client.query('SELECT 1 FROM pg_roles WHERE rolname = $1', [runtimeUser]);
-    const attrs = 'LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE INHERIT';
-    await client.query(
-      exists.rowCount
-        ? `ALTER ROLE ${ident} ${attrs} PASSWORD ${pwd}`
-        : `CREATE ROLE ${ident} ${attrs} PASSWORD ${pwd}`,
-    );
-    await client.query(`GRANT mas_runtime TO ${ident}`);
-    console.log(`runtime role ${runtimeUser} ready`);
+    await provisionLogin(client, runtimeUser, runtimePassword, 'mas_runtime');
+    // Optional outbox worker login (system context, member of mas_worker only).
+    if (process.env.DATABASE_WORKER_URL) {
+      const worker = new URL(process.env.DATABASE_WORKER_URL);
+      const workerUser = decodeURIComponent(worker.username);
+      if (workerUser === runtimeUser)
+        throw new Error('Worker role must differ from the runtime role');
+      await provisionLogin(client, workerUser, decodeURIComponent(worker.password), 'mas_worker');
+    }
   } finally {
     await client.end();
   }

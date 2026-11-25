@@ -1,9 +1,23 @@
 /**
  * Loads synthetic demo data (fictitious only). Runs as the migration role and only touches
- * rows flagged is_demo / ids from demo-data.json. Refuses outside local|test|demo.
+ * demo tenants / ids from demo-data.json. Refuses outside local|test|demo.
+ *
+ * Reset semantics (US21): mutable demo state (affiliations, roles, outbox, idempotency keys) is
+ * rebuilt; accounts and organizations are upserted, never deleted, because the append-only
+ * audit log references them. Audit history of the demo is kept on purpose.
  */
 import { Client } from 'pg';
 import data from '../src/demo/demo-data.json';
+
+type Persona = (typeof data.personas)[number] & {
+  identity?: {
+    id: string;
+    minor: boolean;
+    affiliation: string;
+    primary: boolean;
+    affiliationId?: string;
+  };
+};
 
 async function main(): Promise<void> {
   const env = process.env.MAS_ENV ?? 'local';
@@ -11,86 +25,109 @@ async function main(): Promise<void> {
     throw new Error(`Seeding refused for MAS_ENV=${env}`);
   const url = process.env.DATABASE_MIGRATION_URL;
   if (!url) throw new Error('DATABASE_MIGRATION_URL is required');
-  const orgId = (key: string): string => {
-    const org = data.organizations.find((o) => o.key === key);
-    if (!org) throw new Error(`Unknown org ${key}`);
-    return org.id;
+  const org = (key: string) => {
+    const o = data.organizations.find((x) => x.key === key);
+    if (!o) throw new Error(`Unknown org ${key}`);
+    return o;
   };
-  const academyOf = (key: string): string =>
-    data.organizations.find((o) => o.key === key)!.academy.id;
+  const demoTenants = data.organizations.map((o) => o.id);
 
   const db = new Client({ connectionString: url });
   await db.connect();
   try {
     await db.query('BEGIN');
-    // Demo reset scoped to demo rows only (US21): never touches non-demo tenants.
     await db.query(
-      'DELETE FROM role_assignment WHERE tenant_id IN (SELECT id FROM organization WHERE is_demo)',
+      'DELETE FROM inbox WHERE event_id IN (SELECT id FROM outbox WHERE tenant_id = ANY($1))',
+      [demoTenants],
     );
     await db.query(
-      'DELETE FROM affiliation WHERE tenant_id IN (SELECT id FROM organization WHERE is_demo)',
+      'DELETE FROM outbox WHERE tenant_id = ANY($1) AND id NOT IN (SELECT event_id FROM outbox_replay)',
+      [demoTenants],
     );
-    await db.query(
-      'DELETE FROM branch WHERE tenant_id IN (SELECT id FROM organization WHERE is_demo)',
-    );
-    await db.query(
-      'DELETE FROM academy WHERE tenant_id IN (SELECT id FROM organization WHERE is_demo)',
-    );
-    await db.query('DELETE FROM martial_identity WHERE id = ANY($1::uuid[])', [
-      [
-        ...data.personas.flatMap((p) => (p.identity ? [p.identity.id] : [])),
-        ...data.managedIdentities.map((m) => m.id),
-      ],
-    ]);
-    await db.query('DELETE FROM organization WHERE is_demo');
-    await db.query('DELETE FROM account WHERE is_demo');
+    await db.query('DELETE FROM idempotency_key WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM role_assignment WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
-      await db.query('INSERT INTO organization (id, name, is_demo) VALUES ($1, $2, true)', [
-        o.id,
-        o.name,
-      ]);
-      await db.query('INSERT INTO academy (id, tenant_id, name) VALUES ($1, $2, $3)', [
-        o.academy.id,
-        o.id,
-        o.academy.name,
-      ]);
       await db.query(
-        'INSERT INTO branch (id, tenant_id, academy_id, name) VALUES ($1, $2, $3, $4)',
+        `INSERT INTO organization (id, name, is_demo) VALUES ($1, $2, true)
+         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, is_demo = true`,
+        [o.id, o.name],
+      );
+      await db.query(
+        `INSERT INTO academy (id, tenant_id, name) VALUES ($1, $2, $3)
+         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name`,
+        [o.academy.id, o.id, o.academy.name],
+      );
+      await db.query(
+        `INSERT INTO branch (id, tenant_id, academy_id, name) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name`,
         [o.branch.id, o.id, o.academy.id, o.branch.name],
       );
     }
-    for (const p of data.personas) {
-      const tenant = orgId(p.tenant);
-      await db.query('INSERT INTO account (id, display_name, is_demo) VALUES ($1, $2, true)', [
-        p.accountId,
-        p.name,
-      ]);
+
+    const identities: { id: string; account: string | null; name: string; minor: boolean }[] = [];
+    const affiliations: {
+      id?: string;
+      tenant: string;
+      academy: string;
+      identity: string;
+      status: string;
+      primary: boolean;
+    }[] = [];
+    for (const p of data.personas as Persona[]) {
+      const o = org(p.tenant);
+      await db.query(
+        `INSERT INTO account (id, display_name, is_demo) VALUES ($1, $2, true)
+         ON CONFLICT (id) DO UPDATE SET display_name = EXCLUDED.display_name`,
+        [p.accountId, p.name],
+      );
       for (const role of p.roles) {
         await db.query(
           'INSERT INTO role_assignment (tenant_id, account_id, role) VALUES ($1, $2, $3)',
-          [tenant, p.accountId, role],
+          [o.id, p.accountId, role],
         );
       }
       if (p.identity) {
-        await db.query(
-          'INSERT INTO martial_identity (id, account_id, display_name, is_minor) VALUES ($1, $2, $3, $4)',
-          [p.identity.id, p.accountId, p.name, p.identity.minor],
-        );
-        await db.query(
-          'INSERT INTO affiliation (tenant_id, academy_id, identity_id, status, is_primary) VALUES ($1, $2, $3, $4, $5)',
-          [tenant, academyOf(p.tenant), p.identity.id, p.identity.affiliation, p.identity.primary],
-        );
+        identities.push({
+          id: p.identity.id,
+          account: p.accountId,
+          name: p.name,
+          minor: p.identity.minor,
+        });
+        affiliations.push({
+          id: p.identity.affiliationId,
+          tenant: o.id,
+          academy: o.academy.id,
+          identity: p.identity.id,
+          status: p.identity.affiliation,
+          primary: p.identity.primary,
+        });
       }
     }
     for (const m of data.managedIdentities) {
+      const o = org(m.tenant);
+      identities.push({ id: m.id, account: null, name: m.name, minor: m.minor });
+      affiliations.push({
+        tenant: o.id,
+        academy: o.academy.id,
+        identity: m.id,
+        status: m.affiliation,
+        primary: false,
+      });
+    }
+    for (const i of identities) {
       await db.query(
-        'INSERT INTO martial_identity (id, account_id, display_name, is_minor) VALUES ($1, NULL, $2, $3)',
-        [m.id, m.name, m.minor],
+        `INSERT INTO martial_identity (id, account_id, display_name, is_minor) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (id) DO UPDATE SET display_name = EXCLUDED.display_name, is_minor = EXCLUDED.is_minor`,
+        [i.id, i.account, i.name, i.minor],
       );
+    }
+    for (const a of affiliations) {
       await db.query(
-        'INSERT INTO affiliation (tenant_id, academy_id, identity_id, status, is_primary) VALUES ($1, $2, $3, $4, false)',
-        [orgId(m.tenant), academyOf(m.tenant), m.id, m.affiliation],
+        `INSERT INTO affiliation (id, tenant_id, academy_id, identity_id, status, is_primary)
+         VALUES (coalesce($1::uuid, gen_random_uuid()), $2, $3, $4, $5, $6)`,
+        [a.id ?? null, a.tenant, a.academy, a.identity, a.status, a.primary],
       );
     }
     await db.query('COMMIT');
