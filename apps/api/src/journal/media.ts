@@ -91,7 +91,11 @@ export function checkMedia(contentType: string | undefined, raw: Buffer): Checke
   return { kind: spec.kind, contentType: type, bytes };
 }
 
-/** Drops APP1..APP15 (EXIF, XMP, IPTC…) except APP14 (Adobe colour) and COM segments. */
+/**
+ * Drops APP1..APP15 (EXIF, XMP, IPTC…) except APP14 (Adobe colour) and COM segments, wherever
+ * they are: before the first scan, between scans (progressive JPEGs) or after the image. Scan data
+ * is copied as is (its 0xFF00 stuffing and RST markers included), and anything after EOI is cut.
+ */
 export function stripJpeg(b: Buffer): Buffer {
   const out: Buffer[] = [b.subarray(0, 2)];
   let i = 2;
@@ -100,7 +104,7 @@ export function stripJpeg(b: Buffer): Buffer {
     let m = b[i + 1];
     while (m === 0xff) m = b[++i + 1]; // fill bytes
     if (m === undefined) throw new MediaRejected('malformed');
-    if (m === 0xd9) return Buffer.concat([...out, b.subarray(i, i + 2)]); // EOI without SOS
+    if (m === 0xd9) return Buffer.concat([...out, b.subarray(i, i + 2)]); // EOI: drop the tail
     if (m === 0x01 || (m >= 0xd0 && m <= 0xd7)) {
       out.push(b.subarray(i, i + 2));
       i += 2;
@@ -112,8 +116,30 @@ export function stripJpeg(b: Buffer): Buffer {
     const end = i + 2 + len;
     const drop = (m >= 0xe1 && m <= 0xef && m !== 0xee) || m === 0xfe;
     if (!drop) out.push(b.subarray(i, end));
-    if (m === 0xda) return Buffer.concat([...out, b.subarray(end)]); // scan data to the end
     i = end;
+    if (m === 0xda) {
+      // Entropy-coded data runs until a marker that is neither stuffing (FF00) nor RSTn.
+      let j = end;
+      while (j < b.length) {
+        if (b[j] !== 0xff) {
+          j++;
+          continue;
+        }
+        const n = b[j + 1];
+        if (n === undefined) throw new MediaRejected('malformed');
+        if (n === 0x00 || (n >= 0xd0 && n <= 0xd7)) {
+          j += 2;
+          continue;
+        }
+        if (n === 0xff) {
+          j++;
+          continue;
+        }
+        break;
+      }
+      out.push(b.subarray(end, j));
+      i = j;
+    }
   }
   throw new MediaRejected('malformed');
 }

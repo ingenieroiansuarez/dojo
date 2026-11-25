@@ -95,6 +95,40 @@ describe('journal media checks (D03-07)', () => {
     ).toBe('malformed');
   });
 
+  it('JPEG metadata between scans or after the image goes too, and nothing survives EOI', () => {
+    const progressive = Buffer.concat([
+      Buffer.from([0xff, 0xd8]),
+      seg(0xdb, Buffer.alloc(65, 1)),
+      seg(0xda, Buffer.from([1, 1, 0, 0, 0x3f, 0])),
+      Buffer.from([0x11, 0xff, 0x00, 0x22, 0xff, 0xd0, 0x33]),
+      seg(0xe1, 'Exif\0\0GPS between scans'),
+      seg(0xfe, 'comment between scans'),
+      seg(0xda, Buffer.from([1, 1, 0, 0, 0x3f, 0])),
+      Buffer.from([0x44, 0x55]),
+      Buffer.from([0xff, 0xd9]),
+      Buffer.from('trailing GPS data', 'latin1'),
+    ]);
+    const out = checkMedia('image/jpeg', progressive).bytes;
+    const text = out.toString('latin1');
+    expect(text).not.toMatch(/GPS|comment/);
+    expect(out.subarray(-2)).toEqual(Buffer.from([0xff, 0xd9]));
+    // Scan data, stuffing and restart markers are kept byte for byte.
+    expect(out.includes(Buffer.from([0x11, 0xff, 0x00, 0x22, 0xff, 0xd0, 0x33]))).toBe(true);
+    expect(out.includes(Buffer.from([0x44, 0x55, 0xff, 0xd9]))).toBe(true);
+    // A scan that never ends is malformed.
+    expect(
+      reason(() =>
+        stripJpeg(
+          Buffer.concat([
+            Buffer.from([0xff, 0xd8]),
+            seg(0xda, Buffer.from([1])),
+            Buffer.from([1, 2]),
+          ]),
+        ),
+      ),
+    ).toBe('malformed');
+  });
+
   it('PNG and WebP lose text and EXIF; WebP clears the VP8X flags and fixes its size', () => {
     const p = stripPng(png()).toString('latin1');
     expect(p).not.toMatch(/tEXt|eXIf|Someone|GPS/);
