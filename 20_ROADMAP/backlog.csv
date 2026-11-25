@@ -4,12 +4,12 @@ E00-02,Foundation,"Auth, tenant y roles",E00-01,DONE,Login demo y dos tenants; R
 E00-03,Foundation,"Contratos, outbox, audit y storage",E00-02,DONE,"OpenAPI, idempotencia, retry, ACL y logs probados",V0
 E00-04,Foundation,Design tokens y navegación base,E00-01,DONE,"Temas, i18n, tabs y roles demo",V0
 E00-05,Foundation,Seguridad base y gate foundation,E00-02;E00-03;E00-04,DONE,"Pruebas aislamiento, CI verde, secrets scan",V0
-E01-01,Identity,"Afiliación, guardian, perfil global",E00-05,IN_PROGRESS,Aprobación y privacidad menor,V1
-E01-02,Identity,"Historial, evidencia, linaje",E01-01,BLOCKED,"Niveles confianza, grafo sin relaciones inventadas",V1
+E01-01,Identity,"Afiliación, guardian, perfil global",E00-05,DONE,Aprobación y privacidad menor,V1
+E01-02,Identity,"Historial, evidencia, linaje",E01-01,READY,"Niveles confianza, grafo sin relaciones inventadas",V1
 E01-03,Identity,VC signer y verificador independiente,E01-02,BLOCKED,"Firma estándar, tamper y export",V1
 E01-04,Identity,Anclaje testnet y benchmark Amoy,E01-03,BLOCKED,"Tx Base Sepolia, finality, benchmark",V1
 E01-05,Identity,"Revocación doble, PDF y QR",E01-04,BLOCKED,"Dos actores, revocation status y QR",V1
-E02-01,Sports,"Currículo, sesiones y QR",E00-05;E01-01,BLOCKED,"Check-in dinámico, replay y manual",V1
+E02-01,Sports,"Currículo, sesiones y QR",E00-05;E01-01,READY,"Check-in dinámico, replay y manual",V1
 E02-02,Sports,"Evaluación, objetivos y graduación",E02-01,BLOCKED,"Rúbrica, indicadores privados, aprobación",V1
 E02-03,Sports,"Diario, sparring, historial y métricas",E02-01,BLOCKED,"Privacidad, medios, procedencia, Gi/No-Gi",V1
 E02-04,Sports,Competencias y panel guardian,E02-02;E02-03,BLOCKED,Evidencia y panel limitado,V1

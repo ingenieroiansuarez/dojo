@@ -271,3 +271,16 @@ Evidencia:
 - En DB nueva y sin `.env`, migrando y sembrando dos veces: `pnpm test:integration` → 90/90, dos corridas. Ruta de actualización (base sembrada con `main`, luego 0007) → 90/90. `format:check`, `lint`, `typecheck`, `build`, `test` y `mas:test` → OK.
 
 Pendiente: catálogo con más disciplinas (cuando se decidan), perfil en la app móvil y prueba E2E web en CI.
+
+## Sesión 2026-11-25 · cierre de E01-01 (rama `roadmap/close-e01-01`)
+Ian eligió cerrar E01-01 y seguir con E02-01 (tarjeta de decisión). E01-01 pasa a DONE porque su criterio de aceptación (aprobación y privacidad del menor) está probado en integración: `identity.int-spec.ts`, `consents.int-spec.ts`, `primary.int-spec.ts`, `academies.int-spec.ts` y `disciplines.int-spec.ts`, con CI verde en los PR #8 a #13. Sus dependientes E01-02 y E02-01 pasan a READY.
+
+Deuda que queda de E01-01:
+- Pantallas en la app móvil: invitación, unirse, onboarding y perfil.
+- Textos legales reales del consentimiento (hoy son ficticios, pendientes de revisión legal).
+- Prueba E2E web en CI.
+- Estado `pending` del consentimiento y prueba de vencimiento con reloj simulado.
+- Evento `consent.revoked` hacia los tenants receptores cuando el staff revoca un vínculo.
+- Prueba de actualización de migraciones sobre datos en CI.
+- Verificar el QR con un lector real.
+- Ampliar el catálogo de disciplinas.
