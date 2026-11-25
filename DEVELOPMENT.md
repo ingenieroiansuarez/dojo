@@ -42,4 +42,4 @@ Outbox (ADR-014): `pnpm --filter @mas/api worker` publica eventos pendientes con
 
 Personas demo: `apps/api/src/demo/demo-data.json`. Todo es sintético; el login demo no es autenticación de producción (ADR-010).
 
-Estructura: `apps/api` (NestJS), `apps/web` (Next.js), `apps/mobile` (Expo), `packages/contracts` (tipos compartidos), `contracts/` (Solidity, solo testnet), carpetas `00_`–`21_` = handoff canónico.
+Estructura: `apps/api` (NestJS), `apps/web` (Next.js), `apps/mobile` (Expo), `packages/contracts` (tipos compartidos), `packages/design` (tokens, temas, i18n ES/EN/PT y modelos de navegación), `contracts/` (Solidity, solo testnet), carpetas `00_`–`21_` = handoff canónico.

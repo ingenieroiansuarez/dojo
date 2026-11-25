@@ -1,12 +1,34 @@
 import type { ReactNode } from 'react';
+import { TOKENS, cssVariables } from '@mas/design';
+
+const vars = (scheme: 'light' | 'dark') =>
+  Object.entries(cssVariables(TOKENS.color[scheme]))
+    .map(([k, v]) => `${k}:${v}`)
+    .join(';');
+
+// Automatic theme follows the OS; data-theme on a wrapper forces light or dark (D07-05).
+const css = `
+:root{${vars('dark')};color-scheme:dark}
+@media (prefers-color-scheme: light){:root{${vars('light')};color-scheme:light}}
+[data-theme=dark]{${vars('dark')};color-scheme:dark}
+[data-theme=light]{${vars('light')};color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;font-size:${TOKENS.type.body}px;line-height:1.5}
+.mas-root{min-height:100vh;background:var(--mas-bg);color:var(--mas-text)}
+a{color:var(--mas-accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mas-accent);outline-offset:2px}
+.mas-chip{display:inline-flex;align-items:center;min-height:${TOKENS.touchTargetMin}px;padding:0 ${TOKENS.spacing[3]}px;border-radius:${TOKENS.radius[3]}px;border:1px solid var(--mas-muted);color:var(--mas-text);text-decoration:none}
+.mas-chip[aria-current=true]{border-color:var(--mas-accent);font-weight:600}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+`;
+
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
-      <body
-        style={{ background: '#111820', color: '#F2F4F7', fontFamily: 'system-ui', padding: 32 }}
-      >
-        {children}
-      </body>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: css }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

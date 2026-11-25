@@ -99,6 +99,9 @@ importers:
       '@mas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@mas/design':
+        specifier: workspace:*
+        version: link:../../packages/design
       expo:
         specifier: 58.0.26
         version: 58.0.26(@babel/core@7.29.13)(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.17)(expo-router@58.0.32)(react-dom@19.3.0(react@19.3.0))(react-native-worklets@0.14.0(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.1)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.1)(react@19.3.0))(react@19.3.0)(typescript@5.9.3)
@@ -139,6 +142,9 @@ importers:
       '@mas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@mas/design':
+        specifier: workspace:*
+        version: link:../../packages/design
       next:
         specifier: 15.5.29
         version: 15.5.29(@types/node@22.20.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -163,6 +169,16 @@ importers:
         version: 5.9.3
 
   packages/contracts:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
+  packages/design:
+    dependencies:
+      '@mas/contracts':
+        specifier: workspace:*
+        version: link:../contracts
     devDependencies:
       typescript:
         specifier: 5.9.3
