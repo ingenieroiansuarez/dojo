@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations."
   },
   "servers": [
@@ -3461,6 +3461,276 @@
           }
         ]
       }
+    },
+    "/v1/disciplines": {
+      "get": {
+        "operationId": "listDisciplines",
+        "x-implementation": "nest",
+        "summary": "listDisciplines",
+        "description": "Global discipline catalog (BJJ first).",
+        "responses": {
+          "200": {
+            "description": "Disciplines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "code"
+                        ],
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/disciplines": {
+      "get": {
+        "operationId": "listMyDisciplines",
+        "x-implementation": "nest",
+        "summary": "listMyDisciplines",
+        "description": "D07-07: every identity the caller may act for (own, or minors as verified guardian) with its self-declared disciplines and experience.",
+        "responses": {
+          "200": {
+            "description": "Profiles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DisciplineProfile"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/disciplines/{code}": {
+      "put": {
+        "operationId": "setMyDiscipline",
+        "x-implementation": "nest",
+        "summary": "setMyDiscipline",
+        "description": "The holder or a minor's verified guardian declares experience in a discipline (upsert, audited). Self-declared: never a rank and never promotes anyone. Tenant staff cannot write it.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,31}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "identity_id",
+                  "experience"
+                ],
+                "properties": {
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "experience": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "lt_1y",
+                      "y1_3",
+                      "y3_5",
+                      "gt_5y"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisciplineProfile"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown discipline or identity not actable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "removeMyDiscipline",
+        "x-implementation": "nest",
+        "summary": "removeMyDiscipline",
+        "description": "Remove a declared discipline (audited when a row existed).",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,31}$"
+            }
+          },
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisciplineProfile"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown discipline or identity not actable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -4025,6 +4295,68 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          }
+        }
+      },
+      "DisciplineProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identity_id",
+          "identity_display_name",
+          "managed",
+          "disciplines"
+        ],
+        "properties": {
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identity_display_name": {
+            "type": "string"
+          },
+          "managed": {
+            "type": "boolean",
+            "description": "Minor managed by the caller as verified guardian"
+          },
+          "disciplines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "discipline_code",
+                "experience",
+                "source",
+                "updated_at"
+              ],
+              "properties": {
+                "discipline_code": {
+                  "type": "string"
+                },
+                "experience": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "lt_1y",
+                    "y1_3",
+                    "y3_5",
+                    "gt_5y"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "self_declared"
+                  ],
+                  "description": "Never a rank, never verified"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
           }
         }
       }

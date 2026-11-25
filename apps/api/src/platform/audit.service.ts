@@ -2,7 +2,8 @@ import { Injectable } from '@nestjs/common';
 import type { PoolClient } from 'pg';
 
 export interface AuditEntry {
-  tenantId: string;
+  /** null only for global data outside any tenant (e.g. the identity profile). */
+  tenantId: string | null;
   actorAccountId: string;
   action: `${string}.${string}`;
   resourceType: string;

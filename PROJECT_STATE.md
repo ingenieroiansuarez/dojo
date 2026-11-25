@@ -247,3 +247,27 @@ Evidencia:
 - Recorrido en Chromium (Playwright, local, sin commitear): el staff de B entra, crea la invitación y ve el QR; la cookie es httpOnly y `document.cookie` no la ve; el alumno abre el enlace, inicia sesión, vuelve a `/unirse` y la solicitud queda enviada a la Academia demo B.
 
 Deuda: el QR no se verificó con un lector (no hay decodificador en el entorno); falta la prueba E2E web en CI; falta escanear desde la app móvil.
+
+## Sesión 2026-11-25 · E01-01: onboarding por rol, disciplina y experiencia (rama `foundation/e01-01-onboarding`)
+Decisión de Ian (tarjeta): guía por rol más disciplina y experiencia autodeclarada.
+
+Hecho:
+- Migración `0007_identity_disciplines.sql`. Crea el catálogo global `discipline` (solo `bjj` por ahora) e `identity_discipline`, con experiencia en rangos (`none`, `lt_1y`, `y1_3`, `y3_5`, `gt_5y`).
+  - `source` solo admite `self_declared`: la experiencia nunca es un grado ni asciende a nadie.
+  - Escriben solo el titular o el acudiente verificado, siempre fuera de tenant. El staff la lee solo donde ya ve la identidad (hereda `identity_read`, consentimiento incluido para menores).
+  - Los cambios quedan auditados sin tenant, con la política `audit_identity_profile`.
+- API: `GET /v1/disciplines`, `GET /v1/me/disciplines`, `PUT` y `DELETE /v1/me/disciplines/{code}`. OpenAPI 0.9.0. `AuditService` acepta `tenantId: null` para datos globales.
+- Web `/empezar` (nuevo destino tras el login):
+  - El staff va a invitar.
+  - El alumno ve su membresía, su academia principal y sus solicitudes pendientes.
+  - Quien no tiene academia recibe la indicación de pedir una invitación.
+  - El acudiente ve a sus menores y puede verificar el código de acudiente.
+  - Perfil de disciplinas para la persona y para cada menor que acompaña. Textos en es, en y pt.
+
+Evidencia:
+- `disciplines.int-spec.ts` (5 pruebas): catálogo, alta, cambio y baja auditados; el staff del tenant propio lee y el ajeno no; 404 para identidades ajenas y para el menor sin vínculo; el staff no puede escribir (RLS); el acudiente escribe para el menor.
+- `apps/web/test/onboarding.test.mjs` (4 pruebas).
+- Recorrido en Chromium: owner, alumno (guarda BJJ de 1 a 3 años) y acudiente (ve al menor; un código inválido muestra error).
+- En DB nueva y sin `.env`, migrando y sembrando dos veces: `pnpm test:integration` → 90/90, dos corridas. Ruta de actualización (base sembrada con `main`, luego 0007) → 90/90. `format:check`, `lint`, `typecheck`, `build`, `test` y `mas:test` → OK.
+
+Pendiente: catálogo con más disciplinas (cuando se decidan), perfil en la app móvil y prueba E2E web en CI.
