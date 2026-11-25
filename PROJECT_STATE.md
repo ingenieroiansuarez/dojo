@@ -338,7 +338,7 @@ Deuda:
 - Revisión Codex del PR #15 (2 hallazgos P2, corregidos): (1) repetir un registro manual o una corrección con la misma Idempotency-Key devolvía la respuesta guardada sin pasar por RLS, y podía nombrar a un menor después de revocado el consentimiento; ahora la repetición responde 404 si la asistencia ya no es visible, con una prueba que falla sin el arreglo; (2) una pantalla de clase abierta antes de la apertura del check-in se refresca sola a esa hora.
 
 ## Sesión 2026-11-25 · E02-01 parte 2: currículo y plan de la clase (rama `claude/e02-01-curriculum`)
-Cubre D03-02 (currículo universal y propio de academia) y la parte de currículo de D03-13 (planificador). E02-01 sigue IN_PROGRESS hasta que Ian decida cerrarla.
+Cubre D03-02 (currículo universal y propio de academia) y la parte de currículo de D03-13 (planificador). Ian eligió cerrar E02-01 con este PR (tarjeta de decisión, 2026-11-25).
 
 Hecho:
 - Migración `0009_curriculum.sql`:
@@ -374,3 +374,5 @@ Deuda:
 - Materiales y evaluaciones del planificador (E02-02).
 - Reordenar o editar unidades de un borrador (hoy se quitan y se agregan).
 - Mostrar el plan al alumno en su historial.
+
+Cierre de E02-01: pasa a DONE porque su criterio de aceptación (check-in dinámico, replay y manual) está probado en integración (`sessions.int-spec.ts`, `curricula.int-spec.ts`, CI verde en los PR #15 a #17). Sus dependientes directos E02-02 y E02-03 pasan a READY. D03-01, D03-02 y D03-13 siguen PARTIAL en la trazabilidad con lo que falta. Deuda que queda de E02-01: escaneo desde la app móvil, flujo `pending` con validación del maestro, cancelar o editar sesiones, permisos por sede y la deuda de currículo listada arriba.
