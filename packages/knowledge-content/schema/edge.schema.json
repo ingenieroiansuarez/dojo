@@ -3,15 +3,15 @@
   "$id": "https://mas.local/schemas/knowledge/edge.schema.json",
   "title": "TechniqueEdge(from,to,relation,context,source,version)",
   "type": "object",
-  "required": ["from","to","relation","context","source","version","status"],
+  "required": ["from", "to", "relation", "context", "source", "version", "status"],
   "properties": {
-    "from": {"type": "string", "pattern": "^T[0-9]{3}$"},
-    "to": {"type": "string", "pattern": "^T[0-9]{3}$"},
-    "relation": {"enum": ["variant_of","prerequisite","transitions_to","counters","related"]},
-    "context": {"type": "string"},
-    "source": {"type": "string"},
-    "source_id": {"type": ["string","null"]},
-    "version": {"type": "string"},
-    "status": {"type": "string"}
+    "from": { "type": "string", "pattern": "^T[0-9]{3}$" },
+    "to": { "type": "string", "pattern": "^T[0-9]{3}$" },
+    "relation": { "enum": ["variant_of", "prerequisite", "transitions_to", "counters", "related"] },
+    "context": { "type": "string" },
+    "source": { "type": "string" },
+    "source_id": { "type": ["string", "null"] },
+    "version": { "type": "string" },
+    "status": { "type": "string" }
   }
 }

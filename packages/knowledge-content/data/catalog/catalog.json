@@ -9,10 +9,7 @@
         "en": "Crucifix",
         "pt": "Crucifixo"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-s-mount",
@@ -21,10 +18,7 @@
         "en": "S-mount",
         "pt": "Montada em S (S-mount)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-technical-mount",
@@ -33,10 +27,7 @@
         "en": "Technical mount",
         "pt": "Montada técnica"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-reverse-kesa-gatame",
@@ -45,10 +36,7 @@
         "en": "Reverse scarf hold",
         "pt": "Kesa-gatame invertido"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-deep-half-guard",
@@ -57,10 +45,7 @@
         "en": "Deep half guard",
         "pt": "Meia-guarda profunda"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-worm-guard",
@@ -69,10 +54,7 @@
         "en": "Worm guard",
         "pt": "Guarda minhoca (worm guard)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-williams-guard",
@@ -81,10 +63,7 @@
         "en": "Williams guard",
         "pt": "Guarda Williams"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-rubber-guard",
@@ -93,10 +72,7 @@
         "en": "Rubber guard",
         "pt": "Guarda de borracha (rubber guard)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-saddle",
@@ -105,10 +81,7 @@
         "en": "Saddle (inside sankaku / honey hole)",
         "pt": "Saddle (inside sankaku / honey hole)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-ashi-garami",
@@ -117,10 +90,7 @@
         "en": "Ashi garami (single leg / straight ashi)",
         "pt": "Ashi garami"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-outside-ashi",
@@ -129,10 +99,7 @@
         "en": "Outside ashi garami",
         "pt": "Ashi garami externo (outside ashi)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-truck",
@@ -141,10 +108,7 @@
         "en": "Truck",
         "pt": "Truck"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-inverted-guard",
@@ -153,10 +117,7 @@
         "en": "Inverted guard",
         "pt": "Guarda invertida"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-waiter-guard",
@@ -165,10 +126,7 @@
         "en": "Waiter guard",
         "pt": "Guarda waiter"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-shin-to-shin",
@@ -177,10 +135,7 @@
         "en": "Shin-to-shin guard",
         "pt": "Guarda canela com canela (shin-to-shin)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     },
     {
       "id": "pos-headquarters",
@@ -189,10 +144,7 @@
         "en": "Headquarters position (HQ)",
         "pt": "Headquarters (HQ)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ]
+      "roles": ["top", "bottom"]
     }
   ],
   "entries": [
@@ -207,10 +159,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -228,15 +177,10 @@
         "en": "Bridge (upa)",
         "pt": "Ponte (upa)"
       },
-      "aliases": [
-        "upa"
-      ],
+      "aliases": ["upa"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -254,16 +198,10 @@
         "en": "Hip escape (shrimp)",
         "pt": "Fuga de quadril"
       },
-      "aliases": [
-        "shrimp",
-        "camarão"
-      ],
+      "aliases": ["shrimp", "camarão"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -284,10 +222,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": {
         "position": "pos-standing",
@@ -308,15 +243,10 @@
         "en": "Back breakfall",
         "pt": "Queda para trás"
       },
-      "aliases": [
-        "ushiro-ukemi"
-      ],
+      "aliases": ["ushiro-ukemi"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -334,15 +264,10 @@
         "en": "Side breakfall",
         "pt": "Queda lateral"
       },
-      "aliases": [
-        "yoko-ukemi"
-      ],
+      "aliases": ["yoko-ukemi"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -363,10 +288,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -387,10 +309,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -411,10 +330,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -438,16 +354,10 @@
         "en": "Forward roll",
         "pt": "Rolamento para frente"
       },
-      "aliases": [
-        "zenpo-kaiten-ukemi",
-        "mae-mawari-ukemi"
-      ],
+      "aliases": ["zenpo-kaiten-ukemi", "mae-mawari-ukemi"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -468,10 +378,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -489,15 +396,10 @@
         "en": "Forward breakfall",
         "pt": "Queda para frente"
       },
-      "aliases": [
-        "mae-ukemi"
-      ],
+      "aliases": ["mae-ukemi"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -518,10 +420,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -542,10 +441,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T003",
@@ -566,10 +462,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -590,10 +483,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -614,10 +504,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -635,15 +522,10 @@
         "en": "Penetration step",
         "pt": "Passo de penetração"
       },
-      "aliases": [
-        "level change"
-      ],
+      "aliases": ["level change"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -667,10 +549,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T007",
@@ -691,10 +570,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -715,15 +591,10 @@
         "en": "Upper-body pummeling",
         "pt": "Pummeling de braços"
       },
-      "aliases": [
-        "pummeling"
-      ],
+      "aliases": ["pummeling"],
       "family": "fundamental",
       "kind": "movement",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -747,10 +618,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -771,16 +639,10 @@
         "en": "Grip fighting",
         "pt": "Luta de pegada"
       },
-      "aliases": [
-        "hand fighting",
-        "grip breaking"
-      ],
+      "aliases": ["hand fighting", "grip breaking"],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -801,10 +663,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -822,15 +681,10 @@
         "en": "Framing",
         "pt": "Enquadramento (frames)"
       },
-      "aliases": [
-        "frames"
-      ],
+      "aliases": ["frames"],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -851,10 +705,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T008",
@@ -875,10 +726,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -899,10 +747,7 @@
       "aliases": [],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -923,15 +768,10 @@
         "en": "Tapping out",
         "pt": "Bater (tap)"
       },
-      "aliases": [
-        "tap"
-      ],
+      "aliases": ["tap"],
       "family": "fundamental",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -949,15 +789,10 @@
         "en": "Double leg takedown",
         "pt": "Baiana (double leg)"
       },
-      "aliases": [
-        "morote-gari"
-      ],
+      "aliases": ["morote-gari"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -981,15 +816,10 @@
         "en": "Single leg takedown",
         "pt": "Single leg"
       },
-      "aliases": [
-        "kuchiki-taoshi (aprox.)"
-      ],
+      "aliases": ["kuchiki-taoshi (aprox.)"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1016,10 +846,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1046,9 +873,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1072,14 +897,10 @@
         "en": "Major hip throw (o-goshi)",
         "pt": "O-goshi"
       },
-      "aliases": [
-        "hip toss"
-      ],
+      "aliases": ["hip toss"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1106,10 +927,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1133,15 +951,10 @@
         "en": "Ankle pick",
         "pt": "Ankle pick"
       },
-      "aliases": [
-        "kibisu-gaeshi"
-      ],
+      "aliases": ["kibisu-gaeshi"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1168,10 +981,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1198,10 +1008,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1228,10 +1035,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1258,10 +1062,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1288,10 +1089,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1318,10 +1116,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1348,10 +1143,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1378,10 +1170,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1408,10 +1197,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1438,10 +1224,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1465,15 +1248,10 @@
         "en": "Fireman's carry",
         "pt": "Carregada de bombeiro"
       },
-      "aliases": [
-        "kata-guruma"
-      ],
+      "aliases": ["kata-guruma"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1500,10 +1278,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1530,10 +1305,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1560,10 +1332,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1590,10 +1359,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1620,9 +1386,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1649,9 +1413,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1678,9 +1440,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1707,9 +1467,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1736,9 +1494,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1765,9 +1521,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1794,9 +1548,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1823,9 +1575,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1852,9 +1602,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1878,15 +1626,10 @@
         "en": "Hip wheel (koshi-guruma)",
         "pt": "Koshi-guruma"
       },
-      "aliases": [
-        "headlock hip throw"
-      ],
+      "aliases": ["headlock hip throw"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1913,9 +1656,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1942,9 +1683,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -1971,10 +1710,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2001,9 +1737,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2030,9 +1764,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2059,9 +1791,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2088,9 +1818,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2117,9 +1845,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2146,10 +1872,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2176,9 +1899,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2205,9 +1926,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2234,9 +1953,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2263,10 +1980,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2290,15 +2004,10 @@
         "en": "Jumping closed guard",
         "pt": "Pular na guarda fechada"
       },
-      "aliases": [
-        "jump guard"
-      ],
+      "aliases": ["jump guard"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2325,10 +2034,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2352,15 +2058,10 @@
         "en": "Kani basami (flying scissor takedown)",
         "pt": "Kani basami (tesoura voadora)"
       },
-      "aliases": [
-        "flying scissors"
-      ],
+      "aliases": ["flying scissors"],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -2368,9 +2069,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "kani_basami_illegal_all"
-      ],
+      "rules_flags": ["kani_basami_illegal_all"],
       "difficulty": 5,
       "status": "candidate",
       "ai_draft": true
@@ -2386,10 +2085,7 @@
       "aliases": [],
       "family": "takedown",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -2397,9 +2093,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "slam_illegal_all"
-      ],
+      "rules_flags": ["slam_illegal_all"],
       "difficulty": 3,
       "status": "candidate",
       "ai_draft": true
@@ -2415,10 +2109,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -2442,10 +2133,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -2469,10 +2157,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -2496,10 +2181,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -2520,15 +2202,10 @@
         "en": "De La Riva guard",
         "pt": "Guarda De La Riva"
       },
-      "aliases": [
-        "DLR"
-      ],
+      "aliases": ["DLR"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-de-la-riva",
         "role": "bottom"
@@ -2549,15 +2226,10 @@
         "en": "Reverse De La Riva guard",
         "pt": "Guarda De La Riva invertida"
       },
-      "aliases": [
-        "RDLR"
-      ],
+      "aliases": ["RDLR"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-reverse-de-la-riva",
         "role": "bottom"
@@ -2581,10 +2253,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-x-guard",
         "role": "bottom"
@@ -2605,16 +2274,10 @@
         "en": "Single leg X",
         "pt": "Single leg X"
       },
-      "aliases": [
-        "SLX",
-        "ashi garami (uso no-gi)"
-      ],
+      "aliases": ["SLX", "ashi garami (uso no-gi)"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-single-leg-x",
         "role": "bottom"
@@ -2638,9 +2301,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -2664,9 +2325,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-lasso-guard",
         "role": "bottom"
@@ -2690,9 +2349,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-collar-sleeve",
         "role": "bottom"
@@ -2716,10 +2373,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-z-guard",
         "role": "bottom"
@@ -2743,10 +2397,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-k-guard",
         "role": "bottom"
@@ -2767,15 +2418,10 @@
         "en": "50/50 guard",
         "pt": "Guarda 50/50"
       },
-      "aliases": [
-        "fifty-fifty"
-      ],
+      "aliases": ["fifty-fifty"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-fifty-fifty",
         "role": "bottom"
@@ -2796,15 +2442,10 @@
         "en": "Seated guard",
         "pt": "Guarda sentada"
       },
-      "aliases": [
-        "sit-up guard"
-      ],
+      "aliases": ["sit-up guard"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-seated-guard",
         "role": "bottom"
@@ -2828,10 +2469,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "bottom"
@@ -2852,15 +2490,10 @@
         "en": "High guard",
         "pt": "Guarda alta"
       },
-      "aliases": [
-        "climbing guard"
-      ],
+      "aliases": ["climbing guard"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -2881,15 +2514,10 @@
         "en": "Overhook closed guard",
         "pt": "Guarda fechada com overhook"
       },
-      "aliases": [
-        "whizzer guard"
-      ],
+      "aliases": ["whizzer guard"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -2913,10 +2541,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-rubber-guard",
         "role": "bottom"
@@ -2940,10 +2565,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-rubber-guard",
         "role": "bottom"
@@ -2964,15 +2586,10 @@
         "en": "Williams guard",
         "pt": "Guarda Williams"
       },
-      "aliases": [
-        "shoulder clamp"
-      ],
+      "aliases": ["shoulder clamp"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-williams-guard",
         "role": "bottom"
@@ -2993,14 +2610,10 @@
         "en": "Double sleeve guard",
         "pt": "Guarda de manga dupla"
       },
-      "aliases": [
-        "sleeve-sleeve"
-      ],
+      "aliases": ["sleeve-sleeve"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -3024,9 +2637,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -3050,9 +2661,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-worm-guard",
         "role": "bottom"
@@ -3076,9 +2685,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-reverse-de-la-riva",
         "role": "bottom"
@@ -3102,9 +2709,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -3128,10 +2733,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-shin-to-shin",
         "role": "bottom"
@@ -3155,10 +2757,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-inverted-guard",
         "role": "bottom"
@@ -3182,10 +2781,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-waiter-guard",
         "role": "bottom"
@@ -3209,10 +2805,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-deep-half-guard",
         "role": "bottom"
@@ -3236,10 +2829,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3263,10 +2853,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3290,10 +2877,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3317,10 +2901,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3341,15 +2922,10 @@
         "en": "Butterfly half guard",
         "pt": "Meia-guarda borboleta"
       },
-      "aliases": [
-        "half butterfly"
-      ],
+      "aliases": ["half butterfly"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3373,10 +2949,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3400,10 +2973,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -3424,16 +2994,10 @@
         "en": "Ashi garami (straight ashi)",
         "pt": "Ashi garami"
       },
-      "aliases": [
-        "single leg ashi",
-        "straight ashi"
-      ],
+      "aliases": ["single leg ashi", "straight ashi"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-ashi-garami",
         "role": "bottom"
@@ -3454,15 +3018,10 @@
         "en": "Outside ashi garami",
         "pt": "Ashi garami externo"
       },
-      "aliases": [
-        "outside ashi"
-      ],
+      "aliases": ["outside ashi"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-outside-ashi",
         "role": "bottom"
@@ -3483,18 +3042,10 @@
         "en": "Saddle (inside sankaku)",
         "pt": "Saddle"
       },
-      "aliases": [
-        "inside sankaku",
-        "honey hole",
-        "411",
-        "game over"
-      ],
+      "aliases": ["inside sankaku", "honey hole", "411", "game over"],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-saddle",
         "role": "bottom"
@@ -3502,9 +3053,7 @@
       "final_position": null,
       "variant_of": "C0116",
       "fiche": null,
-      "rules_flags": [
-        "reaping_nogi_brown_black_only"
-      ],
+      "rules_flags": ["reaping_nogi_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -3520,10 +3069,7 @@
       "aliases": [],
       "family": "guard",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -3544,16 +3090,10 @@
         "en": "Toreando pass",
         "pt": "Passagem toreando"
       },
-      "aliases": [
-        "bullfighter pass",
-        "toreada"
-      ],
+      "aliases": ["bullfighter pass", "toreada"],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -3577,16 +3117,10 @@
         "en": "Knee cut pass",
         "pt": "Passagem knee cut"
       },
-      "aliases": [
-        "knee slice",
-        "knee slide"
-      ],
+      "aliases": ["knee slice", "knee slide"],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -3613,10 +3147,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -3643,10 +3174,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -3673,10 +3201,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -3703,10 +3228,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -3730,15 +3252,10 @@
         "en": "Smash pass",
         "pt": "Passagem smash"
       },
-      "aliases": [
-        "pressure pass"
-      ],
+      "aliases": ["pressure pass"],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -3765,10 +3282,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -3795,10 +3309,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -3825,10 +3336,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -3849,15 +3357,10 @@
         "en": "Headquarters position (HQ)",
         "pt": "Posição headquarters (HQ)"
       },
-      "aliases": [
-        "HQ"
-      ],
+      "aliases": ["HQ"],
       "family": "guard_pass",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-headquarters",
         "role": "top"
@@ -3881,10 +3384,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -3911,10 +3411,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -3941,10 +3438,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -3971,10 +3465,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -4001,10 +3492,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -4031,10 +3519,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -4061,10 +3546,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-headquarters",
         "role": "top"
@@ -4091,10 +3573,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4121,10 +3600,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -4151,10 +3627,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -4181,10 +3654,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -4211,10 +3681,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "top"
@@ -4241,10 +3708,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "top"
@@ -4271,10 +3735,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "top"
@@ -4301,10 +3762,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4331,10 +3789,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4361,10 +3816,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4391,10 +3843,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4421,10 +3870,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4451,10 +3897,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-deep-half-guard",
         "role": "top"
@@ -4481,10 +3924,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4511,10 +3951,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -4541,9 +3978,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "top"
@@ -4570,9 +4005,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-lasso-guard",
         "role": "top"
@@ -4599,9 +4032,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-collar-sleeve",
         "role": "top"
@@ -4628,10 +4059,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-de-la-riva",
         "role": "top"
@@ -4658,10 +4086,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-reverse-de-la-riva",
         "role": "top"
@@ -4688,10 +4113,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-x-guard",
         "role": "top"
@@ -4718,10 +4140,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-single-leg-x",
         "role": "top"
@@ -4748,10 +4167,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-fifty-fifty",
         "role": "top"
@@ -4778,10 +4194,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-rubber-guard",
         "role": "top"
@@ -4808,9 +4221,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-worm-guard",
         "role": "top"
@@ -4837,10 +4248,7 @@
       "aliases": [],
       "family": "guard_pass",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-inverted-guard",
         "role": "top"
@@ -4867,9 +4275,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -4893,14 +4299,10 @@
         "en": "Pendulum sweep",
         "pt": "Raspagem pêndulo"
       },
-      "aliases": [
-        "flower sweep"
-      ],
+      "aliases": ["flower sweep"],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -4924,15 +4326,10 @@
         "en": "Hip bump sweep",
         "pt": "Raspagem hip bump"
       },
-      "aliases": [
-        "sit-up sweep"
-      ],
+      "aliases": ["sit-up sweep"],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -4956,15 +4353,10 @@
         "en": "Butterfly sweep (hook sweep)",
         "pt": "Raspagem de borboleta (gancho)"
       },
-      "aliases": [
-        "hook sweep"
-      ],
+      "aliases": ["hook sweep"],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -4991,10 +4383,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-x-guard",
         "role": "bottom"
@@ -5021,10 +4410,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5051,10 +4437,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -5081,10 +4464,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -5111,9 +4491,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -5140,10 +4518,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -5170,10 +4545,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5197,15 +4569,10 @@
         "en": "Balloon sweep",
         "pt": "Raspagem balão"
       },
-      "aliases": [
-        "overhead sweep"
-      ],
+      "aliases": ["overhead sweep"],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -5232,10 +4599,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -5262,10 +4626,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -5292,10 +4653,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -5319,15 +4677,10 @@
         "en": "Double ankle sweep",
         "pt": "Raspagem de dois tornozelos"
       },
-      "aliases": [
-        "lumberjack sweep"
-      ],
+      "aliases": ["lumberjack sweep"],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -5354,10 +4707,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -5384,10 +4734,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-seated-guard",
         "role": "bottom"
@@ -5414,10 +4761,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -5444,10 +4788,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -5474,10 +4815,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5504,10 +4842,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5534,10 +4869,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5564,10 +4896,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5594,10 +4923,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -5624,10 +4950,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-deep-half-guard",
         "role": "bottom"
@@ -5654,10 +4977,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-deep-half-guard",
         "role": "bottom"
@@ -5684,10 +5004,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-waiter-guard",
         "role": "bottom"
@@ -5714,10 +5031,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-de-la-riva",
         "role": "bottom"
@@ -5744,10 +5058,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-de-la-riva",
         "role": "bottom"
@@ -5774,10 +5085,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-reverse-de-la-riva",
         "role": "bottom"
@@ -5804,9 +5112,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-lasso-guard",
         "role": "bottom"
@@ -5833,10 +5139,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-single-leg-x",
         "role": "bottom"
@@ -5863,10 +5166,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-fifty-fifty",
         "role": "bottom"
@@ -5893,9 +5193,7 @@
       "aliases": [],
       "family": "sweep",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-worm-guard",
         "role": "bottom"
@@ -5919,15 +5217,10 @@
         "en": "Mount",
         "pt": "Montada"
       },
-      "aliases": [
-        "tate-shiho-gatame"
-      ],
+      "aliases": ["tate-shiho-gatame"],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -5948,15 +5241,10 @@
         "en": "Side control",
         "pt": "Cem quilos"
       },
-      "aliases": [
-        "yoko-shiho-gatame"
-      ],
+      "aliases": ["yoko-shiho-gatame"],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -5977,15 +5265,10 @@
         "en": "North-south control",
         "pt": "Norte-sul"
       },
-      "aliases": [
-        "kami-shiho-gatame"
-      ],
+      "aliases": ["kami-shiho-gatame"],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "top"
@@ -6009,10 +5292,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -6033,15 +5313,10 @@
         "en": "Knee on belly",
         "pt": "Joelho na barriga"
       },
-      "aliases": [
-        "knee on stomach"
-      ],
+      "aliases": ["knee on stomach"],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-knee-on-belly",
         "role": "top"
@@ -6065,10 +5340,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -6092,10 +5364,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-kesa-gatame",
         "role": "top"
@@ -6119,10 +5388,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -6146,10 +5412,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -6173,10 +5436,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-s-mount",
         "role": "top"
@@ -6200,10 +5460,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-technical-mount",
         "role": "top"
@@ -6227,10 +5484,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -6254,10 +5508,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-crucifix",
         "role": "top"
@@ -6281,10 +5532,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -6305,15 +5553,10 @@
         "en": "Crossface (shoulder pressure)",
         "pt": "Crossface (pressão de ombro)"
       },
-      "aliases": [
-        "shoulder of justice"
-      ],
+      "aliases": ["shoulder of justice"],
       "family": "pin",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -6334,15 +5577,10 @@
         "en": "Reverse scarf hold",
         "pt": "Kesa-gatame invertido"
       },
-      "aliases": [
-        "ushiro-kesa-gatame"
-      ],
+      "aliases": ["ushiro-kesa-gatame"],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-reverse-kesa-gatame",
         "role": "top"
@@ -6366,10 +5604,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-kesa-gatame",
         "role": "top"
@@ -6393,10 +5628,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "top"
@@ -6420,10 +5652,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-knee-on-belly",
         "role": "top"
@@ -6447,10 +5676,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "concept",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -6474,10 +5700,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -6501,10 +5724,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -6528,10 +5748,7 @@
       "aliases": [],
       "family": "pin",
       "kind": "position",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-truck",
         "role": "top"
@@ -6555,10 +5772,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -6585,10 +5799,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -6615,10 +5826,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-knee-on-belly",
         "role": "top"
@@ -6645,10 +5853,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -6675,10 +5880,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -6705,10 +5907,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -6735,10 +5934,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -6765,10 +5961,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -6795,10 +5988,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -6825,10 +6015,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -6855,10 +6042,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-shin-to-shin",
         "role": "bottom"
@@ -6885,10 +6069,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-single-leg-x",
         "role": "bottom"
@@ -6915,10 +6096,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -6945,10 +6123,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -6975,10 +6150,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-seated-guard",
         "role": "bottom"
@@ -7005,10 +6177,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -7035,10 +6204,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -7065,10 +6231,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -7095,10 +6258,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -7122,15 +6282,10 @@
         "en": "Saddle entry",
         "pt": "Entrada para o saddle"
       },
-      "aliases": [
-        "inside sankaku entry"
-      ],
+      "aliases": ["inside sankaku entry"],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -7141,9 +6296,7 @@
       },
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "reaping_nogi_brown_black_only"
-      ],
+      "rules_flags": ["reaping_nogi_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -7159,10 +6312,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -7189,10 +6339,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -7219,10 +6366,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -7249,10 +6393,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-de-la-riva",
         "role": "bottom"
@@ -7279,10 +6420,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -7309,10 +6447,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -7339,10 +6474,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -7369,10 +6501,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -7399,10 +6528,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -7426,15 +6552,10 @@
         "en": "Sprawl go-behind",
         "pt": "Sprawl e ir para as costas"
       },
-      "aliases": [
-        "spin behind"
-      ],
+      "aliases": ["spin behind"],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -7461,10 +6582,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -7491,10 +6609,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -7521,10 +6636,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -7551,10 +6663,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -7581,10 +6690,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-reverse-de-la-riva",
         "role": "bottom"
@@ -7611,10 +6717,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -7641,10 +6744,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-k-guard",
         "role": "bottom"
@@ -7671,10 +6771,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-truck",
         "role": "top"
@@ -7701,10 +6798,7 @@
       "aliases": [],
       "family": "transition",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -7731,10 +6825,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "bottom"
@@ -7758,15 +6849,10 @@
         "en": "Mount escape (elbow-knee)",
         "pt": "Fuga da montada cotovelo-joelho"
       },
-      "aliases": [
-        "elbow escape"
-      ],
+      "aliases": ["elbow escape"],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "bottom"
@@ -7793,10 +6879,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -7823,10 +6906,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -7853,10 +6933,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "bottom"
@@ -7880,15 +6957,10 @@
         "en": "Guard recovery",
         "pt": "Reposição de guarda"
       },
-      "aliases": [
-        "guard retention"
-      ],
+      "aliases": ["guard retention"],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -7915,10 +6987,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "bottom"
@@ -7942,15 +7011,10 @@
         "en": "Mount escape (heel drag)",
         "pt": "Fuga da montada (heel drag)"
       },
-      "aliases": [
-        "foot drag"
-      ],
+      "aliases": ["foot drag"],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "bottom"
@@ -7977,10 +7041,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-s-mount",
         "role": "bottom"
@@ -8004,10 +7065,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-knee-on-belly",
         "role": "bottom"
@@ -8034,10 +7092,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-kesa-gatame",
         "role": "bottom"
@@ -8061,10 +7116,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -8088,10 +7140,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -8118,10 +7167,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-crucifix",
         "role": "bottom"
@@ -8145,10 +7191,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "bottom"
@@ -8172,10 +7215,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "bottom"
@@ -8199,10 +7239,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "bottom"
@@ -8226,10 +7263,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "bottom"
@@ -8253,10 +7287,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "bottom"
@@ -8280,10 +7311,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -8310,10 +7338,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "bottom"
@@ -8337,10 +7362,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "bottom"
@@ -8364,10 +7386,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "bottom"
@@ -8391,10 +7410,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -8418,10 +7434,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -8445,10 +7458,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -8472,10 +7482,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -8496,10 +7503,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -8520,10 +7524,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -8547,10 +7548,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-ashi-garami",
         "role": "top"
@@ -8574,10 +7572,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "top"
@@ -8601,10 +7596,7 @@
       "aliases": [],
       "family": "escape",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-saddle",
         "role": "top"
@@ -8625,15 +7617,10 @@
         "en": "Armbar",
         "pt": "Armlock (chave de braço)"
       },
-      "aliases": [
-        "juji-gatame"
-      ],
+      "aliases": ["juji-gatame"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -8654,10 +7641,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -8681,10 +7665,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -8708,10 +7689,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -8732,15 +7710,10 @@
         "en": "Armbar from knee on belly",
         "pt": "Armlock do joelho na barriga"
       },
-      "aliases": [
-        "spinning armbar"
-      ],
+      "aliases": ["spinning armbar"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-knee-on-belly",
         "role": "top"
@@ -8764,10 +7737,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-s-mount",
         "role": "top"
@@ -8791,10 +7761,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -8818,10 +7785,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "top"
@@ -8845,10 +7809,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-kesa-gatame",
         "role": "top"
@@ -8872,10 +7833,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-crucifix",
         "role": "top"
@@ -8899,10 +7857,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -8926,9 +7881,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -8952,10 +7905,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T050",
@@ -8976,10 +7926,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -9003,10 +7950,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -9027,15 +7971,10 @@
         "en": "Straight armlock (ude-gatame)",
         "pt": "Chave de braço reta (ude-gatame)"
       },
-      "aliases": [
-        "arm crush"
-      ],
+      "aliases": ["arm crush"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T050",
@@ -9056,10 +7995,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T050",
@@ -9080,10 +8016,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": "T050",
@@ -9101,16 +8034,10 @@
         "en": "Kimura",
         "pt": "Kimura"
       },
-      "aliases": [
-        "ude-garami (gyaku)",
-        "double wristlock"
-      ],
+      "aliases": ["ude-garami (gyaku)", "double wristlock"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
@@ -9131,10 +8058,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9158,10 +8082,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -9185,10 +8106,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -9212,10 +8130,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -9239,10 +8154,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "top"
@@ -9263,15 +8175,10 @@
         "en": "Kimura from turtle top",
         "pt": "Kimura na tartaruga (por cima)"
       },
-      "aliases": [
-        "kimura trap"
-      ],
+      "aliases": ["kimura trap"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -9292,16 +8199,10 @@
         "en": "Americana",
         "pt": "Americana"
       },
-      "aliases": [
-        "keylock",
-        "ude-garami"
-      ],
+      "aliases": ["keylock", "ude-garami"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -9325,10 +8226,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -9349,15 +8247,10 @@
         "en": "Omoplata",
         "pt": "Omoplata"
       },
-      "aliases": [
-        "sankaku-garami"
-      ],
+      "aliases": ["sankaku-garami"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9381,10 +8274,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9408,10 +8298,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9435,10 +8322,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9462,9 +8346,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -9485,22 +8367,15 @@
         "en": "Wrist lock",
         "pt": "Chave de pulso"
       },
-      "aliases": [
-        "mão de vaca"
-      ],
+      "aliases": ["mão de vaca"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "wrist_lock_illegal_up_to_juvenile_and_white_ibjjf"
-      ],
+      "rules_flags": ["wrist_lock_illegal_up_to_juvenile_and_white_ibjjf"],
       "difficulty": 2,
       "status": "candidate",
       "ai_draft": true
@@ -9516,10 +8391,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9527,9 +8399,7 @@
       "final_position": null,
       "variant_of": "C0325",
       "fiche": null,
-      "rules_flags": [
-        "wrist_lock_illegal_up_to_juvenile_and_white_ibjjf"
-      ],
+      "rules_flags": ["wrist_lock_illegal_up_to_juvenile_and_white_ibjjf"],
       "difficulty": 2,
       "status": "candidate",
       "ai_draft": true
@@ -9545,10 +8415,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -9556,9 +8423,7 @@
       "final_position": null,
       "variant_of": "C0325",
       "fiche": null,
-      "rules_flags": [
-        "wrist_lock_illegal_up_to_juvenile_and_white_ibjjf"
-      ],
+      "rules_flags": ["wrist_lock_illegal_up_to_juvenile_and_white_ibjjf"],
       "difficulty": 2,
       "status": "candidate",
       "ai_draft": true
@@ -9574,17 +8439,12 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "bicep_slicer_brown_black_only"
-      ],
+      "rules_flags": ["bicep_slicer_brown_black_only"],
       "difficulty": 3,
       "status": "candidate",
       "ai_draft": true
@@ -9600,10 +8460,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9611,9 +8468,7 @@
       "final_position": null,
       "variant_of": "C0328",
       "fiche": null,
-      "rules_flags": [
-        "bicep_slicer_brown_black_only"
-      ],
+      "rules_flags": ["bicep_slicer_brown_black_only"],
       "difficulty": 3,
       "status": "candidate",
       "ai_draft": true
@@ -9626,15 +8481,10 @@
         "en": "Triangle choke",
         "pt": "Triângulo"
       },
-      "aliases": [
-        "sankaku-jime"
-      ],
+      "aliases": ["sankaku-jime"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -9658,10 +8508,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -9682,15 +8529,10 @@
         "en": "Back triangle",
         "pt": "Triângulo das costas"
       },
-      "aliases": [
-        "rear triangle"
-      ],
+      "aliases": ["rear triangle"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -9714,10 +8556,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -9741,10 +8580,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-inverted-guard",
         "role": "bottom"
@@ -9768,10 +8604,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -9795,10 +8628,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -9822,9 +8652,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -9848,10 +8676,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-rubber-guard",
         "role": "bottom"
@@ -9872,16 +8697,10 @@
         "en": "Arm triangle choke",
         "pt": "Triângulo de braço"
       },
-      "aliases": [
-        "kata-gatame",
-        "head and arm choke"
-      ],
+      "aliases": ["kata-gatame", "head and arm choke"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -9905,10 +8724,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -9932,10 +8748,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -9956,15 +8769,10 @@
         "en": "D'arce choke",
         "pt": "D'arce"
       },
-      "aliases": [
-        "brabo choke (no-gi)"
-      ],
+      "aliases": ["brabo choke (no-gi)"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -9988,10 +8796,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -10015,10 +8820,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -10042,10 +8844,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10069,9 +8868,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -10095,10 +8892,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10122,10 +8916,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10149,10 +8940,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -10176,10 +8964,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "top"
@@ -10203,10 +8988,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -10227,16 +9009,10 @@
         "en": "Rear-naked choke",
         "pt": "Mata-leão"
       },
-      "aliases": [
-        "hadaka-jime",
-        "RNC"
-      ],
+      "aliases": ["hadaka-jime", "RNC"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -10260,10 +9036,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -10287,10 +9060,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10314,10 +9084,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -10341,10 +9108,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10365,15 +9129,10 @@
         "en": "High-elbow guillotine",
         "pt": "Guilhotina de cotovelo alto"
       },
-      "aliases": [
-        "marcelotine"
-      ],
+      "aliases": ["marcelotine"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10397,10 +9156,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -10424,10 +9180,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -10448,15 +9201,10 @@
         "en": "Ezekiel choke",
         "pt": "Ezequiel"
       },
-      "aliases": [
-        "sode-guruma-jime"
-      ],
+      "aliases": ["sode-guruma-jime"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -10480,10 +9228,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -10507,10 +9252,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -10531,15 +9273,10 @@
         "en": "Cross collar choke",
         "pt": "Estrangulamento cruzado"
       },
-      "aliases": [
-        "nami-juji-jime",
-        "X choke"
-      ],
+      "aliases": ["nami-juji-jime", "X choke"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -10563,9 +9300,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -10589,9 +9324,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -10615,9 +9348,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -10641,9 +9372,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -10664,14 +9393,10 @@
         "en": "Sliding collar choke (okuri-eri-jime)",
         "pt": "Estrangulamento de gola deslizante (okuri-eri-jime)"
       },
-      "aliases": [
-        "collar choke from back"
-      ],
+      "aliases": ["collar choke from back"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -10695,9 +9420,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -10721,9 +9444,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -10747,9 +9468,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -10773,9 +9492,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -10799,9 +9516,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -10825,9 +9540,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -10851,9 +9564,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -10877,10 +9588,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -10888,9 +9596,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "neck_crank_illegal_ibjjf"
-      ],
+      "rules_flags": ["neck_crank_illegal_ibjjf"],
       "difficulty": 2,
       "status": "candidate",
       "ai_draft": true
@@ -10906,10 +9612,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-truck",
         "role": "top"
@@ -10917,9 +9620,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "spinal_lock_illegal_ibjjf"
-      ],
+      "rules_flags": ["spinal_lock_illegal_ibjjf"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -10932,16 +9633,10 @@
         "en": "Straight ankle lock",
         "pt": "Chave de pé reta"
       },
-      "aliases": [
-        "straight footlock",
-        "ashi-hishigi"
-      ],
+      "aliases": ["straight footlock", "ashi-hishigi"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -10965,10 +9660,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-ashi-garami",
         "role": "bottom"
@@ -10992,10 +9684,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-fifty-fifty",
         "role": "bottom"
@@ -11019,10 +9708,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -11046,17 +9732,12 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "toe_hold_brown_black_only"
-      ],
+      "rules_flags": ["toe_hold_brown_black_only"],
       "difficulty": 3,
       "status": "candidate",
       "ai_draft": true
@@ -11072,10 +9753,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -11083,9 +9761,7 @@
       "final_position": null,
       "variant_of": "C0382",
       "fiche": null,
-      "rules_flags": [
-        "toe_hold_brown_black_only"
-      ],
+      "rules_flags": ["toe_hold_brown_black_only"],
       "difficulty": 3,
       "status": "candidate",
       "ai_draft": true
@@ -11098,15 +9774,10 @@
         "en": "Kneebar",
         "pt": "Chave de joelho (kneebar)"
       },
-      "aliases": [
-        "hiza-hishigi"
-      ],
+      "aliases": ["hiza-hishigi"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -11114,9 +9785,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": "T078",
-      "rules_flags": [
-        "kneebar_brown_black_only"
-      ],
+      "rules_flags": ["kneebar_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -11132,10 +9801,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -11143,9 +9809,7 @@
       "final_position": null,
       "variant_of": "T078",
       "fiche": null,
-      "rules_flags": [
-        "kneebar_brown_black_only"
-      ],
+      "rules_flags": ["kneebar_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -11161,10 +9825,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-truck",
         "role": "top"
@@ -11172,9 +9833,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "calf_slicer_brown_black_only"
-      ],
+      "rules_flags": ["calf_slicer_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -11187,15 +9846,10 @@
         "en": "Heel hook",
         "pt": "Heel hook"
       },
-      "aliases": [
-        "chave de calcanhar"
-      ],
+      "aliases": ["chave de calcanhar"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -11203,9 +9857,7 @@
       "final_position": null,
       "variant_of": null,
       "fiche": null,
-      "rules_flags": [
-        "heel_hook_nogi_brown_black_only"
-      ],
+      "rules_flags": ["heel_hook_nogi_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -11218,15 +9870,10 @@
         "en": "Inside heel hook",
         "pt": "Heel hook interno"
       },
-      "aliases": [
-        "reverse heel hook"
-      ],
+      "aliases": ["reverse heel hook"],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-saddle",
         "role": "bottom"
@@ -11234,9 +9881,7 @@
       "final_position": null,
       "variant_of": "C0387",
       "fiche": null,
-      "rules_flags": [
-        "heel_hook_nogi_brown_black_only"
-      ],
+      "rules_flags": ["heel_hook_nogi_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -11252,10 +9897,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-outside-ashi",
         "role": "bottom"
@@ -11263,9 +9905,7 @@
       "final_position": null,
       "variant_of": "C0387",
       "fiche": null,
-      "rules_flags": [
-        "heel_hook_nogi_brown_black_only"
-      ],
+      "rules_flags": ["heel_hook_nogi_brown_black_only"],
       "difficulty": 4,
       "status": "candidate",
       "ai_draft": true
@@ -11281,10 +9921,7 @@
       "aliases": [],
       "family": "submission",
       "kind": "technique",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-fifty-fifty",
         "role": "bottom"
@@ -11292,9 +9929,7 @@
       "final_position": null,
       "variant_of": "C0387",
       "fiche": null,
-      "rules_flags": [
-        "heel_hook_nogi_brown_black_only"
-      ],
+      "rules_flags": ["heel_hook_nogi_brown_black_only"],
       "difficulty": 5,
       "status": "candidate",
       "ai_draft": true

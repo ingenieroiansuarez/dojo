@@ -25,10 +25,7 @@
       "evidence": "rule"
     }
   ],
-  "related_techniques": [
-    "T055",
-    "T076"
-  ],
+  "related_techniques": ["T055", "T076"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -39,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Detalles de No-Gi (10% del color del cinturón, >50% blanco/negro, 15 cm sobre la rodilla, mitad del muslo en infantiles) leídos de la página oficial de cambios 2027 vía WebFetch el 2026-11-25; no constan en las notas de sources.json: el integrador debería ampliar verification.notes de src-ibjjf-rule-changes-2027.",

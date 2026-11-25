@@ -1,0 +1,15 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Exact versions only; review lockfile diffs in PRs (ADR-011).
+savePrefix: ''
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+  - sharp
+  - unrs-resolver
+
+# Security overrides (pnpm audit). Remove when upstream ships the patched range.
+overrides:
+  'next>postcss': '8.5.33'

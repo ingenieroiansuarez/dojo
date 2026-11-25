@@ -46,12 +46,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "No se encontró una fuente institucional o académica específica sobre las escuelas koryu de jujutsu: la sección 'Escuelas antiguas' es descripción general sin cita y debe validarla un experto (idealmente con bibliografía del Kodokan o de historiadores del budo).",

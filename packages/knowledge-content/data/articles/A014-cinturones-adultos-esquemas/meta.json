@@ -31,12 +31,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Edad mínima de cinturón negro: la extracción del PDF fue ambigua (18/19); confirmar en el original antes de publicar.",

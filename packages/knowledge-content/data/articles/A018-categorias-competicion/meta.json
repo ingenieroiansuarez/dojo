@@ -41,12 +41,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Divisiones de edad leídas del PDF v6.2 con una sola consulta automática: confirmar contra el original.",

@@ -8,7 +8,12 @@
     ".": "./src/index.mjs",
     "./data/*": "./data/*"
   },
-  "files": ["src", "data", "schema", "docs"],
+  "files": [
+    "src",
+    "data",
+    "schema",
+    "docs"
+  ],
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "lint": "node scripts/validate.mjs",

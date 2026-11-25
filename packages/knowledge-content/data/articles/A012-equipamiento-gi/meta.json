@@ -36,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Requisitos del gi leídos del PDF IBJJF v6.2 mediante una consulta automática (Firecrawl, 2026-11-25): confirmar cada medida y número de artículo contra el original.",

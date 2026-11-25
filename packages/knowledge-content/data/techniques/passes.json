@@ -9,10 +9,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -67,12 +64,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -83,10 +75,7 @@
       "versions": {
         "es": {
           "title": "Pase toreando",
-          "aliases": [
-            "Toreando",
-            "Bullfighter pass"
-          ],
+          "aliases": ["Toreando", "Bullfighter pass"],
           "description": "Pase de guardia abierta en el que, desde arriba, se controlan las piernas del rival (pantalón o rodillas) y se desplazan hacia un lado mientras se rodea por el otro con movilidad. Se usa contra guardias que dependen de los pies en caderas o bíceps. El objetivo es pasar las rodillas y llegar al control lateral.",
           "key_points": [
             "Controla las rodillas o el pantalón a la altura de las rodillas y empuja las piernas hacia el suelo y hacia un lado.",
@@ -109,10 +98,7 @@
         },
         "en": {
           "title": "Toreando pass",
-          "aliases": [
-            "Toreando",
-            "Bullfighter pass"
-          ],
+          "aliases": ["Toreando", "Bullfighter pass"],
           "description": "An open guard pass where the top player controls the opponent's legs (pants or knees), pushes them to one side and circles around the other side with mobility. It is used against guards that rely on feet on the hips or biceps. The goal is to clear the knees and reach side control.",
           "key_points": [
             "Grip the knees or the pants at knee level and push the legs toward the mat and to one side.",
@@ -135,10 +121,7 @@
         },
         "pt": {
           "title": "Passagem toreando",
-          "aliases": [
-            "Toreando",
-            "Toureando"
-          ],
+          "aliases": ["Toreando", "Toureando"],
           "description": "Passagem de guarda aberta em que, por cima, se controlam as pernas do oponente (calça ou joelhos) e se empurram para um lado enquanto se contorna pelo outro com mobilidade. É usada contra guardas que dependem dos pés no quadril ou no bíceps. O objetivo é ultrapassar os joelhos e chegar aos cem quilos.",
           "key_points": [
             "Segure os joelhos ou a calça na altura dos joelhos e empurre as pernas para o chão e para um lado.",
@@ -168,10 +151,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -226,12 +206,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -242,10 +217,7 @@
       "versions": {
         "es": {
           "title": "Pase knee cut",
-          "aliases": [
-            "Knee slice",
-            "Corte de rodilla"
-          ],
+          "aliases": ["Knee slice", "Corte de rodilla"],
           "description": "Pase desde la media guardia superior en el que la rodilla atraviesa en diagonal sobre el muslo del rival mientras se controla el tren superior con cruce de cara o underhook. Es uno de los pases de presión más versátiles. El objetivo es liberar la pierna atrapada y estabilizar en control lateral.",
           "key_points": [
             "Controla la parte superior (crossface o underhook) antes de cortar con la rodilla.",
@@ -268,10 +240,7 @@
         },
         "en": {
           "title": "Knee cut pass",
-          "aliases": [
-            "Knee slice",
-            "Knee slide"
-          ],
+          "aliases": ["Knee slice", "Knee slide"],
           "description": "A pass from top half guard where the knee slices diagonally across the opponent's thigh while the upper body is controlled with a crossface or underhook. It is one of the most versatile pressure passes. The goal is to free the trapped leg and stabilize in side control.",
           "key_points": [
             "Control the upper body (crossface or underhook) before slicing with the knee.",
@@ -294,10 +263,7 @@
         },
         "pt": {
           "title": "Passagem knee cut",
-          "aliases": [
-            "Knee slice",
-            "Corte de joelho"
-          ],
+          "aliases": ["Knee slice", "Corte de joelho"],
           "description": "Passagem a partir da meia-guarda por cima em que o joelho atravessa em diagonal sobre a coxa do oponente enquanto se controla o tronco com cross face ou underhook. É uma das passagens de pressão mais versáteis. O objetivo é liberar a perna presa e estabilizar nos cem quilos.",
           "key_points": [
             "Controle a parte de cima (cross face ou underhook) antes de cortar com o joelho.",
@@ -327,10 +293,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -385,12 +348,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -401,10 +359,7 @@
       "versions": {
         "es": {
           "title": "Pase over-under",
-          "aliases": [
-            "Over-under",
-            "Pase por encima y por debajo"
-          ],
+          "aliases": ["Over-under", "Pase por encima y por debajo"],
           "description": "Pase de presión desde la guardia abierta en el que un brazo pasa por debajo de una pierna del rival y el otro por encima de la otra, uniendo los hombros a la cadera. Se usa contra guardias flexibles para inmovilizar la cadera. El objetivo es apilar ligeramente, rodear y llegar al control lateral.",
           "key_points": [
             "Un brazo por debajo del muslo y el otro por encima, con agarres firmes en cadera o pantalón.",
@@ -427,9 +382,7 @@
         },
         "en": {
           "title": "Over-under pass",
-          "aliases": [
-            "Over-under"
-          ],
+          "aliases": ["Over-under"],
           "description": "A pressure pass from open guard where one arm goes under one of the opponent's legs and the other over the other leg, connecting your shoulders to their hips. It is used against flexible guards to pin the hips. The goal is to stack slightly, circle around and reach side control.",
           "key_points": [
             "One arm under the thigh and the other over, with firm grips on the hip or pants.",
@@ -452,10 +405,7 @@
         },
         "pt": {
           "title": "Passagem over-under",
-          "aliases": [
-            "Over-under",
-            "Passagem por cima e por baixo"
-          ],
+          "aliases": ["Over-under", "Passagem por cima e por baixo"],
           "description": "Passagem de pressão a partir da guarda aberta em que um braço passa por baixo de uma perna do oponente e o outro por cima da outra, unindo os ombros ao quadril. É usada contra guardas flexíveis para imobilizar o quadril. O objetivo é emborcar levemente, contornar e chegar aos cem quilos.",
           "key_points": [
             "Um braço por baixo da coxa e o outro por cima, com pegadas firmes no quadril ou na calça.",
@@ -485,10 +435,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -543,12 +490,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -559,10 +501,7 @@
       "versions": {
         "es": {
           "title": "Pase leg drag",
-          "aliases": [
-            "Leg drag",
-            "Arrastre de pierna"
-          ],
+          "aliases": ["Leg drag", "Arrastre de pierna"],
           "description": "Pase de guardia abierta en el que se arrastra una pierna del rival cruzándola sobre su propio cuerpo, girándole la cadera hacia un lado. Se usa con frecuencia contra guardias De La Riva o con un pie en la cadera. El objetivo es fijar la pierna cruzada con la cadera propia y estabilizar en control lateral.",
           "key_points": [
             "Lleva la pierna del rival a través de su línea media, de modo que su cadera quede de lado.",
@@ -585,9 +524,7 @@
         },
         "en": {
           "title": "Leg drag pass",
-          "aliases": [
-            "Leg drag"
-          ],
+          "aliases": ["Leg drag"],
           "description": "An open guard pass where one of the opponent's legs is dragged across their own body, turning their hips to the side. It is often used against De La Riva or foot-on-hip guards. The goal is to pin the crossed leg with your hips and stabilize in side control.",
           "key_points": [
             "Pull the opponent's leg across their centerline so their hips end up sideways.",
@@ -610,10 +547,7 @@
         },
         "pt": {
           "title": "Passagem leg drag",
-          "aliases": [
-            "Leg drag",
-            "Arrasto de perna"
-          ],
+          "aliases": ["Leg drag", "Arrasto de perna"],
           "description": "Passagem de guarda aberta em que se arrasta uma perna do oponente cruzando-a sobre o próprio corpo dele, virando o quadril para um lado. É usada com frequência contra a De La Riva ou com o pé no quadril. O objetivo é fixar a perna cruzada com o próprio quadril e estabilizar nos cem quilos.",
           "key_points": [
             "Leve a perna do oponente através da linha média dele, deixando o quadril de lado.",
@@ -643,10 +577,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -701,12 +632,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -717,10 +643,7 @@
       "versions": {
         "es": {
           "title": "Pase double under",
-          "aliases": [
-            "Double under",
-            "Pase con ambos brazos por debajo"
-          ],
+          "aliases": ["Double under", "Pase con ambos brazos por debajo"],
           "description": "Pase de presión en el que ambos brazos pasan por debajo de las piernas del rival, levantando su cadera y llevando el peso sobre sus hombros. Se usa contra guardias abiertas activas cuando se logra acercar la cadera. El objetivo es controlar la cadera, rodear las piernas y llegar al control lateral.",
           "key_points": [
             "Junta las manos o agarra el pantalón/cinturón con ambos brazos bajo los muslos.",
@@ -743,9 +666,7 @@
         },
         "en": {
           "title": "Double under pass",
-          "aliases": [
-            "Double unders"
-          ],
+          "aliases": ["Double unders"],
           "description": "A pressure pass where both arms go under the opponent's legs, lifting their hips and putting weight onto their shoulders. It is used against active open guards once you get close to the hips. The goal is to control the hips, circle around the legs and reach side control.",
           "key_points": [
             "Lock your hands or grip the pants/belt with both arms under the thighs.",
@@ -768,10 +689,7 @@
         },
         "pt": {
           "title": "Passagem double under",
-          "aliases": [
-            "Double under",
-            "Passagem com os dois braços por baixo"
-          ],
+          "aliases": ["Double under", "Passagem com os dois braços por baixo"],
           "description": "Passagem de pressão em que os dois braços passam por baixo das pernas do oponente, levantando o quadril e levando o peso para os ombros dele. É usada contra guardas abertas ativas quando se consegue aproximar do quadril. O objetivo é controlar o quadril, contornar as pernas e chegar aos cem quilos.",
           "key_points": [
             "Feche as mãos ou segure a calça/faixa com os dois braços sob as coxas.",
@@ -801,10 +719,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -859,12 +774,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -875,10 +785,7 @@
       "versions": {
         "es": {
           "title": "Pase body lock",
-          "aliases": [
-            "Body lock",
-            "Pase con cierre de cintura"
-          ],
+          "aliases": ["Body lock", "Pase con cierre de cintura"],
           "description": "Pase en el que se rodea la cintura del rival con ambos brazos, uniendo las manos, para anular el movimiento de su cadera. Es común contra guardias de piernas activas o mariposa, en gi y sin gi. El objetivo es controlar la cadera, liberar las piernas y estabilizar en control lateral.",
           "key_points": [
             "Cierra las manos alrededor de la cintura con la cabeza pegada al pecho o al lado del rival.",
@@ -901,9 +808,7 @@
         },
         "en": {
           "title": "Body lock pass",
-          "aliases": [
-            "Body lock"
-          ],
+          "aliases": ["Body lock"],
           "description": "A pass where you wrap both arms around the opponent's waist and lock your hands to shut down their hip movement. It is common against active leg guards or butterfly, both gi and no-gi. The goal is to control the hips, free the legs and stabilize in side control.",
           "key_points": [
             "Lock your hands around the waist with your head tight to the opponent's chest or side.",
@@ -926,10 +831,7 @@
         },
         "pt": {
           "title": "Passagem body lock",
-          "aliases": [
-            "Body lock",
-            "Passagem com trava na cintura"
-          ],
+          "aliases": ["Body lock", "Passagem com trava na cintura"],
           "description": "Passagem em que se envolve a cintura do oponente com os dois braços, fechando as mãos, para anular o movimento do quadril. É comum contra guardas de pernas ativas ou borboleta, com e sem kimono. O objetivo é controlar o quadril, liberar as pernas e estabilizar nos cem quilos.",
           "key_points": [
             "Feche as mãos ao redor da cintura com a cabeça colada ao peito ou ao lado do oponente.",
@@ -959,10 +861,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "top"
@@ -1017,12 +916,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1033,10 +927,7 @@
       "versions": {
         "es": {
           "title": "Pase smash",
-          "aliases": [
-            "Smash pass",
-            "Pase aplastando"
-          ],
+          "aliases": ["Smash pass", "Pase aplastando"],
           "description": "Pase de presión en el que se doblan las piernas del rival hacia un lado y se aplastan con el peso del cuerpo, inmovilizando su cadera. Se usa contra guardias abiertas cuando se logra juntar sus rodillas. El objetivo es pasar por el lado contrario con el pecho conectado y llegar al control lateral.",
           "key_points": [
             "Junta las rodillas del rival y empújalas hacia un lado, apoyando tu peso sobre ellas.",
@@ -1059,9 +950,7 @@
         },
         "en": {
           "title": "Smash pass",
-          "aliases": [
-            "Leg smash"
-          ],
+          "aliases": ["Leg smash"],
           "description": "A pressure pass where the opponent's legs are folded to one side and smashed with body weight, pinning their hips. It is used against open guards once you can bring their knees together. The goal is to pass on the opposite side with a connected chest and reach side control.",
           "key_points": [
             "Bring the opponent's knees together and push them to one side, settling your weight on them.",
@@ -1084,10 +973,7 @@
         },
         "pt": {
           "title": "Passagem smash",
-          "aliases": [
-            "Smash pass",
-            "Passagem esmagando"
-          ],
+          "aliases": ["Smash pass", "Passagem esmagando"],
           "description": "Passagem de pressão em que se dobram as pernas do oponente para um lado e se esmagam com o peso do corpo, imobilizando o quadril. É usada contra guardas abertas quando se consegue juntar os joelhos dele. O objetivo é passar pelo lado oposto com o peito conectado e chegar aos cem quilos.",
           "key_points": [
             "Junte os joelhos do oponente e empurre-os para um lado, apoiando seu peso sobre eles.",
@@ -1117,10 +1003,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "top"
@@ -1175,12 +1058,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1191,10 +1069,7 @@
       "versions": {
         "es": {
           "title": "Pase de media guardia",
-          "aliases": [
-            "Pase de meia-guarda",
-            "Half guard pass"
-          ],
+          "aliases": ["Pase de meia-guarda", "Half guard pass"],
           "description": "Familia de pases desde la media guardia superior cuyo objetivo es liberar la pierna atrapada sin ceder el control del tren superior. Se usa cuando el rival atrapa una pierna con las suyas y busca el underhook. El objetivo es aplanar al rival, liberar la pierna y estabilizar en control lateral.",
           "key_points": [
             "Gana primero la parte superior: crossface y underhook, o al menos niega su underhook.",
@@ -1217,9 +1092,7 @@
         },
         "en": {
           "title": "Half guard pass",
-          "aliases": [
-            "Half guard passing"
-          ],
+          "aliases": ["Half guard passing"],
           "description": "A family of passes from top half guard aimed at freeing the trapped leg without giving up upper-body control. It is used when the opponent traps one leg and fights for the underhook. The goal is to flatten the opponent, free the leg and stabilize in side control.",
           "key_points": [
             "Win the upper body first: crossface and underhook, or at least deny their underhook.",
@@ -1242,10 +1115,7 @@
         },
         "pt": {
           "title": "Passagem de meia-guarda",
-          "aliases": [
-            "Passagem da meia",
-            "Half guard pass"
-          ],
+          "aliases": ["Passagem da meia", "Half guard pass"],
           "description": "Família de passagens a partir da meia-guarda por cima cujo objetivo é liberar a perna presa sem ceder o controle do tronco. É usada quando o oponente prende uma perna com as dele e busca o underhook. O objetivo é achatar o oponente, liberar a perna e estabilizar nos cem quilos.",
           "key_points": [
             "Ganhe primeiro a parte de cima: cross face e underhook, ou ao menos negue o underhook dele.",
@@ -1275,10 +1145,7 @@
       "family": "guard_pass",
       "kind": "technique",
       "game_phase": "guard_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "top"
@@ -1333,12 +1200,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1350,10 +1212,7 @@
       "versions": {
         "es": {
           "title": "Pase stack",
-          "aliases": [
-            "Pase apilando",
-            "Stack pass"
-          ],
+          "aliases": ["Pase apilando", "Stack pass"],
           "description": "Pase contra la guardia cerrada o recién abierta en el que se lleva la cadera del rival hacia arriba y sobre sus hombros, controlando una pierna, para rodearla. Se usa tras abrir la guardia cerrada, sobre todo cuando el rival intenta subir las piernas. El objetivo es rebasar las piernas y llegar al control lateral.",
           "key_points": [
             "Abre primero la guardia cerrada con buena postura y control de mangas o caderas.",
@@ -1376,9 +1235,7 @@
         },
         "en": {
           "title": "Stack pass",
-          "aliases": [
-            "Stacking pass"
-          ],
+          "aliases": ["Stacking pass"],
           "description": "A pass against closed guard (or a just-opened guard) where the opponent's hips are driven up and over their shoulders while one leg is controlled, so you can circle around it. It is used right after opening closed guard, especially when the opponent tries to climb their legs. The goal is to clear the legs and reach side control.",
           "key_points": [
             "First open the closed guard with good posture and sleeve or hip control.",
@@ -1401,10 +1258,7 @@
         },
         "pt": {
           "title": "Passagem emborcando",
-          "aliases": [
-            "Stack pass",
-            "Passagem empilhando"
-          ],
+          "aliases": ["Stack pass", "Passagem empilhando"],
           "description": "Passagem contra a guarda fechada (ou recém-aberta) em que se leva o quadril do oponente para cima e sobre os ombros dele, controlando uma perna, para contorná-la. É usada após abrir a guarda fechada, sobretudo quando o oponente tenta subir as pernas. O objetivo é ultrapassar as pernas e chegar aos cem quilos.",
           "key_points": [
             "Abra primeiro a guarda fechada com boa postura e controle de mangas ou quadril.",

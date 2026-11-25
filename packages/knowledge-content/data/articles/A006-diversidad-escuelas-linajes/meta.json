@@ -41,12 +41,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Verificar que la referencia al principio D02-07 ('linaje colaborativo, explorable, con fuentes y validación') es adecuada para contenido visible al usuario o si debe omitirse el código interno.",

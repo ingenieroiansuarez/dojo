@@ -46,12 +46,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Regreso de los Gracie a Río (1919-1920) y mención de Soishiro Satake leídos hoy en el PDF de Cairus 2011; no figuran en las notas de sources.json: confirmar página y que Satake estuvo en Brasil.",

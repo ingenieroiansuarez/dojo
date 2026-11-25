@@ -1,12 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "relations": [
-    "variant_of",
-    "prerequisite",
-    "transitions_to",
-    "counters",
-    "related"
-  ],
+  "relations": ["variant_of", "prerequisite", "transitions_to", "counters", "related"],
   "edges": [
     {
       "from": "T039",

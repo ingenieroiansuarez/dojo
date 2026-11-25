@@ -5,7 +5,12 @@ import { join } from 'node:path';
 import { loadContent, PACKAGE_ROOT } from '../src/index.mjs';
 
 const c = loadContent();
-const lines = ['# Cola de revisión humana', '', 'Generado por `node scripts/review-queue.mjs`. Todo está en `draft`; nada entra al corpus de Sensei hasta su aprobación.', ''];
+const lines = [
+  '# Cola de revisión humana',
+  '',
+  'Generado por `node scripts/review-queue.mjs`. Todo está en `draft`; nada entra al corpus de Sensei hasta su aprobación.',
+  '',
+];
 lines.push('## Artículos', '');
 for (const a of c.articles) {
   lines.push(`### ${a.id} · ${a.title.es} (${a.status})`, '');

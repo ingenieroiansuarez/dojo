@@ -1,9 +1,41 @@
-# Estado inicial
-- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation pendiente.
-- Handoff generado; prototipo y simulador local de alcance limitado. No hay APK, backend Nest completo, testnet real, RLS probado contra PostgreSQL ni deployment.
-- Estado de tareas: ver backlog.csv. Primera tarea E00-01. Los tests Python son del simulador, no garantizan producción.
-- Bloqueos: permiso MAS y activos oficiales; hardware objetivo Android; proveedor auth y passkeys; spikes Matrix E2EE y GLB; benchmark modelos y redes; sandbox y claves; disponibilidad/costos cloud dentro de USD 30. No bloquean foundation local.
-- Actualizar por sesión: commit, tareas, comandos ejecutados y resultados, fallos, decisiones, costos, siguientes tareas.
+# Estado del proyecto
+- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation en curso (E00-01 y E00-02 en revisión).
+- Simulador Python y prototipo HTML siguen siendo de alcance limitado. No hay APK, testnet real ni deployment.
+- Estado de tareas: ver `20_ROADMAP/backlog.csv`; evidencia por decisión en `20_ROADMAP/traceability.csv`.
+- Bloqueos (no bloquean foundation local): permiso MAS y activos oficiales; hardware objetivo Android; proveedor auth y passkeys (ADR-010); spikes Matrix E2EE y GLB; benchmark modelos y redes; sandbox y claves; costos cloud dentro de USD 30; revisor experto de contenido técnico.
+
+## Sesión 2026-11-25 · E00-01 + E00-02 (rama `foundation/e00`)
+Entorno: contenedor cloud Linux (no Windows/WSL2), Node 22.23.5, pnpm 10.34.9, Docker 29.9 con `pgvector/pgvector:pg16`, Python 3.13. Foundry no instalable aquí (proxy); se ejecuta en CI. Costo: USD 0.
+
+Hecho:
+- Handoff importado a `main` tal cual. Scaffold de `22_REPOSITORY_BOOTSTRAP/` movido a la raíz (se conserva `BOOTSTRAP_NOTES.md`). Por eso `SHA256SUMS.txt` ya no valida esas rutas; la verificación original (83/86 OK) se hizo antes del movimiento.
+- Recreados los 3 archivos ocultos que faltaban en la copia subida: `.gitignore`, `.env.example`, `.github/workflows/ci.yml` (contenido nuevo, no el original).
+- ADR-013: versiones fijadas exactas y lockfile. Lint (ESLint 10), format (Prettier), typecheck, build y tests en todos los paquetes vía Turborepo.
+- `apps/api/db/migrations/0001_foundation_tenancy.sql`: account, organization, martial_identity, academy, branch, affiliation, role_assignment; RLS FORCE; rol `mas_runtime` sin BYPASSRLS; runtime solo lectura en V0.
+- Migrador con checksum (idempotente) que crea el login runtime no-owner; seed sintético con reset limitado a filas demo.
+- Nest: login demo de personas sintéticas (HS256, solo `MAS_ENV` local/test/demo), guard global 401/403, contexto `X-Tenant-Id` validado contra `role_assignment`, `GET /v1/me/contexts`, `GET /v1/students` (instructor/owner/reception), errores RFC 9457.
+- OpenAPI 0.2.0 con rutas `x-implementation: nest`; Problem.schema con `type`/`instance`.
+
+Comandos ejecutados y resultados (local):
+- `pnpm install` → OK. `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` → OK (4 paquetes; `next build` OK).
+- `pnpm test` → api 11/11, contracts 2/2, web 2/2, mobile 2/2.
+- `python -m unittest discover -s 18_TESTING` → 13/13.
+- `pnpm db:migrate` ×2 (idempotente) y `pnpm db:seed` → OK. `pnpm test:integration` → 22/22 (12 RLS con rol no-owner, 10 API).
+- Smoke HTTP real con `node dist/main.js`: health 200, login demo, contexts, students 200 en tenant A y 403 problem+json en tenant B.
+- `pnpm audit --prod` → 1 moderado (minimatch vía `@expo/fingerprint`), aceptado en ADR-013.
+
+Hallazgo corregido: `UNIQUE(academy_id, identity_id)` del borrador SQL revelaba afiliaciones de otro tenant mediante el error de unicidad (las restricciones únicas ignoran RLS). Ahora es `UNIQUE(tenant_id, academy_id, identity_id)` con prueba. Queda un canal residual documentado en el índice global de afiliación principal.
+
+No verificado aquí (lo verifica el primer run de CI): gitleaks (Docker Hub 429), `forge test`, Redis en compose (Docker Hub 429; Postgres sí).
+
+Deuda y criterios no cumplidos del gate Foundation:
+- Auth real (ADR-010) y D07-08 bloqueados; el login demo no es auth de producción.
+- E00-03 (outbox, audit, idempotencia, storage) y E00-04 (tokens, i18n, navegación) pendientes; E00-05 gate pendiente.
+- Políticas por sujeto/consentimiento y guardian (E01-01); el roster es visible a cualquier rol staff del tenant por ABAC de API.
+- Acciones de GitHub fijadas por tag mayor, no por SHA.
+- Los Jest de integración usan la DB local compartida; aislar por esquema/DB efímera cuando crezca la suite.
+
+Siguiente: merge de la PR con CI verde → E00-03 y E00-04.
 
 ## Sesión 2026-11-25 — contenido de conocimiento V1 (E03-01, parcial)
 - Paquete `packages/knowledge-content` (@mas/knowledge-content): 87 técnicas con variantes y grafo (137 aristas), 25 artículos ES/EN/PT, 37 fuentes verificadas, catálogo candidato de 390 técnicas.

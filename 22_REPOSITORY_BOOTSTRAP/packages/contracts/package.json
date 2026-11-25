@@ -1,6 +1,0 @@
-{
-  "name": "@mas/contracts",
-  "version": "0.0.1",
-  "private": true,
-  "types": "src/index.ts"
-}

@@ -30,10 +30,7 @@
       "evidence": "documented"
     }
   ],
-  "related_techniques": [
-    "T081",
-    "T082"
-  ],
+  "related_techniques": ["T081", "T082"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -44,12 +41,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Las 'lecturas prácticas' de seiryoku-zenyo y jita-kyoei aplicadas al BJJ son interpretación pedagógica no citada: validar con instructor.",

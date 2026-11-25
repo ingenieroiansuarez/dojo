@@ -7,9 +7,7 @@
       "kind": "rulebook",
       "tier": "primary_rule",
       "title": "IBJJF Rules Book, version 6.2 (June 2024)",
-      "authors": [
-        "International Brazilian Jiu-Jitsu Federation"
-      ],
+      "authors": ["International Brazilian Jiu-Jitsu Federation"],
       "year": 2024,
       "publisher": "IBJJF",
       "url": "https://ibjjf.com/books-videos",
@@ -26,9 +24,7 @@
       "kind": "rulebook",
       "tier": "primary_rule",
       "title": "IBJJF Rule Changes 2027 (vigentes desde 2027-01-01)",
-      "authors": [
-        "International Brazilian Jiu-Jitsu Federation"
-      ],
+      "authors": ["International Brazilian Jiu-Jitsu Federation"],
       "year": 2026,
       "publisher": "IBJJF",
       "url": "https://ibjjf.com/rule-changes-2027",
@@ -45,9 +41,7 @@
       "kind": "rulebook",
       "tier": "primary_rule",
       "title": "IBJJF General System of Graduation (June 2026)",
-      "authors": [
-        "International Brazilian Jiu-Jitsu Federation"
-      ],
+      "authors": ["International Brazilian Jiu-Jitsu Federation"],
       "year": 2026,
       "publisher": "IBJJF",
       "url": "https://ibjjf.com/graduation-system",
@@ -64,9 +58,7 @@
       "kind": "web",
       "tier": "encyclopedic_secondary",
       "title": "List of judo techniques (Wikipedia, en)",
-      "authors": [
-        "Wikipedia contributors"
-      ],
+      "authors": ["Wikipedia contributors"],
       "year": 2026,
       "publisher": "Wikimedia Foundation",
       "url": "https://en.wikipedia.org/wiki/List_of_judo_techniques",
@@ -83,9 +75,7 @@
       "kind": "web",
       "tier": "primary_institutional",
       "title": "Dr. KANO Jigoro, The Pioneer of Judo",
-      "authors": [
-        "University of Tsukuba"
-      ],
+      "authors": ["University of Tsukuba"],
       "year": 2026,
       "publisher": "University of Tsukuba",
       "url": "https://www.tsukuba.ac.jp/en/about/history/kano/",
@@ -102,9 +92,7 @@
       "kind": "web",
       "tier": "primary_institutional",
       "title": "History of Judo",
-      "authors": [
-        "International Judo Federation"
-      ],
+      "authors": ["International Judo Federation"],
       "year": 2026,
       "publisher": "IJF",
       "url": "https://www.ijf.org/history",
@@ -121,9 +109,7 @@
       "kind": "paper",
       "tier": "academic_history",
       "title": "Modernization, nationalism and the elite: the Genesis of Brazilian jiu-jitsu, 1905-1920",
-      "authors": [
-        "José Cairus"
-      ],
+      "authors": ["José Cairus"],
       "year": 2011,
       "publisher": "Revista Tempo e Argumento, v.3, n.2 (UDESC)",
       "url": "https://revistas.udesc.br/index.php/tempo/article/download/2315/1910",
@@ -140,9 +126,7 @@
       "kind": "thesis",
       "tier": "academic_history",
       "title": "The Gracie Clan and the Making of Brazilian Jiu-Jitsu: National Identity, Performance and Culture, 1905-1993",
-      "authors": [
-        "José Tufy Cairus"
-      ],
+      "authors": ["José Tufy Cairus"],
       "year": 2012,
       "publisher": "York University (PhD dissertation)",
       "url": "https://dissdb.dev.rrchnm.org/dissertations/6950",
@@ -159,9 +143,7 @@
       "kind": "web",
       "tier": "primary_institutional",
       "title": "O invencível Conde Koma que desafiou a luta contra a Amazônia",
-      "authors": [
-        "National Diet Library (Japão)"
-      ],
+      "authors": ["National Diet Library (Japão)"],
       "year": 2014,
       "publisher": "National Diet Library — Cem anos de imigração japonesa no Brasil",
       "url": "https://www.ndl.go.jp/brasil/pt/column/kodekoma.html",
@@ -178,9 +160,7 @@
       "kind": "web",
       "tier": "encyclopedic_secondary",
       "title": "Mitsuyo Maeda (Wikipedia, en)",
-      "authors": [
-        "Wikipedia contributors"
-      ],
+      "authors": ["Wikipedia contributors"],
       "year": 2026,
       "publisher": "Wikimedia Foundation",
       "url": "https://en.wikipedia.org/wiki/Mitsuyo_Maeda",
@@ -197,9 +177,7 @@
       "kind": "web",
       "tier": "encyclopedic_secondary",
       "title": "Carlos Gracie Jr. (Wikipedia, en)",
-      "authors": [
-        "Wikipedia contributors"
-      ],
+      "authors": ["Wikipedia contributors"],
       "year": 2026,
       "publisher": "Wikimedia Foundation",
       "url": "https://en.wikipedia.org/wiki/Carlos_Gracie_Jr.",
@@ -216,9 +194,7 @@
       "kind": "web",
       "tier": "encyclopedic_secondary",
       "title": "Ricardo De La Riva — BJJ Heroes",
-      "authors": [
-        "BJJ Heroes"
-      ],
+      "authors": ["BJJ Heroes"],
       "year": 2026,
       "publisher": "BJJ Heroes",
       "url": "https://www.bjjheroes.com/bjj-fighters/ricardo-de-la-riva-wiki-bio",
@@ -235,12 +211,7 @@
       "kind": "book",
       "tier": "book",
       "title": "Brazilian Jiu-Jitsu: Theory and Technique",
-      "authors": [
-        "Renzo Gracie",
-        "Royler Gracie",
-        "Kid Peligro",
-        "John Danaher"
-      ],
+      "authors": ["Renzo Gracie", "Royler Gracie", "Kid Peligro", "John Danaher"],
       "year": 2001,
       "publisher": "Invisible Cities Press",
       "isbn": "9781931229081",
@@ -258,10 +229,7 @@
       "kind": "book",
       "tier": "book",
       "title": "Jiu-Jitsu University",
-      "authors": [
-        "Saulo Ribeiro",
-        "Kevin Howell"
-      ],
+      "authors": ["Saulo Ribeiro", "Kevin Howell"],
       "year": 2008,
       "publisher": "Victory Belt Publishing",
       "isbn": "9780981504438",
@@ -304,12 +272,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Prevalence of Injuries during Brazilian Jiu-Jitsu Training",
-      "authors": [
-        "Alex R McDonald",
-        "Fred A Murdock",
-        "Josh A McDonald",
-        "Christopher J Wolf"
-      ],
+      "authors": ["Alex R McDonald", "Fred A Murdock", "Josh A McDonald", "Christopher J Wolf"],
       "year": 2017,
       "publisher": "Sports 5(2):39",
       "doi": "10.3390/sports5020039",
@@ -401,12 +364,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Epidemiology of Sports Related Concussion in Brazilian Jiu-Jitsu: A Cross-Sectional Study",
-      "authors": [
-        "Matthew Spano",
-        "Donald A Risucci",
-        "Mill Etienne",
-        "Kristina H Petersen"
-      ],
+      "authors": ["Matthew Spano", "Donald A Risucci", "Mill Etienne", "Kristina H Petersen"],
       "year": 2019,
       "publisher": "Sports 7(2):53",
       "doi": "10.3390/sports7020053",
@@ -472,11 +430,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Tinea Gladiatorum: Epidemiology, Clinical Aspects, and Management",
-      "authors": [
-        "Adam Zalewski",
-        "Mohamad Goldust",
-        "Jacek Cezary Szepietowski"
-      ],
+      "authors": ["Adam Zalewski", "Mohamad Goldust", "Jacek Cezary Szepietowski"],
       "year": 2022,
       "publisher": "Journal of Clinical Medicine 11(14):4066",
       "doi": "10.3390/jcm11144066",
@@ -494,12 +448,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Cutaneous infections in wrestlers",
-      "authors": [
-        "Eugene K Wilson",
-        "Kevin Deweber",
-        "James W Berry",
-        "John H Wilckens"
-      ],
+      "authors": ["Eugene K Wilson", "Kevin Deweber", "James W Berry", "John H Wilckens"],
       "year": 2013,
       "publisher": "Sports Health",
       "doi": "10.1177/1941738113481179",
@@ -517,10 +466,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Challenge point: a framework for conceptualizing the effects of various practice conditions in motor learning",
-      "authors": [
-        "Mark A Guadagnoli",
-        "Timothy D Lee"
-      ],
+      "authors": ["Mark A Guadagnoli", "Timothy D Lee"],
       "year": 2004,
       "publisher": "Journal of Motor Behavior 36(2):212-224",
       "doi": "10.3200/JMBR.36.2.212-224",
@@ -538,10 +484,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "An extended challenge-based framework for practice design in sports coaching",
-      "authors": [
-        "Nicola J Hodges",
-        "Keith R Lohse"
-      ],
+      "authors": ["Nicola J Hodges", "Keith R Lohse"],
       "year": 2022,
       "publisher": "Journal of Sports Sciences",
       "doi": "10.1080/02640414.2021.2015917",
@@ -559,11 +502,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Combat as an Interpersonal Synergy: An Ecological Dynamics Approach to Combat Sports",
-      "authors": [
-        "Kai Krabben",
-        "Dominic Orth",
-        "John van der Kamp"
-      ],
+      "authors": ["Kai Krabben", "Dominic Orth", "John van der Kamp"],
       "year": 2019,
       "publisher": "Sports Medicine 49:1825-1836",
       "doi": "10.1007/s40279-019-01173-y",
@@ -605,9 +544,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Monitoring training load to understand fatigue in athletes",
-      "authors": [
-        "Shona L Halson"
-      ],
+      "authors": ["Shona L Halson"],
       "year": 2014,
       "publisher": "Sports Medicine 44(Suppl 2):S139-S147",
       "doi": "10.1007/s40279-014-0253-z",
@@ -647,10 +584,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
-      "authors": [
-        "Fiona C Bull",
-        "et al."
-      ],
+      "authors": ["Fiona C Bull", "et al."],
       "year": 2020,
       "publisher": "British Journal of Sports Medicine 54:1451-1462",
       "doi": "10.1136/bjsports-2020-102955",
@@ -692,13 +626,7 @@
       "kind": "paper",
       "tier": "peer_reviewed",
       "title": "Enhanced Physical and Mental Function and Promotion of Social Participation in a Cerebral Palsy Patient Through Participation in Para-Jujutsu",
-      "authors": [
-        "Tadatoshi Inoue",
-        "Shogo Sawamura",
-        "Nayu Iwasa",
-        "Kato Miu",
-        "Lisa Senba"
-      ],
+      "authors": ["Tadatoshi Inoue", "Shogo Sawamura", "Nayu Iwasa", "Kato Miu", "Lisa Senba"],
       "year": 2025,
       "publisher": "Cureus 17(8):e89231",
       "doi": "10.7759/cureus.89231",
@@ -716,9 +644,7 @@
       "kind": "web",
       "tier": "primary_institutional",
       "title": "The Meiji Restoration Era, 1868-1889",
-      "authors": [
-        "James Huffman"
-      ],
+      "authors": ["James Huffman"],
       "year": 2003,
       "publisher": "Japan Society (texto escrito en 2003 para el sitio educativo 'Journey through Japan'; republicado en japansociety.org)",
       "url": "https://japansociety.org/news/the-meiji-restoration-era-1868-1889/",
@@ -735,9 +661,7 @@
       "kind": "web",
       "tier": "encyclopedic_secondary",
       "title": "Revisiting UFC 1: The Beginning",
-      "authors": [
-        "Thomas Gerbasi"
-      ],
+      "authors": ["Thomas Gerbasi"],
       "year": 2019,
       "publisher": "UFC (ufc.com)",
       "url": "https://www.ufc.com/news/revisiting-ufc-1-beginning",
@@ -754,9 +678,7 @@
       "kind": "rulebook",
       "tier": "primary_rule",
       "title": "ADCC Championship Rules & Regulations",
-      "authors": [
-        "Abu Dhabi Combat Club (ADCC)"
-      ],
+      "authors": ["Abu Dhabi Combat Club (ADCC)"],
       "year": 2026,
       "publisher": "ADCC",
       "url": "https://adcombat.com/adcc-rules-and-regulations/",
@@ -773,9 +695,7 @@
       "kind": "rulebook",
       "tier": "primary_rule",
       "title": "AJP Competition Regulations",
-      "authors": [
-        "Abu Dhabi Jiu Jitsu Pro (AJP)"
-      ],
+      "authors": ["Abu Dhabi Jiu Jitsu Pro (AJP)"],
       "year": 2026,
       "publisher": "AJP",
       "url": "https://ajptour.com/ajp-competition-regulations",

@@ -1,0 +1,111 @@
+{
+  "_note": "Synthetic, fictitious data only (17_SYNTHETIC_DATA/seed.json). No real people, prices or MAS assets.",
+  "organizations": [
+    {
+      "key": "org-demo-a",
+      "id": "0a000000-0000-4000-8000-000000000001",
+      "name": "MAS (concepto no oficial)",
+      "academy": { "id": "0a000000-0000-4000-8000-0000000000a1", "name": "Academia demo A" },
+      "branch": { "id": "0a000000-0000-4000-8000-0000000000b1", "name": "Sede demo A" }
+    },
+    {
+      "key": "org-demo-b",
+      "id": "0b000000-0000-4000-8000-000000000001",
+      "name": "Academia ficticia B",
+      "academy": { "id": "0b000000-0000-4000-8000-0000000000a1", "name": "Academia demo B" },
+      "branch": { "id": "0b000000-0000-4000-8000-0000000000b1", "name": "Sede demo B" }
+    }
+  ],
+  "personas": [
+    {
+      "key": "demo-student",
+      "accountId": "1a000000-0000-4000-8000-000000000001",
+      "name": "Alumno ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["student"],
+      "identity": {
+        "id": "2a000000-0000-4000-8000-000000000001",
+        "minor": false,
+        "affiliation": "approved",
+        "primary": true
+      }
+    },
+    {
+      "key": "demo-instructor",
+      "accountId": "1a000000-0000-4000-8000-000000000002",
+      "name": "Instructor ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["instructor"],
+      "identity": {
+        "id": "2a000000-0000-4000-8000-000000000002",
+        "minor": false,
+        "affiliation": "approved",
+        "primary": true
+      }
+    },
+    {
+      "key": "demo-guardian",
+      "accountId": "1a000000-0000-4000-8000-000000000003",
+      "name": "Acudiente ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["guardian"]
+    },
+    {
+      "key": "demo-owner",
+      "accountId": "1a000000-0000-4000-8000-000000000004",
+      "name": "Propietario ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["owner"]
+    },
+    {
+      "key": "demo-platform_admin",
+      "accountId": "1a000000-0000-4000-8000-000000000005",
+      "name": "Superadmin demo",
+      "tenant": "org-demo-a",
+      "roles": ["platform_admin"]
+    },
+    {
+      "key": "demo-alumni",
+      "accountId": "1a000000-0000-4000-8000-000000000006",
+      "name": "Exalumno ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["alumni"],
+      "identity": {
+        "id": "2a000000-0000-4000-8000-000000000006",
+        "minor": false,
+        "affiliation": "alumni",
+        "primary": false
+      }
+    },
+    {
+      "key": "demo-other",
+      "accountId": "1b000000-0000-4000-8000-000000000001",
+      "name": "Propietario ficticio B",
+      "tenant": "org-demo-b",
+      "roles": ["owner"]
+    },
+    {
+      "key": "demo-student-b",
+      "accountId": "1b000000-0000-4000-8000-000000000002",
+      "name": "Alumno ficticio B",
+      "tenant": "org-demo-b",
+      "roles": ["student"],
+      "identity": {
+        "id": "2b000000-0000-4000-8000-000000000001",
+        "minor": false,
+        "affiliation": "approved",
+        "primary": true
+      }
+    }
+  ],
+  "managedIdentities": [
+    {
+      "id": "2a000000-0000-4000-8000-0000000000c1",
+      "name": "Menor ficticio A",
+      "tenant": "org-demo-a",
+      "minor": true,
+      "affiliation": "approved",
+      "guardian": "demo-guardian"
+    }
+  ]
+}

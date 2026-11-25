@@ -9,10 +9,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "bottom"
@@ -53,12 +50,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -68,11 +60,7 @@
       "versions": {
         "es": {
           "title": "Escape de montada",
-          "aliases": [
-            "Upa",
-            "Trap and roll",
-            "Puente y giro"
-          ],
+          "aliases": ["Upa", "Trap and roll", "Puente y giro"],
           "description": "Escape desde debajo de la montada en el que se atrapa un brazo y el pie del mismo lado del rival y se hace un puente explosivo hacia ese lado para voltearlo. Se usa cuando el rival se inclina hacia delante o apoya las manos. El objetivo es invertir la posición y quedar arriba dentro de su guardia cerrada.",
           "key_points": [
             "Atrapa el brazo del rival a tu pecho y bloquea su pie del mismo lado con tu pie.",
@@ -94,10 +82,7 @@
         },
         "en": {
           "title": "Mount escape (trap and roll)",
-          "aliases": [
-            "Upa",
-            "Bridge and roll"
-          ],
+          "aliases": ["Upa", "Bridge and roll"],
           "description": "An escape from under mount where you trap one of the opponent's arms and the foot on the same side and bridge explosively toward that side to roll them over. It is used when the opponent leans forward or posts their hands. The goal is to reverse the position and end up on top inside their closed guard.",
           "key_points": [
             "Trap the opponent's arm to your chest and block their same-side foot with your foot.",
@@ -119,11 +104,7 @@
         },
         "pt": {
           "title": "Fuga da montada",
-          "aliases": [
-            "Upa",
-            "Ponte e giro",
-            "Trap and roll"
-          ],
+          "aliases": ["Upa", "Ponte e giro", "Trap and roll"],
           "description": "Fuga por baixo da montada em que se prende um braço e o pé do mesmo lado do oponente e se faz uma ponte explosiva para esse lado para virá-lo. É usada quando o oponente se inclina para frente ou apoia as mãos. O objetivo é inverter a posição e ficar por cima dentro da guarda fechada dele.",
           "key_points": [
             "Prenda o braço do oponente ao seu peito e bloqueie o pé do mesmo lado com o seu pé.",
@@ -152,10 +133,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "bottom"
@@ -196,12 +174,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -211,11 +184,7 @@
       "versions": {
         "es": {
           "title": "Escape de montada codo-rodilla",
-          "aliases": [
-            "Elbow-knee escape",
-            "Escape de cadera",
-            "Shrimp escape from mount"
-          ],
+          "aliases": ["Elbow-knee escape", "Escape de cadera", "Shrimp escape from mount"],
           "description": "Escape desde debajo de la montada en el que se crea espacio con marcos y un desplazamiento de cadera (camarón) para meter la rodilla entre las piernas del rival y recuperar una pierna. Se usa cuando el rival tiene buena base contra el puente o se sienta alto. El objetivo es atrapar una de sus piernas y llegar a la media guardia inferior, para seguir luego hacia la guardia completa.",
           "key_points": [
             "Enmarca con antebrazos en su cadera o pecho; no empujes con brazos extendidos.",
@@ -237,11 +206,7 @@
         },
         "en": {
           "title": "Elbow-knee mount escape",
-          "aliases": [
-            "Elbow escape",
-            "Shrimp escape",
-            "Knee-elbow escape"
-          ],
+          "aliases": ["Elbow escape", "Shrimp escape", "Knee-elbow escape"],
           "description": "An escape from under mount where you create space with frames and a hip escape (shrimp) to insert your knee between the opponent's legs and recover a leg. It is used when the opponent has a good base against the bridge or sits high. The goal is to trap one of their legs and reach bottom half guard, then continue toward full guard.",
           "key_points": [
             "Frame with your forearms on their hip or chest; do not push with straight arms.",
@@ -263,10 +228,7 @@
         },
         "pt": {
           "title": "Fuga da montada cotovelo-joelho",
-          "aliases": [
-            "Fuga de quadril",
-            "Elbow-knee escape"
-          ],
+          "aliases": ["Fuga de quadril", "Elbow-knee escape"],
           "description": "Fuga por baixo da montada em que se cria espaço com enquadramento e fuga de quadril (camarão) para colocar o joelho entre as pernas do oponente e recuperar uma perna. É usada quando o oponente tem boa base contra a ponte ou senta alto. O objetivo é prender uma das pernas dele e chegar à meia-guarda por baixo, para seguir depois para a guarda completa.",
           "key_points": [
             "Faça enquadramento com os antebraços no quadril ou peito dele; não empurre com os braços esticados.",
@@ -295,10 +257,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -339,12 +298,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -379,10 +333,7 @@
         },
         "en": {
           "title": "Side control escape to guard",
-          "aliases": [
-            "Guard replacement from side control",
-            "Shrimp to guard"
-          ],
+          "aliases": ["Guard replacement from side control", "Shrimp to guard"],
           "description": "An escape from under side control where you frame on the opponent's neck and hip to create space, shrimp your hips and insert a knee. It is used as soon as the opponent settles or on their first base change. The goal is to put your legs back between you and return to open guard.",
           "key_points": [
             "Set your frames early: forearm on the neck or shoulder and hand on the hip.",
@@ -404,10 +355,7 @@
         },
         "pt": {
           "title": "Fuga dos cem quilos",
-          "aliases": [
-            "Reposição de guarda dos cem quilos",
-            "Side control escape"
-          ],
+          "aliases": ["Reposição de guarda dos cem quilos", "Side control escape"],
           "description": "Fuga por baixo dos cem quilos em que se usa enquadramento no pescoço e no quadril do oponente para criar espaço, deslocar o quadril e colocar o joelho. É usada assim que o oponente estabiliza ou no primeiro movimento de troca de base. O objetivo é repor as pernas entre os dois e voltar a uma guarda aberta.",
           "key_points": [
             "Faça o enquadramento cedo: antebraço no pescoço ou ombro e mão no quadril.",
@@ -436,10 +384,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "bottom"
@@ -480,12 +425,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -495,10 +435,7 @@
       "versions": {
         "es": {
           "title": "Escape de control lateral a rodillas",
-          "aliases": [
-            "Escape a tortuga",
-            "Side control escape to knees"
-          ],
+          "aliases": ["Escape a tortuga", "Side control escape to knees"],
           "description": "Escape desde debajo del control lateral en el que, tras crear espacio con marcos y puente, se gira hacia el rival y se lleva el cuerpo a cuatro apoyos ganando un underhook o la posición de las rodillas. Se usa cuando el rival bloquea la reposición de guardia. El objetivo es llegar a la tortuga como paso intermedio para levantarse, derribar o reponer guardia.",
           "key_points": [
             "Crea espacio con marcos y puente antes de girar.",
@@ -520,10 +457,7 @@
         },
         "en": {
           "title": "Side control escape to knees",
-          "aliases": [
-            "Escape to turtle",
-            "Running to knees"
-          ],
+          "aliases": ["Escape to turtle", "Running to knees"],
           "description": "An escape from under side control where, after creating space with frames and a bridge, you turn into the opponent and come up on all fours, winning an underhook or a kneeling position. It is used when the opponent blocks guard replacement. The goal is to reach turtle as an intermediate step to stand up, take them down or recover guard.",
           "key_points": [
             "Create space with frames and a bridge before turning.",
@@ -545,10 +479,7 @@
         },
         "pt": {
           "title": "Fuga dos cem quilos para quatro apoios",
-          "aliases": [
-            "Fuga para a tartaruga",
-            "Side control escape to knees"
-          ],
+          "aliases": ["Fuga para a tartaruga", "Side control escape to knees"],
           "description": "Fuga por baixo dos cem quilos em que, depois de criar espaço com enquadramento e ponte, se gira em direção ao oponente e se leva o corpo a quatro apoios, ganhando um underhook ou a posição de joelhos. É usada quando o oponente bloqueia a reposição de guarda. O objetivo é chegar à tartaruga como passo intermediário para levantar, derrubar ou repor a guarda.",
           "key_points": [
             "Crie espaço com enquadramento e ponte antes de girar.",
@@ -577,10 +508,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "bottom"
@@ -621,12 +549,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -636,10 +559,7 @@
       "versions": {
         "es": {
           "title": "Escape de espalda",
-          "aliases": [
-            "Back escape",
-            "Escape del control de espalda"
-          ],
+          "aliases": ["Back escape", "Escape del control de espalda"],
           "description": "Escape desde debajo del control de espalda en el que primero se defiende el cuello con las manos, luego se lleva la espalda al suelo del lado del brazo de abajo del rival y se libera un gancho. Se usa en cuanto el rival asegura los ganchos y el seatbelt. El objetivo es girar hacia el rival y quedar en media guardia inferior, para seguir reponiendo guardia.",
           "key_points": [
             "Prioriza la defensa del cuello: dos manos controlando el brazo que estrangula.",
@@ -662,9 +582,7 @@
         },
         "en": {
           "title": "Back escape",
-          "aliases": [
-            "Escape from back control"
-          ],
+          "aliases": ["Escape from back control"],
           "description": "An escape from under back control where you first defend the neck with your hands, then slide your back to the mat on the side of the opponent's bottom arm and clear a hook. It is used as soon as the opponent secures hooks and seatbelt. The goal is to turn into the opponent and end up in bottom half guard, then keep recovering guard.",
           "key_points": [
             "Prioritize neck defense: two hands controlling the choking arm.",
@@ -687,10 +605,7 @@
         },
         "pt": {
           "title": "Fuga das costas",
-          "aliases": [
-            "Back escape",
-            "Fuga da pegada nas costas"
-          ],
+          "aliases": ["Back escape", "Fuga da pegada nas costas"],
           "description": "Fuga por baixo da pegada nas costas em que primeiro se defende o pescoço com as mãos, depois se leva as costas ao chão do lado do braço de baixo do oponente e se libera um gancho. É usada assim que o oponente garante os ganchos e o seatbelt. O objetivo é girar em direção ao oponente e ficar na meia-guarda por baixo, para seguir repondo a guarda.",
           "key_points": [
             "Priorize a defesa do pescoço: as duas mãos controlando o braço que estrangula.",
@@ -720,10 +635,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -764,12 +676,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -779,11 +686,7 @@
       "versions": {
         "es": {
           "title": "Recuperación de guardia",
-          "aliases": [
-            "Reposición de guardia",
-            "Guard retention",
-            "Guard recovery"
-          ],
+          "aliases": ["Reposición de guardia", "Guard retention", "Guard recovery"],
           "description": "Conjunto de movimientos desde la guardia abierta inferior para impedir que el rival complete el pase y volver a colocar las piernas entre ambos. Combina marcos, desplazamientos de cadera, giros sobre los hombros e inversiones según el pase del rival. El objetivo es mantenerse o volver a la guardia abierta, con pies y rodillas de nuevo en juego.",
           "key_points": [
             "Mantén las rodillas y los codos conectados para proteger el espacio de la cadera.",
@@ -805,10 +708,7 @@
         },
         "en": {
           "title": "Guard recovery",
-          "aliases": [
-            "Guard retention",
-            "Guard replacement"
-          ],
+          "aliases": ["Guard retention", "Guard replacement"],
           "description": "A set of movements from bottom open guard to stop the opponent from completing the pass and put your legs back between you. It combines frames, hip escapes, shoulder rolls and inversions depending on the opponent's pass. The goal is to stay in or return to open guard, with your feet and knees back in play.",
           "key_points": [
             "Keep knees and elbows connected to protect the hip space.",
@@ -830,10 +730,7 @@
         },
         "pt": {
           "title": "Reposição de guarda",
-          "aliases": [
-            "Recuperação de guarda",
-            "Guard retention"
-          ],
+          "aliases": ["Recuperação de guarda", "Guard retention"],
           "description": "Conjunto de movimentos a partir da guarda aberta por baixo para impedir que o oponente complete a passagem e recolocar as pernas entre os dois. Combina enquadramento, fugas de quadril, giros sobre os ombros e inversões conforme a passagem do oponente. O objetivo é manter-se ou voltar à guarda aberta, com pés e joelhos de novo em jogo.",
           "key_points": [
             "Mantenha joelhos e cotovelos conectados para proteger o espaço do quadril.",
@@ -862,10 +759,7 @@
       "family": "escape",
       "kind": "technique",
       "game_phase": "pin_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "bottom"
@@ -906,12 +800,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -921,10 +810,7 @@
       "versions": {
         "es": {
           "title": "Escape de norte-sur",
-          "aliases": [
-            "North-south escape",
-            "Escape del control norte-sur"
-          ],
+          "aliases": ["North-south escape", "Escape del control norte-sur"],
           "description": "Escape desde debajo del control norte-sur en el que se enmarcan las caderas o los hombros del rival, se gira hacia un lado y se desplaza la cadera para meter una rodilla. Se usa cuando el rival se asienta en norte-sur o pasa por él al cambiar de control. El objetivo es reorientarse hacia el rival y reponer una guardia abierta.",
           "key_points": [
             "Protege el cuello con los brazos cerca de la cara: el norte-sur esconde una estrangulación.",
@@ -946,9 +832,7 @@
         },
         "en": {
           "title": "North-south escape",
-          "aliases": [
-            "Escape from north-south"
-          ],
+          "aliases": ["Escape from north-south"],
           "description": "An escape from under north-south where you frame on the opponent's hips or shoulders, turn to one side and shrimp to insert a knee. It is used when the opponent settles in north-south or passes through it while switching controls. The goal is to reorient toward the opponent and replace an open guard.",
           "key_points": [
             "Protect your neck with arms close to your face: north-south hides a choke.",
@@ -970,9 +854,7 @@
         },
         "pt": {
           "title": "Fuga do norte-sul",
-          "aliases": [
-            "North-south escape"
-          ],
+          "aliases": ["North-south escape"],
           "description": "Fuga por baixo do norte-sul em que se faz enquadramento no quadril ou nos ombros do oponente, gira-se para um lado e desloca-se o quadril para colocar um joelho. É usada quando o oponente se assenta no norte-sul ou passa por ele ao trocar de controle. O objetivo é se reorientar em direção ao oponente e repor uma guarda aberta.",
           "key_points": [
             "Proteja o pescoço com os braços perto do rosto: o norte-sul esconde um estrangulamento.",

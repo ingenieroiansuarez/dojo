@@ -41,12 +41,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Las adaptaciones listadas son práctica general no citada: deben validarlas un instructor con experiencia en deporte adaptado y, si procede, profesionales de la salud.",

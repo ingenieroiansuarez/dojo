@@ -46,12 +46,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Las normas de saludo, puntualidad y sparring son práctica general no citada; cada academia define las suyas: validar con instructor.",

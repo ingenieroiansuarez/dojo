@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.1.0",
-    "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding."
+    "version": "0.2.0",
+    "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS."
   },
   "servers": [
     {
@@ -19,7 +19,7 @@
     "/v1/health": {
       "get": {
         "operationId": "health",
-        "x-implementation": "public",
+        "x-implementation": "nest",
         "summary": "health",
         "parameters": [],
         "responses": {
@@ -256,23 +256,47 @@
     "/v1/students": {
       "get": {
         "operationId": "listStudents",
-        "x-implementation": "demo",
+        "x-implementation": "nest",
         "summary": "listStudents",
-        "parameters": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "Roster of the active tenant",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "additionalProperties": true
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/StudentSummary"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "400": {
-            "description": "Error",
+            "description": "Tenant context required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -282,37 +306,7 @@
             }
           },
           "403": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Error",
+            "description": "Forbidden in this context",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -324,9 +318,10 @@
         },
         "security": [
           {
-            "DemoActor": []
+            "BearerAuth": []
           }
-        ]
+        ],
+        "description": "Roles: instructor, owner, reception in the requested tenant. Rows scoped by PostgreSQL RLS."
       }
     },
     "/v1/attendance": {
@@ -2106,13 +2101,128 @@
           }
         }
       }
+    },
+    "/v1/auth/demo-login": {
+      "post": {
+        "operationId": "demoLogin",
+        "x-implementation": "nest",
+        "summary": "Synthetic persona login (local/test/demo only)",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "persona"
+                ],
+                "properties": {
+                  "persona": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in",
+                    "mode"
+                  ],
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "const": "Bearer"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "mode": {
+                      "const": "simulated"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unknown persona",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/contexts": {
+      "get": {
+        "operationId": "listMyContexts",
+        "x-implementation": "nest",
+        "summary": "Tenants and roles of the authenticated account (D07-09)",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contexts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AccountContext"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "securitySchemes": {
       "BearerAuth": {
         "type": "http",
-        "scheme": "bearer"
+        "scheme": "bearer",
+        "description": "E00-02: HS256 demo token for synthetic personas (POST /v1/auth/demo-login). Real provider pending ADR-010."
       },
       "DemoActor": {
         "type": "apiKey",
@@ -2125,10 +2235,14 @@
       "Problem": {
         "type": "object",
         "required": [
+          "type",
           "title",
           "status"
         ],
         "properties": {
+          "type": {
+            "type": "string"
+          },
           "title": {
             "type": "string"
           },
@@ -2136,6 +2250,9 @@
             "type": "integer"
           },
           "detail": {
+            "type": "string"
+          },
+          "instance": {
             "type": "string"
           }
         }
@@ -2233,6 +2350,78 @@
           "payload": {
             "type": "object"
           }
+        }
+      },
+      "StudentSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "affiliation_id",
+          "identity_id",
+          "display_name",
+          "status",
+          "is_minor"
+        ],
+        "properties": {
+          "affiliation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "requested",
+              "approved",
+              "rejected",
+              "inactive",
+              "alumni"
+            ]
+          },
+          "is_minor": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AccountContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tenant_id",
+          "tenant_name",
+          "roles"
+        ],
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tenant_name": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "TenantContext": {
+        "name": "X-Tenant-Id",
+        "in": "header",
+        "required": true,
+        "description": "Requested tenant context. Only honoured if the account holds a role there; never grants roles.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
         }
       }
     }

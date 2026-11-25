@@ -51,12 +51,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "IBJJF 1994: varias fuentes secundarias (blogs, Facebook de la IBJJF no accesible) atribuyen a 1994 la fundación de la CBJJ (confederación brasileña) y no de la IBJJF; confirmar con documentación de la IBJJF. No se pudo leer ninguna página institucional de la IBJJF sobre su historia (ibjjf.com/about da 404).",

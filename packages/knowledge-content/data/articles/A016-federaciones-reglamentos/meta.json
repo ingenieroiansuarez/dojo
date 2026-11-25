@@ -56,12 +56,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Fuentes nuevas propuestas (src-adcc-rules, src-ajp-regulations) en sources.proposed.rules-science.json: el integrador debe aprobarlas.",
