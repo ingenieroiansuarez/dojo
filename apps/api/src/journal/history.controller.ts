@@ -15,7 +15,7 @@ const DISCIPLINE = /^[a-z][a-z0-9_]{1,31}$/;
 const PERIODS = [30, 90, 365] as const;
 
 export interface HistoryItem {
-  kind: 'class' | 'promotion' | 'goal' | 'diary' | 'sparring';
+  kind: 'class' | 'promotion' | 'goal' | 'diary' | 'sparring' | 'competition';
   on: string;
   identity_id: string;
   ref_id: string;
@@ -24,6 +24,8 @@ export interface HistoryItem {
   modality: (typeof MODALITIES)[number] | null;
   rank: { scheme_code: string; level_code: string; stripes: number } | null;
   rounds: number | null;
+  /** Competition entries only: 1 = gold, null = took part without a placement. */
+  placement: number | null;
   provenance: 'self' | 'validated' | null;
 }
 
@@ -34,6 +36,13 @@ export interface ModalityMetrics {
   diary_entries: number;
   sparring_entries: number;
   validated_sparring: number;
+  /** D03-11: results the subject logged, and those an academy verified at their current version. */
+  competitions: number;
+  verified_competitions: number;
+  /** Placements 1-3. */
+  podiums: number;
+  matches_won: number;
+  matches_lost: number;
   rounds: number;
   minutes: number;
   results: Results;
@@ -91,7 +100,8 @@ export class MyHistoryController {
         `SELECT * FROM (
            SELECT 'class' AS kind, to_char(s.starts_at AT TIME ZONE $2, 'YYYY-MM-DD') AS "on",
                   af.identity_id, at.id AS ref_id, s.title, a.name AS academy_name, s.modality,
-                  NULL::json AS rank, NULL::int AS rounds, NULL::text AS provenance
+                  NULL::json AS rank, NULL::int AS rounds, NULL::int AS placement,
+                  NULL::text AS provenance
              FROM attendance at
              JOIN affiliation af ON af.id = at.affiliation_id
              JOIN academy a ON a.id = af.academy_id
@@ -102,27 +112,29 @@ export class MyHistoryController {
                   p.id, NULL, a.name, NULL,
                   json_build_object('scheme_code', p.scheme_code, 'level_code', p.level_code,
                                     'stripes', p.stripes),
-                  NULL, NULL
+                  NULL, NULL, NULL
              FROM promotion p
              JOIN affiliation af ON af.id = p.affiliation_id
              JOIN academy a ON a.id = af.academy_id
             WHERE p.identity_id = $1 AND p.status = 'approved'
            UNION ALL
            SELECT 'goal', to_char(g.closed_at AT TIME ZONE $2, 'YYYY-MM-DD'), g.identity_id, g.id,
-                  g.title, a.name, NULL, NULL, NULL, NULL
+                  g.title, a.name, NULL, NULL, NULL, NULL, NULL
              FROM goal g
              LEFT JOIN affiliation af ON af.id = g.affiliation_id
              LEFT JOIN academy a ON a.id = af.academy_id
             WHERE g.identity_id = $1 AND g.status = 'achieved'
            UNION ALL
-           SELECT e.kind, to_char(e.occurred_on, 'YYYY-MM-DD'), e.identity_id, e.id, e.title, NULL,
-                  e.modality, NULL,
+           SELECT e.kind, to_char(e.occurred_on, 'YYYY-MM-DD'), e.identity_id, e.id,
+                  coalesce(e.title, cr.event_name), NULL, e.modality, NULL,
                   CASE WHEN e.kind = 'sparring'
                        THEN (SELECT count(*)::int FROM sparring_round r WHERE r.entry_id = e.id) END,
+                  cr.placement,
                   CASE WHEN EXISTS (SELECT 1 FROM journal_validation v
                                      WHERE v.entry_id = e.id AND v.entry_version = e.version)
                        THEN 'validated' ELSE 'self' END
              FROM journal_entry e
+             LEFT JOIN competition_result cr ON cr.entry_id = e.id
             WHERE e.identity_id = $1
          ) h
          ORDER BY h."on" DESC, h.kind, h.ref_id
@@ -175,14 +187,27 @@ export class MyHistoryController {
           diary: number;
           sparring: number;
           validated: number;
+          competitions: number;
+          verified: number;
+          podiums: number;
+          won: number;
+          lost: number;
         }>(
           `SELECT e.modality,
                   count(*) FILTER (WHERE e.kind = 'diary')::int AS diary,
                   count(*) FILTER (WHERE e.kind = 'sparring')::int AS sparring,
                   count(*) FILTER (WHERE e.kind = 'sparring' AND EXISTS (
                     SELECT 1 FROM journal_validation v
-                     WHERE v.entry_id = e.id AND v.entry_version = e.version))::int AS validated
+                     WHERE v.entry_id = e.id AND v.entry_version = e.version))::int AS validated,
+                  count(cr.entry_id)::int AS competitions,
+                  count(cr.entry_id) FILTER (WHERE EXISTS (
+                    SELECT 1 FROM journal_validation v
+                     WHERE v.entry_id = e.id AND v.entry_version = e.version))::int AS verified,
+                  count(cr.entry_id) FILTER (WHERE cr.placement <= 3)::int AS podiums,
+                  coalesce(sum(cr.matches_won), 0)::int AS won,
+                  coalesce(sum(cr.matches_lost), 0)::int AS lost
              FROM journal_entry e
+             LEFT JOIN competition_result cr ON cr.entry_id = e.id
             WHERE e.identity_id = $1 AND e.discipline_code = $2
               AND ${SINCE.replace('%s', 'e.occurred_on')}
             GROUP BY e.modality`,
@@ -227,6 +252,11 @@ export class MyHistoryController {
           diary_entries: e?.diary ?? 0,
           sparring_entries: e?.sparring ?? 0,
           validated_sparring: e?.validated ?? 0,
+          competitions: e?.competitions ?? 0,
+          verified_competitions: e?.verified ?? 0,
+          podiums: e?.podiums ?? 0,
+          matches_won: e?.won ?? 0,
+          matches_lost: e?.lost ?? 0,
           rounds: mine.reduce((s, x) => s + x.n, 0),
           minutes: mine.reduce((s, x) => s + x.minutes, 0),
           results,

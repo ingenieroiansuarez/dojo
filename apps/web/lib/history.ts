@@ -4,7 +4,7 @@ export type Modality = (typeof MODALITIES)[number];
 export const PERIODS = [30, 90, 365] as const;
 
 export interface HistoryItem {
-  kind: 'class' | 'promotion' | 'goal' | 'diary' | 'sparring';
+  kind: 'class' | 'promotion' | 'goal' | 'diary' | 'sparring' | 'competition';
   on: string;
   identity_id: string;
   ref_id: string;
@@ -13,6 +13,7 @@ export interface HistoryItem {
   modality: Modality | null;
   rank: { scheme_code: string; level_code: string; stripes: number } | null;
   rounds: number | null;
+  placement: number | null;
   provenance: 'self' | 'validated' | null;
 }
 
@@ -22,6 +23,11 @@ export interface ModalityMetrics {
   diary_entries: number;
   sparring_entries: number;
   validated_sparring: number;
+  competitions: number;
+  verified_competitions: number;
+  podiums: number;
+  matches_won: number;
+  matches_lost: number;
   rounds: number;
   minutes: number;
   results: Record<(typeof RESULTS)[number] | 'none', number>;
@@ -49,4 +55,9 @@ export const METRIC_ROWS = [
   'validated_sparring',
   'rounds',
   'minutes',
+  'competitions',
+  'verified_competitions',
+  'podiums',
+  'matches_won',
+  'matches_lost',
 ] as const;

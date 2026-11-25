@@ -28,7 +28,7 @@ import { oneOf, uuid } from '../sessions/sessions.controller';
 import { StorageService, subjectOwner } from '../storage/storage.service';
 import type { JournalMedia } from './media.controller';
 
-export const KINDS = ['diary', 'sparring'] as const;
+export const KINDS = ['diary', 'sparring', 'competition'] as const;
 export const MODALITIES = ['gi', 'nogi'] as const;
 export const RESULTS = [
   'submitted_partner',
@@ -41,6 +41,8 @@ export const RESULTS = [
 const POSITION = /^pos-[a-z0-9-]{2,40}$/;
 const DISCIPLINE = /^[a-z][a-z0-9_]{1,31}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Same shape as the database check: an https page the subject points to, never fetched. */
+const EVIDENCE_URL = /^https:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?(\/\S*)?$/;
 
 export interface SparringRound {
   round_no: number;
@@ -49,6 +51,18 @@ export interface SparringRound {
   result: (typeof RESULTS)[number] | null;
   positions: string[];
   notes: string | null;
+}
+
+/** D03-11: what the subject typed about one event. A result never promotes anyone. */
+export interface CompetitionResult {
+  event_name: string;
+  organizer: string | null;
+  division: string | null;
+  /** 1 = gold; null = took part without a placement. */
+  placement: number | null;
+  matches_won: number;
+  matches_lost: number;
+  evidence_url: string | null;
 }
 
 export interface JournalEntry {
@@ -72,6 +86,8 @@ export interface JournalEntry {
   /** Active shares (staff see only their own academy's). */
   shares: { affiliation_id: string; academy_name: string; shared_at: string }[];
   rounds: SparringRound[];
+  /** Only for competition entries. */
+  competition: CompetitionResult | null;
   /** Photos, voice notes and videos (D03-07); bytes are fetched one by one. */
   media: JournalMedia[];
   version: number;
@@ -101,6 +117,12 @@ export async function loadEntries(
                         'partner_label', r.partner_label, 'result', r.result,
                         'positions', r.positions, 'notes', r.notes) ORDER BY r.round_no)
                         FROM sparring_round r WHERE r.entry_id = e.id), '[]') AS rounds,
+            (SELECT json_build_object(
+                      'event_name', cr.event_name, 'organizer', cr.organizer,
+                      'division', cr.division, 'placement', cr.placement,
+                      'matches_won', cr.matches_won, 'matches_lost', cr.matches_lost,
+                      'evidence_url', cr.evidence_url)
+               FROM competition_result cr WHERE cr.entry_id = e.id) AS competition,
             coalesce((SELECT json_agg(json_build_object(
                         'affiliation_id', s.affiliation_id, 'academy_name', a.name,
                         'shared_at', s.shared_at) ORDER BY s.shared_at)
@@ -148,7 +170,7 @@ function tags(v: unknown): string[] {
 }
 
 function rounds(v: unknown, kind: (typeof KINDS)[number]): SparringRound[] {
-  if (kind === 'diary') {
+  if (kind !== 'sparring') {
     if (v !== undefined && !(Array.isArray(v) && v.length === 0))
       throw invalid('rounds: only for sparring');
     return [];
@@ -175,6 +197,51 @@ function rounds(v: unknown, kind: (typeof KINDS)[number]): SparringRound[] {
   });
 }
 
+function count(v: unknown, name: string): number {
+  if (v === undefined || v === null) return 0;
+  if (!Number.isInteger(v) || (v as number) < 0 || (v as number) > 30)
+    throw invalid(`${name}: integer 0-30`);
+  return v as number;
+}
+
+function competition(v: unknown, kind: (typeof KINDS)[number]): CompetitionResult | null {
+  if (kind !== 'competition') {
+    if (v !== undefined && v !== null) throw invalid('competition: only for competition entries');
+    return null;
+  }
+  const c = objectBody(v, [
+    'event_name',
+    'organizer',
+    'division',
+    'placement',
+    'matches_won',
+    'matches_lost',
+    'evidence_url',
+  ]);
+  const eventName = text(c.event_name, 'event_name', 120, true);
+  let placement: number | null = null;
+  if (c.placement !== undefined && c.placement !== null) {
+    if (
+      !Number.isInteger(c.placement) ||
+      (c.placement as number) < 1 ||
+      (c.placement as number) > 999
+    )
+      throw invalid('placement: integer 1-999 (1 = gold)');
+    placement = c.placement as number;
+  }
+  const url = text(c.evidence_url, 'evidence_url', 500, false);
+  if (url !== null && !EVIDENCE_URL.test(url)) throw invalid('evidence_url: an https:// address');
+  return {
+    event_name: eventName!,
+    organizer: text(c.organizer, 'organizer', 120, false),
+    division: text(c.division, 'division', 120, false),
+    placement,
+    matches_won: count(c.matches_won, 'matches_won'),
+    matches_lost: count(c.matches_lost, 'matches_lost'),
+    evidence_url: url,
+  };
+}
+
 function requiredMinutes(v: unknown): number {
   if (!Number.isInteger(v) || (v as number) < 1 || (v as number) > 30)
     throw invalid('minutes: integer 1-30');
@@ -191,6 +258,7 @@ interface EntryFields {
   refs: string[];
   goalId: string | null;
   rounds: SparringRound[];
+  competition: CompetitionResult | null;
 }
 
 function entryFields(b: Record<string, unknown>, kind: (typeof KINDS)[number]): EntryFields {
@@ -212,6 +280,7 @@ function entryFields(b: Record<string, unknown>, kind: (typeof KINDS)[number]): 
     refs: techniqueRefs(b.technique_refs, 10),
     goalId: b.goal_id === undefined || b.goal_id === null ? null : uuid(b.goal_id, 'goal_id'),
     rounds: rounds(b.rounds, kind),
+    competition: competition(b.competition, kind),
   };
 }
 
@@ -249,6 +318,31 @@ async function insertRounds(
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
       [entryId, identityId, r.round_no, r.minutes, r.partner_label, r.result, r.positions, r.notes],
     );
+}
+
+async function insertCompetition(
+  c: PoolClient,
+  entryId: string,
+  identityId: string,
+  r: CompetitionResult | null,
+): Promise<void> {
+  if (!r) return;
+  await c.query(
+    `INSERT INTO competition_result (entry_id, identity_id, event_name, organizer, division,
+                                     placement, matches_won, matches_lost, evidence_url)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+    [
+      entryId,
+      identityId,
+      r.event_name,
+      r.organizer,
+      r.division,
+      r.placement,
+      r.matches_won,
+      r.matches_lost,
+      r.evidence_url,
+    ],
+  );
 }
 
 /**
@@ -301,6 +395,7 @@ export class MyJournalController {
       'technique_refs',
       'goal_id',
       'rounds',
+      'competition',
     ]);
     const id = uuid(b.entry_id, 'entry_id');
     const requested = b.identity_id === undefined ? undefined : uuid(b.identity_id, 'identity_id');
@@ -345,6 +440,7 @@ export class MyJournalController {
           ],
         );
         await insertRounds(c, id, identity.id, f.rounds);
+        await insertCompetition(c, id, identity.id, f.competition);
       });
       await this.record(c, actor.accountId, identity.id, 'journal.created', req, {
         entry_id: id,
@@ -375,6 +471,7 @@ export class MyJournalController {
       'technique_refs',
       'goal_id',
       'rounds',
+      'competition',
     ]);
     const expected = intInRange(b.expected_version, 1, 1_000_000, 0, 'expected_version');
     if (expected === 0) throw invalid('expected_version required');
@@ -414,6 +511,8 @@ export class MyJournalController {
         );
         await c.query('DELETE FROM sparring_round WHERE entry_id = $1', [id]);
         await insertRounds(c, id, cur.identity_id, f.rounds);
+        await c.query('DELETE FROM competition_result WHERE entry_id = $1', [id]);
+        await insertCompetition(c, id, cur.identity_id, f.competition);
       });
       await this.record(c, actor.accountId, cur.identity_id, 'journal.updated', req, {
         entry_id: id,
@@ -544,7 +643,7 @@ export class MyJournalController {
   }
 }
 
-/** Teaching staff: entries a student shared with this academy, and validating sparring. */
+/** Teaching staff: entries a student shared with this academy, and verifying sparring and results. */
 @Controller('v1')
 export class StaffJournalController {
   constructor(
@@ -576,7 +675,10 @@ export class StaffJournalController {
     );
   }
 
-  /** US05 "distingue auto/validado": the academy confirms a shared sparring entry as it is now. */
+  /**
+   * US05 "distingue auto/validado" and D03-11 "competencias verificadas": the academy confirms a
+   * shared sparring or competition entry as it is now. Verifying a result promotes nobody.
+   */
   @Post('journal/:id/validation')
   @Roles(...TEACHING)
   async validate(
@@ -593,7 +695,8 @@ export class StaffJournalController {
     const out = await this.db.withContext({ accountId: actor.accountId, tenantId }, async (c) => {
       const entry = (await loadEntries(c, 'WHERE e.id = $1', [id]))[0];
       if (!entry) throw new ProblemException(HttpStatus.NOT_FOUND, 'Entry not found');
-      if (entry.kind !== 'sparring') throw invalid('only sparring entries are validated');
+      if (entry.kind === 'diary')
+        throw invalid('only sparring and competition entries are validated');
       if (entry.version !== expected)
         throw new ProblemException(
           HttpStatus.CONFLICT,

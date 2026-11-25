@@ -62,3 +62,47 @@ test('media: inherited property names are not types', async () => {
   for (const type of ['constructor', '__proto__', 'toString'])
     assert.deepEqual(mediaUpload({ type, size: 10 }), { error: 'type' });
 });
+
+test('competition form: empty optional fields become null or 0', async () => {
+  const { parseCompetition } = await import('../lib/journal.ts');
+  const form = (o) => ({ get: (k) => o[k] ?? null });
+  assert.deepEqual(parseCompetition(form({ event_name: '  Copa demo ' })), {
+    event_name: 'Copa demo',
+    organizer: null,
+    division: null,
+    placement: null,
+    matches_won: 0,
+    matches_lost: 0,
+    evidence_url: null,
+  });
+  assert.deepEqual(
+    parseCompetition(
+      form({
+        event_name: 'Open',
+        organizer: 'Liga',
+        division: 'Adulto azul',
+        placement: '2',
+        matches_won: '3',
+        matches_lost: '',
+        evidence_url: ' https://example.org/r ',
+      }),
+    ),
+    {
+      event_name: 'Open',
+      organizer: 'Liga',
+      division: 'Adulto azul',
+      placement: 2,
+      matches_won: 3,
+      matches_lost: 0,
+      evidence_url: 'https://example.org/r',
+    },
+  );
+});
+
+test('competition evidence: only https links are shown', async () => {
+  const { safeEvidenceUrl } = await import('../lib/journal.ts');
+  assert.equal(safeEvidenceUrl('https://example.org/results'), 'https://example.org/results');
+  for (const bad of ['http://example.org', 'javascript:alert(1)', 'https://', 'data:text/html,x'])
+    assert.equal(safeEvidenceUrl(bad), null);
+  assert.equal(safeEvidenceUrl(null), null);
+});

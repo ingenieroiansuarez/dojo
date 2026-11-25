@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto';
 import { api, ApiError, apiUpload } from '../../lib/api';
 import { field, token, UUID, write } from '../../lib/form';
-import { mediaUpload, parseRounds, parseTags } from '../../lib/journal';
+import { mediaUpload, parseCompetition, parseRounds, parseTags } from '../../lib/journal';
 
 const BACK = '/diario';
 const TECHNIQUE = /^T[0-9]{3,4}$/;
@@ -15,7 +15,8 @@ const clientId = (form: FormData) => {
 
 export async function createEntry(form: FormData): Promise<void> {
   const t = await token(BACK);
-  const kind = field(form, 'kind') === 'sparring' ? 'sparring' : 'diary';
+  const raw = field(form, 'kind');
+  const kind = raw === 'sparring' || raw === 'competition' ? raw : 'diary';
   const identityId = field(form, 'identity_id');
   await write(BACK, BACK, async () => {
     await api('/v1/me/journal', {
@@ -35,6 +36,7 @@ export async function createEntry(form: FormData): Promise<void> {
           .map(String)
           .filter((x) => TECHNIQUE.test(x)),
         ...(kind === 'sparring' ? { rounds: parseRounds(form) } : {}),
+        ...(kind === 'competition' ? { competition: parseCompetition(form) } : {}),
       },
     });
   });
