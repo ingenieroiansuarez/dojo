@@ -78,12 +78,12 @@ describe('PostgreSQL RLS with the non-owner runtime role', () => {
   const academyB = '0b000000-0000-4000-8000-0000000000a1';
   const grantInsert = 'GRANT INSERT ON affiliation';
 
-  it('V0 runtime role has no write privileges on tenant tables', async () => {
+  it('staff cannot insert affiliations for other identities (only self or guardian requests, E01-01)', async () => {
     await expect(
       asRuntime({ accountId: ownerA, tenantId: TENANT_A }, (c) =>
         c.query(INSERT_AFF, [TENANT_A, academyA, persona('demo-student').identity!.id]),
       ),
-    ).rejects.toThrow(/permission denied/);
+    ).rejects.toThrow(/row-level security/);
   });
 
   it('WITH CHECK blocks writing rows into another tenant', async () => {
@@ -95,8 +95,9 @@ describe('PostgreSQL RLS with the non-owner runtime role', () => {
   });
 
   it('composite FK blocks linking a tenant A row to a tenant B academy', async () => {
+    const studentA = persona('demo-student').accountId;
     await expect(
-      asRuntimeWithTemporaryGrant(grantInsert, { accountId: ownerA, tenantId: TENANT_A }, (c) =>
+      asRuntimeWithTemporaryGrant(grantInsert, { accountId: studentA, tenantId: TENANT_A }, (c) =>
         c.query(INSERT_AFF, [TENANT_A, academyB, persona('demo-student').identity!.id]),
       ),
     ).rejects.toThrow(/foreign key/);
@@ -104,8 +105,9 @@ describe('PostgreSQL RLS with the non-owner runtime role', () => {
 
   it('uniqueness errors do not reveal affiliations of another tenant', async () => {
     // student B is affiliated to academy B; a tenant A row for the same identity must not collide.
+    const studentB = persona('demo-student-b').accountId;
     await expect(
-      asRuntimeWithTemporaryGrant(grantInsert, { accountId: ownerA, tenantId: TENANT_A }, (c) =>
+      asRuntimeWithTemporaryGrant(grantInsert, { accountId: studentB, tenantId: TENANT_A }, (c) =>
         c.query(INSERT_AFF, [TENANT_A, academyA, persona('demo-student-b').identity!.id]),
       ),
     ).resolves.toBeDefined();

@@ -46,6 +46,8 @@ async function main(): Promise<void> {
     );
     await db.query('DELETE FROM idempotency_key WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM role_assignment WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM guardian_link WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM academy_invitation WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
@@ -128,6 +130,22 @@ async function main(): Promise<void> {
         `INSERT INTO affiliation (id, tenant_id, academy_id, identity_id, status, is_primary)
          VALUES (coalesce($1::uuid, gen_random_uuid()), $2, $3, $4, $5, $6)`,
         [a.id ?? null, a.tenant, a.academy, a.identity, a.status, a.primary],
+      );
+    }
+    // Verified guardian links for managed minors (as if staff verified the adult in person).
+    for (const m of data.managedIdentities) {
+      if (!m.guardian) continue;
+      const guardian = (data.personas as Persona[]).find((p) => p.key === m.guardian);
+      const verifier = (data.personas as Persona[]).find(
+        (p) => p.tenant === m.tenant && (p.roles as readonly string[]).includes('owner'),
+      );
+      if (!guardian || !verifier) throw new Error(`Guardian or verifier missing for ${m.id}`);
+      await db.query(
+        `INSERT INTO guardian_link (tenant_id, minor_identity_id, guardian_account_id, code_hash, status,
+                                    created_by, expires_at, verified_at)
+         VALUES ($1, $2, $3, encode(digest(gen_random_bytes(32), 'sha256'), 'hex'), 'verified',
+                 $4, now() + interval '1 day', now())`,
+        [org(m.tenant).id, m.id, guardian.accountId, verifier.accountId],
       );
     }
     await db.query('COMMIT');

@@ -127,3 +127,30 @@ Comandos y resultados (local):
 No verificado: ejecución en GitHub Actions (facturación); Foundry; Redis en compose.
 
 Para aprobar el gate: resolver la facturación de Actions y obtener CI verde en `main`. Hasta entonces no se avanza a V1 (E01-01, E02-01, E03-01 y E04-01 dependen de E00-05).
+
+## Sesión 2026-11-25 · E01-01 parte 1 (rama `foundation/e01-01`, sin PR)
+PR #6 (E00-05) mergeada. El gate Foundation sigue abierto: tras el pago de Actions se relanzó la CI de main (06:24 UTC) y GitHub siguió rechazando los jobs por facturación/límite de gasto. E01-01 avanza en rama, con la PR pendiente hasta que la CI corra.
+
+Hecho:
+- Migración `0003_invitations_guardians.sql`:
+  - `academy_invitation` (hash del token, usos, expiración ≤30 días, revocación);
+  - `guardian_link` (pending → verified → revoked, trigger de transición, el acudiente no cambia tras verificar);
+  - `app.secret_hash()` y `app.may_act_for(identity)` sin SECURITY DEFINER.
+- Políticas:
+  - una afiliación nueva solo puede ser `requested` y hecha por la propia identidad adulta o su acudiente verificado (política RESTRICTIVE); el staff ya no puede adjuntar identidades globales ajenas a su tenant;
+  - lectura de invitaciones y códigos solo presentando el secreto;
+  - el acudiente verificado ve al menor y sus afiliaciones;
+  - auditoría fuera de tenant ligada al secreto o al vínculo.
+- Endpoints:
+  - `POST /v1/academies/{id}/invitations`;
+  - `POST /v1/invitations/redeem` (idempotente, 404 uniforme);
+  - `GET /v1/me/affiliations`;
+  - `POST /v1/guardian-links`, `/claim` y `/{id}/revoke`.
+- OpenAPI 0.4.0. Seed con vínculo verificado acudiente demo → menor demo A.
+- Se ajustaron 3 pruebas RLS de V0 que asumían que el runtime no podía insertar afiliaciones.
+
+Comandos y resultados (local):
+- `pnpm test:integration` → 68/68 (3 corridas seguidas, sin reseed entre ellas). Identity suite 14/14.
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
+
+Pendiente en E01-01: consentimientos versionados (pending → granted → revoked/expired), revocación de vínculo por staff, QR de invitación, elección de academia principal, onboarding por rol (D07-07) y UI web/móvil de estos flujos.
