@@ -86,6 +86,11 @@ const es = {
   'join.signIn': 'Inicia sesión para enviar tu solicitud.',
   'join.submit': 'Solicitar ingreso',
   'join.sent': 'Solicitud enviada a {academy}. El staff de la academia debe aprobarla.',
+  'join.existing': 'Ya tienes una afiliación con {academy}. Estado: {status}.',
+  'affiliation.approved': 'aprobada',
+  'affiliation.rejected': 'rechazada',
+  'affiliation.inactive': 'inactiva',
+  'affiliation.alumni': 'exalumno',
   'error.generic': 'No se pudo completar: {reason}',
 } as const;
 
@@ -166,6 +171,11 @@ const en: Catalog = {
   'join.signIn': 'Sign in to send your request.',
   'join.submit': 'Request to join',
   'join.sent': 'Request sent to {academy}. Academy staff must approve it.',
+  'join.existing': 'You already have an affiliation with {academy}. Status: {status}.',
+  'affiliation.approved': 'approved',
+  'affiliation.rejected': 'rejected',
+  'affiliation.inactive': 'inactive',
+  'affiliation.alumni': 'alumni',
   'error.generic': 'Could not complete: {reason}',
 };
 
@@ -244,6 +254,11 @@ const pt: Catalog = {
   'join.signIn': 'Entre para enviar sua solicitação.',
   'join.submit': 'Solicitar entrada',
   'join.sent': 'Solicitação enviada para {academy}. A equipe da academia precisa aprová-la.',
+  'join.existing': 'Você já tem uma afiliação com {academy}. Status: {status}.',
+  'affiliation.approved': 'aprovada',
+  'affiliation.rejected': 'recusada',
+  'affiliation.inactive': 'inativa',
+  'affiliation.alumni': 'ex-aluno',
   'error.generic': 'Não foi possível concluir: {reason}',
 };
 

@@ -63,7 +63,7 @@ export async function createInvitation(_prev: InviteState, form: FormData): Prom
 export type JoinState =
   | { status: 'idle' }
   | { status: 'error'; reason: string }
-  | { status: 'sent'; academyName: string };
+  | { status: 'sent'; academyName: string; affiliationStatus: string };
 
 export async function redeemInvitation(_prev: JoinState, form: FormData): Promise<JoinState> {
   const token = await sessionToken();
@@ -71,12 +71,13 @@ export async function redeemInvitation(_prev: JoinState, form: FormData): Promis
   const secret = String(form.get('token') ?? '');
   if (!isInvitationToken(secret)) return { status: 'error', reason: 'Invitation not valid' };
   try {
-    const r = await api<{ academy_name: string }>('/v1/invitations/redeem', {
+    // An identity already affiliated gets its existing affiliation back with its real status.
+    const r = await api<{ academy_name: string; status: string }>('/v1/invitations/redeem', {
       method: 'POST',
       token,
       body: { token: secret },
     });
-    return { status: 'sent', academyName: r.academy_name };
+    return { status: 'sent', academyName: r.academy_name, affiliationStatus: r.status };
   } catch (e) {
     return { status: 'error', reason: reason(e) };
   }
