@@ -24,7 +24,7 @@ En el registro (técnica o `meta.json`):
 "review": {"reviewer": "Nombre del instructor", "reviewed_at": "2026-12-01", "decision": "approved", "required": []}
 ```
 Para técnicas, además, en cada idioma aprobado: `"status": "published", "reviewer": "Nombre", "reviewed_at": "2026-12-01"`.
-Para artículos, por idioma: `"review": {..., "languages": {"es": {"reviewer": "Nombre", "reviewed_at": "2026-12-01"}}}`.
+Para artículos, por idioma: `"review": {..., "languages": {"es": {"reviewer": "Nombre", "reviewed_at": "2026-12-01", "decision": "approved"}}}`. Sin `"decision": "approved"` ese idioma no entra al corpus de Sensei.
 Si hay cambios: `"status": "changes_requested"`, `"decision": "changes_requested"` y una nota en `review_flags`.
 
 Una IA nunca puede figurar como revisor, y el validador lo rechaza.

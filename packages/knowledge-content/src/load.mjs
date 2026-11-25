@@ -39,26 +39,34 @@ export function loadContent(root = join(PACKAGE_ROOT, 'data')) {
  * Content a pedagogical RAG corpus may index (ai.md: only reviewed, authorized sources).
  * A language version qualifies only when the item AND that translation were approved by a human reviewer.
  */
+const AI_REVIEWER = /(claude|gpt|openai|anthropic|llm|\bai\b|\bia\b|bot|assistant|asistente)/i;
+const humanApproved = (r) =>
+  Boolean(r) &&
+  typeof r.reviewer === 'string' &&
+  r.reviewer.trim().length > 0 &&
+  !AI_REVIEWER.test(r.reviewer) &&
+  typeof r.reviewed_at === 'string' &&
+  /^\d{4}-\d{2}-\d{2}/.test(r.reviewed_at);
+
 export function ragEligible(content) {
   const ok = (item) =>
     item.status === 'published' &&
     item.visibility !== 'editorial_only' &&
     item.review?.decision === 'approved' &&
-    typeof item.review?.reviewer === 'string' &&
-    item.review.reviewer.length > 0;
+    humanApproved(item.review);
   const docs = [];
   for (const t of content.techniques) {
     if (!ok(t)) continue;
     for (const lang of LANGUAGES) {
       const v = t.versions?.[lang];
-      if (v && v.status === 'published' && v.reviewer) docs.push({ type: 'technique', id: t.id, lang, version: t.version });
+      if (v && v.status === 'published' && humanApproved(v)) docs.push({ type: 'technique', id: t.id, lang, version: t.version });
     }
   }
   for (const a of content.articles) {
     if (!ok(a)) continue;
     for (const lang of LANGUAGES) {
-      const approved = a.review?.languages?.[lang]?.reviewer;
-      if (a.body[lang] && approved) docs.push({ type: 'article', id: a.id, lang, version: a.version });
+      const lr = a.review?.languages?.[lang];
+      if (a.body[lang] && lr?.decision === 'approved' && humanApproved(lr)) docs.push({ type: 'article', id: a.id, lang, version: a.version });
     }
   }
   return docs;

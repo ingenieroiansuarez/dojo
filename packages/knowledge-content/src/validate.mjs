@@ -122,7 +122,8 @@ export function validateContent(content, { limits = LIMITS } = {}) {
       if (!Array.isArray(lv.safety) || !Array.isArray(lv.aliases)) errors.push(`${LL}: safety/aliases deben ser listas`);
       if (t.family === 'submission' && (!lv.safety || lv.safety.length === 0)) errors.push(`${LL}: una sumisión necesita avisos de seguridad`);
       if (!STATUSES.has(lv.status)) errors.push(`${LL}: status`);
-      if (lv.status === 'published' && (!lv.reviewer || AI_REVIEWER.test(lv.reviewer))) errors.push(`${LL}: traducción publicada sin revisor humano`);
+      if (lv.status === 'published' && (!lv.reviewer || AI_REVIEWER.test(lv.reviewer) || !ISO_DATE.test(lv.reviewed_at ?? ''))) errors.push(`${LL}: traducción publicada sin revisor humano o sin fecha`);
+      if (lv.status === 'published' && t.status !== 'published') errors.push(`${LL}: traducción publicada en una técnica ${t.status}`);
       if (lang !== 'es' && lv.translation_of !== 'es') errors.push(`${LL}: translation_of debe ser "es"`);
     }
     if (t.seed_title_es && v.es && v.es.title !== t.seed_title_es) errors.push(`${L}: el título ES debe coincidir con el seed (${t.seed_title_es})`);
@@ -170,6 +171,14 @@ export function validateContent(content, { limits = LIMITS } = {}) {
     for (const tid of a.related_techniques ?? []) if (!techIds.has(tid)) errors.push(`${L}: técnica relacionada inexistente ${tid}`);
     sourceRefs(a.source_refs, sourceIds, L, errors);
     governance(a, L, errors);
+    for (const [lang, lr] of Object.entries(a.review?.languages ?? {})) {
+      const LL = `${L} [${lang}]`;
+      if (!LANGUAGES.includes(lang)) errors.push(`${LL}: idioma de revisión desconocido`);
+      if (!lr.reviewer || AI_REVIEWER.test(lr.reviewer)) errors.push(`${LL}: revisión de idioma sin revisor humano`);
+      if (!lr.reviewed_at || !ISO_DATE.test(lr.reviewed_at)) errors.push(`${LL}: revisión de idioma sin fecha`);
+      if (!['approved', 'changes_requested', 'rejected'].includes(lr.decision)) errors.push(`${LL}: revisión de idioma sin decisión válida`);
+      if (lr.decision === 'approved' && a.status !== 'published') errors.push(`${LL}: idioma aprobado pero artículo en ${a.status}`);
+    }
     const metaIds = new Set((a.source_refs ?? []).map((r) => r.source_id));
     for (const lang of LANGUAGES) {
       const md = a.body?.[lang];
