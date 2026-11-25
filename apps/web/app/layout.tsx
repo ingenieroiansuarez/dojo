@@ -19,6 +19,14 @@ a{color:var(--mas-accent)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--mas-accent);outline-offset:2px}
 .mas-chip{display:inline-flex;align-items:center;min-height:${TOKENS.touchTargetMin}px;padding:0 ${TOKENS.spacing[3]}px;border-radius:${TOKENS.radius[3]}px;border:1px solid var(--mas-muted);color:var(--mas-text);text-decoration:none}
 .mas-chip[aria-current=true]{border-color:var(--mas-accent);font-weight:600}
+
+.mas-page{max-width:640px;margin:0 auto;padding:${TOKENS.spacing[4]}px}
+.mas-form{display:grid;gap:${TOKENS.spacing[3]}px;margin:${TOKENS.spacing[4]}px 0}
+.mas-form label,.mas-invite label{display:grid;gap:${TOKENS.spacing[1]}px}
+input,select,button{font:inherit;min-height:${TOKENS.touchTargetMin}px}
+.mas-invite input{width:100%}
+.mas-qr{width:min(320px,100%);background:#fff;padding:${TOKENS.spacing[3]}px;border-radius:${TOKENS.radius[2]}px}
+.mas-qr svg{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 `;
 

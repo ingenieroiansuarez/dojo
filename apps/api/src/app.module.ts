@@ -1,5 +1,6 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { AcademiesController } from './academies/academies.controller';
 import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
 import { DemoAuthController } from './auth/demo-auth.controller';
@@ -33,6 +34,7 @@ export class AppModule implements NestModule {
         DemoAuthController,
         MeController,
         StudentsController,
+        AcademiesController,
         AffiliationsController,
         InvitationsController,
         GuardiansController,

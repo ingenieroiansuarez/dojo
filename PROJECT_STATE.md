@@ -232,3 +232,18 @@ Evidencia:
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` y `pnpm mas:test` → OK.
 
 Pendiente en E01-01: QR de la invitación (D01-04, va en su propio PR con la UI), onboarding por rol (D07-07) y la UI de estos flujos.
+
+## Sesión 2026-11-25 · E01-01: QR de invitación y primeras pantallas web (rama `foundation/e01-01-invite-qr`)
+Decisiones de Ian (tarjetas): primero en la web con sesión demo segura, y usar la librería `qrcode` 1.5.4 fijada.
+
+Hecho:
+- ADR-015: la web guarda el token en la cookie httpOnly `mas_session` y llama a la API solo desde el servidor de Next. El navegador nunca ve el token.
+- Pantallas: `/entrar` (persona ficticia), `/academia/invitaciones` (el staff elige academia, usos y vencimiento, y ve el QR y el enlace una sola vez) y `/unirse` (el invitado envía la solicitud; queda `requested` hasta que el staff la apruebe). Textos en es, en y pt.
+- El secreto va en el fragmento del enlace (`/unirse#t=…`), así no llega a logs ni a cabeceras Referer. La página lo quita de la barra de direcciones. El destino después del login solo acepta rutas del mismo sitio.
+- API: `GET /v1/academies` lista las academias del tenant activo (staff). OpenAPI 0.8.0.
+
+Evidencia:
+- `apps/web/test/join-link.test.mjs` y `qr.test.mjs` (6 pruebas) y `academies.int-spec.ts`.
+- Recorrido en Chromium (Playwright, local, sin commitear): el staff de B entra, crea la invitación y ve el QR; la cookie es httpOnly y `document.cookie` no la ve; el alumno abre el enlace, inicia sesión, vuelve a `/unirse` y la solicitud queda enviada a la Academia demo B.
+
+Deuda: el QR no se verificó con un lector (no hay decodificador en el entorno); falta la prueba E2E web en CI; falta escanear desde la app móvil.
