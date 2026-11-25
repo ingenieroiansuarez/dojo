@@ -14,6 +14,7 @@ import {
 import { sessionToken } from '../../../../lib/session';
 import { DecisionForms } from '../components';
 import { closeGoal, createGoal, proposePromotion, validateSparring } from '../actions';
+import { MediaList } from '../../../diario/media';
 import type { JournalEntry } from '../../../../lib/journal';
 import { positionCatalog } from '../../../../lib/techniques';
 
@@ -246,6 +247,7 @@ export default async function StudentDetail({
                   ))}
                 </ol>
               ) : null}
+              <MediaList lang={lang} media={e.media} tenantId={tenantId} />
               {e.kind === 'sparring' && e.provenance === 'self' ? (
                 <form action={validateSparring}>
                   <input type="hidden" name="tenant_id" value={tenantId} />

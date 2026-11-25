@@ -470,6 +470,15 @@ const es = {
   'hist.kind.goal': 'Meta lograda',
   'hist.kind.diary': 'Diario',
   'hist.kind.sparring': 'Sparring',
+  'jour.media': 'Fotos, audios y videos',
+  'jour.mediaPhoto': 'Foto {n}',
+  'jour.mediaVoice': 'Nota de voz {n}',
+  'jour.mediaVideo': 'Video {n}',
+  'jour.mediaRemove': 'Quitar',
+  'jour.mediaAdd': 'Adjuntar foto, voz o video',
+  'jour.mediaUpload': 'Subir',
+  'jour.mediaNote':
+    'Puedes adjuntar hasta 6 archivos por entrada: fotos de hasta 5 MB, notas de voz de hasta 10 MB y videos cortos de hasta 25 MB. A las fotos les quitamos los datos ocultos (ubicación, teléfono); los audios y videos los conservan. Adjuntar o quitar un archivo vuelve la entrada a «registrado por ti» hasta que la academia la valide de nuevo. No subas imágenes de otras personas sin su permiso.',
 } as const;
 
 export type MessageKey = keyof typeof es;
@@ -927,6 +936,15 @@ const en: Catalog = {
   'hist.kind.goal': 'Goal achieved',
   'hist.kind.diary': 'Diary',
   'hist.kind.sparring': 'Sparring',
+  'jour.media': 'Photos, audio and video',
+  'jour.mediaPhoto': 'Photo {n}',
+  'jour.mediaVoice': 'Voice note {n}',
+  'jour.mediaVideo': 'Video {n}',
+  'jour.mediaRemove': 'Remove',
+  'jour.mediaAdd': 'Attach photo, voice or video',
+  'jour.mediaUpload': 'Upload',
+  'jour.mediaNote':
+    'You can attach up to 6 files per entry: photos up to 5 MB, voice notes up to 10 MB and short videos up to 25 MB. Photos lose their hidden data (location, phone); audio and video keep it. Adding or removing a file makes the entry self-recorded again until the academy validates it again. Do not upload images of other people without their permission.',
 };
 
 const pt: Catalog = {
@@ -1385,6 +1403,15 @@ const pt: Catalog = {
   'hist.kind.goal': 'Meta alcançada',
   'hist.kind.diary': 'Diário',
   'hist.kind.sparring': 'Sparring',
+  'jour.media': 'Fotos, áudios e vídeos',
+  'jour.mediaPhoto': 'Foto {n}',
+  'jour.mediaVoice': 'Nota de voz {n}',
+  'jour.mediaVideo': 'Vídeo {n}',
+  'jour.mediaRemove': 'Remover',
+  'jour.mediaAdd': 'Anexar foto, voz ou vídeo',
+  'jour.mediaUpload': 'Enviar',
+  'jour.mediaNote':
+    'Você pode anexar até 6 arquivos por entrada: fotos de até 5 MB, notas de voz de até 10 MB e vídeos curtos de até 25 MB. As fotos perdem os dados ocultos (localização, telefone); áudios e vídeos os mantêm. Anexar ou remover um arquivo faz a entrada voltar a «registrado por você» até a academia validá-la de novo. Não envie imagens de outras pessoas sem permissão.',
 };
 
 export const CATALOGS: Record<Locale, Catalog> = { es, en, pt };

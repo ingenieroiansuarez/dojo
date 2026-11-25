@@ -513,3 +513,34 @@ Deuda:
 - Fotos, video y voz del diario (parte 3; necesita storage por sujeto).
 - Métricas y perfil técnico para el equipo docente (D03-09), y dominio por técnica.
 - Editar la modalidad de una clase existente (no hay edición de sesiones aún).
+
+## Sesión 2026-11-25 · E02-03 parte 3: fotos, voz y video del diario (rama `claude/project-thread-h5wcmi`)
+Cierra D03-07 y con eso E02-03 pasa a DONE; E02-04 pasa a READY (sus dependencias E02-02 y E02-03 están DONE).
+
+Decisión de Ian (2026-11-25, tarjeta en el hilo): fotos, voz y video corto en V1, con fotos de hasta 5 MB, voz de hasta 10 MB y video de hasta 25 MB, verificando el tipo real y quitando los metadatos de las fotos; el antivirus queda como deuda detrás de un flag.
+
+Decisiones de diseño (dentro de lo aprobado):
+- Los medios son del sujeto, no de la academia: el storage pasa de "solo tenants" a dueños `tenants/<uuid>` o `subjects/<uuid>`, con las mismas llaves generadas por el servidor y tokens firmados por dueño, llave y operación.
+- Un medio sigue las reglas de su entrada: lo sube el titular o el acudiente de un menor; el equipo docente solo lo lee mientras la entrada está compartida con su academia (y, si es menor, con consentimiento vigente). El staff no sube ni borra.
+- Agregar o quitar un medio es editar la entrada: sube su versión, así una validación anterior deja de aplicar (igual que las rondas).
+- Máximo 6 medios por entrada y 200 MB por persona, por el presupuesto de USD 30/mes. Ajustables.
+- El navegador nunca tiene el token de la API (ADR-015): la web sirve los bytes por `/medios/[entrada]/[medio]`, que los pide a la API con la sesión y pasa sus cabeceras de seguridad.
+
+Hecho:
+- `StorageService`: dueños por tenant o por sujeto, `remove` del lado del servidor y límite por objeto de 25 MB (cada llamada pasa uno menor).
+- Migración `0014_journal_media.sql`: `journal_media` (tipo de una lista cerrada, tamaño por tipo, sha256, llave dentro del espacio del dueño, RLS como `sparring_round`, trigger con dueño tomado de la entrada, máximo por entrada, cuota por persona y bloqueo mientras haya validación de la versión vigente).
+- API (OpenAPI 0.16.0): `PUT/GET/DELETE /v1/me/journal/{id}/media/{mediaId}` (cuerpo binario; 201, 200 al reintentar el mismo archivo, 409 otro archivo con el mismo id, 413, 415, 422) y `GET /v1/journal/{id}/media/{mediaId}` para el equipo docente. `JournalEntry.media`. Respuestas con `nosniff`, CSP `sandbox` y `no-store`. Borrar la entrada borra los archivos. Flag `JOURNAL_MEDIA` (on por defecto en local/test/demo).
+- `media.ts`: firma real (JPEG, PNG, WebP, MP4/QuickTime, WebM, Ogg, MP3) contra el Content-Type declarado; se quitan EXIF/XMP/comentarios de JPEG, texto/EXIF de PNG y EXIF/XMP de WebP.
+- Web: adjuntar y quitar en `/diario` con nota de límites y privacidad; fotos, audio y video en `/diario` y en "Diario compartido" de la ficha del alumno; `bodySizeLimit` de server actions a 26 MB. i18n es/en/pt.
+
+Evidencia:
+- `media.int-spec.ts` (5 pruebas): la foto se guarda sin EXIF ni comentario y se sirve con sus cabeceras; reintento 200, otro archivo con el mismo id 409; PNG como JPEG, script como PNG, HTML, SVG, vacío y demasiado grande se rechazan; borrar el medio y la entrada borra los archivos; privado por defecto (otras personas, el instructor antes de compartir y el staff por SQL no ven nada); al compartir el instructor lo ve, otra academia no, exalumno y alumno como staff 403, revocar corta el acceso; agregar un medio vuelve la entrada a "registrado por ti"; por SQL no se agregan ni quitan medios de una versión validada, ni con llave de otra persona o de un tenant, ni como staff; máximo 6; menores: el acudiente los guarda en el espacio del menor y nadie más los ve; con el flag apagado la ruta no existe.
+- `journal-media.spec.ts` y `storage.spec.ts` (unidad): limpieza de metadatos, firmas, límites y aislamiento de dueños. `journal.test.mjs` (web): tipos y tamaños.
+- `pnpm test:integration` → 119/119 (17 suites). `lint`, `typecheck`, `test`, `build` y `format:check` → OK.
+- Recorrido en Chromium (local, sin commitear): el alumno sube una foto JPEG generada por el navegador con un EXIF falso; la web la muestra y la API la sirve sin EXIF y más liviana; el instructor no la ve antes de compartir y sí después en la ficha; el alumno la quita y la fila y el archivo desaparecen.
+
+Deuda:
+- Antivirus (ClamAV u otro) antes de cualquier ambiente con personas reales; hasta entonces el flag `JOURNAL_MEDIA` permite apagarlo.
+- Los audios y videos conservan los metadatos de su contenedor (pueden traer ubicación); quitarlos necesita un remuxer.
+- Seed sin medios de demo; los archivos de entradas demo borradas por el reset del seed quedan huérfanos en el directorio local.
+- Sin miniaturas ni transcodificación; el video se reproduce en el formato que se subió.

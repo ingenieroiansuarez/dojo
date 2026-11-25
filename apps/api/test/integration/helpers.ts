@@ -75,13 +75,17 @@ export async function asRuntimeWithTemporaryGrant<T>(
 }
 
 /** Boots the real Nest app against the integration database with throwaway secrets. */
-export async function createTestApp(sink: LogSink = () => undefined): Promise<INestApplication> {
+export async function createTestApp(
+  sink: LogSink = () => undefined,
+  overrides: NodeJS.ProcessEnv = {},
+): Promise<INestApplication> {
   const config = loadConfig({
     MAS_ENV: 'test',
     DATABASE_URL: runtimeUrl(),
     AUTH_DEMO_SECRET: 'integration-'.repeat(4),
     STORAGE_SIGNING_SECRET: 'integration-storage-'.repeat(3),
     STORAGE_DIR: mkdtempSync(join(tmpdir(), 'mas-storage-')),
+    ...overrides,
   });
   const moduleRef = await Test.createTestingModule({
     imports: [AppModule.forRoot(config, sink)],

@@ -40,3 +40,25 @@ test('tags are trimmed, lower case, unique and at most ten', () => {
   assert.equal(parseTags(Array.from({ length: 15 }, (_, i) => `t${i}`).join(',')).length, 10);
   assert.deepEqual(parseTags('x'.repeat(31)), []);
 });
+
+test('media: only listed types within the limit of their kind; m4a is sent as audio/mp4', async () => {
+  const { mediaUpload } = await import('../lib/journal.ts');
+  assert.deepEqual(mediaUpload({ type: 'image/jpeg', size: 1000 }), { contentType: 'image/jpeg' });
+  assert.deepEqual(mediaUpload({ type: 'audio/x-m4a', size: 10 }), { contentType: 'audio/mp4' });
+  assert.deepEqual(mediaUpload({ type: 'video/mp4', size: 25 * 1048576 }), {
+    contentType: 'video/mp4',
+  });
+  assert.deepEqual(mediaUpload({ type: 'video/mp4', size: 25 * 1048576 + 1 }), { error: 'size' });
+  assert.deepEqual(mediaUpload({ type: 'image/png', size: 5 * 1048576 + 1 }), { error: 'size' });
+  assert.deepEqual(mediaUpload({ type: 'image/svg+xml', size: 10 }), { error: 'type' });
+  assert.deepEqual(mediaUpload({ type: 'application/x-msdownload', size: 10 }), {
+    error: 'type',
+  });
+  assert.deepEqual(mediaUpload({ type: 'image/jpeg', size: 0 }), { error: 'empty' });
+});
+
+test('media: inherited property names are not types', async () => {
+  const { mediaUpload } = await import('../lib/journal.ts');
+  for (const type of ['constructor', '__proto__', 'toString'])
+    assert.deepEqual(mediaUpload({ type, size: 10 }), { error: 'type' });
+});

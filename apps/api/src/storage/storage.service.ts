@@ -1,21 +1,30 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 
 /**
- * Tenant-isolated object storage (threat model: "rutas ajenas rechazadas", signed URLs).
- * Keys are always minted server-side as tenants/<tenant>/<purpose>/<uuid>; clients never send
- * paths. Access is granted only through short-lived HMAC tokens bound to tenant, key and
- * operation. The local filesystem adapter stands in for S3/MinIO behind the same interface.
+ * Owner-isolated object storage (threat model: "rutas ajenas rechazadas", signed URLs).
+ * An owner is a tenant (tenants/<uuid>) or, for what belongs to a person and not to an academy
+ * such as their training diary, a martial identity (subjects/<uuid>). Keys are always minted
+ * server-side as <owner>/<purpose>/<uuid>; clients never send paths. Access is granted only
+ * through short-lived HMAC tokens bound to owner, key and operation. The local filesystem adapter
+ * stands in for S3/MinIO behind the same interface.
  */
 export type StorageOperation = 'get' | 'put';
 const PURPOSE = /^[a-z][a-z0-9-]{1,30}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const OWNER_KINDS = ['tenants', 'subjects'] as const;
 const MAX_TTL_SECONDS = 15 * 60;
-const MAX_BYTES = 10 * 1024 * 1024;
+/** Upper bound of any object; callers pass a smaller limit per kind of content. */
+export const MAX_OBJECT_BYTES = 25 * 1024 * 1024;
+
+/** `tenants/<uuid>` or `subjects/<uuid>`. */
+export type StorageOwner = `${(typeof OWNER_KINDS)[number]}/${string}`;
+export const tenantOwner = (tenantId: string): StorageOwner => `tenants/${tenantId}`;
+export const subjectOwner = (identityId: string): StorageOwner => `subjects/${identityId}`;
 
 export interface StorageGrant {
-  tenantId: string;
+  owner: StorageOwner;
   key: string;
   op: StorageOperation;
   exp: number;
@@ -39,14 +48,14 @@ export class StorageService {
     this.root = resolve(root);
   }
 
-  newKey(tenantId: string, purpose: string): string {
-    if (!UUID.test(tenantId) || !PURPOSE.test(purpose)) throw new StorageError('invalid');
-    return `tenants/${tenantId}/${purpose}/${randomUUID()}`;
+  newKey(owner: StorageOwner, purpose: string): string {
+    if (!validOwner(owner) || !PURPOSE.test(purpose)) throw new StorageError('invalid');
+    return `${owner}/${purpose}/${randomUUID()}`;
   }
 
-  /** Issues a token for one operation on one key of the caller's own tenant. */
+  /** Issues a token for one operation on one key of the given owner. */
   sign(grant: Omit<StorageGrant, 'exp'>, ttlSeconds: number): string {
-    if (!this.keyBelongsTo(grant.key, grant.tenantId)) throw new StorageError('forbidden');
+    if (!this.keyBelongsTo(grant.key, grant.owner)) throw new StorageError('forbidden');
     const ttl = Math.min(Math.max(1, Math.floor(ttlSeconds)), MAX_TTL_SECONDS);
     const payload = Buffer.from(JSON.stringify({ ...grant, exp: this.now() + ttl })).toString(
       'base64url',
@@ -54,7 +63,7 @@ export class StorageService {
     return `${payload}.${this.mac(payload)}`;
   }
 
-  verify(token: string, expected: { tenantId: string; op: StorageOperation }): StorageGrant {
+  verify(token: string, expected: { owner: StorageOwner; op: StorageOperation }): StorageGrant {
     const [payload, mac, extra] = token.split('.');
     if (!payload || !mac || extra !== undefined) throw new StorageError('invalid');
     const a = Buffer.from(mac);
@@ -67,33 +76,47 @@ export class StorageService {
       throw new StorageError('invalid');
     }
     if (grant.exp <= this.now()) throw new StorageError('expired');
-    if (grant.op !== expected.op || grant.tenantId !== expected.tenantId)
+    if (grant.op !== expected.op || grant.owner !== expected.owner)
       throw new StorageError('forbidden');
-    if (!this.keyBelongsTo(grant.key, grant.tenantId)) throw new StorageError('forbidden');
+    if (!this.keyBelongsTo(grant.key, grant.owner)) throw new StorageError('forbidden');
     return grant;
   }
 
-  async put(token: string, tenantId: string, bytes: Buffer): Promise<string> {
-    if (bytes.byteLength > MAX_BYTES) throw new StorageError('too_large');
-    const { key } = this.verify(token, { tenantId, op: 'put' });
+  async put(
+    token: string,
+    owner: StorageOwner,
+    bytes: Buffer,
+    maxBytes = MAX_OBJECT_BYTES,
+  ): Promise<string> {
+    if (bytes.byteLength > Math.min(maxBytes, MAX_OBJECT_BYTES))
+      throw new StorageError('too_large');
+    const { key } = this.verify(token, { owner, op: 'put' });
     const path = this.pathFor(key);
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, bytes, { flag: 'wx' });
     return key;
   }
 
-  async get(token: string, tenantId: string): Promise<Buffer> {
-    const { key } = this.verify(token, { tenantId, op: 'get' });
+  async get(token: string, owner: StorageOwner): Promise<Buffer> {
+    const { key } = this.verify(token, { owner, op: 'get' });
     return readFile(this.pathFor(key));
   }
 
-  private keyBelongsTo(key: string, tenantId: string): boolean {
+  /**
+   * Removes an object after the row that referenced it is gone. Server-side only (no token): the
+   * caller names the owner it just checked, and a key of another owner is refused. Missing is ok.
+   */
+  async remove(key: string, owner: StorageOwner): Promise<void> {
+    if (!this.keyBelongsTo(key, owner)) throw new StorageError('forbidden');
+    await rm(this.pathFor(key), { force: true });
+  }
+
+  private keyBelongsTo(key: string, owner: StorageOwner): boolean {
     const parts = key.split('/');
     return (
+      validOwner(owner) &&
       parts.length === 4 &&
-      parts[0] === 'tenants' &&
-      parts[1] === tenantId &&
-      UUID.test(tenantId) &&
+      `${parts[0]}/${parts[1]}` === owner &&
       PURPOSE.test(parts[2] ?? '') &&
       UUID.test(parts[3] ?? '')
     );
@@ -108,4 +131,13 @@ export class StorageService {
   private mac(payload: string): string {
     return createHmac('sha256', this.secret).update(payload).digest('base64url');
   }
+}
+
+function validOwner(owner: string): owner is StorageOwner {
+  const [kind, id, extra] = owner.split('/');
+  return (
+    extra === undefined &&
+    (OWNER_KINDS as readonly string[]).includes(kind ?? '') &&
+    UUID.test(id ?? '')
+  );
 }

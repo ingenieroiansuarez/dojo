@@ -43,3 +43,31 @@ export async function api<T>(
   }
   return data as T;
 }
+
+/** Server-side upload of raw bytes (diary media); answers like api(). */
+export async function apiUpload<T>(
+  path: string,
+  opts: { token: string; contentType: string; bytes: ArrayBuffer },
+): Promise<T> {
+  const res = await fetch(apiUrl() + path, {
+    method: 'PUT',
+    headers: {
+      Accept: 'application/json',
+      Authorization: `Bearer ${opts.token}`,
+      'Content-Type': opts.contentType,
+    },
+    body: opts.bytes,
+    cache: 'no-store',
+  });
+  const data: unknown = await res.json().catch(() => null);
+  if (!res.ok) {
+    const title =
+      typeof data === 'object' &&
+      data !== null &&
+      typeof (data as { title?: unknown }).title === 'string'
+        ? (data as { title: string }).title
+        : res.statusText;
+    throw new ApiError(res.status, title);
+  }
+  return data as T;
+}

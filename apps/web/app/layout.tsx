@@ -32,6 +32,9 @@ input,select,button{font:inherit;min-height:${TOKENS.touchTargetMin}px}
 .mas-table th[scope=row]{text-align:left;font-weight:400}
 .mas-table thead th:first-child{text-align:left}
 .mas-table td,.mas-table thead th+th{text-align:right}
+.mas-media{list-style:none;padding:0;display:grid;gap:${TOKENS.spacing[2]}px}
+.mas-media img,.mas-media video{display:block;max-width:100%;max-height:360px;border-radius:${TOKENS.radius[2]}px}
+.mas-media audio{width:100%}
 .mas-qr{width:min(320px,100%);background:#fff;padding:${TOKENS.spacing[3]}px;border-radius:${TOKENS.radius[2]}px}
 .mas-qr svg{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

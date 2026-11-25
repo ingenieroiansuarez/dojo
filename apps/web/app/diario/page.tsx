@@ -2,11 +2,26 @@ import { randomUUID } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { formatDate, t, type Locale, type MessageKey } from '@mas/design';
 import { api, ApiError } from '../../lib/api';
-import { MODALITIES, RESULTS, ROUND_ROWS, type JournalEntry } from '../../lib/journal';
+import {
+  MAX_MEDIA,
+  MEDIA_ACCEPT,
+  MODALITIES,
+  RESULTS,
+  ROUND_ROWS,
+  type JournalEntry,
+} from '../../lib/journal';
 import { requestLocale } from '../../lib/locale';
 import { sessionToken } from '../../lib/session';
 import { positionCatalog, techniqueTitles } from '../../lib/techniques';
-import { createEntry, deleteEntry, shareEntry, unshareEntry } from './actions';
+import {
+  addMedia,
+  createEntry,
+  deleteEntry,
+  removeMedia,
+  shareEntry,
+  unshareEntry,
+} from './actions';
+import { MediaList } from './media';
 
 export const dynamic = 'force-dynamic';
 const k = (key: string) => key as MessageKey;
@@ -99,6 +114,7 @@ export default async function JournalPage({
       </p>
       <h1>{t(lang, 'jour.title')}</h1>
       <p>{t(lang, 'jour.intro')}</p>
+      <p>{t(lang, 'jour.mediaNote')}</p>
       {result === 'saved' ? <p role="status">{t(lang, 'session.saved')}</p> : null}
       {result?.startsWith('error:') ? (
         <p role="alert">
@@ -145,6 +161,18 @@ export default async function JournalPage({
                       </li>
                     ))}
                   </ol>
+                ) : null}
+                <MediaList lang={lang} media={e.media} remove={removeMedia} />
+                {e.media.length < MAX_MEDIA ? (
+                  <form action={addMedia} className="mas-inline">
+                    <input type="hidden" name="entry_id" value={e.entry_id} />
+                    <input type="hidden" name="media_id" value={randomUUID()} />
+                    <label>
+                      {t(lang, 'jour.mediaAdd')}{' '}
+                      <input type="file" name="file" accept={MEDIA_ACCEPT} required />
+                    </label>
+                    <button type="submit">{t(lang, 'jour.mediaUpload')}</button>
+                  </form>
                 ) : null}
                 <p>
                   {e.shares.length === 0
