@@ -28,10 +28,13 @@ export interface GuardianMinor {
   shared_entries: number;
 }
 
-/** What the guardian can do about an academy's consent: withdraw a live one, or give a new one. */
+/**
+ * What the guardian can do about an academy's consent. A live consent can always be withdrawn,
+ * whatever the affiliation's state (the academy can read the minor while it is live). A new one
+ * can be given for a pending request (staff approve a minor only with live consent) or an
+ * approved affiliation; not for a rejected, inactive or former one.
+ */
 export function consentAction(a: GuardianAcademy): 'revoke' | 'grant' | null {
-  if (a.status !== 'approved') return null;
-  if (a.consent.effective && a.consent.consent_id) return 'revoke';
-  if (!a.consent.effective) return 'grant';
-  return null;
+  if (a.consent.effective) return a.consent.consent_id ? 'revoke' : null;
+  return a.status === 'requested' || a.status === 'approved' ? 'grant' : null;
 }
