@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.13.0",
+    "version": "0.14.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections."
   },
   "servers": [
@@ -8004,6 +8004,959 @@
           }
         ]
       }
+    },
+    "/v1/me/journal": {
+      "get": {
+        "operationId": "listMyJournal",
+        "x-implementation": "nest",
+        "summary": "listMyJournal",
+        "description": "Subject side (no tenant): diary and sparring entries of the caller and of minors they are the verified guardian of, newest first (200 max).",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "diary",
+                "sparring"
+              ]
+            }
+          },
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/JournalEntry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid filter",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createJournalEntry",
+        "x-implementation": "nest",
+        "summary": "createJournalEntry",
+        "description": "Creates a private entry for oneself or a minor one is the verified guardian of. A diary entry needs a title or notes. Retry with the same entry_id returns it (200). Audited without notes.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Id used",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "entry_id",
+                  "kind",
+                  "modality",
+                  "occurred_on"
+                ],
+                "properties": {
+                  "entry_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "diary",
+                      "sparring"
+                    ]
+                  },
+                  "discipline_code": {
+                    "type": "string",
+                    "default": "bjj"
+                  },
+                  "modality": {
+                    "type": "string",
+                    "enum": [
+                      "gi",
+                      "nogi"
+                    ]
+                  },
+                  "occurred_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "title": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 4000
+                  },
+                  "tags": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30
+                    }
+                  },
+                  "technique_refs": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^T[0-9]{3,4}$"
+                    }
+                  },
+                  "goal_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uuid"
+                  },
+                  "rounds": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "minutes"
+                      ],
+                      "properties": {
+                        "minutes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 30
+                        },
+                        "partner_label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 60
+                        },
+                        "result": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "submitted_partner",
+                            "was_submitted",
+                            "points_win",
+                            "points_loss",
+                            "draw",
+                            "flow",
+                            null
+                          ]
+                        },
+                        "positions": {
+                          "type": "array",
+                          "maxItems": 10,
+                          "items": {
+                            "type": "string",
+                            "pattern": "^pos-[a-z0-9-]{2,40}$"
+                          }
+                        },
+                        "notes": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 500
+                        }
+                      }
+                    },
+                    "description": "1-30 rounds for sparring; empty or absent for a diary entry."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/journal/{id}": {
+      "put": {
+        "operationId": "updateJournalEntry",
+        "x-implementation": "nest",
+        "summary": "updateJournalEntry",
+        "description": "Replaces content and rounds; the version increments, so earlier validations no longer apply.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version",
+                  "modality",
+                  "occurred_on"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "discipline_code": {
+                    "type": "string",
+                    "default": "bjj"
+                  },
+                  "modality": {
+                    "type": "string",
+                    "enum": [
+                      "gi",
+                      "nogi"
+                    ]
+                  },
+                  "occurred_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "title": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 4000
+                  },
+                  "tags": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30
+                    }
+                  },
+                  "technique_refs": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^T[0-9]{3,4}$"
+                    }
+                  },
+                  "goal_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uuid"
+                  },
+                  "rounds": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "minutes"
+                      ],
+                      "properties": {
+                        "minutes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 30
+                        },
+                        "partner_label": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 60
+                        },
+                        "result": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "submitted_partner",
+                            "was_submitted",
+                            "points_win",
+                            "points_loss",
+                            "draw",
+                            "flow",
+                            null
+                          ]
+                        },
+                        "positions": {
+                          "type": "array",
+                          "maxItems": 10,
+                          "items": {
+                            "type": "string",
+                            "pattern": "^pos-[a-z0-9-]{2,40}$"
+                          }
+                        },
+                        "notes": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 500
+                        }
+                      }
+                    },
+                    "description": "1-30 rounds for sparring; empty or absent for a diary entry."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteJournalEntry",
+        "x-implementation": "nest",
+        "summary": "deleteJournalEntry",
+        "description": "Deletes the entry with its rounds, shares and validations.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/journal/{id}/shares": {
+      "post": {
+        "operationId": "shareJournalEntry",
+        "x-implementation": "nest",
+        "summary": "shareJournalEntry",
+        "description": "Shares one entry with one of the subject's approved affiliations (D03-06). For a minor, only with live participation consent. Retry returns 200.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Shared",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already shared",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Entry or affiliation not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not an approved affiliation of this identity, or no consent",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "affiliation_id"
+                ],
+                "properties": {
+                  "affiliation_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/journal/{id}/shares/{affiliationId}": {
+      "delete": {
+        "operationId": "revokeJournalShare",
+        "x-implementation": "nest",
+        "summary": "revokeJournalShare",
+        "description": "Revokes a share; the academy stops seeing the entry at once.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "affiliationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Revoked"
+          },
+          "404": {
+            "description": "No active share",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/students/{id}/journal": {
+      "get": {
+        "operationId": "listSharedJournal",
+        "x-implementation": "nest",
+        "summary": "listSharedJournal",
+        "description": "Entries one student (affiliation id) shared with this academy and has not revoked. Minors: only with live consent. Teaching staff.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/JournalEntry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Student not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/journal/{id}/validation": {
+      "post": {
+        "operationId": "validateSparring",
+        "x-implementation": "nest",
+        "summary": "validateSparring",
+        "description": "US05 'distingue auto/validado': teaching staff confirm a sparring entry shared with the academy, at its current version. Never the subject or their guardian. Retry returns 200. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Validated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already validated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntry"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not shared with this academy",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not a sparring entry or own entry",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -10179,6 +11132,225 @@
                 }
               }
             }
+          }
+        }
+      },
+      "SparringRound": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "One round. The partner is a label the subject typed, never linked to their account. Results are optional (D03-05).",
+        "required": [
+          "round_no",
+          "minutes",
+          "partner_label",
+          "result",
+          "positions",
+          "notes"
+        ],
+        "properties": {
+          "round_no": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "partner_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 60
+          },
+          "result": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "submitted_partner",
+              "was_submitted",
+              "points_win",
+              "points_loss",
+              "draw",
+              "flow",
+              null
+            ]
+          },
+          "positions": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^pos-[a-z0-9-]{2,40}$"
+            }
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          }
+        }
+      },
+      "JournalEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Diary or sparring entry (D03-05, D03-06, D03-07, D03-16, US05). Belongs to the subject, private by default; shared per academy and revocably. provenance is 'validated' only while an academy's validation matches the current version. Teaching staff see only their own academy's shares and validations.",
+        "required": [
+          "entry_id",
+          "identity_id",
+          "kind",
+          "discipline_code",
+          "modality",
+          "occurred_on",
+          "title",
+          "notes",
+          "tags",
+          "technique_refs",
+          "goal_id",
+          "source",
+          "provenance",
+          "validated_by",
+          "shares",
+          "rounds",
+          "version",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "entry_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "diary",
+              "sparring"
+            ]
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "gi",
+              "nogi"
+            ]
+          },
+          "occurred_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30
+            }
+          },
+          "technique_refs": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^T[0-9]{3,4}$"
+            }
+          },
+          "goal_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "self"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "self",
+              "validated"
+            ]
+          },
+          "validated_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shares": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "affiliation_id",
+                "academy_name",
+                "shared_at"
+              ],
+              "properties": {
+                "affiliation_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "academy_name": {
+                  "type": "string"
+                },
+                "shared_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SparringRound"
+            }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }

@@ -13,7 +13,9 @@ import {
 } from '../../../../lib/progress';
 import { sessionToken } from '../../../../lib/session';
 import { DecisionForms } from '../components';
-import { closeGoal, createGoal, proposePromotion } from '../actions';
+import { closeGoal, createGoal, proposePromotion, validateSparring } from '../actions';
+import type { JournalEntry } from '../../../../lib/journal';
+import { positionCatalog } from '../../../../lib/techniques';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,8 +42,9 @@ export default async function StudentDetail({
   let approved: Evaluation[];
   let schemes: RankScheme[];
   let roles: string[];
+  let journal: JournalEntry[];
   try {
-    [p, approved, schemes, roles] = await Promise.all([
+    [p, approved, schemes, roles, journal] = await Promise.all([
       api<StudentProgress>(`/v1/students/${id}/progress`, { token, tenantId }),
       api<{ items: Evaluation[] }>(`/v1/evaluations?affiliation_id=${id}`, {
         token,
@@ -51,6 +54,9 @@ export default async function StudentDetail({
       api<{ items: { tenant_id: string; roles: string[] }[] }>('/v1/me/contexts', { token }).then(
         (r) => r.items.find((c) => c.tenant_id === tenantId)?.roles ?? [],
       ),
+      api<{ items: JournalEntry[] }>(`/v1/students/${id}/journal`, { token, tenantId }).then(
+        (r) => r.items,
+      ),
     ]);
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) redirect('/entrar?next=/academia/alumnos');
@@ -58,6 +64,7 @@ export default async function StudentDetail({
     throw e;
   }
   const isMaster = roles.includes('master_issuer');
+  const positionName = new Map(positionCatalog(lang).map((x) => [x.id, x.name]));
   const pending = p.promotions.find((x) => x.status === 'proposed');
   const hidden = (
     <>
@@ -212,6 +219,45 @@ export default async function StudentDetail({
           </label>
           <button type="submit">{t(lang, 'prog.goalAdd')}</button>
         </form>
+      </section>
+      <section aria-label={t(lang, 'jour.sharedTitle')}>
+        <h2>{t(lang, 'jour.sharedTitle')}</h2>
+        <p>{t(lang, 'jour.sharedNote')}</p>
+        {journal.length === 0 ? <p>{t(lang, 'jour.noneShared')}</p> : null}
+        <ul>
+          {journal.map((e) => (
+            <li key={e.entry_id}>
+              <strong>{t(lang, k(`jour.kind.${e.kind}`))}</strong> ·{' '}
+              {formatDate(new Date(`${e.occurred_on}T12:00:00Z`), lang)} ·{' '}
+              {t(lang, k(`jour.modality.${e.modality}`))} ·{' '}
+              {e.provenance === 'validated' ? t(lang, 'jour.validatedHere') : t(lang, 'jour.self')}
+              {e.title ? ` · ${e.title}` : null}
+              {e.notes ? <p>{e.notes}</p> : null}
+              {e.rounds.length > 0 ? (
+                <ol>
+                  {e.rounds.map((r) => (
+                    <li key={r.round_no}>
+                      {t(lang, 'jour.roundLine', { minutes: r.minutes })}
+                      {r.result ? ` · ${t(lang, k(`jour.result.${r.result}`))}` : null}
+                      {r.positions.length > 0
+                        ? ` · ${r.positions.map((x) => positionName.get(x) ?? x).join(', ')}`
+                        : null}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {e.kind === 'sparring' && e.provenance === 'self' ? (
+                <form action={validateSparring}>
+                  <input type="hidden" name="tenant_id" value={tenantId} />
+                  <input type="hidden" name="affiliation_id" value={id} />
+                  <input type="hidden" name="entry_id" value={e.entry_id} />
+                  <input type="hidden" name="version" value={e.version} />
+                  <button type="submit">{t(lang, 'jour.validate')}</button>
+                </form>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );

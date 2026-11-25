@@ -458,3 +458,33 @@ Deuda:
 - Grados propios por academia; hoy solo el catálogo BJJ global.
 - De la parte 1: no se edita una evaluación devuelta y la lista de alumnos no filtra por la academia de la rúbrica.
 - Al cerrar E02-02, E02-04 sigue BLOCKED hasta que cierre E02-03.
+
+## Sesión 2026-11-25 · E02-03 parte 1: diario y sparring privados (rama `claude/project-thread-h5wcmi`)
+Cubre D03-06 y parte de D03-05, D03-07, D03-16 y D01-08 (US05: privado; compartir granular y revocable; distingue auto/validado). E02-03 sigue abierto: faltan historial y métricas (parte 2) y medios del diario (parte 3).
+
+Decisiones de diseño (dentro de lo aprobado, sin decisión nueva de producto):
+- La entrada es del sujeto, no de la academia: sin tenant, como los objetivos personales.
+- El compañero de sparring es un texto libre que escribe el alumno; nunca se enlaza a la cuenta del compañero, así que no hay datos de un tercero en otra cuenta ni notificaciones.
+- Compartir es por entrada y por afiliación. Validar es del equipo docente de la academia con la que se compartió, y nombra la versión que vio: si el alumno edita la entrada, vuelve a "registrado por ti".
+
+Hecho:
+- Migración `0012_training_journal.sql`:
+  - `journal_entry` (diario o sparring; modalidad `gi`/`nogi`; fecha no futura; etiquetas, técnicas, objetivo propio opcional; `source = 'self'`; versión).
+  - `sparring_round` (1–30 rondas; minutos; compañero como texto; resultado opcional de lista cerrada; posiciones `pos-*` del catálogo).
+  - `journal_share` (activo o revocado; solo con una afiliación aprobada del mismo sujeto; menores con consentimiento vigente; después solo se revoca).
+  - `journal_validation` (por tenant y versión; nunca el sujeto ni quien actúa por él; inmutable).
+  - Ninguna política de `journal_share` o `journal_validation` lee `journal_entry`: lo que necesita las dos tablas va en triggers, así no hay recursión de RLS. Sin SECURITY DEFINER.
+  - Borrar una entrada borra sus rondas, shares y validaciones (cascada). La auditoría guarda ids, nunca las notas.
+- API (OpenAPI 0.14.0): `/v1/me/journal` (listar, crear con id del cliente, `PUT` con versión, `DELETE`), `/v1/me/journal/{id}/shares` y `DELETE …/shares/{affiliationId}`; equipo docente: `GET /v1/students/{id}/journal` y `POST /v1/journal/{id}/validation`.
+- Web: `/diario` (entradas propias y de menores a cargo, nuevo diario, nuevo sparring con hasta 5 rondas, compartir, dejar de compartir y borrar) y sección "Diario compartido" en `/academia/alumnos/[id]` con "Validar sparring". Enlaces desde `/empezar` y `/progreso`. i18n es/en/pt.
+- Seed: una entrada de diario y dos de sparring del alumno demo; una compartida con la academia A y validada por el instructor.
+
+Evidencia:
+- `journal.int-spec.ts` (3 pruebas): privado por defecto (API y SQL), compartir solo con afiliación propia, el equipo docente ve solo lo compartido y recepción/exalumno no, otro tenant no ve nada ni por SQL, el staff no edita ni comparte, revocación inmediata, el share no se reactiva ni se borra, la auditoría no contiene las notas; validación solo de sparring compartido, por versión, nunca la propia, otra academia no puede, editar vuelve a "registrado por ti", la validación no se falsifica ni se edita por SQL, borrar arrastra todo; menores: lo lleva el acudiente, sin consentimiento la academia deja de verlo y no se comparte nada nuevo.
+- `pnpm test:integration` → 111/111. `lint`, `typecheck`, `test` (más `journal.test.mjs`), `build` y `format:check` → OK.
+- Recorrido en Chromium (Playwright, local, sin commitear): el alumno registra un sparring No-Gi de 2 rondas y lo comparte; el instructor lo ve en la ficha y lo valida; el alumno lo ve validado, deja de compartirlo (el instructor deja de verlo) y lo borra.
+
+Deuda:
+- Historial y métricas por modalidad (parte 2); fotos, video y voz (parte 3, necesita storage por sujeto: hoy las llaves son por tenant).
+- La web aún no edita entradas (la API sí) ni enlaza un objetivo.
+- El `POST /v1/sparring` del simulador Python sigue en el contrato como `x-implementation: demo`.

@@ -121,3 +121,20 @@ export async function decidePromotion(form: FormData): Promise<void> {
     }),
   );
 }
+
+/** US05: the academy confirms a sparring entry the student shared, as it is now. */
+export async function validateSparring(form: FormData): Promise<void> {
+  const t = await token();
+  const { tenantId, affiliationId } = ids(form);
+  const entryId = field(form, 'entry_id');
+  if (!UUID.test(entryId))
+    redirect(`${studentPath(tenantId, affiliationId)}&r=error:Invalid%20body`);
+  await write(studentPath(tenantId, affiliationId), () =>
+    api(`/v1/journal/${entryId}/validation`, {
+      method: 'POST',
+      token: t,
+      tenantId,
+      body: { expected_version: Number(field(form, 'version')) },
+    }),
+  );
+}

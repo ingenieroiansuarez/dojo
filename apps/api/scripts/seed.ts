@@ -65,12 +65,16 @@ async function main(): Promise<void> {
     await db.query('DELETE FROM rank_record WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM goal WHERE tenant_id = ANY($1)', [demoTenants]);
+    const demoIdentities = [
+      ...(data.personas as Persona[]).flatMap((p) => (p.identity ? [p.identity.id] : [])),
+      ...data.managedIdentities.map((m) => m.id),
+    ];
+    // Diary and sparring (E02-03) belong to the subject, not a tenant: deleted for the demo
+    // identities only; rounds, shares and validations go with each entry.
+    await db.query('DELETE FROM journal_entry WHERE identity_id = ANY($1)', [demoIdentities]);
     // Personal goals have no tenant: deleted for the demo identities only.
     await db.query('DELETE FROM goal WHERE tenant_id IS NULL AND identity_id = ANY($1)', [
-      [
-        ...(data.personas as Persona[]).flatMap((p) => (p.identity ? [p.identity.id] : [])),
-        ...data.managedIdentities.map((m) => m.id),
-      ],
+      demoIdentities,
     ]);
     // Evaluations and rubrics (E02-02): scores are append-only and published criteria frozen
     // for every role; same sanctioned demo-only rewrite.
@@ -444,6 +448,80 @@ async function main(): Promise<void> {
       await db.query(
         `SELECT set_config('app.account_id', '', true), set_config('app.tenant_id', '', true)`,
       );
+    }
+    type JournalSeed = {
+      id: string;
+      persona: string;
+      kind: string;
+      modality: string;
+      daysAgo: number;
+      title?: string;
+      notes?: string;
+      tags: string[];
+      technique_refs?: string[];
+      shareWith?: string;
+      validatedBy?: string;
+      rounds?: { minutes: number; partner_label?: string; result: string; positions?: string[] }[];
+    };
+    for (const e of data.journal.entries as JournalSeed[]) {
+      // Synthetic diary and sparring; one round is shared with the academy and validated there.
+      const p = (data.personas as Persona[]).find((x) => x.key === e.persona);
+      if (!p?.identity) throw new Error(`Unknown journal persona ${e.persona}`);
+      await db.query(
+        `INSERT INTO journal_entry (id, identity_id, kind, modality, occurred_on, title, notes, tags,
+                                    technique_refs, created_by, updated_by)
+         VALUES ($1, $2, $3, $4, current_date - $5::int, $6, $7, $8, $9, $10, $10)`,
+        [
+          e.id,
+          p.identity.id,
+          e.kind,
+          e.modality,
+          e.daysAgo,
+          e.title ?? null,
+          e.notes ?? null,
+          e.tags,
+          e.technique_refs ?? [],
+          p.accountId,
+        ],
+      );
+      for (const [i, r] of (e.rounds ?? []).entries())
+        await db.query(
+          `INSERT INTO sparring_round (entry_id, identity_id, round_no, minutes, partner_label, result,
+                                       positions)
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [
+            e.id,
+            p.identity.id,
+            i + 1,
+            r.minutes,
+            r.partner_label ?? null,
+            r.result,
+            r.positions ?? [],
+          ],
+        );
+      if (e.shareWith) {
+        const o = org(e.shareWith);
+        await db.query(
+          `INSERT INTO journal_share (entry_id, identity_id, tenant_id, affiliation_id, shared_by)
+           SELECT $1, $2, $3, af.id, $4 FROM affiliation af
+            WHERE af.tenant_id = $3 AND af.identity_id = $2`,
+          [e.id, p.identity.id, o.id, p.accountId],
+        );
+        const v = (data.personas as Persona[]).find((x) => x.key === e.validatedBy);
+        if (!v) throw new Error(`Unknown validator ${e.validatedBy}`);
+        await db.query(
+          `SELECT set_config('app.account_id', $1, true), set_config('app.tenant_id', $2, true)`,
+          [v.accountId, o.id],
+        );
+        await db.query(
+          `INSERT INTO journal_validation (entry_id, tenant_id, entry_version, identity_id, validated_by)
+           VALUES ($1, $2, 1, $3, $4)`,
+          [e.id, o.id, p.identity.id, v.accountId],
+        );
+        await db.query(
+          `SELECT set_config('app.account_id', '', true), set_config('app.tenant_id', '', true)`,
+        );
+      }
     }
     for (const a of data.seedAttendance) {
       const p = (data.personas as Persona[]).find((x) => x.key === a.persona);

@@ -267,5 +267,71 @@
       "title": "Escapar de la montada en 3 rolas seguidas",
       "technique_refs": ["T045"]
     }
+  },
+  "journal": {
+    "_note": "Synthetic diary and sparring for the demo. Partners are invented labels.",
+    "entries": [
+      {
+        "id": "4a000000-0000-4000-8000-000000000001",
+        "persona": "demo-student",
+        "kind": "diary",
+        "modality": "gi",
+        "daysAgo": 3,
+        "title": "Clase de escapes de montada",
+        "notes": "Me cuesta el puente cuando el compañero sube los brazos. Probar el codo-rodilla primero.",
+        "tags": ["escapes", "montada"],
+        "technique_refs": ["T045"]
+      },
+      {
+        "id": "4a000000-0000-4000-8000-000000000002",
+        "persona": "demo-student",
+        "kind": "sparring",
+        "modality": "gi",
+        "daysAgo": 3,
+        "notes": "Rondas al final de la clase.",
+        "tags": ["clase"],
+        "shareWith": "org-demo-a",
+        "validatedBy": "demo-instructor",
+        "rounds": [
+          {
+            "minutes": 5,
+            "partner_label": "Compañero ficticio 1",
+            "result": "was_submitted",
+            "positions": ["pos-mount", "pos-side-control"]
+          },
+          {
+            "minutes": 5,
+            "partner_label": "Compañero ficticio 2",
+            "result": "flow",
+            "positions": ["pos-closed-guard"]
+          }
+        ]
+      },
+      {
+        "id": "4a000000-0000-4000-8000-000000000003",
+        "persona": "demo-student",
+        "kind": "sparring",
+        "modality": "nogi",
+        "daysAgo": 1,
+        "tags": ["open-mat"],
+        "rounds": [
+          {
+            "minutes": 6,
+            "partner_label": "Compañero ficticio 3",
+            "result": "submitted_partner",
+            "positions": ["pos-back-control"]
+          },
+          {
+            "minutes": 6,
+            "result": "points_loss",
+            "positions": ["pos-half-guard"]
+          },
+          {
+            "minutes": 6,
+            "result": "draw"
+          }
+        ]
+      }
+    ]
   }
 }
