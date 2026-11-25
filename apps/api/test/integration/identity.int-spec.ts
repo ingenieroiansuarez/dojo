@@ -362,6 +362,97 @@ describe('E01-01 invitations, affiliation requests and guardian links', () => {
     });
   });
 
+  describe('staff revocation of guardian links', () => {
+    const staff = (p: string, tenant: string) => ({ ...auth(p), 'X-Tenant-Id': tenant });
+
+    it('tenant staff list and revoke a link with a coded reason; the guardian loses access at once', async () => {
+      const { code, link_id } = (
+        await http()
+          .post('/v1/guardian-links')
+          .set(staff('demo-owner', TENANT_A))
+          .send({ minor_identity_id: MINOR_A })
+          .expect(201)
+      ).body;
+      await http()
+        .post('/v1/guardian-links/claim')
+        .set(auth('demo-applicant'))
+        .send({ code })
+        .expect(200);
+      expect((await myAffiliations('demo-applicant')).some((a) => a.identity_id === MINOR_A)).toBe(
+        true,
+      );
+
+      const list = await http()
+        .get('/v1/guardian-links')
+        .query({ minor_identity_id: MINOR_A })
+        .set(staff('demo-owner', TENANT_A))
+        .expect(200);
+      expect(list.body.items).toContainEqual(
+        expect.objectContaining({ link_id, status: 'verified', revoked_at: null }),
+      );
+
+      const revoke = (p: string, tenant: string, body: object) =>
+        http().post(`/v1/guardian-links/${link_id}/staff-revoke`).set(staff(p, tenant)).send(body);
+      await revoke('demo-student', TENANT_A, { reason: 'other' }).expect(403); // not staff
+      await revoke('demo-other', TENANT_B, { reason: 'other' }).expect(404); // other tenant
+      await revoke('demo-owner', TENANT_A, { reason: 'because I said so' }).expect(422);
+      await revoke('demo-owner', TENANT_A, { reason: 'other', note: 'x' }).expect(422);
+      await revoke('demo-owner', TENANT_A, { reason: 'verification_error' }).expect(200);
+      await revoke('demo-owner', TENANT_A, { reason: 'verification_error' }).expect(404);
+
+      expect((await myAffiliations('demo-applicant')).some((a) => a.identity_id === MINOR_A)).toBe(
+        false,
+      );
+      const token = (await invite('demo-owner', TENANT_A, ACADEMY_A)).body.token;
+      await redeem('demo-applicant', { token, identity_id: MINOR_A }).expect(403);
+
+      const audit = await asOwner((c) =>
+        c.query(
+          `SELECT details FROM audit_log WHERE action = 'guardian_link.revoked_by_staff' AND resource_id = $1`,
+          [link_id],
+        ),
+      );
+      expect(audit.rows).toEqual([
+        { details: { reason: 'verification_error', previous_status: 'verified' } },
+      ]);
+    });
+
+    it('a pending code revoked by staff can no longer be claimed', async () => {
+      const { code, link_id } = (
+        await http()
+          .post('/v1/guardian-links')
+          .set(staff('demo-owner', TENANT_A))
+          .send({ minor_identity_id: MINOR_A })
+          .expect(201)
+      ).body;
+      await http()
+        .post(`/v1/guardian-links/${link_id}/staff-revoke`)
+        .set(staff('demo-instructor', TENANT_A))
+        .send({ reason: 'guardian_request' })
+        .expect(200);
+      await http()
+        .post('/v1/guardian-links/claim')
+        .set(auth('demo-applicant'))
+        .send({ code })
+        .expect(404);
+    });
+
+    it('listing requires a staff role and a minor id', async () => {
+      await http()
+        .get('/v1/guardian-links')
+        .query({ minor_identity_id: MINOR_A })
+        .set(staff('demo-student', TENANT_A))
+        .expect(403);
+      await http().get('/v1/guardian-links').set(staff('demo-owner', TENANT_A)).expect(422);
+      const other = await http()
+        .get('/v1/guardian-links')
+        .query({ minor_identity_id: MINOR_A })
+        .set(staff('demo-other', TENANT_B))
+        .expect(200);
+      expect(other.body.items).toEqual([]);
+    });
+  });
+
   describe('database policies', () => {
     it('staff cannot attach an arbitrary global identity to their tenant', async () => {
       await expect(

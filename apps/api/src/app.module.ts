@@ -10,6 +10,7 @@ import { requestIdMiddleware } from './common/request-id';
 import { APP_CONFIG, AppConfig, loadConfig } from './config/config';
 import { DatabaseService } from './db/database.service';
 import { HealthController } from './health/health.controller';
+import { ConsentsController } from './identity/consents.controller';
 import { GuardiansController } from './identity/guardians.controller';
 import { InvitationsController } from './identity/invitations.controller';
 import { MeController } from './me/me.controller';
@@ -35,6 +36,7 @@ export class AppModule implements NestModule {
         AffiliationsController,
         InvitationsController,
         GuardiansController,
+        ConsentsController,
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },

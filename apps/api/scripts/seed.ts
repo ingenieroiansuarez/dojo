@@ -48,6 +48,7 @@ async function main(): Promise<void> {
     await db.query('DELETE FROM role_assignment WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM guardian_link WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM academy_invitation WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM consent WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
@@ -118,6 +119,19 @@ async function main(): Promise<void> {
         primary: false,
       });
     }
+    // Synthetic consent text (legal review pending). Documents are append-only: never rewritten.
+    const consentBody =
+      'BORRADOR FICTICIO, sin validez legal. Como acudiente verificado autorizo a esta academia a ' +
+      'tratar los datos del menor necesarios para su afiliación, asistencia y progreso deportivo. ' +
+      'Puedo revocar este consentimiento en cualquier momento desde la aplicación; al hacerlo la ' +
+      'academia deja de ver los datos del menor.';
+    await db.query(
+      `INSERT INTO consent_document (scope, version, title, body, body_sha256, validity, is_synthetic)
+       VALUES ('minor_tenant_participation', 1, 'Participación del menor en la academia (borrador)',
+               $1, encode(digest($1, 'sha256'), 'hex'), interval '365 days', true)
+       ON CONFLICT (scope, version) DO NOTHING`,
+      [consentBody],
+    );
     for (const i of identities) {
       await db.query(
         `INSERT INTO martial_identity (id, account_id, display_name, is_minor) VALUES ($1, $2, $3, $4)
@@ -146,6 +160,13 @@ async function main(): Promise<void> {
          VALUES ($1, $2, $3, encode(digest(gen_random_bytes(32), 'sha256'), 'hex'), 'verified',
                  $4, now() + interval '1 day', now())`,
         [org(m.tenant).id, m.id, guardian.accountId, verifier.accountId],
+      );
+      // The demo guardian has already consented for the minor's academy.
+      await db.query(
+        `INSERT INTO consent (tenant_id, subject_identity_id, document_id, granted_by)
+         SELECT $1, $2, id, $3 FROM consent_document
+          WHERE scope = 'minor_tenant_participation' ORDER BY version DESC LIMIT 1`,
+        [org(m.tenant).id, m.id, guardian.accountId],
       );
     }
     await db.query('COMMIT');
