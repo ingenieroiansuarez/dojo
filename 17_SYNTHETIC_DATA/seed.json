@@ -1,0 +1,109 @@
+{
+  "environment": "demo",
+  "organizations": [
+    {
+      "id": "org-demo-a",
+      "name": "MAS (concepto no oficial)"
+    },
+    {
+      "id": "org-demo-b",
+      "name": "Academia ficticia B"
+    }
+  ],
+  "actors": [
+    {
+      "id": "demo-student",
+      "role": "student",
+      "tenant": "org-demo-a"
+    },
+    {
+      "id": "demo-instructor",
+      "role": "instructor",
+      "tenant": "org-demo-a"
+    },
+    {
+      "id": "demo-guardian",
+      "role": "guardian",
+      "tenant": "org-demo-a"
+    },
+    {
+      "id": "demo-owner",
+      "role": "owner",
+      "tenant": "org-demo-a"
+    },
+    {
+      "id": "demo-platform_admin",
+      "role": "platform_admin",
+      "tenant": "org-demo-a"
+    },
+    {
+      "id": "demo-alumni",
+      "role": "alumni",
+      "tenant": "org-demo-a"
+    },
+    {
+      "id": "demo-other",
+      "role": "owner",
+      "tenant": "org-demo-b"
+    }
+  ],
+  "students": [
+    {
+      "id": "student-a",
+      "tenant": "org-demo-a",
+      "name": "Alumno ficticio A",
+      "belt": "blue",
+      "stripes": 2,
+      "minor": false
+    },
+    {
+      "id": "child-a",
+      "tenant": "org-demo-a",
+      "name": "Menor ficticio A",
+      "belt": "white",
+      "stripes": 0,
+      "minor": true
+    },
+    {
+      "id": "student-b",
+      "tenant": "org-demo-b",
+      "name": "Alumno ficticio B",
+      "belt": "white",
+      "stripes": 0,
+      "minor": false
+    }
+  ],
+  "sessions": [
+    {
+      "id": "session-a",
+      "tenant": "org-demo-a",
+      "title": "BJJ Gi · demo",
+      "capacity": 12
+    },
+    {
+      "id": "session-b",
+      "tenant": "org-demo-b",
+      "title": "No-Gi · demo",
+      "capacity": 8
+    }
+  ],
+  "products": [
+    {
+      "id": "gi-a",
+      "tenant": "org-demo-a",
+      "name": "Gi ficticio",
+      "stock": 5,
+      "price_minor": 35000000,
+      "currency": "COP"
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-a",
+      "tenant": "org-demo-a",
+      "name": "Plan demo mensual",
+      "price_minor": 18000000,
+      "currency": "COP"
+    }
+  ]
+}

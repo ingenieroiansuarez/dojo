@@ -1,0 +1,155 @@
+id,interview,decision,status,domain
+D01-01,Visión,Multiacademia desde el diseño; MAS primero,APPROVED,VISION
+D01-02,Visión,BJJ primero; arquitectura multidisciplina,APPROVED,VISION
+D01-03,Visión,Estudiantes activos y antiguos,APPROVED,VISION
+D01-04,Visión,"Invitación, QR y solicitud de ingreso",APPROVED,VISION
+D01-05,Visión,Menores supervisados por padres,APPROVED,VISION
+D01-06,Visión,Graduaciones por maestros e instructores autorizados,APPROVED,VISION
+D01-07,Visión,Historial previo autodeclarado distinguible del verificado,APPROVED,VISION
+D01-08,Visión,"Seguimiento completo de sparring, objetivos y estadísticas",APPROVED,VISION
+D01-09,Visión,"Contenido propio, autorizado e IA revisada",APPROVED,VISION
+D01-10,Visión,Red social completa,APPROVED,VISION
+D01-11,Visión,"ERP completo con pagos, finanzas e inventario",APPROVED,VISION
+D01-12,Visión,Asistente experto basado en biblioteca,APPROVED,VISION
+D01-13,Visión,Testnet real para demo; mainnet tras aprobación,APPROVED,VISION
+D01-14,Visión,Licencia gratuita para MAS; propiedad intelectual del creador,APPROVED,VISION
+D02-01,Identidad,Pasaporte vitalicio del estudiante,APPROVED,IDENT
+D02-02,Identidad,Wallet invisible y recuperación de cuenta,APPROVED,IDENT
+D02-03,Identidad,"Anclar identidad, cinturones, grados, certificados y logros oficiales",APPROVED,IDENT
+D02-04,Identidad,Pasaporte público adulto completo configurable,APPROVED,IDENT
+D02-05,Identidad,"Validación histórica por maestros, documentos y testimonios con niveles de confianza",APPROVED,IDENT
+D02-06,Identidad,Revocación con revisión y doble autorización,APPROVED,IDENT
+D02-07,Identidad,"Linaje colaborativo, explorable, con fuentes y validación",APPROVED,IDENT
+D02-08,Identidad,Múltiples academias simultáneas y una principal,APPROVED,IDENT
+D02-09,Identidad,Credenciales de menores bajo control del acudiente sin perfil público,APPROVED,IDENT
+D02-10,Identidad,"PDF, QR, credencial digital y diseño personalizable",APPROVED,IDENT
+D02-11,Identidad,Plataforma patrocina transacciones inicialmente; costos configurables,APPROVED,IDENT
+D02-12,Identidad,"Evaluación de red por costo, seguridad, recuperación y escala",APPROVED,IDENT
+D02-13,Identidad,"Exalumnos conservan identidad, historia, biblioteca básica y comunidad de antiguos alumnos",APPROVED,IDENT
+D02-14,Identidad,"Exportación abierta, PDF y verificación independiente",APPROVED,IDENT
+D03-01,Pedagogía,"QR, registro manual y validación del maestro",APPROVED,SPORT
+D03-02,Pedagogía,Currículo universal y propio de academia,APPROVED,SPORT
+D03-03,Pedagogía,Autoevaluación y validación oficial diferenciadas,APPROVED,SPORT
+D03-04,Pedagogía,"Evaluaciones formales, indicadores y aprobación del maestro",APPROVED,SPORT
+D03-05,Pedagogía,"Sparring completo: posiciones, resultados opcionales y objetivos",APPROVED,SPORT
+D03-06,Pedagogía,Sparring privado por defecto; compartir con autorización,APPROVED,SPORT
+D03-07,Pedagogía,"Diario con texto, foto, video, voz y etiquetas",APPROVED,SPORT
+D03-08,Pedagogía,"Objetivos personales, del maestro y sugeridos por IA",APPROVED,SPORT
+D03-09,Pedagogía,Estadísticas completas y perfil técnico,APPROVED,SPORT
+D03-10,Pedagogía,"Insignias, misiones y desafíos cooperativos sin afectar graduaciones",APPROVED,SPORT
+D03-11,Pedagogía,Competencias verificadas e integraciones viables,APPROVED,SPORT
+D03-12,Pedagogía,"Peso, condición, movilidad y recuperación privada con consentimiento",APPROVED,SPORT
+D03-13,Pedagogía,"Planificador de currículo, sesiones, materiales y evaluaciones",APPROVED,SPORT
+D03-14,Pedagogía,Panel parental completo y comunicación supervisada,APPROVED,SPORT
+D03-15,Pedagogía,Importar entrenamientos diferenciando procedencia y verificación,APPROVED,SPORT
+D03-16,Pedagogía,Perfil común Gi/No-Gi y métricas por modalidad,APPROVED,SPORT
+D03-17,Pedagogía,"Rúbricas configurables de ejecución, comprensión y aplicación",APPROVED,SPORT
+D03-18,Pedagogía,Indicadores de graduación privados del maestro,APPROVED,SPORT
+D04-01,Conocimiento,Enciclopedia universal de artes marciales empezando por BJJ,APPROVED,KNOW
+D04-02,Conocimiento,Más de 1000 técnicas y variantes por fases,APPROVED,KNOW
+D04-03,Conocimiento,"ES, EN, PT extensibles",APPROVED,KNOW
+D04-04,Conocimiento,Comunidad propone contenido para revisión,APPROVED,KNOW
+D04-05,Conocimiento,"Validación por expertos, instructores y editores",APPROVED,KNOW
+D04-06,Conocimiento,"Videos propios, externos autorizados y versiones de maestros",APPROVED,KNOW
+D04-07,Conocimiento,"Borradores escritos, ilustraciones y audiovisual IA revisados",APPROVED,KNOW
+D04-08,Conocimiento,Prototipo 3D en primera demo,APPROVED,KNOW
+D04-09,Conocimiento,"Grafo interactivo, rutas y editor de secuencias",APPROVED,KNOW
+D04-10,Conocimiento,"Repertorio personal con cadenas, objetivos y notas",APPROVED,KNOW
+D04-11,Conocimiento,Interpretaciones múltiples atribuidas y con fuentes,APPROVED,KNOW
+D04-12,Conocimiento,"Sensei texto, voz, imagen y audiovisual por fases",APPROVED,KNOW
+D04-13,Conocimiento,Datos y diario seleccionados mediante permisos explícitos,APPROVED,KNOW
+D04-14,Conocimiento,Sensei para todos los roles con funciones diferenciadas,APPROVED,KNOW
+D04-15,Conocimiento,"Recomendaciones por currículo, historial, objetivos y observaciones autorizadas",APPROVED,KNOW
+D04-16,Conocimiento,"Cuestionarios, rutas, evaluación adaptativa y revisión docente",APPROVED,KNOW
+D04-17,Conocimiento,Archivo del legado del maestro con consentimiento,APPROVED,KNOW
+D04-18,Conocimiento,"Offline selectivo de artículos, técnicas, favoritos y videos autorizados",APPROVED,KNOW
+D04-19,Conocimiento,Biblioteca universal y exclusiva configurable,APPROVED,KNOW
+D04-20,Conocimiento,Arquitectura híbrida cloud/local por tarea,APPROVED,KNOW
+D05-01,Comunidad,Red internacional con espacios públicos y privados,APPROVED,SOC
+D05-02,Comunidad,"Seguidores, compañeros y conexiones verificadas",APPROVED,SOC
+D05-03,Comunidad,"Publicaciones multimedia, técnicas, logros, eventos y repertorios",APPROVED,SOC
+D05-04,Comunidad,Historias 24h y destacados permanentes,APPROVED,SOC
+D05-05,Comunidad,Feed cronológico y personalizado controlable; prioridad de anuncios,APPROVED,SOC
+D05-06,Comunidad,"Mensajería multimedia, documentos, respuestas y reacciones",APPROVED,SOC
+D05-07,Comunidad,"Voz, video y llamadas grupales por fases",APPROVED,SOC
+D05-08,Comunidad,Grupos oficiales y de adultos moderados,APPROVED,SOC
+D05-09,Comunidad,E2EE en privados de adultos; canales institucionales y reportes,APPROVED,SOC
+D05-10,Comunidad,Encontrar compañeros adultos opt-in entre academias,APPROVED,SOC
+D05-11,Comunidad,"Eventos con cupos, pagos, lista de espera y asistencia",APPROVED,SOC
+D05-12,Comunidad,"XP, misiones, logros, niveles y desafíos cooperativos",APPROVED,SOC
+D05-13,Comunidad,"Rankings opt-in cooperativos y deportivos oficiales, no sparring",APPROVED,SOC
+D05-14,Comunidad,"Compartir tarjetas, perfiles y credenciales aplicables",APPROVED,SOC
+D05-15,Comunidad,"Canal de maestros, grupos, contenido, eventos y encuestas",APPROVED,SOC
+D05-16,Comunidad,"IA asistida, reportes, moderación humana, auditoría y apelaciones",APPROVED,SOC
+D05-17,Comunidad,"Entorno infantil restringido, grupos supervisados y permisos",APPROVED,SOC
+D05-18,Comunidad,"Notificaciones configurables, silencio y resúmenes",APPROVED,SOC
+D05-19,Comunidad,Streaming autorizado por fases,APPROVED,SOC
+D05-20,Comunidad,"Comunidades internacionales por disciplina, idioma, técnica, intereses y linaje",APPROVED,SOC
+D06-01,ERP,"Organizaciones, academias, franquicias y sedes independientes",APPROVED,ERP
+D06-02,ERP,"CRM con pruebas, campañas, referidos y conversión",APPROVED,ERP
+D06-03,ERP,"Planes familiares, corporativos, multidisciplina y multisede configurables",APPROVED,ERP
+D06-04,ERP,"Renovación manual o automática autorizada, congelación, descuentos y gracia",APPROVED,ERP
+D06-05,ERP,"Efectivo, tarjeta, PSE, billeteras, transferencias y proveedores por país",APPROVED,ERP
+D06-06,ERP,"Cartera, abonos, acuerdos, conciliación y recordatorios",APPROVED,ERP
+D06-07,ERP,"Facturación electrónica autorizada por país, recibos y exportación",APPROVED,ERP
+D06-08,ERP,"Acceso QR, membresía, manual y futuro RFID/torniquete",APPROVED,ERP
+D06-09,ERP,"Reservas, cupos, recurrencia, espera y cancelación",APPROVED,ERP
+D06-10,ERP,"Personal, contratos, horas, comisiones y exportaciones de nómina",APPROVED,ERP
+D06-11,ERP,"Tesorería, centros de costo, presupuestos y conciliación",APPROVED,ERP
+D06-12,ERP,"Inventario multisede, variantes, compras, proveedores y activos",APPROVED,ERP
+D06-13,ERP,POS y tienda digital integrados,APPROVED,ERP
+D06-14,ERP,"Contratos, consentimientos, permisos parentales, versiones y firmas",APPROVED,ERP
+D06-15,ERP,Marketing segmentado con consentimiento,APPROVED,ERP
+D06-16,ERP,"BI, KPI, cohortes y simulador",APPROVED,ERP
+D06-17,ERP,Asistente empresarial sin pagos ni decisiones autónomas,APPROVED,ERP
+D06-18,ERP,"Roles personalizables por sede/área/función, doble aprobación sensible",APPROVED,ERP
+D06-19,ERP,"Migración validada, deduplicación y exportación",APPROVED,ERP
+D06-20,ERP,"White-label marca, dominios, documentos, currículo, moneda, idioma y módulos",APPROVED,ERP
+D06-21,ERP,"Seminarios y privadas con agenda, cupos, pagos, comisiones y cancelación",APPROVED,ERP
+D06-22,ERP,Cobro directo de academia; licencias de plataforma separadas,APPROVED,ERP
+D06-23,ERP,"Becas, patrocinios, intercambios y beneficios auditados",APPROVED,ERP
+D06-24,ERP,Demo funcional de módulos principales con datos sintéticos; producción por fases,APPROVED,ERP
+D07-01,UX,MAS nombre provisional; marca universal después,APPROVED,UX
+D07-02,UX,Martial Premium + Martial Future,APPROVED,UX
+D07-03,UX,Design system white-label con activos y tipografía,APPROVED,UX
+D07-04,UX,App universal y variantes white-label cuando se requieran,APPROVED,UX
+D07-05,UX,"Claro, oscuro, automático y tema por academia",APPROVED,UX
+D07-06,UX,Cinco accesos inferiores y navegación contextual,APPROVED,UX
+D07-07,UX,"Onboarding por rol, academia, disciplina y experiencia",APPROVED,UX
+D07-08,UX,"Correo, teléfono, Google, Apple y passkeys compatibles",APPROVED,UX
+D07-09,UX,Selector de academia y rol en sesión respetando permisos,APPROVED,UX
+D07-10,UX,"Instructor móvil, tablet y web",APPROVED,UX
+D07-11,UX,"Interfaz infantil adaptada, supervisada, no adictiva",APPROVED,UX
+D07-12,UX,"Tarjetas, animaciones y certificados diferenciados de logros",APPROVED,UX
+D07-13,UX,Sensei contextual y chat propio,APPROVED,UX
+D07-14,UX,"Atlas, editor, cámara 360°, reproducción y comparativas por fases",APPROVED,UX
+D07-15,UX,"Inicio por rol, academia, objetivos y preferencias",APPROVED,UX
+D07-16,UX,"Workspace web con módulos, búsqueda, filtros, exportación y permisos",APPROVED,UX
+D07-17,UX,"Inventario, flujos, wireframes, prototipos, tokens y componentes",APPROVED,UX
+D07-18,UX,"Demo integral APK, flujos reales, datos sintéticos, sandbox, testnet y 3D",APPROVED,UX
+D07-19,UX,Modo demo con roles precargados y reset controlado,APPROVED,UX
+D07-20,UX,"ES, EN, PT; formatos y traducciones administrables",APPROVED,UX
+D07-21,UX,"APK, web, recorrido guiado, presentación ejecutiva y todos los roles",APPROVED,UX
+D07-22,UX,Control inicial del creador; cuentas de academias cuando proceda,APPROVED,UX
+D08-01,Ingeniería,Monolito modular NestJS y servicios administrados,APPROVED,ENG
+D08-02,Ingeniería,"React Native, Next.js, NestJS, TypeScript",APPROVED,ENG
+D08-03,Ingeniería,Monorepo pnpm/Turborepo,APPROVED,ENG
+D08-04,Ingeniería,"Local-first Docker, demo administrada, cloud escalable",APPROVED,ENG
+D08-05,Ingeniería,"PostgreSQL compartido, RLS, aislamiento y pruebas",APPROVED,ENG
+D08-06,Ingeniería,Base Sepolia candidata inicial comparada con Polygon Amoy,APPROVED,ENG
+D08-07,Ingeniería,"VC W3C, firmas y anclaje",APPROVED,ENG
+D08-08,Ingeniería,"Servicio emisor protegido, recuperación y portabilidad",APPROVED,ENG
+D08-09,Ingeniería,"RAG híbrido, cloud intercambiable, Ollama y router",APPROVED,ENG
+D08-10,Ingeniería,"Benchmark calidad, costo, latencia, ES/PT y seguridad",APPROVED,ENG
+D08-11,Ingeniería,Matrix u otro E2EE establecido con prueba móvil,APPROVED,ENG
+D08-12,Ingeniería,"GLB/glTF, personajes reutilizables y animaciones validadas",APPROVED,ENG
+D08-13,Ingeniería,"Adaptadores por país, Wompi sandbox candidato, factura simulada demo",APPROVED,ENG
+D08-14,Ingeniería,Máximo USD 30/mes desarrollo y demo,APPROVED,ENG
+D08-15,Ingeniería,50–100 técnicas y 20–40 artículos con revisión pendiente explícita,APPROVED,ENG
+D08-16,Ingeniería,"Offline selectivo, caché y sincronización",APPROVED,ENG
+D08-17,Ingeniería,"CI obligatorio: unit, integración, contratos, E2E, seguridad, IA, blockchain",APPROVED,ENG
+D08-18,Ingeniería,"ADRs, datos, OpenAPI, estados, simuladores, pruebas, wireframes, backlog",APPROVED,ENG
+D08-19,Ingeniería,Agentes especializados con fases y checkpoints,APPROVED,ENG
+D08-20,Ingeniería,"Documentación, contratos ejecutables, esquemas, prototipos, scaffold y primer prompt",APPROVED,ENG
+D08-21,Ingeniería,"Gobernanza, trazabilidad, pruebas y revisión de cambios",APPROVED,ENG
+D08-22,Ingeniería,"Presentación privada, intercambio y piloto autorizado",APPROVED,ENG

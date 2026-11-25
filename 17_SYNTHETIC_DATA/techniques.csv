@@ -1,0 +1,61 @@
+id,title_es,discipline,status,source,reviewer,visibility
+T001,Base y postura,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T002,Puente,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T003,Escape de cadera,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T004,Levantamiento técnico,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T005,Caída hacia atrás,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T006,Caída lateral,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T007,Movilidad de cadera,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T008,Control de distancia,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T009,Guardia cerrada,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T010,Guardia abierta,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T011,Media guardia,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T012,Guardia mariposa,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T013,Guardia De La Riva,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T014,Reverse De La Riva,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T015,Guardia X,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T016,Single Leg X,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T017,Guardia araña,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T018,Guardia lazo,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T019,Guardia collar y manga,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T020,Guardia Z,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T021,Guardia K,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T022,Guardia 50/50,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T023,Guardia sentada,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T024,Guardia tortuga,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T025,Pase toreando,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T026,Pase knee cut,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T027,Pase over-under,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T028,Pase leg drag,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T029,Pase double under,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T030,Pase body lock,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T031,Pase smash,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T032,Pase de media guardia,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T033,Raspado tijera,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T034,Raspado mariposa,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T035,Raspado péndulo,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T036,Raspado hip bump,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T037,Raspado de guardia X,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T038,Raspado de media guardia,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T039,Montada,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T040,Control lateral,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T041,Control norte-sur,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T042,Control de espalda,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T043,Rodilla al abdomen,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T044,Control de tortuga,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T045,Escape de montada,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T046,Escape de control lateral,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T047,Escape de espalda,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T048,Recuperación de guardia,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T049,Escape de norte-sur,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T050,Armbar,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T051,Kimura,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T052,Americana,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T053,Triángulo,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T054,Omoplata,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T055,Mataleón,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T056,Estrangulación de arco y flecha,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T057,Guillotina,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T058,Doble pierna,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T059,Una pierna,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only
+T060,Arm drag,BJJ,DRAFT_PENDING_REVIEW,,,editorial_only

@@ -1,0 +1,4 @@
+# Equipo y reglas de integración
+Coordinador: planifica DAG, asigna propiedad de archivos, revisa integración y lleva estado. Arquitecto: ADRs, contratos, tenant, datos. Backend: módulos Nest y workers. Mobile: Expo, offline, navegación, accesibilidad. Web: Next y workspaces. Security/QA: threat model, RLS, CI, permisos, casos negativos. Blockchain: VC, key management, testnet y auditoría. Knowledge/AI: ontología, curación, RAG y evals. Social: moderación y spike E2EE. ERP: ledger, pagos, inventario. 3D/UX: assets con licencia, viewer y design tokens. DevOps: local, presupuesto y release.
+
+Los agentes proponen cambios y evidencias; solo coordinador modifica contratos compartidos tras revisión. Cada tarea: issue ID, requisitos, rama, archivos, pruebas, criterios y rollback. No asumir que Claude tiene capacidad multiagente; si no, ejecutar los mismos roles secuencialmente. No usar subagentes para saltarse permisos.

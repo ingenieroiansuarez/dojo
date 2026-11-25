@@ -1,0 +1,44 @@
+id,epic,task,dependencies,status,acceptance,release
+E00-01,Foundation,"Bootstrap, lockfile, herramientas, CI",,READY,Instalación reproducible y CI inicial,V0
+E00-02,Foundation,"Auth, tenant y roles",E00-01,BLOCKED,Login demo y dos tenants; RLS negativo con DB real,V0
+E00-03,Foundation,"Contratos, outbox, audit y storage",E00-02,BLOCKED,"OpenAPI, idempotencia, retry, ACL y logs probados",V0
+E00-04,Foundation,Design tokens y navegación base,E00-01,BLOCKED,"Temas, i18n, tabs y roles demo",V0
+E00-05,Foundation,Seguridad base y gate foundation,E00-02;E00-03;E00-04,BLOCKED,"Pruebas aislamiento, CI verde, secrets scan",V0
+E01-01,Identity,"Afiliación, guardian, perfil global",E00-05,BLOCKED,Aprobación y privacidad menor,V1
+E01-02,Identity,"Historial, evidencia, linaje",E01-01,BLOCKED,"Niveles confianza, grafo sin relaciones inventadas",V1
+E01-03,Identity,VC signer y verificador independiente,E01-02,BLOCKED,"Firma estándar, tamper y export",V1
+E01-04,Identity,Anclaje testnet y benchmark Amoy,E01-03,BLOCKED,"Tx Base Sepolia, finality, benchmark",V1
+E01-05,Identity,"Revocación doble, PDF y QR",E01-04,BLOCKED,"Dos actores, revocation status y QR",V1
+E02-01,Sports,"Currículo, sesiones y QR",E00-05;E01-01,BLOCKED,"Check-in dinámico, replay y manual",V1
+E02-02,Sports,"Evaluación, objetivos y graduación",E02-01,BLOCKED,"Rúbrica, indicadores privados, aprobación",V1
+E02-03,Sports,"Diario, sparring, historial y métricas",E02-01,BLOCKED,"Privacidad, medios, procedencia, Gi/No-Gi",V1
+E02-04,Sports,Competencias y panel guardian,E02-02;E02-03,BLOCKED,Evidencia y panel limitado,V1
+E03-01,Knowledge & AI,"Ontología, edición, fuentes y licencias",E00-05,BLOCKED,"Versiones, revisión, 60/25 candidatos ampliados",V1
+E03-02,Knowledge & AI,"Atlas, repertorio y descargas",E03-01,BLOCKED,"Grafo, edición, conflicto offline",V1
+E03-03,Knowledge & AI,Spike GLB y asset licenciado,E00-04,BLOCKED,"Viewer Android, rotación, playback y fallback",V1
+E03-04,Knowledge & AI,"RAG, router, citas y benchmark",E03-01,BLOCKED,"Dataset, ACL, abstención, costo medido",V1
+E03-05,Knowledge & AI,"Quizzes, currículo y legado",E03-02;E03-04;E02-01,BLOCKED,Rutas y archivo sujeto a autorización,V1
+E04-01,Social,"Feed, relaciones, grupos y eventos",E00-05;E01-01,BLOCKED,"Audiencias, bloqueo, cupo, waitlist",V1
+E04-02,Social,Moderación y canales institucionales,E04-01,BLOCKED,"Reportes, apelaciones y guardian",V1
+E04-03,Social,Spike Matrix E2EE móvil,E04-02,BLOCKED,"Verificación, recovery, adjuntos y reporte",V1
+E04-04,Social,"Logros, XP, notificaciones",E04-01;E02-01,BLOCKED,"Idempotencia, opt-in, no rank martial",V1
+E04-05,Social,"Historias, destacados, búsqueda adultos",E04-02,BLOCKED,"Expiración, privacidad, filtros",V1
+E05-01,ERP,"CRM, planes y contratos",E00-05;E01-01,BLOCKED,Lead→plan→afiliación; beneficios auditados,V1
+E05-02,ERP,"Reservas, acceso y cartera",E05-01;E02-01,BLOCKED,"Capacidad, espera, gracia y abonos",V1
+E05-03,ERP,Pagos sandbox y ledger,E05-01,BLOCKED,Webhook idempotente y reversos balanceados,V1
+E05-04,ERP,"Inventario, compras, POS, activos",E05-03,BLOCKED,Stock atómico y devolución,V1
+E05-05,ERP,"Personal, documentos y marketing",E05-01,BLOCKED,Permisos y consentimiento,V1
+E05-06,ERP,"Tesorería, BI y simulador",E05-03;E05-04,BLOCKED,"KPIs deterministas, no mezclar moneda",V1
+E05-07,ERP,Import/export y white-label ERP,E05-05;E05-06,BLOCKED,"Dry-run, dedupe, rollback, tenant",V1
+E06-01,UX Showcase,Workspace instructor/owner y móvil,E02-04;E05-07;E00-04,BLOCKED,Flujos por rol y responsive,V1
+E06-02,UX Showcase,Integrar 10 módulos y demo reset,E01-05;E03-05;E04-04;E05-07;E06-01,BLOCKED,Flujos persistentes; reset no prod,V1
+E06-03,UX Showcase,"APK Android, GLB, walkthrough y deck",E06-02;E03-03,BLOCKED,"Instalación sin Metro, QR, sandbox/testnet, demo privada",V1
+E06-04,UX Showcase,Gate showcase y costos,E06-03;E04-03,BLOCKED,"Evidencias, fallos rotulados, <=30 USD",V1
+E07-01,Production,"Autorización, marca, licencia, legal",E06-04,BLOCKED,"Acuerdo firmado, protección de menores, costos",V2
+E07-02,Production,"Hardening, backup y auditoría",E07-01,BLOCKED,"Pentest, restore, MFA, E2EE gate",V2
+E07-03,Production,"Migración, pagos/fiscal y piloto",E07-02,BLOCKED,"Datos consentidos, sandbox→real aprobado",V2
+E07-04,Production,Mainnet y publicación autorizada,E07-03,BLOCKED,"Selección red, KMS, aprobación explícita",V2
+E08-01,Global,iOS y white-label distribution,E07-03,BLOCKED,Store accounts y políticas vigentes,V3
+E08-02,Global,"Más disciplinas, países y 1000+ técnicas",E07-03,BLOCKED,"Curación, licencias y reglas versionadas",V3
+E08-03,Global,"Voz/video, streaming, integraciones",E07-03;E04-03,BLOCKED,"Moderación, costos y seguridad",V3
+E08-04,Global,Escalabilidad 1k→100k,E07-03,BLOCKED,"Load tests, métricas y extracción selectiva",V3

@@ -1,0 +1,15 @@
+# MAS — especificación maestra
+## Propósito
+Identidad marcial portable, progreso deportivo, biblioteca universal, red social y ERP multiacademia. Primera academia objetivo MAS Centro Deportivo, Bogotá; entrega privada como propuesta de licencia gratuita a cambio de 24–36 meses de membresía, no acuerdo vigente. El creador conserva propiedad del motor. BJJ inicial, disciplinas y jurisdicciones extensibles.
+## Roles y alcance
+Adulto estudiante activo/exalumno, instructor, maestro emisor, acudiente, menor, recepción, finanzas, inventario, editor, moderador, propietario de organización y administrador de plataforma. Roles acumulables pero efectivos por sesión, tenant y recurso. El modo demo cambia personas ficticias; en producción cambio de contexto nunca concede roles. Global: identidad, credenciales, contenido universal y social público adulto. Privado: afiliaciones, pagos, clases, diario, medios, grupos, personal y currículo.
+## Módulos
+Identity: registro, recuperación, verificación histórica, linaje, VC/PDF/QR y export. Journey: asistencia, sparring, habilidades, currículo, rúbricas, objetivos y competencia; no ascensos automáticos. Knowledge/Techniques: taxonomía, variantes, atribución, revisión, contenido ES/EN/PT, offline, grafo, juego personal, legado autorizado. Sensei: RAG híbrido con fuentes y consentimiento, rutas, voz/imagen/video por fases. Community/Connect: feed, historias, relaciones, grupos, eventos, E2EE privado adulto, reportes y entorno infantil restringido. Academy: clases, cupos, docentes, acudientes. ERP: CRM, contratos, planes, cobros, POS, tesorería, cartera, BI, compras, activos, personal, campañas. Compete: resultados con evidencia, integraciones posteriores. Logros no deportivos oficiales separados de credenciales.
+## Entregas
+V0 Foundation: reproducibilidad, auth y tenant, contratos, UI base, datos ficticios y CI. V1 Showcase: APK privada conectada a web demo, flujos persistentes de todos los módulos principales, 50–100 técnicas/20–40 artículos inicialmente etiquetados según revisión, 1–3 animaciones con validación o prototipo no instructivo, testnet real, sandbox, RAG, reset de escenario aislado. V2 Producción MAS: permiso firmado, branding, datos consentidos, seguridad, privacidad, operaciones reales, soporte y migración. V3 Global: iOS, academias externas, multidisciplina, >1000 técnicas, streaming, llamadas, integraciones nacionales y escala basada en métricas.
+## Exclusiones en demo
+Mainnet, cobro real, facturación oficial, nómina legal, registro de menores reales, contenido técnico sin revisión publicado como enseñanza, E2EE sin spike superado, análisis biomecánico automatizado como diagnóstico, hardware físico. No usar logos ni retratos oficiales sin autorización. Sandbox, mock y pendiente claramente visibles.
+## Presupuesto
+USD 30/mes máximo para desarrollo/demo, no garantía de viabilidad de producción. Gate financiero antes de cada recurso pagado. Ver 19_DEVOPS/costs.md.
+## Fuente de verdad
+DECISION_LOG.md registra las 154 decisiones; contratos y SQL son borradores iniciales que deben evolucionar con ADRs y pruebas. Backlog establece cortes y criterios.

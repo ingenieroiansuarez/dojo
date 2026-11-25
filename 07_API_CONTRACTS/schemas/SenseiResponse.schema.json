@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "answer",
+    "citations",
+    "abstained",
+    "mode"
+  ],
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "version"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "abstained": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": [
+        "real",
+        "simulated"
+      ]
+    }
+  }
+}

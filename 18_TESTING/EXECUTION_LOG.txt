@@ -1,0 +1,21 @@
+test_ai_abstains (test_simulator.SimulatorTest.test_ai_abstains) ... ok
+test_attendance_idempotency (test_simulator.SimulatorTest.test_attendance_idempotency) ... ok
+test_contract_route_counts (test_simulator.SimulatorTest.test_contract_route_counts) ... ok
+test_credential_mock_and_minor (test_simulator.SimulatorTest.test_credential_mock_and_minor) ... ok
+test_decisions_and_backlog (test_simulator.SimulatorTest.test_decisions_and_backlog) ... ok
+test_guardian_visibility (test_simulator.SimulatorTest.test_guardian_visibility) ... ok
+test_payment_balance_and_idempotency (test_simulator.SimulatorTest.test_payment_balance_and_idempotency) ... ok
+test_private_diary (test_simulator.SimulatorTest.test_private_diary) ... ok
+test_reset (test_simulator.SimulatorTest.test_reset) ... ok
+test_role_denial (test_simulator.SimulatorTest.test_role_denial) ... ok
+test_seed_counts (test_simulator.SimulatorTest.test_seed_counts) ... ok
+test_tenant_isolation (test_simulator.SimulatorTest.test_tenant_isolation) ... ok
+test_unknown_actor (test_simulator.SimulatorTest.test_unknown_actor) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+OK
+HTTP smoke: GET /v1/health 200 (simulated); GET / 200; POST /v1/payments 200 (succeeded_simulated).
+JavaScript prototype syntax: node --check passed.
+No browser rendering, Docker, PostgreSQL, pnpm build, Foundry, EAS or external integration tests executed.

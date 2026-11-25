@@ -1,0 +1,95 @@
+{
+  "delivery": "at-least-once",
+  "envelope": "schemas/DomainEvent.schema.json",
+  "events": [
+    {
+      "type": "affiliation.approved",
+      "version": 1,
+      "payload_required": [
+        "affiliation_id"
+      ]
+    },
+    {
+      "type": "attendance.confirmed",
+      "version": 1,
+      "payload_required": [
+        "session_id",
+        "student_id"
+      ]
+    },
+    {
+      "type": "credential.signed",
+      "version": 1,
+      "payload_required": [
+        "credential_id"
+      ]
+    },
+    {
+      "type": "credential.anchored",
+      "version": 1,
+      "payload_required": [
+        "credential_id",
+        "batch_id"
+      ]
+    },
+    {
+      "type": "credential.revoked",
+      "version": 1,
+      "payload_required": [
+        "credential_id"
+      ]
+    },
+    {
+      "type": "payment.succeeded",
+      "version": 1,
+      "payload_required": [
+        "payment_id",
+        "amount_minor",
+        "currency"
+      ]
+    },
+    {
+      "type": "ledger.posted",
+      "version": 1,
+      "payload_required": [
+        "entry_id"
+      ]
+    },
+    {
+      "type": "inventory.moved",
+      "version": 1,
+      "payload_required": [
+        "sku_id",
+        "quantity"
+      ]
+    },
+    {
+      "type": "content.published",
+      "version": 1,
+      "payload_required": [
+        "version_id"
+      ]
+    },
+    {
+      "type": "consent.revoked",
+      "version": 1,
+      "payload_required": [
+        "consent_id"
+      ]
+    },
+    {
+      "type": "report.received",
+      "version": 1,
+      "payload_required": [
+        "report_id"
+      ]
+    },
+    {
+      "type": "achievement.awarded",
+      "version": 1,
+      "payload_required": [
+        "achievement_id"
+      ]
+    }
+  ]
+}

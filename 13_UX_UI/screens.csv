@@ -1,0 +1,281 @@
+id,module,screen,role,proposed_phase,route_candidate,states
+AUTH-01,"Registro, onboarding e identidad",Splash,all,V1 candidate,/auth/splash,loading;empty;error;denied;offline where applicable
+AUTH-02,"Registro, onboarding e identidad",Welcome,all,V1 candidate,/auth/welcome,loading;empty;error;denied;offline where applicable
+AUTH-03,"Registro, onboarding e identidad",Login,all,V1 candidate,/auth/login,loading;empty;error;denied;offline where applicable
+AUTH-04,"Registro, onboarding e identidad",Email login,all,V1 candidate,/auth/email-login,loading;empty;error;denied;offline where applicable
+AUTH-05,"Registro, onboarding e identidad",Phone login,all,V1 candidate,/auth/phone-login,loading;empty;error;denied;offline where applicable
+AUTH-06,"Registro, onboarding e identidad",OAuth callback,all,V1 candidate,/auth/oauth-callback,loading;empty;error;denied;offline where applicable
+AUTH-07,"Registro, onboarding e identidad",Passkey,all,V1 candidate,/auth/passkey,loading;empty;error;denied;offline where applicable
+AUTH-08,"Registro, onboarding e identidad",Register,all,V1 candidate,/auth/register,loading;empty;error;denied;offline where applicable
+AUTH-09,"Registro, onboarding e identidad",Verify email,all,V2/V3 or V1 if core flow,/auth/verify-email,loading;empty;error;denied;offline where applicable
+AUTH-10,"Registro, onboarding e identidad",Verify phone,all,V2/V3 or V1 if core flow,/auth/verify-phone,loading;empty;error;denied;offline where applicable
+AUTH-11,"Registro, onboarding e identidad",Recovery,all,V2/V3 or V1 if core flow,/auth/recovery,loading;empty;error;denied;offline where applicable
+AUTH-12,"Registro, onboarding e identidad",Reset password,all,V2/V3 or V1 if core flow,/auth/reset-password,loading;empty;error;denied;offline where applicable
+AUTH-13,"Registro, onboarding e identidad",Role onboarding,all,V2/V3 or V1 if core flow,/auth/role-onboarding,loading;empty;error;denied;offline where applicable
+AUTH-14,"Registro, onboarding e identidad",Academy discovery,all,V2/V3 or V1 if core flow,/auth/academy-discovery,loading;empty;error;denied;offline where applicable
+AUTH-15,"Registro, onboarding e identidad",Invitation,all,V2/V3 or V1 if core flow,/auth/invitation,loading;empty;error;denied;offline where applicable
+AUTH-16,"Registro, onboarding e identidad",Consent,all,V2/V3 or V1 if core flow,/auth/consent,loading;empty;error;denied;offline where applicable
+ID-01,"Pasaporte, blockchain y linaje",Passport,adult/instructor,V1 candidate,/id/passport,loading;empty;error;denied;offline where applicable
+ID-02,"Pasaporte, blockchain y linaje",Public passport,adult/instructor,V1 candidate,/id/public-passport,loading;empty;error;denied;offline where applicable
+ID-03,"Pasaporte, blockchain y linaje",Credential list,adult/instructor,V1 candidate,/id/credential-list,loading;empty;error;denied;offline where applicable
+ID-04,"Pasaporte, blockchain y linaje",Credential detail,adult/instructor,V1 candidate,/id/credential-detail,loading;empty;error;denied;offline where applicable
+ID-05,"Pasaporte, blockchain y linaje",QR share,adult/instructor,V1 candidate,/id/qr-share,loading;empty;error;denied;offline where applicable
+ID-06,"Pasaporte, blockchain y linaje",QR verify,adult/instructor,V1 candidate,/id/qr-verify,loading;empty;error;denied;offline where applicable
+ID-07,"Pasaporte, blockchain y linaje",PDF preview,adult/instructor,V1 candidate,/id/pdf-preview,loading;empty;error;denied;offline where applicable
+ID-08,"Pasaporte, blockchain y linaje",Export,adult/instructor,V1 candidate,/id/export,loading;empty;error;denied;offline where applicable
+ID-09,"Pasaporte, blockchain y linaje",Affiliations,adult/instructor,V1 candidate,/id/affiliations,loading;empty;error;denied;offline where applicable
+ID-10,"Pasaporte, blockchain y linaje",Academy selector,adult/instructor,V2/V3 or V1 if core flow,/id/academy-selector,loading;empty;error;denied;offline where applicable
+ID-11,"Pasaporte, blockchain y linaje",History,adult/instructor,V2/V3 or V1 if core flow,/id/history,loading;empty;error;denied;offline where applicable
+ID-12,"Pasaporte, blockchain y linaje",History add,adult/instructor,V2/V3 or V1 if core flow,/id/history-add,loading;empty;error;denied;offline where applicable
+ID-13,"Pasaporte, blockchain y linaje",Evidence upload,adult/instructor,V2/V3 or V1 if core flow,/id/evidence-upload,loading;empty;error;denied;offline where applicable
+ID-14,"Pasaporte, blockchain y linaje",Attestations,adult/instructor,V2/V3 or V1 if core flow,/id/attestations,loading;empty;error;denied;offline where applicable
+ID-15,"Pasaporte, blockchain y linaje",Lineage,adult/instructor,V2/V3 or V1 if core flow,/id/lineage,loading;empty;error;denied;offline where applicable
+ID-16,"Pasaporte, blockchain y linaje",Lineage proposal,adult/instructor,V2/V3 or V1 if core flow,/id/lineage-proposal,loading;empty;error;denied;offline where applicable
+ID-17,"Pasaporte, blockchain y linaje",Revocation request,adult/instructor,V2/V3 or V1 if core flow,/id/revocation-request,loading;empty;error;denied;offline where applicable
+ID-18,"Pasaporte, blockchain y linaje",Revocation review,adult/instructor,V2/V3 or V1 if core flow,/id/revocation-review,loading;empty;error;denied;offline where applicable
+SPORT-01,Progresión y entrenamiento,Journey home,student/instructor,V1 candidate,/sport/journey-home,loading;empty;error;denied;offline where applicable
+SPORT-02,Progresión y entrenamiento,Belt timeline,student/instructor,V1 candidate,/sport/belt-timeline,loading;empty;error;denied;offline where applicable
+SPORT-03,Progresión y entrenamiento,Stats,student/instructor,V1 candidate,/sport/stats,loading;empty;error;denied;offline where applicable
+SPORT-04,Progresión y entrenamiento,Skill graph,student/instructor,V1 candidate,/sport/skill-graph,loading;empty;error;denied;offline where applicable
+SPORT-05,Progresión y entrenamiento,Skill detail,student/instructor,V1 candidate,/sport/skill-detail,loading;empty;error;denied;offline where applicable
+SPORT-06,Progresión y entrenamiento,Self assessment,student/instructor,V1 candidate,/sport/self-assessment,loading;empty;error;denied;offline where applicable
+SPORT-07,Progresión y entrenamiento,Class calendar,student/instructor,V1 candidate,/sport/class-calendar,loading;empty;error;denied;offline where applicable
+SPORT-08,Progresión y entrenamiento,Class detail,student/instructor,V1 candidate,/sport/class-detail,loading;empty;error;denied;offline where applicable
+SPORT-09,Progresión y entrenamiento,Check-in,student/instructor,V1 candidate,/sport/check-in,loading;empty;error;denied;offline where applicable
+SPORT-10,Progresión y entrenamiento,Attendance history,student/instructor,V1 candidate,/sport/attendance-history,loading;empty;error;denied;offline where applicable
+SPORT-11,Progresión y entrenamiento,Sparring list,student/instructor,V1 candidate,/sport/sparring-list,loading;empty;error;denied;offline where applicable
+SPORT-12,Progresión y entrenamiento,Sparring create,student/instructor,V1 candidate,/sport/sparring-create,loading;empty;error;denied;offline where applicable
+SPORT-13,Progresión y entrenamiento,Round detail,student/instructor,V2/V3 or V1 if core flow,/sport/round-detail,loading;empty;error;denied;offline where applicable
+SPORT-14,Progresión y entrenamiento,Diary list,student/instructor,V2/V3 or V1 if core flow,/sport/diary-list,loading;empty;error;denied;offline where applicable
+SPORT-15,Progresión y entrenamiento,Diary editor,student/instructor,V2/V3 or V1 if core flow,/sport/diary-editor,loading;empty;error;denied;offline where applicable
+SPORT-16,Progresión y entrenamiento,Diary media,student/instructor,V2/V3 or V1 if core flow,/sport/diary-media,loading;empty;error;denied;offline where applicable
+SPORT-17,Progresión y entrenamiento,Goals,student/instructor,V2/V3 or V1 if core flow,/sport/goals,loading;empty;error;denied;offline where applicable
+SPORT-18,Progresión y entrenamiento,Goal detail,student/instructor,V2/V3 or V1 if core flow,/sport/goal-detail,loading;empty;error;denied;offline where applicable
+SPORT-19,Progresión y entrenamiento,Curriculum,student/instructor,V2/V3 or V1 if core flow,/sport/curriculum,loading;empty;error;denied;offline where applicable
+SPORT-20,Progresión y entrenamiento,Unit,student/instructor,V2/V3 or V1 if core flow,/sport/unit,loading;empty;error;denied;offline where applicable
+SPORT-21,Progresión y entrenamiento,Evaluation,student/instructor,V2/V3 or V1 if core flow,/sport/evaluation,loading;empty;error;denied;offline where applicable
+SPORT-22,Progresión y entrenamiento,Rubric,student/instructor,V2/V3 or V1 if core flow,/sport/rubric,loading;empty;error;denied;offline where applicable
+SPORT-23,Progresión y entrenamiento,Import history,student/instructor,V2/V3 or V1 if core flow,/sport/import-history,loading;empty;error;denied;offline where applicable
+SPORT-24,Progresión y entrenamiento,Physical profile,student/instructor,V2/V3 or V1 if core flow,/sport/physical-profile,loading;empty;error;denied;offline where applicable
+SPORT-25,Progresión y entrenamiento,Progress report,student/instructor,V2/V3 or V1 if core flow,/sport/progress-report,loading;empty;error;denied;offline where applicable
+KNOW-01,"Biblioteca, atlas y técnicas 3D",Library home,student/editor,V1 candidate,/know/library-home,loading;empty;error;denied;offline where applicable
+KNOW-02,"Biblioteca, atlas y técnicas 3D",Search,student/editor,V1 candidate,/know/search,loading;empty;error;denied;offline where applicable
+KNOW-03,"Biblioteca, atlas y técnicas 3D",Filters,student/editor,V1 candidate,/know/filters,loading;empty;error;denied;offline where applicable
+KNOW-04,"Biblioteca, atlas y técnicas 3D",Category,student/editor,V1 candidate,/know/category,loading;empty;error;denied;offline where applicable
+KNOW-05,"Biblioteca, atlas y técnicas 3D",Technique detail,student/editor,V1 candidate,/know/technique-detail,loading;empty;error;denied;offline where applicable
+KNOW-06,"Biblioteca, atlas y técnicas 3D",Technique versions,student/editor,V1 candidate,/know/technique-versions,loading;empty;error;denied;offline where applicable
+KNOW-07,"Biblioteca, atlas y técnicas 3D",Video player,student/editor,V1 candidate,/know/video-player,loading;empty;error;denied;offline where applicable
+KNOW-08,"Biblioteca, atlas y técnicas 3D",Sources,student/editor,V1 candidate,/know/sources,loading;empty;error;denied;offline where applicable
+KNOW-09,"Biblioteca, atlas y técnicas 3D",Rules,student/editor,V1 candidate,/know/rules,loading;empty;error;denied;offline where applicable
+KNOW-10,"Biblioteca, atlas y técnicas 3D",Safety,student/editor,V1 candidate,/know/safety,loading;empty;error;denied;offline where applicable
+KNOW-11,"Biblioteca, atlas y técnicas 3D",Atlas,student/editor,V1 candidate,/know/atlas,loading;empty;error;denied;offline where applicable
+KNOW-12,"Biblioteca, atlas y técnicas 3D",Position detail,student/editor,V1 candidate,/know/position-detail,loading;empty;error;denied;offline where applicable
+KNOW-13,"Biblioteca, atlas y técnicas 3D",Route,student/editor,V1 candidate,/know/route,loading;empty;error;denied;offline where applicable
+KNOW-14,"Biblioteca, atlas y técnicas 3D",Game list,student/editor,V1 candidate,/know/game-list,loading;empty;error;denied;offline where applicable
+KNOW-15,"Biblioteca, atlas y técnicas 3D",Game editor,student/editor,V2/V3 or V1 if core flow,/know/game-editor,loading;empty;error;denied;offline where applicable
+KNOW-16,"Biblioteca, atlas y técnicas 3D",Game preview,student/editor,V2/V3 or V1 if core flow,/know/game-preview,loading;empty;error;denied;offline where applicable
+KNOW-17,"Biblioteca, atlas y técnicas 3D",3D viewer,student/editor,V2/V3 or V1 if core flow,/know/3d-viewer,loading;empty;error;denied;offline where applicable
+KNOW-18,"Biblioteca, atlas y técnicas 3D",3D compare,student/editor,V2/V3 or V1 if core flow,/know/3d-compare,loading;empty;error;denied;offline where applicable
+KNOW-19,"Biblioteca, atlas y técnicas 3D",Article index,student/editor,V2/V3 or V1 if core flow,/know/article-index,loading;empty;error;denied;offline where applicable
+KNOW-20,"Biblioteca, atlas y técnicas 3D",Article detail,student/editor,V2/V3 or V1 if core flow,/know/article-detail,loading;empty;error;denied;offline where applicable
+KNOW-21,"Biblioteca, atlas y técnicas 3D",Glossary,student/editor,V2/V3 or V1 if core flow,/know/glossary,loading;empty;error;denied;offline where applicable
+KNOW-22,"Biblioteca, atlas y técnicas 3D",Master archive,student/editor,V2/V3 or V1 if core flow,/know/master-archive,loading;empty;error;denied;offline where applicable
+KNOW-23,"Biblioteca, atlas y técnicas 3D",Favorites,student/editor,V2/V3 or V1 if core flow,/know/favorites,loading;empty;error;denied;offline where applicable
+KNOW-24,"Biblioteca, atlas y técnicas 3D",Downloads,student/editor,V2/V3 or V1 if core flow,/know/downloads,loading;empty;error;denied;offline where applicable
+KNOW-25,"Biblioteca, atlas y técnicas 3D",Contribution,student/editor,V2/V3 or V1 if core flow,/know/contribution,loading;empty;error;denied;offline where applicable
+KNOW-26,"Biblioteca, atlas y técnicas 3D",Review queue,student/editor,V2/V3 or V1 if core flow,/know/review-queue,loading;empty;error;denied;offline where applicable
+KNOW-27,"Biblioteca, atlas y técnicas 3D",Review detail,student/editor,V2/V3 or V1 if core flow,/know/review-detail,loading;empty;error;denied;offline where applicable
+KNOW-28,"Biblioteca, atlas y técnicas 3D",Translation,student/editor,V2/V3 or V1 if core flow,/know/translation,loading;empty;error;denied;offline where applicable
+AI-01,Inteligencia artificial,AI home,authorized role,V1 candidate,/ai/ai-home,loading;empty;error;denied;offline where applicable
+AI-02,Inteligencia artificial,Chat,authorized role,V1 candidate,/ai/chat,loading;empty;error;denied;offline where applicable
+AI-03,Inteligencia artificial,Thread,authorized role,V1 candidate,/ai/thread,loading;empty;error;denied;offline where applicable
+AI-04,Inteligencia artificial,Voice,authorized role,V1 candidate,/ai/voice,loading;empty;error;denied;offline where applicable
+AI-05,Inteligencia artificial,Image input,authorized role,V1 candidate,/ai/image-input,loading;empty;error;denied;offline where applicable
+AI-06,Inteligencia artificial,Video input,authorized role,V1 candidate,/ai/video-input,loading;empty;error;denied;offline where applicable
+AI-07,Inteligencia artificial,Context permissions,authorized role,V2/V3 or V1 if core flow,/ai/context-permissions,loading;empty;error;denied;offline where applicable
+AI-08,Inteligencia artificial,Sources,authorized role,V2/V3 or V1 if core flow,/ai/sources,loading;empty;error;denied;offline where applicable
+AI-09,Inteligencia artificial,Study plan,authorized role,V2/V3 or V1 if core flow,/ai/study-plan,loading;empty;error;denied;offline where applicable
+AI-10,Inteligencia artificial,Quiz generation,authorized role,V2/V3 or V1 if core flow,/ai/quiz-generation,loading;empty;error;denied;offline where applicable
+AI-11,Inteligencia artificial,Feedback,authorized role,V2/V3 or V1 if core flow,/ai/feedback,loading;empty;error;denied;offline where applicable
+AI-12,Inteligencia artificial,AI settings,authorized role,V2/V3 or V1 if core flow,/ai/ai-settings,loading;empty;error;denied;offline where applicable
+SOC-01,Comunidad y perfiles,Feed,adult/moderator,V1 candidate,/soc/feed,loading;empty;error;denied;offline where applicable
+SOC-02,Comunidad y perfiles,Feed settings,adult/moderator,V1 candidate,/soc/feed-settings,loading;empty;error;denied;offline where applicable
+SOC-03,Comunidad y perfiles,Post create,adult/moderator,V1 candidate,/soc/post-create,loading;empty;error;denied;offline where applicable
+SOC-04,Comunidad y perfiles,Post detail,adult/moderator,V1 candidate,/soc/post-detail,loading;empty;error;denied;offline where applicable
+SOC-05,Comunidad y perfiles,Comments,adult/moderator,V1 candidate,/soc/comments,loading;empty;error;denied;offline where applicable
+SOC-06,Comunidad y perfiles,Reactions,adult/moderator,V1 candidate,/soc/reactions,loading;empty;error;denied;offline where applicable
+SOC-07,Comunidad y perfiles,Share,adult/moderator,V1 candidate,/soc/share,loading;empty;error;denied;offline where applicable
+SOC-08,Comunidad y perfiles,Stories,adult/moderator,V1 candidate,/soc/stories,loading;empty;error;denied;offline where applicable
+SOC-09,Comunidad y perfiles,Story create,adult/moderator,V1 candidate,/soc/story-create,loading;empty;error;denied;offline where applicable
+SOC-10,Comunidad y perfiles,Highlights,adult/moderator,V1 candidate,/soc/highlights,loading;empty;error;denied;offline where applicable
+SOC-11,Comunidad y perfiles,Profile,adult/moderator,V1 candidate,/soc/profile,loading;empty;error;denied;offline where applicable
+SOC-12,Comunidad y perfiles,Profile edit,adult/moderator,V1 candidate,/soc/profile-edit,loading;empty;error;denied;offline where applicable
+SOC-13,Comunidad y perfiles,Followers,adult/moderator,V1 candidate,/soc/followers,loading;empty;error;denied;offline where applicable
+SOC-14,Comunidad y perfiles,Connections,adult/moderator,V2/V3 or V1 if core flow,/soc/connections,loading;empty;error;denied;offline where applicable
+SOC-15,Comunidad y perfiles,Discovery,adult/moderator,V2/V3 or V1 if core flow,/soc/discovery,loading;empty;error;denied;offline where applicable
+SOC-16,Comunidad y perfiles,Partner preferences,adult/moderator,V2/V3 or V1 if core flow,/soc/partner-preferences,loading;empty;error;denied;offline where applicable
+SOC-17,Comunidad y perfiles,Groups,adult/moderator,V2/V3 or V1 if core flow,/soc/groups,loading;empty;error;denied;offline where applicable
+SOC-18,Comunidad y perfiles,Group detail,adult/moderator,V2/V3 or V1 if core flow,/soc/group-detail,loading;empty;error;denied;offline where applicable
+SOC-19,Comunidad y perfiles,Group create,adult/moderator,V2/V3 or V1 if core flow,/soc/group-create,loading;empty;error;denied;offline where applicable
+SOC-20,Comunidad y perfiles,Group settings,adult/moderator,V2/V3 or V1 if core flow,/soc/group-settings,loading;empty;error;denied;offline where applicable
+SOC-21,Comunidad y perfiles,Moderation report,adult/moderator,V2/V3 or V1 if core flow,/soc/moderation-report,loading;empty;error;denied;offline where applicable
+SOC-22,Comunidad y perfiles,Block list,adult/moderator,V2/V3 or V1 if core flow,/soc/block-list,loading;empty;error;denied;offline where applicable
+SOC-23,Comunidad y perfiles,Report status,adult/moderator,V2/V3 or V1 if core flow,/soc/report-status,loading;empty;error;denied;offline where applicable
+SOC-24,Comunidad y perfiles,Appeal,adult/moderator,V2/V3 or V1 if core flow,/soc/appeal,loading;empty;error;denied;offline where applicable
+SOC-25,Comunidad y perfiles,Official channel,adult/moderator,V2/V3 or V1 if core flow,/soc/official-channel,loading;empty;error;denied;offline where applicable
+SOC-26,Comunidad y perfiles,Poll,adult/moderator,V2/V3 or V1 if core flow,/soc/poll,loading;empty;error;denied;offline where applicable
+MSG-01,Mensajería,Inbox,authorized adult/institutional,V1 candidate,/msg/inbox,loading;empty;error;denied;offline where applicable
+MSG-02,Mensajería,Thread,authorized adult/institutional,V1 candidate,/msg/thread,loading;empty;error;denied;offline where applicable
+MSG-03,Mensajería,Compose,authorized adult/institutional,V1 candidate,/msg/compose,loading;empty;error;denied;offline where applicable
+MSG-04,Mensajería,Media picker,authorized adult/institutional,V1 candidate,/msg/media-picker,loading;empty;error;denied;offline where applicable
+MSG-05,Mensajería,File preview,authorized adult/institutional,V1 candidate,/msg/file-preview,loading;empty;error;denied;offline where applicable
+MSG-06,Mensajería,Voice note,authorized adult/institutional,V1 candidate,/msg/voice-note,loading;empty;error;denied;offline where applicable
+MSG-07,Mensajería,Reply,authorized adult/institutional,V1 candidate,/msg/reply,loading;empty;error;denied;offline where applicable
+MSG-08,Mensajería,Message search,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/message-search,loading;empty;error;denied;offline where applicable
+MSG-09,Mensajería,Group conversation,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/group-conversation,loading;empty;error;denied;offline where applicable
+MSG-10,Mensajería,Group members,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/group-members,loading;empty;error;denied;offline where applicable
+MSG-11,Mensajería,Device verification,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/device-verification,loading;empty;error;denied;offline where applicable
+MSG-12,Mensajería,Key recovery,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/key-recovery,loading;empty;error;denied;offline where applicable
+MSG-13,Mensajería,Report message,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/report-message,loading;empty;error;denied;offline where applicable
+MSG-14,Mensajería,Call screen,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/call-screen,loading;empty;error;denied;offline where applicable
+MSG-15,Mensajería,Call settings,authorized adult/institutional,V2/V3 or V1 if core flow,/msg/call-settings,loading;empty;error;denied;offline where applicable
+EVENT-01,"Eventos, competencias y logros",Event list,student/instructor,V1 candidate,/event/event-list,loading;empty;error;denied;offline where applicable
+EVENT-02,"Eventos, competencias y logros",Event detail,student/instructor,V1 candidate,/event/event-detail,loading;empty;error;denied;offline where applicable
+EVENT-03,"Eventos, competencias y logros",Registration,student/instructor,V1 candidate,/event/registration,loading;empty;error;denied;offline where applicable
+EVENT-04,"Eventos, competencias y logros",Waitlist,student/instructor,V1 candidate,/event/waitlist,loading;empty;error;denied;offline where applicable
+EVENT-05,"Eventos, competencias y logros",Ticket,student/instructor,V1 candidate,/event/ticket,loading;empty;error;denied;offline where applicable
+EVENT-06,"Eventos, competencias y logros",Event check-in,student/instructor,V1 candidate,/event/event-check-in,loading;empty;error;denied;offline where applicable
+EVENT-07,"Eventos, competencias y logros",Event admin,student/instructor,V1 candidate,/event/event-admin,loading;empty;error;denied;offline where applicable
+EVENT-08,"Eventos, competencias y logros",Competitions,student/instructor,V1 candidate,/event/competitions,loading;empty;error;denied;offline where applicable
+EVENT-09,"Eventos, competencias y logros",Competition detail,student/instructor,V1 candidate,/event/competition-detail,loading;empty;error;denied;offline where applicable
+EVENT-10,"Eventos, competencias y logros",Result create,student/instructor,V2/V3 or V1 if core flow,/event/result-create,loading;empty;error;denied;offline where applicable
+EVENT-11,"Eventos, competencias y logros",Evidence,student/instructor,V2/V3 or V1 if core flow,/event/evidence,loading;empty;error;denied;offline where applicable
+EVENT-12,"Eventos, competencias y logros",Medals,student/instructor,V2/V3 or V1 if core flow,/event/medals,loading;empty;error;denied;offline where applicable
+EVENT-13,"Eventos, competencias y logros",Achievement gallery,student/instructor,V2/V3 or V1 if core flow,/event/achievement-gallery,loading;empty;error;denied;offline where applicable
+EVENT-14,"Eventos, competencias y logros",Achievement detail,student/instructor,V2/V3 or V1 if core flow,/event/achievement-detail,loading;empty;error;denied;offline where applicable
+EVENT-15,"Eventos, competencias y logros",XP history,student/instructor,V2/V3 or V1 if core flow,/event/xp-history,loading;empty;error;denied;offline where applicable
+EVENT-16,"Eventos, competencias y logros",Missions,student/instructor,V2/V3 or V1 if core flow,/event/missions,loading;empty;error;denied;offline where applicable
+EVENT-17,"Eventos, competencias y logros",Challenges,student/instructor,V2/V3 or V1 if core flow,/event/challenges,loading;empty;error;denied;offline where applicable
+EVENT-18,"Eventos, competencias y logros",Ranking,student/instructor,V2/V3 or V1 if core flow,/event/ranking,loading;empty;error;denied;offline where applicable
+ACA-01,Academia e instructores,Instructor home,instructor,V1 candidate,/aca/instructor-home,loading;empty;error;denied;offline where applicable
+ACA-02,Academia e instructores,Class planner,instructor,V1 candidate,/aca/class-planner,loading;empty;error;denied;offline where applicable
+ACA-03,Academia e instructores,Session create,instructor,V1 candidate,/aca/session-create,loading;empty;error;denied;offline where applicable
+ACA-04,Academia e instructores,Roster,instructor,V1 candidate,/aca/roster,loading;empty;error;denied;offline where applicable
+ACA-05,Academia e instructores,Manual check-in,instructor,V1 candidate,/aca/manual-check-in,loading;empty;error;denied;offline where applicable
+ACA-06,Academia e instructores,Attendance review,instructor,V1 candidate,/aca/attendance-review,loading;empty;error;denied;offline where applicable
+ACA-07,Academia e instructores,Student list,instructor,V1 candidate,/aca/student-list,loading;empty;error;denied;offline where applicable
+ACA-08,Academia e instructores,Student detail,instructor,V1 candidate,/aca/student-detail,loading;empty;error;denied;offline where applicable
+ACA-09,Academia e instructores,Curriculum manager,instructor,V1 candidate,/aca/curriculum-manager,loading;empty;error;denied;offline where applicable
+ACA-10,Academia e instructores,Unit editor,instructor,V1 candidate,/aca/unit-editor,loading;empty;error;denied;offline where applicable
+ACA-11,Academia e instructores,Evaluation queue,instructor,V1 candidate,/aca/evaluation-queue,loading;empty;error;denied;offline where applicable
+ACA-12,Academia e instructores,Evaluate,instructor,V1 candidate,/aca/evaluate,loading;empty;error;denied;offline where applicable
+ACA-13,Academia e instructores,Rubric builder,instructor,V2/V3 or V1 if core flow,/aca/rubric-builder,loading;empty;error;denied;offline where applicable
+ACA-14,Academia e instructores,Promotion candidates,instructor,V2/V3 or V1 if core flow,/aca/promotion-candidates,loading;empty;error;denied;offline where applicable
+ACA-15,Academia e instructores,Promotion create,instructor,V2/V3 or V1 if core flow,/aca/promotion-create,loading;empty;error;denied;offline where applicable
+ACA-16,Academia e instructores,Promotion review,instructor,V2/V3 or V1 if core flow,/aca/promotion-review,loading;empty;error;denied;offline where applicable
+ACA-17,Academia e instructores,Rank scheme,instructor,V2/V3 or V1 if core flow,/aca/rank-scheme,loading;empty;error;denied;offline where applicable
+ACA-18,Academia e instructores,Teacher schedule,instructor,V2/V3 or V1 if core flow,/aca/teacher-schedule,loading;empty;error;denied;offline where applicable
+ACA-19,Academia e instructores,Room calendar,instructor,V2/V3 or V1 if core flow,/aca/room-calendar,loading;empty;error;denied;offline where applicable
+ACA-20,Academia e instructores,Announcements,instructor,V2/V3 or V1 if core flow,/aca/announcements,loading;empty;error;denied;offline where applicable
+ACA-21,Academia e instructores,Course list,instructor,V2/V3 or V1 if core flow,/aca/course-list,loading;empty;error;denied;offline where applicable
+ACA-22,Academia e instructores,Class materials,instructor,V2/V3 or V1 if core flow,/aca/class-materials,loading;empty;error;denied;offline where applicable
+ACA-23,Academia e instructores,Instructor stats,instructor,V2/V3 or V1 if core flow,/aca/instructor-stats,loading;empty;error;denied;offline where applicable
+ACA-24,Academia e instructores,Graduation ceremony,instructor,V2/V3 or V1 if core flow,/aca/graduation-ceremony,loading;empty;error;denied;offline where applicable
+ERP-01,ERP y administración,Owner dashboard,owner/staff,V1 candidate,/erp/owner-dashboard,loading;empty;error;denied;offline where applicable
+ERP-02,ERP y administración,Lead list,owner/staff,V1 candidate,/erp/lead-list,loading;empty;error;denied;offline where applicable
+ERP-03,ERP y administración,Lead detail,owner/staff,V1 candidate,/erp/lead-detail,loading;empty;error;denied;offline where applicable
+ERP-04,ERP y administración,Trial calendar,owner/staff,V1 candidate,/erp/trial-calendar,loading;empty;error;denied;offline where applicable
+ERP-05,ERP y administración,Campaign list,owner/staff,V1 candidate,/erp/campaign-list,loading;empty;error;denied;offline where applicable
+ERP-06,ERP y administración,Campaign editor,owner/staff,V1 candidate,/erp/campaign-editor,loading;empty;error;denied;offline where applicable
+ERP-07,ERP y administración,Referrals,owner/staff,V1 candidate,/erp/referrals,loading;empty;error;denied;offline where applicable
+ERP-08,ERP y administración,Plan list,owner/staff,V1 candidate,/erp/plan-list,loading;empty;error;denied;offline where applicable
+ERP-09,ERP y administración,Plan editor,owner/staff,V1 candidate,/erp/plan-editor,loading;empty;error;denied;offline where applicable
+ERP-10,ERP y administración,Membership list,owner/staff,V1 candidate,/erp/membership-list,loading;empty;error;denied;offline where applicable
+ERP-11,ERP y administración,Membership detail,owner/staff,V1 candidate,/erp/membership-detail,loading;empty;error;denied;offline where applicable
+ERP-12,ERP y administración,Membership renewal,owner/staff,V1 candidate,/erp/membership-renewal,loading;empty;error;denied;offline where applicable
+ERP-13,ERP y administración,Freeze,owner/staff,V1 candidate,/erp/freeze,loading;empty;error;denied;offline where applicable
+ERP-14,ERP y administración,Benefits,owner/staff,V1 candidate,/erp/benefits,loading;empty;error;denied;offline where applicable
+ERP-15,ERP y administración,Receivables,owner/staff,V1 candidate,/erp/receivables,loading;empty;error;denied;offline where applicable
+ERP-16,ERP y administración,Debt detail,owner/staff,V1 candidate,/erp/debt-detail,loading;empty;error;denied;offline where applicable
+ERP-17,ERP y administración,Payment plan,owner/staff,V1 candidate,/erp/payment-plan,loading;empty;error;denied;offline where applicable
+ERP-18,ERP y administración,Payment create,owner/staff,V1 candidate,/erp/payment-create,loading;empty;error;denied;offline where applicable
+ERP-19,ERP y administración,Payment detail,owner/staff,V1 candidate,/erp/payment-detail,loading;empty;error;denied;offline where applicable
+ERP-20,ERP y administración,Reconcile,owner/staff,V1 candidate,/erp/reconcile,loading;empty;error;denied;offline where applicable
+ERP-21,ERP y administración,Refund,owner/staff,V1 candidate,/erp/refund,loading;empty;error;denied;offline where applicable
+ERP-22,ERP y administración,Receipt,owner/staff,V1 candidate,/erp/receipt,loading;empty;error;denied;offline where applicable
+ERP-23,ERP y administración,Invoice,owner/staff,V1 candidate,/erp/invoice,loading;empty;error;denied;offline where applicable
+ERP-24,ERP y administración,Cash register,owner/staff,V1 candidate,/erp/cash-register,loading;empty;error;denied;offline where applicable
+ERP-25,ERP y administración,Ledger,owner/staff,V2/V3 or V1 if core flow,/erp/ledger,loading;empty;error;denied;offline where applicable
+ERP-26,ERP y administración,Expense list,owner/staff,V2/V3 or V1 if core flow,/erp/expense-list,loading;empty;error;denied;offline where applicable
+ERP-27,ERP y administración,Expense create,owner/staff,V2/V3 or V1 if core flow,/erp/expense-create,loading;empty;error;denied;offline where applicable
+ERP-28,ERP y administración,Budget,owner/staff,V2/V3 or V1 if core flow,/erp/budget,loading;empty;error;denied;offline where applicable
+ERP-29,ERP y administración,Cost centers,owner/staff,V2/V3 or V1 if core flow,/erp/cost-centers,loading;empty;error;denied;offline where applicable
+ERP-30,ERP y administración,Profit report,owner/staff,V2/V3 or V1 if core flow,/erp/profit-report,loading;empty;error;denied;offline where applicable
+ERP-31,ERP y administración,Cohorts,owner/staff,V2/V3 or V1 if core flow,/erp/cohorts,loading;empty;error;denied;offline where applicable
+ERP-32,ERP y administración,Financial simulator,owner/staff,V2/V3 or V1 if core flow,/erp/financial-simulator,loading;empty;error;denied;offline where applicable
+ERP-33,ERP y administración,Product catalog,owner/staff,V2/V3 or V1 if core flow,/erp/product-catalog,loading;empty;error;denied;offline where applicable
+ERP-34,ERP y administración,SKU edit,owner/staff,V2/V3 or V1 if core flow,/erp/sku-edit,loading;empty;error;denied;offline where applicable
+ERP-35,ERP y administración,Stock,owner/staff,V2/V3 or V1 if core flow,/erp/stock,loading;empty;error;denied;offline where applicable
+ERP-36,ERP y administración,Stock transfer,owner/staff,V2/V3 or V1 if core flow,/erp/stock-transfer,loading;empty;error;denied;offline where applicable
+ERP-37,ERP y administración,Suppliers,owner/staff,V2/V3 or V1 if core flow,/erp/suppliers,loading;empty;error;denied;offline where applicable
+ERP-38,ERP y administración,Purchase order,owner/staff,V2/V3 or V1 if core flow,/erp/purchase-order,loading;empty;error;denied;offline where applicable
+ERP-39,ERP y administración,Assets,owner/staff,V2/V3 or V1 if core flow,/erp/assets,loading;empty;error;denied;offline where applicable
+ERP-40,ERP y administración,POS cart,owner/staff,V2/V3 or V1 if core flow,/erp/pos-cart,loading;empty;error;denied;offline where applicable
+ERP-41,ERP y administración,POS checkout,owner/staff,V2/V3 or V1 if core flow,/erp/pos-checkout,loading;empty;error;denied;offline where applicable
+ERP-42,ERP y administración,Store,owner/staff,V2/V3 or V1 if core flow,/erp/store,loading;empty;error;denied;offline where applicable
+ERP-43,ERP y administración,Order detail,owner/staff,V2/V3 or V1 if core flow,/erp/order-detail,loading;empty;error;denied;offline where applicable
+ERP-44,ERP y administración,Staff list,owner/staff,V2/V3 or V1 if core flow,/erp/staff-list,loading;empty;error;denied;offline where applicable
+ERP-45,ERP y administración,Staff detail,owner/staff,V2/V3 or V1 if core flow,/erp/staff-detail,loading;empty;error;denied;offline where applicable
+ERP-46,ERP y administración,Hours and commissions,owner/staff,V2/V3 or V1 if core flow,/erp/hours-and-commissions,loading;empty;error;denied;offline where applicable
+ERP-47,ERP y administración,Document manager,owner/staff,V2/V3 or V1 if core flow,/erp/document-manager,loading;empty;error;denied;offline where applicable
+ERP-48,ERP y administración,Import wizard,owner/staff,V2/V3 or V1 if core flow,/erp/import-wizard,loading;empty;error;denied;offline where applicable
+PARENT-01,Padres y menores,Guardian home,guardian,V1 candidate,/parent/guardian-home,loading;empty;error;denied;offline where applicable
+PARENT-02,Padres y menores,Child selector,guardian,V1 candidate,/parent/child-selector,loading;empty;error;denied;offline where applicable
+PARENT-03,Padres y menores,Child profile,guardian,V1 candidate,/parent/child-profile,loading;empty;error;denied;offline where applicable
+PARENT-04,Padres y menores,Link request,guardian,V1 candidate,/parent/link-request,loading;empty;error;denied;offline where applicable
+PARENT-05,Padres y menores,Consent list,guardian,V1 candidate,/parent/consent-list,loading;empty;error;denied;offline where applicable
+PARENT-06,Padres y menores,Consent detail,guardian,V1 candidate,/parent/consent-detail,loading;empty;error;denied;offline where applicable
+PARENT-07,Padres y menores,Child schedule,guardian,V1 candidate,/parent/child-schedule,loading;empty;error;denied;offline where applicable
+PARENT-08,Padres y menores,Child attendance,guardian,V2/V3 or V1 if core flow,/parent/child-attendance,loading;empty;error;denied;offline where applicable
+PARENT-09,Padres y menores,Child progress,guardian,V2/V3 or V1 if core flow,/parent/child-progress,loading;empty;error;denied;offline where applicable
+PARENT-10,Padres y menores,Child goals,guardian,V2/V3 or V1 if core flow,/parent/child-goals,loading;empty;error;denied;offline where applicable
+PARENT-11,Padres y menores,Child messages,guardian,V2/V3 or V1 if core flow,/parent/child-messages,loading;empty;error;denied;offline where applicable
+PARENT-12,Padres y menores,Child payment,guardian,V2/V3 or V1 if core flow,/parent/child-payment,loading;empty;error;denied;offline where applicable
+PARENT-13,Padres y menores,Privacy controls,guardian,V2/V3 or V1 if core flow,/parent/privacy-controls,loading;empty;error;denied;offline where applicable
+PARENT-14,Padres y menores,Report concern,guardian,V2/V3 or V1 if core flow,/parent/report-concern,loading;empty;error;denied;offline where applicable
+ADMIN-01,Superadministración,Platform home,platform admin,V1 candidate,/admin/platform-home,loading;empty;error;denied;offline where applicable
+ADMIN-02,Superadministración,Organizations,platform admin,V1 candidate,/admin/organizations,loading;empty;error;denied;offline where applicable
+ADMIN-03,Superadministración,Organization detail,platform admin,V1 candidate,/admin/organization-detail,loading;empty;error;denied;offline where applicable
+ADMIN-04,Superadministración,Academies,platform admin,V1 candidate,/admin/academies,loading;empty;error;denied;offline where applicable
+ADMIN-05,Superadministración,Academy editor,platform admin,V1 candidate,/admin/academy-editor,loading;empty;error;denied;offline where applicable
+ADMIN-06,Superadministración,Branches,platform admin,V1 candidate,/admin/branches,loading;empty;error;denied;offline where applicable
+ADMIN-07,Superadministración,Branch editor,platform admin,V1 candidate,/admin/branch-editor,loading;empty;error;denied;offline where applicable
+ADMIN-08,Superadministración,Tenant settings,platform admin,V1 candidate,/admin/tenant-settings,loading;empty;error;denied;offline where applicable
+ADMIN-09,Superadministración,Brand settings,platform admin,V1 candidate,/admin/brand-settings,loading;empty;error;denied;offline where applicable
+ADMIN-10,Superadministración,Module flags,platform admin,V1 candidate,/admin/module-flags,loading;empty;error;denied;offline where applicable
+ADMIN-11,Superadministración,Licenses,platform admin,V2/V3 or V1 if core flow,/admin/licenses,loading;empty;error;denied;offline where applicable
+ADMIN-12,Superadministración,License detail,platform admin,V2/V3 or V1 if core flow,/admin/license-detail,loading;empty;error;denied;offline where applicable
+ADMIN-13,Superadministración,Role editor,platform admin,V2/V3 or V1 if core flow,/admin/role-editor,loading;empty;error;denied;offline where applicable
+ADMIN-14,Superadministración,Permission matrix,platform admin,V2/V3 or V1 if core flow,/admin/permission-matrix,loading;empty;error;denied;offline where applicable
+ADMIN-15,Superadministración,Audit log,platform admin,V2/V3 or V1 if core flow,/admin/audit-log,loading;empty;error;denied;offline where applicable
+ADMIN-16,Superadministración,Provider settings,platform admin,V2/V3 or V1 if core flow,/admin/provider-settings,loading;empty;error;denied;offline where applicable
+ADMIN-17,Superadministración,Usage cost,platform admin,V2/V3 or V1 if core flow,/admin/usage-cost,loading;empty;error;denied;offline where applicable
+ADMIN-18,Superadministración,Job queue,platform admin,V2/V3 or V1 if core flow,/admin/job-queue,loading;empty;error;denied;offline where applicable
+ADMIN-19,Superadministración,Demo scenario,platform admin,V2/V3 or V1 if core flow,/admin/demo-scenario,loading;empty;error;denied;offline where applicable
+ADMIN-20,Superadministración,Reset review,platform admin,V2/V3 or V1 if core flow,/admin/reset-review,loading;empty;error;denied;offline where applicable
+SET-01,Configuración y privacidad,Settings,all,V1 candidate,/set/settings,loading;empty;error;denied;offline where applicable
+SET-02,Configuración y privacidad,Account,all,V1 candidate,/set/account,loading;empty;error;denied;offline where applicable
+SET-03,Configuración y privacidad,Security,all,V1 candidate,/set/security,loading;empty;error;denied;offline where applicable
+SET-04,Configuración y privacidad,MFA,all,V1 candidate,/set/mfa,loading;empty;error;denied;offline where applicable
+SET-05,Configuración y privacidad,Sessions,all,V1 candidate,/set/sessions,loading;empty;error;denied;offline where applicable
+SET-06,Configuración y privacidad,Language,all,V1 candidate,/set/language,loading;empty;error;denied;offline where applicable
+SET-07,Configuración y privacidad,Theme,all,V1 candidate,/set/theme,loading;empty;error;denied;offline where applicable
+SET-08,Configuración y privacidad,Accessibility,all,V1 candidate,/set/accessibility,loading;empty;error;denied;offline where applicable
+SET-09,Configuración y privacidad,Notifications,all,V2/V3 or V1 if core flow,/set/notifications,loading;empty;error;denied;offline where applicable
+SET-10,Configuración y privacidad,Quiet hours,all,V2/V3 or V1 if core flow,/set/quiet-hours,loading;empty;error;denied;offline where applicable
+SET-11,Configuración y privacidad,Privacy,all,V2/V3 or V1 if core flow,/set/privacy,loading;empty;error;denied;offline where applicable
+SET-12,Configuración y privacidad,Data export,all,V2/V3 or V1 if core flow,/set/data-export,loading;empty;error;denied;offline where applicable
+SET-13,Configuración y privacidad,Delete request,all,V2/V3 or V1 if core flow,/set/delete-request,loading;empty;error;denied;offline where applicable
+SET-14,Configuración y privacidad,Consent history,all,V2/V3 or V1 if core flow,/set/consent-history,loading;empty;error;denied;offline where applicable
+SET-15,Configuración y privacidad,Help,all,V2/V3 or V1 if core flow,/set/help,loading;empty;error;denied;offline where applicable
+SET-16,Configuración y privacidad,About,all,V2/V3 or V1 if core flow,/set/about,loading;empty;error;denied;offline where applicable

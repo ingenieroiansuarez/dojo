@@ -1,0 +1,2 @@
+# SQL initial draft
+001_initial.sql is a partial schema for the foundation slice, not the complete ERP or domain. Apply migrations in disposable Postgres under migration role, grant minimal runtime privileges, set validated tenant with `SELECT set_config('app.tenant_id', $1, true)` inside transaction, test missing/wrong context, non-owner/no BYPASSRLS. Add subject-level ACL, membership, roles and ledger balance constraint before production. Do not run on existing DB. `db` tests require Docker/Postgres not available in this generation environment.

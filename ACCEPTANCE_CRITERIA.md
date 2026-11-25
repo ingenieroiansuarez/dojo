@@ -1,0 +1,5 @@
+# Gates
+- Foundation: pnpm install reproducible, CI, dos tenants, backend real + RLS no-owner, auth y role denial, migrations/seed, docs. No avanzar si fallan.
+- Showcase: APK instalada sin Metro en Android, portal web, todos los roles ficticios y flujos críticos persistentes, VC firmada y transacción testnet real verificable, QR/PDF, 3D GLB real, RAG con fuentes, pago sandbox, 50–100 técnicas y 20–40 artículos con estado editorial, demo reset seguro. Si cualquier gate falta, etiquetar demo parcial, no declarar V1 completo. E2EE solo si spike validado; si falla, canales institucionales demo sin afirmación E2EE y deuda explícita. Pruebas de permisos, dinero y menores obligatorias; presupuesto <=30 USD medido.
+- Producción: autorización MAS, documentos legales y consentimientos, proveedores reales aprobados, revisión seguridad y privacidad, restauración, soporte y costos aprobados. Mainnet no automática. iOS solo con cuenta y permiso.
+- Definición DONE: test reproducible, revisión de código, criterios satisfechos, docs, evidencias y riesgos. Nunca cerrar por mock o screenshot cuando se exige integración real.
