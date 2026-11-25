@@ -213,4 +213,8 @@ Evidencia:
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
 
 Deuda: cuando el staff revoca el vínculo, no se emite `consent.revoked` para los tenants receptores, porque el staff no puede ver esos consentimientos. Aún no hay caches que purgar.
+- Revisión Codex del PR #10 (P1, corregido). En una base ya sembrada, el backfill de `guardian_link_id` disparaba el trigger de transición de 0004 (`granted -> granted`) y la migración 0005 se revertía entera. Ahora el trigger se desactiva solo durante el backfill, dentro de la transacción de la migración.
+  - Reproducido migrando hasta 0004, sembrando con el seed de `main` y luego aplicando 0005.
+  - Tras el arreglo, la base actualizada y una base nueva pasan 80/80.
+  - Deuda: el CI solo prueba migraciones sobre una base vacía; falta un paso de actualización desde `main` con datos.
 

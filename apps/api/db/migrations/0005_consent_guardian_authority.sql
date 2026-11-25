@@ -8,6 +8,10 @@ ALTER TABLE consent DROP CONSTRAINT consent_end_reason_check;
 ALTER TABLE consent ADD CONSTRAINT consent_end_reason_check
   CHECK (end_reason IN ('revoked', 'superseded', 'guardian_removed'));
 
+-- Backfill on databases that already hold consents. The 0004 transition trigger only allows
+-- granted -> revoked, so it is disabled for these two statements only (inside the migration's
+-- transaction) and restored, with guardian_link_id now immutable, below.
+ALTER TABLE consent DISABLE TRIGGER consent_transition;
 -- Backfill: consents for minors were given by a verified guardian (policy consent_subject_grant).
 UPDATE consent c SET guardian_link_id = g.id
   FROM guardian_link g, martial_identity mi
@@ -20,6 +24,7 @@ UPDATE consent c SET status = 'revoked', revoked_by = c.granted_by, revoked_at =
   FROM martial_identity mi
  WHERE mi.id = c.subject_identity_id AND mi.is_minor AND c.guardian_link_id IS NULL
    AND c.status = 'granted';
+ALTER TABLE consent ENABLE TRIGGER consent_transition;
 
 -- The link is set by the database from the caller's own verified link, never by the client.
 CREATE OR REPLACE FUNCTION app.consent_fill() RETURNS trigger LANGUAGE plpgsql AS $$
