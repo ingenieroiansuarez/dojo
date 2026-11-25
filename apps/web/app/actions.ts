@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { api, ApiError } from '../lib/api';
 import { webOrigin } from '../lib/config';
@@ -100,6 +101,8 @@ export async function claimGuardianCode(_prev: ClaimState, form: FormData): Prom
       token,
       body: { code },
     });
+    // The new link makes the minor's affiliations and profile visible: re-render the page with them.
+    revalidatePath('/empezar');
     return { status: 'verified', minorName: r.minor_display_name };
   } catch (e) {
     return { status: 'error', reason: reason(e) };
