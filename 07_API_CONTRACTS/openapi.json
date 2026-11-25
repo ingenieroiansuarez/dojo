@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations."
   },
   "servers": [
@@ -3320,6 +3320,72 @@
           }
         ]
       }
+    },
+    "/v1/me/affiliations/{id}/primary": {
+      "post": {
+        "operationId": "setPrimaryAffiliation",
+        "x-implementation": "nest",
+        "summary": "setPrimaryAffiliation",
+        "description": "The holder, or a minor's verified guardian, makes one approved affiliation the identity's primary academy (D02-08). The previous primary is cleared in the same commit; repeating is a no-op. Tenant staff can never set this flag.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Primary academy set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyAffiliation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Affiliation not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Affiliation not approved",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -3680,6 +3746,7 @@
         "additionalProperties": false,
         "required": [
           "affiliation_id",
+          "tenant_id",
           "academy_id",
           "academy_name",
           "identity_id",
@@ -3716,6 +3783,10 @@
           },
           "is_primary": {
             "type": "boolean"
+          },
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
