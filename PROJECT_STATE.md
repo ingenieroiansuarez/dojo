@@ -327,7 +327,7 @@ Evidencia:
 - `apps/web/test/checkin.test.mjs` (3) y `design.test.js` (fecha y hora por zona). `format:check`, `lint`, `typecheck`, `build` y `test` → OK.
 - Recorrido en Chromium (Playwright, local, sin commitear): el instructor abre la clase y el QR cambia a los 15 segundos; el alumno abre el enlace en un viewport de teléfono, inicia sesión y queda registrado; el acudiente registra al menor; el instructor ve a ambos, registra a otro manualmente y corrige ese registro (v2, el cupo vuelve a 2).
 
-Decisión de lectura (para confirmar con Ian): un QR válido confirma la asistencia sin paso adicional del maestro. La "validación del maestro" de D03-01 queda cubierta por el registro manual y la corrección. El estado `pending` (solicitud del alumno que el maestro confirma o rechaza) existe en la base pero ningún flujo lo usa todavía.
+Decisión de Ian (tarjeta, 2026-11-25): un QR válido confirma la asistencia al instante, sin paso adicional del maestro. La "validación del maestro" de D03-01 queda cubierta por el registro manual y la corrección. El estado `pending` (solicitud del alumno que el maestro confirma o rechaza) existe en la base pero ningún flujo lo usa todavía.
 
 Deuda:
 - Escaneo desde la app móvil (hoy el QR se abre con la cámara del teléfono hacia la web).
@@ -335,3 +335,4 @@ Deuda:
 - El historial del alumno muestra la hora en la zona de Bogotá, no en la de la sede.
 - La emisión de códigos no se audita (sería una fila cada 15 segundos).
 - E2E web en CI.
+- Revisión Codex del PR #15 (2 hallazgos P2, corregidos): (1) repetir un registro manual o una corrección con la misma Idempotency-Key devolvía la respuesta guardada sin pasar por RLS, y podía nombrar a un menor después de revocado el consentimiento; ahora la repetición responde 404 si la asistencia ya no es visible, con una prueba que falla sin el arreglo; (2) una pantalla de clase abierta antes de la apertura del check-in se refresca sola a esa hora.
