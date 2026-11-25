@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections."
   },
   "servers": [
@@ -4630,6 +4630,823 @@
           }
         ]
       }
+    },
+    "/v1/curricula": {
+      "get": {
+        "operationId": "listCurricula",
+        "x-implementation": "nest",
+        "summary": "listCurricula",
+        "description": "Published universal curricula and the active tenant's own curricula (D03-02). Owner, instructor or reception.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Curricula",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Curriculum"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createCurriculum",
+        "x-implementation": "nest",
+        "summary": "createCurriculum",
+        "description": "New draft curriculum of an academy of the active tenant, empty or copied (units included) from a published curriculum, universal or of this tenant. Owner or instructor. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Academy or source curriculum not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Source curriculum not published",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "academy_id",
+                  "title"
+                ],
+                "properties": {
+                  "academy_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000
+                  },
+                  "based_on": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/curricula/{id}": {
+      "get": {
+        "operationId": "getCurriculum",
+        "x-implementation": "nest",
+        "summary": "getCurriculum",
+        "description": "A curriculum and its units, in order.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Curriculum",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Curriculum not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/curricula/{id}/units": {
+      "post": {
+        "operationId": "addCurriculumUnit",
+        "x-implementation": "nest",
+        "summary": "addCurriculumUnit",
+        "description": "Appends a unit to a draft curriculum of the active tenant. Technique ids are those of @mas/knowledge-content; duplicates are dropped. Owner or instructor. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Curriculum not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Curriculum is not a draft, or too many units",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "objectives": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000
+                  },
+                  "technique_refs": {
+                    "type": "array",
+                    "maxItems": 30,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^T[0-9]{3,4}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/curricula/{id}/units/{unitId}": {
+      "delete": {
+        "operationId": "removeCurriculumUnit",
+        "x-implementation": "nest",
+        "summary": "removeCurriculumUnit",
+        "description": "Removes a unit from a draft curriculum of the active tenant. Owner or instructor. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "unitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Curriculum or unit not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Curriculum is not a draft",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/curricula/{id}/publish": {
+      "post": {
+        "operationId": "publishCurriculum",
+        "x-implementation": "nest",
+        "summary": "publishCurriculum",
+        "description": "draft -> published. Needs at least one unit; the content is frozen afterwards. Owner or instructor. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Curriculum not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict, invalid transition or empty curriculum",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/curricula/{id}/archive": {
+      "post": {
+        "operationId": "archiveCurriculum",
+        "x-implementation": "nest",
+        "summary": "archiveCurriculum",
+        "description": "published -> archived. No new plans on it; classes already planned keep their unit. Owner or instructor. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archived",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurriculumDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Curriculum not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict or invalid transition",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{id}/plan": {
+      "put": {
+        "operationId": "planSession",
+        "x-implementation": "nest",
+        "summary": "planSession",
+        "description": "Plans the class on a unit of a published curriculum of the same academy, or clears the plan with null (D03-13). Owner or instructor. Audited when it changes.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassSession"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session or curriculum unit not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Curriculum not published, or of another academy",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "curriculum_unit_id"
+                ],
+                "properties": {
+                  "curriculum_unit_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5276,7 +6093,8 @@
           "checkin_opens_at",
           "capacity",
           "seats_taken",
-          "status"
+          "status",
+          "plan"
         ],
         "properties": {
           "session_id": {
@@ -5332,6 +6150,17 @@
             "enum": [
               "scheduled",
               "cancelled"
+            ]
+          },
+          "plan": {
+            "description": "Curriculum unit the class is planned on (D03-13), or null.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SessionPlan"
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         }
@@ -5566,6 +6395,209 @@
             "description": "IANA time zone of the branch"
           }
         }
+      },
+      "SessionPlan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "curriculum_id",
+          "curriculum_title",
+          "unit_id",
+          "unit_position",
+          "unit_title",
+          "objectives",
+          "technique_refs"
+        ],
+        "properties": {
+          "curriculum_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "curriculum_title": {
+            "type": "string"
+          },
+          "unit_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unit_position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "unit_title": {
+            "type": "string"
+          },
+          "objectives": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "technique_refs": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "pattern": "^T[0-9]{3,4}$"
+            }
+          }
+        }
+      },
+      "CurriculumUnit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "position",
+          "title",
+          "objectives",
+          "technique_refs"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "objectives": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "technique_refs": {
+            "type": "array",
+            "maxItems": 30,
+            "description": "Technique ids of @mas/knowledge-content",
+            "items": {
+              "type": "string",
+              "pattern": "^T[0-9]{3,4}$"
+            }
+          }
+        }
+      },
+      "Curriculum": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "curriculum_id",
+          "scope",
+          "academy_id",
+          "academy_name",
+          "discipline_code",
+          "title",
+          "description",
+          "status",
+          "based_on",
+          "is_synthetic",
+          "version",
+          "published_at",
+          "unit_count"
+        ],
+        "properties": {
+          "curriculum_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "universal",
+              "academy"
+            ]
+          },
+          "academy_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "academy_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "archived"
+            ]
+          },
+          "based_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "is_synthetic": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "unit_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "CurriculumDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Curriculum"
+          },
+          {
+            "type": "object",
+            "required": [
+              "units"
+            ],
+            "properties": {
+              "units": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CurriculumUnit"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "parameters": {

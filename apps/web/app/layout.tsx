@@ -26,6 +26,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mas-accent);outline
 input,select,button{font:inherit;min-height:${TOKENS.touchTargetMin}px}
 .mas-invite input{width:100%}
 .mas-inline{display:inline-flex;gap:${TOKENS.spacing[2]}px;align-items:center;flex-wrap:wrap}
+.mas-form label.mas-check{display:flex;gap:${TOKENS.spacing[2]}px;align-items:center;min-height:${TOKENS.touchTargetMin}px}
 .mas-qr{width:min(320px,100%);background:#fff;padding:${TOKENS.spacing[3]}px;border-radius:${TOKENS.radius[2]}px}
 .mas-qr svg{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

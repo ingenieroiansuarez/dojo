@@ -8,6 +8,7 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Put,
   Query,
   Req,
   Res,
@@ -60,6 +61,18 @@ export interface ClassSession {
   capacity: number;
   seats_taken: number;
   status: string;
+  /** The curriculum unit this class is planned on (D03-13), or null. */
+  plan: SessionPlan | null;
+}
+
+export interface SessionPlan {
+  curriculum_id: string;
+  curriculum_title: string;
+  unit_id: string;
+  unit_position: number;
+  unit_title: string;
+  objectives: string | null;
+  technique_refs: string[];
 }
 
 export interface AttendanceRow {
@@ -91,22 +104,54 @@ interface SessionRow {
   capacity: number;
   seats_taken: number;
   status: string;
+  curriculum_id: string | null;
+  curriculum_title: string | null;
+  unit_id: string | null;
+  unit_position: number | null;
+  unit_title: string | null;
+  objectives: string | null;
+  technique_refs: string[] | null;
 }
 
 const SESSION_SELECT = `
   SELECT s.id AS session_id, s.academy_id, a.name AS academy_name, s.branch_id, b.name AS branch_name,
          b.timezone, s.discipline_code, s.title, s.starts_at, s.ends_at,
          s.starts_at - make_interval(mins => s.checkin_opens_minutes) AS checkin_opens_at,
-         s.capacity, s.seats_taken, s.status
+         s.capacity, s.seats_taken, s.status,
+         cu.id AS curriculum_id, cu.title AS curriculum_title, u.id AS unit_id,
+         u.position AS unit_position, u.title AS unit_title, u.objectives, u.technique_refs
     FROM class_session s
     JOIN academy a ON a.id = s.academy_id
-    JOIN branch b ON b.id = s.branch_id`;
+    JOIN branch b ON b.id = s.branch_id
+    LEFT JOIN curriculum_unit u ON u.id = s.curriculum_unit_id
+    LEFT JOIN curriculum cu ON cu.id = u.curriculum_id`;
 
-const toSession = (r: SessionRow): ClassSession => ({
+const toSession = ({
+  curriculum_id,
+  curriculum_title,
+  unit_id,
+  unit_position,
+  unit_title,
+  objectives,
+  technique_refs,
+  ...r
+}: SessionRow): ClassSession => ({
   ...r,
   starts_at: r.starts_at.toISOString(),
   ends_at: r.ends_at.toISOString(),
   checkin_opens_at: r.checkin_opens_at.toISOString(),
+  plan:
+    curriculum_id && unit_id
+      ? {
+          curriculum_id,
+          curriculum_title: curriculum_title!,
+          unit_id,
+          unit_position: unit_position!,
+          unit_title: unit_title!,
+          objectives,
+          technique_refs: technique_refs ?? [],
+        }
+      : null,
 });
 
 function isoDate(v: unknown, field: string): Date {
@@ -131,7 +176,7 @@ function oneOf<T extends string>(v: unknown, values: readonly T[], field: string
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-function uuid(v: unknown, field: string): string {
+export function uuid(v: unknown, field: string): string {
   if (typeof v !== 'string' || !UUID.test(v))
     throw new ProblemException(HttpStatus.UNPROCESSABLE_ENTITY, 'Invalid body', `${field}: uuid`);
   return v;
@@ -490,6 +535,76 @@ export class SessionsController {
     res.status(result.status);
     res.setHeader('Idempotency-Replayed', String(result.replayed));
     return result.body;
+  }
+
+  /**
+   * Plans the class on a unit of one of the academy's published curricula, or clears the plan
+   * (D03-13). Owner or instructor. Setting the same plan twice is a no-op, so no Idempotency-Key.
+   */
+  @Put(':id/plan')
+  @Roles('owner', 'instructor')
+  async plan(
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+    @Body() body: unknown,
+    @Actor() actor: { accountId: string; tenant: TenantContext },
+    @Req() req: WithRequestId,
+  ): Promise<ClassSession> {
+    const b = objectBody(body, ['curriculum_unit_id']);
+    const unitId =
+      b.curriculum_unit_id === null ? null : uuid(b.curriculum_unit_id, 'curriculum_unit_id');
+    const tenantId = actor.tenant.tenantId;
+    return this.db.withContext({ accountId: actor.accountId, tenantId }, async (c) => {
+      const cur = (
+        await c.query<{ curriculum_unit_id: string | null; academy_id: string }>(
+          'SELECT curriculum_unit_id, academy_id FROM class_session WHERE id = $1 FOR UPDATE',
+          [id],
+        )
+      ).rows[0];
+      if (!cur) throw new ProblemException(HttpStatus.NOT_FOUND, 'Session not found');
+      if (unitId !== null) {
+        const unit = (
+          await c.query<{ status: string; academy_id: string | null }>(
+            `SELECT cu.status, cu.academy_id FROM curriculum_unit u
+               JOIN curriculum cu ON cu.id = u.curriculum_id
+              WHERE u.id = $1 AND cu.tenant_id = $2`,
+            [unitId, tenantId],
+          )
+        ).rows[0];
+        if (!unit) throw new ProblemException(HttpStatus.NOT_FOUND, 'Curriculum unit not found');
+        if (unit.status !== 'published')
+          throw new ProblemException(
+            HttpStatus.CONFLICT,
+            'Curriculum not published',
+            'plan classes on units of a published curriculum',
+          );
+        if (unit.academy_id !== cur.academy_id)
+          throw new ProblemException(
+            HttpStatus.CONFLICT,
+            'Curriculum of another academy',
+            'the curriculum belongs to a different academy of this organization',
+          );
+      }
+      if (cur.curriculum_unit_id !== unitId) {
+        await c.query('UPDATE class_session SET curriculum_unit_id = $2 WHERE id = $1', [
+          id,
+          unitId,
+        ]);
+        await this.audit.record(c, {
+          tenantId,
+          actorAccountId: actor.accountId,
+          action: 'class_session.planned',
+          resourceType: 'class_session',
+          resourceId: id,
+          requestId: req.requestId,
+          outcome: 'succeeded',
+          details: {
+            curriculum_unit_id: unitId ?? 'none',
+            previous: cur.curriculum_unit_id ?? 'none',
+          },
+        });
+      }
+      return this.load(c, id);
+    });
   }
 
   private async load(c: PoolClient, id: string): Promise<ClassSession> {

@@ -24,6 +24,16 @@ export interface SessionSummary {
   capacity: number;
   seats_taken: number;
   status: string;
+  academy_id: string;
+  plan: {
+    curriculum_id: string;
+    curriculum_title: string;
+    unit_id: string;
+    unit_position: number;
+    unit_title: string;
+    objectives: string | null;
+    technique_refs: string[];
+  } | null;
 }
 
 export default async function Classes() {
@@ -93,6 +103,7 @@ export default async function Classes() {
                 {t(lang, 'classes.seats', { taken: s.seats_taken, capacity: s.capacity })}
                 {checkinPhase(s) === 'open' ? <strong> · {t(lang, 'classes.open')}</strong> : null}
                 {s.status === 'cancelled' ? ` · ${t(lang, 'classes.cancelled')}` : null}
+                {s.plan ? ` · ${s.plan.unit_title}` : null}
               </li>
             ))}
           </ul>
@@ -105,6 +116,7 @@ export default async function Classes() {
         </section>
       ) : null}
       <p>
+        <a href="/academia/curriculos">{t(lang, 'classes.curricula')}</a> ·{' '}
         <a href="/empezar">{t(lang, 'start.title')}</a>
       </p>
     </main>

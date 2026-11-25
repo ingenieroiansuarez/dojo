@@ -28,7 +28,8 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
         <p>
           {t(lang, 'start.invite', { tenants: step.tenants.join(', ') })}{' '}
           <a href="/academia/invitaciones">{t(lang, 'start.inviteCta')}</a> ·{' '}
-          <a href="/academia/clases">{t(lang, 'start.classes')}</a>
+          <a href="/academia/clases">{t(lang, 'start.classes')}</a> ·{' '}
+          <a href="/academia/curriculos">{t(lang, 'start.curricula')}</a>
         </p>
       );
     case 'join':

@@ -28,7 +28,7 @@ D02-12,E01-04,"Evaluación de red por costo, seguridad, recuperación y escala",
 D02-13,E01-01,"Exalumnos conservan identidad, historia, biblioteca básica y comunidad de antiguos alumnos",PENDING,
 D02-14,E01-03,"Exportación abierta, PDF y verificación independiente",PENDING,
 D03-01,E02-01,"QR, registro manual y validación del maestro",PARTIAL,"PR E02-01 parte 1: QR rotatorio (códigos de 60 s como máximo, solo con check-in abierto), check-in manual con motivo de lista cerrada y corrección versionada por instructor/owner; apps/api/test/integration/sessions.int-spec.ts. Falta: estado pending con validación del maestro, escaneo desde la app móvil."
-D03-02,E02-01,Currículo universal y propio de academia,PENDING,
+D03-02,E02-01,Currículo universal y propio de academia,PARTIAL,"PR E02-01 parte 2: currículos universales (globales, solo lectura, sintéticos en el seed) y de academia (borrador editable, publicado fijo, archivado), copia con based_on, unidades con técnicas de @mas/knowledge-content; apps/api/test/integration/curricula.int-spec.ts. Falta: edición de currículos universales por el rol editor con revisión (E03)."
 D03-03,E02-02,Autoevaluación y validación oficial diferenciadas,PENDING,
 D03-04,E02-02,"Evaluaciones formales, indicadores y aprobación del maestro",PENDING,
 D03-05,E02-03,"Sparring completo: posiciones, resultados opcionales y objetivos",PENDING,
@@ -39,7 +39,7 @@ D03-09,E02-03,Estadísticas completas y perfil técnico,PENDING,
 D03-10,E04-04,"Insignias, misiones y desafíos cooperativos sin afectar graduaciones",PENDING,
 D03-11,E02-04,Competencias verificadas e integraciones viables,PENDING,
 D03-12,E02-03,"Peso, condición, movilidad y recuperación privada con consentimiento",PENDING,
-D03-13,E02-01,"Planificador de currículo, sesiones, materiales y evaluaciones",PARTIAL,"PR E02-01 parte 1: sesiones de clase (sede, horario, cupo, ventana de check-in) en API y web /academia/clases. Falta: currículo, materiales y evaluaciones (siguiente PR)."
+D03-13,E02-01,"Planificador de currículo, sesiones, materiales y evaluaciones",PARTIAL,"PR E02-01 parte 1: sesiones de clase (sede, horario, cupo, ventana de check-in) en API y web /academia/clases. Parte 2: plan de la clase sobre una unidad de un currículo publicado de la academia (PUT /v1/sessions/{id}/plan, web /academia/curriculos); curricula.int-spec.ts. Falta: materiales y evaluaciones (E02-02)."
 D03-14,E02-04,Panel parental completo y comunicación supervisada,PENDING,
 D03-15,E02-03,Importar entrenamientos diferenciando procedencia y verificación,PENDING,
 D03-16,E02-03,Perfil común Gi/No-Gi y métricas por modalidad,PENDING,
