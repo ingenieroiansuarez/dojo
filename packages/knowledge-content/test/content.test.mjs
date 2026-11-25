@@ -96,6 +96,7 @@ test('contenido revisado por un humano sí entra al corpus RAG', () => {
   t.review = { reviewer: 'Instructor de prueba', reviewed_at: '2026-12-01', decision: 'approved', required: [] };
   t.versions.es.status = 'published';
   t.versions.es.reviewer = 'Instructor de prueba';
+  t.versions.es.reviewed_at = '2026-12-01';
   assert.deepEqual(errorsOf(c).filter((e) => e.includes(t.id)), []);
   const docs = ragEligible(c);
   assert.deepEqual(docs, [{ type: 'technique', id: t.id, lang: 'es', version: t.version }]);
@@ -117,4 +118,22 @@ test('el catálogo amplio referencia fichas y posiciones existentes', () => {
   assert.ok(entries.length >= 300, `catálogo con ${entries.length} entradas`);
   const fiches = new Set(entries.filter((e) => e.fiche).map((e) => e.fiche));
   assert.ok(fiches.size >= 80, 'el catálogo debe mapear las fichas completas');
+});
+
+test('cada idioma de un artículo necesita aprobación humana propia antes de entrar al RAG', () => {
+  const c = clone();
+  const a = c.articles[0];
+  Object.assign(a, { status: 'published', visibility: 'demo_with_notice' });
+  a.review = {
+    reviewer: 'Editora de prueba', reviewed_at: '2026-12-01', decision: 'approved', required: [],
+    languages: {
+      es: { reviewer: 'Editora de prueba', reviewed_at: '2026-12-01', decision: 'approved' },
+      en: { reviewer: 'Claude', reviewed_at: null, decision: 'rejected' },
+      pt: { reviewer: 'Revisor PT', reviewed_at: '2026-12-02', decision: 'changes_requested' },
+    },
+  };
+  const errors = errorsOf(c);
+  assert.ok(has(errors, `artículo ${a.id} [en]: revisión de idioma sin revisor humano`));
+  assert.ok(has(errors, `artículo ${a.id} [en]: revisión de idioma sin fecha`));
+  assert.deepEqual(ragEligible(c), [{ type: 'article', id: a.id, lang: 'es', version: a.version }]);
 });
