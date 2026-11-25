@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.14.0",
+    "version": "0.15.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections."
   },
   "servers": [
@@ -4110,6 +4110,14 @@
                   "discipline_code": {
                     "type": "string",
                     "default": "bjj"
+                  },
+                  "modality": {
+                    "type": "string",
+                    "enum": [
+                      "gi",
+                      "nogi"
+                    ],
+                    "default": "gi"
                   }
                 }
               }
@@ -8957,6 +8965,197 @@
           }
         ]
       }
+    },
+    "/v1/me/history": {
+      "get": {
+        "operationId": "getMyHistory",
+        "x-implementation": "nest",
+        "summary": "getMyHistory",
+        "description": "Subject side (no tenant): one timeline of confirmed classes, approved graduations, achieved goals and journal entries of the caller or a minor they guard, newest first (300 max). Read-only; nothing here promotes.",
+        "parameters": [
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Timeline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "identity_id",
+                    "items"
+                  ],
+                  "properties": {
+                    "identity_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/HistoryItem"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid filter",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identity not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/metrics": {
+      "get": {
+        "operationId": "getMyMetrics",
+        "x-implementation": "nest",
+        "summary": "getMyMetrics",
+        "description": "Subject side (no tenant): counts by modality (Gi/No-Gi, D03-16) of confirmed classes, diary and sparring entries, validated sparring, rounds, minutes and round results, plus the 10 most frequent positions, over the last 30, 90 or 365 days or all time.",
+        "parameters": [
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "discipline_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "bjj"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                30,
+                90,
+                365
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyMetrics"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid filter",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identity not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -9597,6 +9796,7 @@
           "branch_name",
           "timezone",
           "discipline_code",
+          "modality",
           "title",
           "starts_at",
           "ends_at",
@@ -9630,6 +9830,14 @@
           },
           "discipline_code": {
             "type": "string"
+          },
+          "modality": {
+            "type": "string",
+            "enum": [
+              "gi",
+              "nogi"
+            ],
+            "description": "Gi or No-Gi (D03-16)."
           },
           "title": {
             "type": "string"
@@ -11351,6 +11559,275 @@
           "updated_at": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "HistoryItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "on",
+          "identity_id",
+          "ref_id",
+          "title",
+          "academy_name",
+          "modality",
+          "rank",
+          "rounds",
+          "provenance"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "class",
+              "promotion",
+              "goal",
+              "diary",
+              "sparring"
+            ]
+          },
+          "on": {
+            "type": "string",
+            "format": "date",
+            "description": "Local date (America/Bogota for classes, graduations and goals; the entry date for journal items)."
+          },
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ref_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Attendance, promotion, goal or journal entry id."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "academy_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modality": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "gi",
+                  "nogi"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rank": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "scheme_code",
+                  "level_code",
+                  "stripes"
+                ],
+                "properties": {
+                  "scheme_code": {
+                    "type": "string"
+                  },
+                  "level_code": {
+                    "type": "string"
+                  },
+                  "stripes": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rounds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "provenance": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "self",
+                  "validated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Journal items only: validated when an academy validated the current version."
+          }
+        }
+      },
+      "ModalityMetrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "modality",
+          "classes",
+          "diary_entries",
+          "sparring_entries",
+          "validated_sparring",
+          "rounds",
+          "minutes",
+          "results"
+        ],
+        "properties": {
+          "modality": {
+            "type": "string",
+            "enum": [
+              "gi",
+              "nogi"
+            ]
+          },
+          "classes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Confirmed attendance."
+          },
+          "diary_entries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sparring_entries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "validated_sparring": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "results": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "submitted_partner",
+              "was_submitted",
+              "points_win",
+              "points_loss",
+              "draw",
+              "flow",
+              "none"
+            ],
+            "properties": {
+              "submitted_partner": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "was_submitted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "points_win": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "points_loss": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "draw": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "flow": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "none": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "MyMetrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identity_id",
+          "discipline_code",
+          "days",
+          "modalities",
+          "positions"
+        ],
+        "properties": {
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "enum": [
+              30,
+              90,
+              365,
+              null
+            ],
+            "description": "Days back from today, or null for all time."
+          },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModalityMetrics"
+            }
+          },
+          "positions": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "position",
+                "rounds"
+              ],
+              "properties": {
+                "position": {
+                  "type": "string"
+                },
+                "rounds": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
           }
         }
       }

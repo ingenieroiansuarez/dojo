@@ -488,3 +488,28 @@ Deuda:
 - Historial y métricas por modalidad (parte 2); fotos, video y voz (parte 3, necesita storage por sujeto: hoy las llaves son por tenant).
 - La web aún no edita entradas (la API sí) ni enlaza un objetivo.
 - El `POST /v1/sparring` del simulador Python sigue en el contrato como `x-implementation: demo`.
+
+## Sesión 2026-11-25 · E02-03 parte 2: historial y métricas Gi/No-Gi (rama `claude/project-thread-h5wcmi`)
+Cierra D03-16 y avanza D01-08 y D03-09. E02-03 sigue abierto: falta la parte 3 (fotos, video y voz del diario).
+
+Decisiones de diseño (dentro de lo aprobado, sin decisión nueva de producto):
+- La modalidad de una clase es una columna de la sesión (`gi` por defecto, así las clases anteriores siguen siendo Gi). La elige quien crea la clase.
+- Historial y métricas son del lado del sujeto (sin tenant): solo los ve el titular o el acudiente verificado de un menor, con lo que RLS ya les deja ver. El equipo docente no tiene vista de métricas todavía (deuda).
+- Solo cuentan clases con asistencia confirmada, graduaciones aprobadas y metas logradas. Las rondas y sus resultados son autorregistrados; el sparring validado se cuenta aparte. Nada de esto asciende a nadie.
+- Las fechas del historial se muestran en `America/Bogota` (la región del demo); las sedes tienen su propia zona, pero no son legibles fuera del tenant.
+
+Hecho:
+- Migración `0013_modality_history.sql`: `class_session.modality` (`gi`/`nogi`, por defecto `gi`) e índice `journal_entry (identity_id, modality, occurred_on)`.
+- API (OpenAPI 0.15.0): `modality` en `ClassSession` y en `POST /v1/sessions` (entra en la huella de idempotencia). `GET /v1/me/history?identity_id` (línea de tiempo de clases, graduaciones, metas y diario, 300 máx.) y `GET /v1/me/metrics?identity_id&discipline_code&days=30|90|365` (por modalidad: clases, entradas de diario, sesiones de sparring, sparring validado, rondas, minutos y resultados; y las 10 posiciones más trabajadas). Identidad que no se puede representar → 404.
+- Web: selector de modalidad al crear una clase y modalidad visible en la lista y la ficha; página `/historial` con tabla por modalidad, filtro de periodo, selector de menor a cargo y línea de tiempo. Enlaces desde `/empezar`, `/progreso` y `/diario`. i18n es/en/pt. Estilo `.mas-table`.
+- Seed: el open mat demo (con la asistencia del alumno) es No-Gi.
+
+Evidencia:
+- `history.int-spec.ts` (3 pruebas): modalidad inválida → 422, sin modalidad → Gi, contrato `ClassSession`; una asistencia No-Gi confirmada suma solo en No-Gi; diario y sparring suman en su modalidad con rondas, minutos, resultados y posiciones; el sparring propio no cuenta como validado; el periodo excluye entradas viejas y "todo" las incluye; periodo o disciplina inválidos → 422; contrato `HistoryItem` y `MyMetrics`; el acudiente lee historial y métricas del menor y solo del menor; alumno, instructor, dueño y dueño de otro tenant → 404 para el menor; el instructor → 404 para el historial de su alumno por esta ruta; sin token → 401.
+- `pnpm test:integration` → 114/114 (16 suites). `lint`, `typecheck`, `test` (más `history.test.mjs`), `build` y `format:check` → OK. Base recreada desde cero (`docker compose down -v`, migrate, seed).
+- Recorrido en Chromium (Playwright, local, sin commitear): el alumno ve en `/historial` la tabla Gi/No-Gi (la clase No-Gi del seed cuenta en No-Gi), cambia el periodo y ve la línea de tiempo; el acudiente ve la del menor; el dueño crea una clase No-Gi y la ficha la muestra.
+
+Deuda:
+- Fotos, video y voz del diario (parte 3; necesita storage por sujeto).
+- Métricas y perfil técnico para el equipo docente (D03-09), y dominio por técnica.
+- Editar la modalidad de una clase existente (no hay edición de sesiones aún).
