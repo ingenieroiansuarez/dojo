@@ -1,5 +1,5 @@
 # Estado del proyecto
-- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation en curso (E00-01/02 en PR #1 y E00-03 en PR #4, mergeadas sin CI; E00-04 en revisión).
+- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation: E00-01 a E00-04 mergeadas (PR #1, #4, #5) sin CI ejecutado; E00-05 (gate) en revisión. Gate Foundation NO aprobado: falta CI verde.
 - Simulador Python y prototipo HTML siguen siendo de alcance limitado. No hay APK, testnet real ni deployment.
 - Estado de tareas: ver `20_ROADMAP/backlog.csv`; evidencia por decisión en `20_ROADMAP/traceability.csv`.
 - Bloqueos (no bloquean foundation local): permiso MAS y activos oficiales; hardware objetivo Android; proveedor auth y passkeys (ADR-010); spikes Matrix E2EE y GLB; benchmark modelos y redes; sandbox y claves; costos cloud dentro de USD 30; revisor experto de contenido técnico.
@@ -93,3 +93,37 @@ No verificado aquí: render en dispositivo Android real o emulador; CI.
 Deuda: preferencias sin persistir (memoria en móvil, query string en web); tema por academia aún no viene de la API; las pestañas son placeholders hasta V1; contratos de componentes (Button, Belt, DataTable…) pendientes; `html lang` de la web fijo en `es` (el idioma va en el contenedor).
 
 Siguiente: E00-05 (gate foundation: pruebas de aislamiento, CI verde y secrets scan; depende de la facturación de Actions).
+
+## Sesión 2026-11-25 · E00-05 gate foundation (rama `foundation/e00-05`)
+PR #5 (E00-04) mergeada sin CI; E00-04 pasa a DONE con esa salvedad.
+
+Estado del gate (ACCEPTANCE_CRITERIA.md: "No avanzar si fallan"):
+
+| Criterio | Estado | Evidencia |
+|---|---|---|
+| pnpm install reproducible | Cumple (local) | `pnpm install --frozen-lockfile` sin cambios |
+| CI | **No cumple** | Los 3 jobs no arrancan: GitHub Actions bloqueado por facturación desde PR #1 |
+| Dos tenants | Cumple | seed con 2 tenants demo; pruebas de escape A→B en API y RLS |
+| Backend real + RLS no-owner | Cumple | RLS FORCE en las 12 tablas (verificado de forma global por `gate.int-spec.ts`); runtime sin owner, superuser ni BYPASSRLS |
+| Auth y role denial | Cumple para demo | 401, 403 y 400 en problem+json; el login demo no es auth de producción (ADR-010 bloqueado) |
+| Migrations/seed | Cumple | migrador con checksum idempotente; seed solo local/test/demo |
+| Docs | Cumple | DEVELOPMENT.md, ADR-013, ADR-014, OpenAPI 0.3.0 |
+| Secrets scan | Cumple (local) | gitleaks v8.28.0 sobre el historial git: sin hallazgos |
+
+Hecho en esta rama:
+- Acciones de GitHub fijadas por SHA dentro de su major actual (checkout v4.4.0, pnpm/action-setup v4.4.0, setup-node v4.4.0, setup-python v5.6.0, foundry-toolchain v1.9.2). SHAs resueltos con `git ls-remote`.
+- `apps/api/test/integration/gate.int-spec.ts` (6 pruebas):
+  - RLS forzado en todas las tablas de aplicación, incluidas las futuras;
+  - nada concedido a PUBLIC;
+  - sin funciones SECURITY DEFINER;
+  - el runtime no lee `schema_migration`, auditoría, outbox, inbox ni replay;
+  - la auditoría rechaza UPDATE y DELETE incluso al owner.
+
+Comandos y resultados (local):
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck` → OK. `pnpm test` → 8/8 tareas OK.
+- `pnpm test:integration` → 54/54.
+- gitleaks: "no leaks found". `pnpm audit --prod --audit-level high` → 1 moderado (aceptado en ADR-013), 0 altos.
+
+No verificado: ejecución en GitHub Actions (facturación); Foundry; Redis en compose.
+
+Para aprobar el gate: resolver la facturación de Actions y obtener CI verde en `main`. Hasta entonces no se avanza a V1 (E01-01, E02-01, E03-01 y E04-01 dependen de E00-05).
