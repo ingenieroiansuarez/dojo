@@ -4,6 +4,10 @@ export const EVENT_DELIVERY = 'at-least-once' as const;
 export const EVENT_CATALOG = {
   'affiliation.approved': { version: 1, payload_required: ['affiliation_id'] },
   'attendance.confirmed': { version: 1, payload_required: ['session_id', 'student_id'] },
+  'attendance.corrected': {
+    version: 1,
+    payload_required: ['attendance_id', 'session_id', 'student_id'],
+  },
   'credential.signed': { version: 1, payload_required: ['credential_id'] },
   'credential.anchored': { version: 1, payload_required: ['credential_id', 'batch_id'] },
   'credential.revoked': { version: 1, payload_required: ['credential_id'] },

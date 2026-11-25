@@ -1,6 +1,6 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
-import { AcademiesController } from './academies/academies.controller';
+import { AcademiesController, BranchesController } from './academies/academies.controller';
 import { DisciplinesController } from './disciplines/disciplines.controller';
 import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
@@ -20,6 +20,8 @@ import { AuditService } from './platform/audit.service';
 import { IdempotencyService } from './platform/idempotency.service';
 import { OutboxService } from './platform/outbox.service';
 import { StorageService } from './storage/storage.service';
+import { CheckInController } from './sessions/checkin.controller';
+import { AttendanceController, SessionsController } from './sessions/sessions.controller';
 import { StudentsController } from './students/students.controller';
 
 let activeSink: LogSink = (line) => process.stdout.write(`${line}\n`);
@@ -36,11 +38,15 @@ export class AppModule implements NestModule {
         MeController,
         StudentsController,
         AcademiesController,
+        BranchesController,
         DisciplinesController,
         AffiliationsController,
         InvitationsController,
         GuardiansController,
         ConsentsController,
+        SessionsController,
+        AttendanceController,
+        CheckInController,
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },

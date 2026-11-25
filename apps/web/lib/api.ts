@@ -17,12 +17,14 @@ export async function api<T>(
     body?: unknown;
     token?: string;
     tenantId?: string;
+    idempotencyKey?: string;
   } = {},
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
   if (opts.token) headers.Authorization = `Bearer ${opts.token}`;
   if (opts.tenantId) headers['X-Tenant-Id'] = opts.tenantId;
+  if (opts.idempotencyKey) headers['Idempotency-Key'] = opts.idempotencyKey;
   const res = await fetch(apiUrl() + path, {
     method: opts.method ?? 'GET',
     headers,

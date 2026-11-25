@@ -133,5 +133,35 @@
       "affiliation": "approved",
       "guardian": "demo-guardian"
     }
+  ],
+  "sessions": [
+    {
+      "idSuffix": "000000-0000-4000-8000-0000000000d1",
+      "title": "Fundamentos BJJ (demo)",
+      "startsInMinutes": -10,
+      "durationMinutes": 60,
+      "capacity": 20
+    },
+    {
+      "idSuffix": "000000-0000-4000-8000-0000000000d2",
+      "title": "Clase avanzada (demo)",
+      "startsInMinutes": 1440,
+      "durationMinutes": 90,
+      "capacity": 2
+    },
+    {
+      "idSuffix": "000000-0000-4000-8000-0000000000d3",
+      "title": "Open mat (demo)",
+      "startsInMinutes": -1440,
+      "durationMinutes": 60,
+      "capacity": 30
+    }
+  ],
+  "seedAttendance": [
+    {
+      "persona": "demo-student",
+      "sessionIdSuffix": "000000-0000-4000-8000-0000000000d3",
+      "recordedBy": "demo-instructor"
+    }
   ]
 }
