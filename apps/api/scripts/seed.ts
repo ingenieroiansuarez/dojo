@@ -46,9 +46,12 @@ async function main(): Promise<void> {
     );
     await db.query('DELETE FROM idempotency_key WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM role_assignment WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query(
+      'DELETE FROM consent WHERE tenant_id = ANY($1) OR guardian_link_id IN (SELECT id FROM guardian_link WHERE tenant_id = ANY($1))',
+      [demoTenants],
+    );
     await db.query('DELETE FROM guardian_link WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM academy_invitation WHERE tenant_id = ANY($1)', [demoTenants]);
-    await db.query('DELETE FROM consent WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
@@ -161,13 +164,16 @@ async function main(): Promise<void> {
                  $4, now() + interval '1 day', now())`,
         [org(m.tenant).id, m.id, guardian.accountId, verifier.accountId],
       );
-      // The demo guardian has already consented for the minor's academy.
+      // The demo guardian has already consented for the minor's academy. The database ties the
+      // consent to the guardian's own verified link, so act as the guardian for this statement.
+      await db.query(`SELECT set_config('app.account_id', $1, true)`, [guardian.accountId]);
       await db.query(
         `INSERT INTO consent (tenant_id, subject_identity_id, document_id, granted_by)
          SELECT $1, $2, id, $3 FROM consent_document
           WHERE scope = 'minor_tenant_participation' ORDER BY version DESC LIMIT 1`,
         [org(m.tenant).id, m.id, guardian.accountId],
       );
+      await db.query(`SELECT set_config('app.account_id', '', true)`);
     }
     await db.query('COMMIT');
     console.log(

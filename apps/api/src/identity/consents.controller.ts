@@ -160,17 +160,19 @@ export class ConsentsController {
         `consent:${af.tenant_id}:${af.identity_id}:${doc.scope}`,
       ]);
       const active = (
-        await c.query<ConsentRow & { document_id: string }>(
-          `${SELECT_CONSENT.replace('SELECT c.id', 'SELECT c.document_id, c.id')}
+        await c.query<ConsentRow & { document_id: string; mine: boolean; effective: boolean }>(
+          `${SELECT_CONSENT.replace('SELECT c.id', 'SELECT c.document_id, c.granted_by = app.current_account() AS mine, app.has_consent(c.subject_identity_id, c.tenant_id, c.scope) AS effective, c.id')}
             WHERE c.tenant_id = $1 AND c.subject_identity_id = $2 AND c.scope = $3
               AND c.status = 'granted'`,
           [af.tenant_id, af.identity_id, doc.scope],
         )
       ).rows[0];
-      if (active && active.document_id === documentId && active.expires_at.getTime() > Date.now())
+      // Idempotent only for the same granter, same version, and still in effect. A grant backed by
+      // another guardian (who may later be removed) or by a dead link is replaced by this one.
+      if (active && active.document_id === documentId && active.mine && active.effective)
         return { created: false, row: active };
       if (active) {
-        // Older version, or expired: end it before granting again.
+        // Older version, expired, another granter or a removed guardian: end it first.
         await c.query(
           `UPDATE consent SET status = 'revoked', revoked_by = app.current_account(), revoked_at = now(),
                   end_reason = 'superseded' WHERE id = $1`,

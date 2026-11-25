@@ -198,3 +198,23 @@ No hecho y deuda:
 - Qué pasa con los consentimientos vigentes al publicar una versión nueva sigue abierto (hoy siguen valiendo hasta vencer o revocarse): definirlo con revisión legal.
 - Textos legales reales, menores sin acudiente registrados por staff (importación US17), QR, academia principal, onboarding por rol y UI.
 
+## Sesión 2026-11-25 · arreglo P1: consentimientos huérfanos (rama `fix/consent-guardian-authority`)
+PR #9 se mergeó antes de que terminara la revisión de Codex; el CI de `main` (merge de #9) quedó verde. Codex encontró después un P1 real: al revocar el vínculo del acudiente (por él mismo o por el staff), los consentimientos que había dado seguían autorizando al tenant hasta vencer, y nadie podía retirarlos.
+
+Hecho (migración `0005_consent_guardian_authority.sql`):
+- `consent.guardian_link_id`: el vínculo verificado del acudiente que otorga. Lo fija la base de datos, es inmutable y la política exige que lo tenga si el sujeto es menor. Los consentimientos existentes se completan; los que no tienen vínculo vivo se terminan (`guardian_removed`).
+- `app.has_consent()` exige que ese vínculo siga verificado. El estado se lee de `guardian_link_status`, una tabla de solo ids y un booleano que se mantiene por trigger. La alternativa, una política sobre `guardian_link` que leyera `consent`, recursa a través de `app.may_act_for`. La política de esa tabla solo acepta escrituras que coinciden con el vínculo tal como lo ve quien escribe.
+- Cuando el acudiente se retira, sus consentimientos se terminan en la misma transacción, con auditoría y evento `consent.revoked`. Cuando lo revoca el staff, el consentimiento deja de contar en el acto.
+- Volver a otorgar solo es idempotente si es el mismo otorgante, la misma versión y sigue vigente. Si no, reemplaza al anterior, por ejemplo cuando lo dio otro acudiente que luego pierde el vínculo.
+
+Evidencia:
+- Las 3 pruebas nuevas fallan sin el arreglo (3 de 7 en `consents.int-spec.ts`).
+- Con el arreglo, en DB nueva y sin `.env`, migrando y sembrando dos veces: `pnpm test:integration` → 80/80, dos corridas seguidas.
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
+
+Deuda: cuando el staff revoca el vínculo, no se emite `consent.revoked` para los tenants receptores, porque el staff no puede ver esos consentimientos. Aún no hay caches que purgar.
+- Revisión Codex del PR #10 (P1, corregido). En una base ya sembrada, el backfill de `guardian_link_id` disparaba el trigger de transición de 0004 (`granted -> granted`) y la migración 0005 se revertía entera. Ahora el trigger se desactiva solo durante el backfill, dentro de la transacción de la migración.
+  - Reproducido migrando hasta 0004, sembrando con el seed de `main` y luego aplicando 0005.
+  - Tras el arreglo, la base actualizada y una base nueva pasan 80/80.
+  - Deuda: el CI solo prueba migraciones sobre una base vacía; falta un paso de actualización desde `main` con datos.
+

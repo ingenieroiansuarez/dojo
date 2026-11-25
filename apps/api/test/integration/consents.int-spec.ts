@@ -46,6 +46,9 @@ describe('E01-01 versioned consents gate tenant access to minors', () => {
         MINOR_A,
       ]);
       await c.query('DELETE FROM academy_invitation WHERE tenant_id = $1', [TENANT_B]);
+      await c.query('DELETE FROM guardian_link WHERE guardian_account_id = $1', [
+        persona('demo-applicant').accountId,
+      ]);
       // Test-only document versions (documents are append-only, so bypass the trigger here).
       await c.query(`SET session_replication_role = replica`);
       await c.query(
@@ -72,7 +75,14 @@ describe('E01-01 versioned consents gate tenant access to minors', () => {
 
   beforeAll(async () => {
     app = await createTestApp();
-    for (const p of ['demo-owner', 'demo-other', 'demo-student', 'demo-student-b', 'demo-guardian'])
+    for (const p of [
+      'demo-owner',
+      'demo-other',
+      'demo-student',
+      'demo-student-b',
+      'demo-guardian',
+      'demo-applicant',
+    ])
       tokens[p] = (
         await http().post('/v1/auth/demo-login').send({ persona: p }).expect(200)
       ).body.access_token;
@@ -263,5 +273,111 @@ describe('E01-01 versioned consents gate tenant access to minors', () => {
     await expect(
       asOwner((c) => c.query(`UPDATE consent_document SET body = 'otro' WHERE version = 1`)),
     ).rejects.toThrow(/append-only/);
+  });
+
+  describe('a consent dies with the guardian link that backed it', () => {
+    /** Tenant A staff verify demo-applicant as a second guardian of MINOR_A. */
+    const secondGuardian = async () => {
+      const { code, link_id } = (
+        await http()
+          .post('/v1/guardian-links')
+          .set({ ...auth('demo-owner'), 'X-Tenant-Id': TENANT_A })
+          .send({ minor_identity_id: MINOR_A })
+          .expect(201)
+      ).body;
+      await http()
+        .post('/v1/guardian-links/claim')
+        .set(auth('demo-applicant'))
+        .send({ code })
+        .expect(200);
+      return link_id as string;
+    };
+    const affiliationInB = async () =>
+      (
+        await asOwner((c) =>
+          c.query('SELECT id FROM affiliation WHERE tenant_id = $1 AND identity_id = $2', [
+            TENANT_B,
+            MINOR_A,
+          ]),
+        )
+      ).rows[0]?.id ?? (await requestInB());
+
+    it('staff of the issuing tenant revoke the guardian: the consent to another tenant stops counting', async () => {
+      const linkId = await secondGuardian();
+      const affiliationId = await affiliationInB();
+      const doc = await currentDoc();
+      const given = await grant('demo-applicant', {
+        affiliation_id: affiliationId,
+        document_id: doc.document_id,
+      });
+      expect([200, 201]).toContain(given.status);
+      // Make sure the applicant's consent is the active one for tenant B.
+      const active = await asOwner((c) =>
+        c.query(
+          `SELECT granted_by FROM consent WHERE tenant_id = $1 AND subject_identity_id = $2 AND status = 'granted'`,
+          [TENANT_B, MINOR_A],
+        ),
+      );
+      expect(active.rows).toEqual([{ granted_by: persona('demo-applicant').accountId }]);
+      expect(await staffSeesMinor()).toBe(1);
+
+      await http()
+        .post(`/v1/guardian-links/${linkId}/staff-revoke`)
+        .set({ ...auth('demo-owner'), 'X-Tenant-Id': TENANT_A })
+        .send({ reason: 'verification_error' })
+        .expect(200);
+      expect(await staffSeesMinor()).toBe(0);
+
+      // The remaining verified guardian can grant again; the dangling grant is superseded.
+      await grant('demo-guardian', {
+        affiliation_id: affiliationId,
+        document_id: doc.document_id,
+      }).expect(201);
+      expect(await staffSeesMinor()).toBe(1);
+    });
+
+    it('a guardian who withdraws ends their consents in the same transaction', async () => {
+      const linkId = await secondGuardian();
+      const affiliationId = await affiliationInB();
+      const doc = await currentDoc();
+      const given = await grant('demo-applicant', {
+        affiliation_id: affiliationId,
+        document_id: doc.document_id,
+      }).expect(201);
+      expect(await staffSeesMinor()).toBe(1);
+
+      await http()
+        .post(`/v1/guardian-links/${linkId}/revoke`)
+        .set(auth('demo-applicant'))
+        .expect(200);
+      expect(await staffSeesMinor()).toBe(0);
+      const after = await asOwner(async (c) => ({
+        consent: (
+          await c.query('SELECT status, end_reason FROM consent WHERE id = $1', [
+            given.body.consent_id,
+          ])
+        ).rows,
+        events: (
+          await c.query(
+            `SELECT 1 FROM outbox WHERE event_type = 'consent.revoked' AND payload->>'consent_id' = $1`,
+            [given.body.consent_id],
+          )
+        ).rowCount,
+      }));
+      expect(after).toEqual({
+        consent: [{ status: 'revoked', end_reason: 'guardian_removed' }],
+        events: 1,
+      });
+    });
+
+    it('the backing link is set by the database and is immutable', async () => {
+      await expect(
+        asOwner((c) =>
+          c.query(`UPDATE consent SET guardian_link_id = NULL WHERE subject_identity_id = $1`, [
+            MINOR_A,
+          ]),
+        ),
+      ).rejects.toThrow(/immutable/);
+    });
   });
 });

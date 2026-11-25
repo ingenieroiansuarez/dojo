@@ -16,6 +16,7 @@ import { ProblemException } from '../common/problem';
 import type { WithRequestId } from '../common/request-id';
 import { DatabaseService } from '../db/database.service';
 import { AuditService } from '../platform/audit.service';
+import { OutboxService } from '../platform/outbox.service';
 import { newSecret, objectBody, optionalUuid, presentSecret } from './secrets';
 
 export interface GuardianLinkCreated {
@@ -62,6 +63,7 @@ export class GuardiansController {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly outbox: OutboxService,
   ) {}
 
   @Post()
@@ -178,6 +180,35 @@ export class GuardiansController {
     @Req() req: WithRequestId,
   ): Promise<{ link_id: string; status: 'revoked' }> {
     return this.db.withContext({ accountId: actor.accountId }, async (c) => {
+      // While still authorized, end the consents this guardian gave on the strength of this link.
+      // (They would stop counting anyway: app.has_consent() requires the link to be verified.)
+      const ended = await c.query<{ id: string; tenant_id: string }>(
+        `UPDATE consent SET status = 'revoked', revoked_by = app.current_account(), revoked_at = now(),
+                end_reason = 'guardian_removed'
+          WHERE guardian_link_id = $1 AND status = 'granted'
+            AND EXISTS (SELECT 1 FROM guardian_link g WHERE g.id = $1
+                          AND g.guardian_account_id = app.current_account() AND g.status = 'verified')
+          RETURNING id, tenant_id`,
+        [id],
+      );
+      // Recorded before the link goes: afterwards the guardian can no longer see these consents.
+      for (const consent of ended.rows) {
+        await this.audit.record(c, {
+          tenantId: consent.tenant_id,
+          actorAccountId: actor.accountId,
+          action: 'consent.revoked',
+          resourceType: 'consent',
+          resourceId: consent.id,
+          requestId: req.requestId,
+          outcome: 'succeeded',
+          details: { reason: 'guardian_removed' },
+        });
+        await this.outbox.enqueue(c, {
+          tenantId: consent.tenant_id,
+          type: 'consent.revoked',
+          payload: { consent_id: consent.id },
+        });
+      }
       const { rows } = await c.query<{ tenant_id: string }>(
         `UPDATE guardian_link SET status = 'revoked', revoked_at = now()
           WHERE id = $1 AND guardian_account_id = app.current_account() AND status = 'verified'
