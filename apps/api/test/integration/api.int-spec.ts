@@ -1,12 +1,8 @@
-import 'reflect-metadata';
 import { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { AppModule } from '../../src/app.module';
-import { loadConfig } from '../../src/config/config';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { persona, runtimeUrl, TENANT_A, TENANT_B } from './helpers';
+import { createTestApp, persona, TENANT_A, TENANT_B } from './helpers';
 
 const openapi = JSON.parse(
   readFileSync(join(__dirname, '../../../../07_API_CONTRACTS/openapi.json'), 'utf8'),
@@ -25,16 +21,7 @@ describe('Protected API: auth, tenant context and role denial', () => {
   };
 
   beforeAll(async () => {
-    const config = loadConfig({
-      MAS_ENV: 'test',
-      DATABASE_URL: runtimeUrl(),
-      AUTH_DEMO_SECRET: 'integration-'.repeat(4),
-    });
-    const moduleRef = await Test.createTestingModule({
-      imports: [AppModule.forRoot(config)],
-    }).compile();
-    app = moduleRef.createNestApplication();
-    await app.init();
+    app = await createTestApp();
   });
   afterAll(async () => app?.close());
 

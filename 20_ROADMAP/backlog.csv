@@ -1,8 +1,8 @@
 id,epic,task,dependencies,status,acceptance,release
-E00-01,Foundation,"Bootstrap, lockfile, herramientas, CI",,IN_REVIEW,Instalación reproducible y CI inicial,V0
-E00-02,Foundation,"Auth, tenant y roles",E00-01,IN_REVIEW,Login demo y dos tenants; RLS negativo con DB real,V0
-E00-03,Foundation,"Contratos, outbox, audit y storage",E00-02,BLOCKED,"OpenAPI, idempotencia, retry, ACL y logs probados",V0
-E00-04,Foundation,Design tokens y navegación base,E00-01,BLOCKED,"Temas, i18n, tabs y roles demo",V0
+E00-01,Foundation,"Bootstrap, lockfile, herramientas, CI",,DONE,Instalación reproducible y CI inicial,V0
+E00-02,Foundation,"Auth, tenant y roles",E00-01,DONE,Login demo y dos tenants; RLS negativo con DB real,V0
+E00-03,Foundation,"Contratos, outbox, audit y storage",E00-02,IN_REVIEW,"OpenAPI, idempotencia, retry, ACL y logs probados",V0
+E00-04,Foundation,Design tokens y navegación base,E00-01,READY,"Temas, i18n, tabs y roles demo",V0
 E00-05,Foundation,Seguridad base y gate foundation,E00-02;E00-03;E00-04,BLOCKED,"Pruebas aislamiento, CI verde, secrets scan",V0
 E01-01,Identity,"Afiliación, guardian, perfil global",E00-05,BLOCKED,Aprobación y privacidad menor,V1
 E01-02,Identity,"Historial, evidencia, linaje",E01-01,BLOCKED,"Niveles confianza, grafo sin relaciones inventadas",V1

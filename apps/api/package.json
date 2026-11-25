@@ -10,7 +10,9 @@
     "test": "jest --config jest.config.js",
     "test:integration": "node --env-file-if-exists=../../.env node_modules/jest/bin/jest.js --config jest.integration.config.js --runInBand",
     "db:migrate": "node --env-file-if-exists=../../.env -r ts-node/register/transpile-only scripts/migrate.ts",
-    "db:seed": "node --env-file-if-exists=../../.env -r ts-node/register/transpile-only scripts/seed.ts"
+    "db:seed": "node --env-file-if-exists=../../.env -r ts-node/register/transpile-only scripts/seed.ts",
+    "worker": "node --env-file-if-exists=../../.env dist/worker.js",
+    "outbox:replay": "node --env-file-if-exists=../../.env -r ts-node/register/transpile-only scripts/outbox-replay.ts"
   },
   "dependencies": {
     "@mas/contracts": "workspace:*",

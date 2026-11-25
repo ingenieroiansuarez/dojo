@@ -8,6 +8,9 @@ regexes = [
   '''local_only_password''',
   '''local_only_app_password''',
   '''ci_only_app_password''',
+  '''local_only_worker_password''',
+  '''ci_only_worker_password''',
+  '''ci-only-storage-signing-secret-000000000000''',
   '''ci-only-demo-secret-not-used-anywhere-else-000''',
   '''replace-with-random-local-secret-at-least-32-chars''',
 ]

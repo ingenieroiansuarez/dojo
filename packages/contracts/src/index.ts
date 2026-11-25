@@ -56,3 +56,4 @@ export type StudentSummary = {
 export function isRole(value: unknown): value is Role {
   return typeof value === 'string' && (ROLES as readonly string[]).includes(value);
 }
+export * from './events';

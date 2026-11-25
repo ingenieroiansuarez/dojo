@@ -5,6 +5,7 @@ import { loadConfig } from '../../src/config/config';
 const config = loadConfig({
   DATABASE_URL: 'postgres://x',
   AUTH_DEMO_SECRET: 's'.repeat(40),
+  STORAGE_SIGNING_SECRET: 't'.repeat(40),
   MAS_ENV: 'test',
 });
 const tokens = new TokenService(config);

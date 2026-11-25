@@ -1,28 +1,60 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
 import { DemoAuthController } from './auth/demo-auth.controller';
 import { TokenService } from './auth/token.service';
+import { accessLogMiddleware, type LogSink } from './common/access-log';
 import { ProblemFilter } from './common/problem.filter';
+import { requestIdMiddleware } from './common/request-id';
 import { APP_CONFIG, AppConfig, loadConfig } from './config/config';
 import { DatabaseService } from './db/database.service';
 import { HealthController } from './health/health.controller';
 import { MeController } from './me/me.controller';
+import { AuditService } from './platform/audit.service';
+import { IdempotencyService } from './platform/idempotency.service';
+import { OutboxService } from './platform/outbox.service';
+import { StorageService } from './storage/storage.service';
 import { StudentsController } from './students/students.controller';
 
+let activeSink: LogSink = (line) => process.stdout.write(`${line}\n`);
+
 @Module({})
-export class AppModule {
-  static forRoot(config: AppConfig = loadConfig()) {
+export class AppModule implements NestModule {
+  static forRoot(config: AppConfig = loadConfig(), sink?: LogSink) {
+    if (sink) activeSink = sink;
     return {
       module: AppModule,
-      controllers: [HealthController, DemoAuthController, MeController, StudentsController],
+      controllers: [
+        HealthController,
+        DemoAuthController,
+        MeController,
+        StudentsController,
+        AffiliationsController,
+      ],
       providers: [
         { provide: APP_CONFIG, useValue: config },
         DatabaseService,
         TokenService,
+        IdempotencyService,
+        AuditService,
+        OutboxService,
+        {
+          provide: StorageService,
+          useFactory: () => new StorageService(config.storageDir, config.storageSigningSecret),
+        },
         { provide: APP_GUARD, useClass: AuthGuard },
         { provide: APP_FILTER, useClass: ProblemFilter },
       ],
     };
+  }
+
+  configure(consumer: MiddlewareConsumer): void {
+    consumer
+      .apply(
+        requestIdMiddleware,
+        accessLogMiddleware((line) => activeSink(line)),
+      )
+      .forRoutes('{*splat}');
   }
 }

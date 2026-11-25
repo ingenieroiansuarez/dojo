@@ -131,11 +131,11 @@ D07-19,E06-02,Modo demo con roles precargados y reset controlado,PENDING,
 D07-20,E00-04,"ES, EN, PT; formatos y traducciones administrables",PENDING,
 D07-21,E06-03,"APK, web, recorrido guiado, presentación ejecutiva y todos los roles",PENDING,
 D07-22,E08-01,Control inicial del creador; cuentas de academias cuando proceda,PENDING,
-D08-01,E00-01,Monolito modular NestJS y servicios administrados,PARTIAL,"PR foundation/e00: apps/api NestJS 11 modular (auth, db, me, students, health)"
+D08-01,E00-01,Monolito modular NestJS y servicios administrados,PARTIAL,"PR foundation/e00: apps/api NestJS 11 modular (auth, db, me, students, health); PR foundation/e00-03: platform (audit, outbox, idempotency), affiliations, outbox relay, storage"
 D08-02,E00-01,"React Native, Next.js, NestJS, TypeScript",PARTIAL,"PR foundation/e00: apps/api Nest, apps/web Next 15.5, apps/mobile Expo 58, TS 5.9 (ADR-013); build y typecheck en CI"
 D08-03,E00-01,Monorepo pnpm/Turborepo,PARTIAL,"PR foundation/e00: pnpm 10.34.9 workspaces + Turborepo 2.11, lockfile versionado"
 D08-04,E00-01,"Local-first Docker, demo administrada, cloud escalable",PARTIAL,PR foundation/e00: compose.yaml Postgres+pgvector y Redis en loopback; demo administrada y cloud pendientes
-D08-05,E00-02,"PostgreSQL compartido, RLS, aislamiento y pruebas",PARTIAL,PR foundation/e00: RLS FORCE + rol runtime no-owner sin BYPASSRLS; 12 pruebas RLS con PostgreSQL real
+D08-05,E00-02,"PostgreSQL compartido, RLS, aislamiento y pruebas",PARTIAL,"PR foundation/e00: RLS FORCE + rol runtime no-owner sin BYPASSRLS; 12 pruebas RLS con PostgreSQL real. PR foundation/e00-03: audit/outbox solo INSERT para runtime, rol mas_worker separado; apps/api/test/integration/{affiliations,outbox}.int-spec.ts"
 D08-06,E01-04,Base Sepolia candidata inicial comparada con Polygon Amoy,PENDING,
 D08-07,E01-03,"VC W3C, firmas y anclaje",PENDING,
 D08-08,E01-03,"Servicio emisor protegido, recuperación y portabilidad",PENDING,
@@ -148,7 +148,7 @@ D08-14,E06-04,Máximo USD 30/mes desarrollo y demo,PENDING,
 D08-15,E03-01,50–100 técnicas y 20–40 artículos con revisión pendiente explícita,PARTIAL,"packages/knowledge-content: 87 técnicas + 25 artículos en draft; node --test 14/14; pendiente revisión humana"
 D08-16,E03-02,"Offline selectivo, caché y sincronización",PENDING,
 D08-17,E00-05,"CI obligatorio: unit, integración, contratos, E2E, seguridad, IA, blockchain",PENDING,
-D08-18,E00-01,"ADRs, datos, OpenAPI, estados, simuladores, pruebas, wireframes, backlog",PARTIAL,"PR foundation/e00: ADR-013, OpenAPI 0.2.0 con rutas nest, migración SQL ejecutable"
+D08-18,E00-01,"ADRs, datos, OpenAPI, estados, simuladores, pruebas, wireframes, backlog",PARTIAL,"PR foundation/e00: ADR-013, OpenAPI 0.2.0 con rutas nest, migración SQL ejecutable. PR foundation/e00-03: ADR-014, OpenAPI 0.3.0 (decideAffiliation + Idempotency-Key), catálogo de eventos verificado contra 07_API_CONTRACTS/event_catalog.json"
 D08-19,E00-01,Agentes especializados con fases y checkpoints,PENDING,
 D08-20,E00-01,"Documentación, contratos ejecutables, esquemas, prototipos, scaffold y primer prompt",PENDING,
 D08-21,E00-05,"Gobernanza, trazabilidad, pruebas y revisión de cambios",PENDING,
