@@ -12,7 +12,12 @@ export class ApiError extends Error {
 /** Server-side call to the MAS API. The tenant header is only a selector: the API checks roles. */
 export async function api<T>(
   path: string,
-  opts: { method?: 'GET' | 'POST'; body?: unknown; token?: string; tenantId?: string } = {},
+  opts: {
+    method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
+    body?: unknown;
+    token?: string;
+    tenantId?: string;
+  } = {},
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json';

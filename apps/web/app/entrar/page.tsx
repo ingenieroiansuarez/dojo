@@ -19,7 +19,7 @@ type Search = Record<string, string | string[] | undefined>;
 export default async function SignIn({ searchParams }: { searchParams: Promise<Search> }) {
   const q = await searchParams;
   const lang = await requestLocale();
-  const next = safeNext(Array.isArray(q.next) ? q.next[0] : q.next, '/academia/invitaciones');
+  const next = safeNext(Array.isArray(q.next) ? q.next[0] : q.next, '/empezar');
   return (
     <main className="mas-root mas-page" lang={lang}>
       <p role="note">{t(lang, 'app.demoBanner')}</p>

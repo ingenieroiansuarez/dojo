@@ -11,7 +11,7 @@ const reason = (e: unknown) => (e instanceof ApiError ? e.title : 'error');
 
 export async function login(form: FormData): Promise<void> {
   const persona = form.get('persona');
-  const next = safeNext(form.get('next'), '/academia/invitaciones');
+  const next = safeNext(form.get('next'), '/empezar');
   let ok = false;
   try {
     const r = await api<{ access_token: string; expires_in: number }>('/v1/auth/demo-login', {
@@ -81,4 +81,62 @@ export async function redeemInvitation(_prev: JoinState, form: FormData): Promis
   } catch (e) {
     return { status: 'error', reason: reason(e) };
   }
+}
+
+export type ClaimState =
+  | { status: 'idle' }
+  | { status: 'error'; reason: string }
+  | { status: 'verified'; minorName: string };
+
+/** A guardian redeems the one-time code the academy gave them (D01-05). */
+export async function claimGuardianCode(_prev: ClaimState, form: FormData): Promise<ClaimState> {
+  const token = await sessionToken();
+  if (!token) redirect('/entrar?next=/empezar');
+  const code = String(form.get('code') ?? '').trim();
+  if (!isInvitationToken(code)) return { status: 'error', reason: 'Guardian code not valid' };
+  try {
+    const r = await api<{ minor_display_name: string }>('/v1/guardian-links/claim', {
+      method: 'POST',
+      token,
+      body: { code },
+    });
+    return { status: 'verified', minorName: r.minor_display_name };
+  } catch (e) {
+    return { status: 'error', reason: reason(e) };
+  }
+}
+
+const EXPERIENCE = ['none', 'lt_1y', 'y1_3', 'y3_5', 'gt_5y'];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const DISCIPLINE = /^[a-z][a-z0-9_]{1,31}$/;
+
+/** D07-07: self-declared discipline experience for the caller or a minor they guard. */
+export async function saveDiscipline(form: FormData): Promise<void> {
+  const token = await sessionToken();
+  if (!token) redirect('/entrar?next=/empezar');
+  const identityId = String(form.get('identity_id') ?? '');
+  const code = String(form.get('discipline') ?? '');
+  const experience = String(form.get('experience') ?? '');
+  const remove = form.get('intent') === 'remove';
+  let failed = false;
+  if (
+    !UUID.test(identityId) ||
+    !DISCIPLINE.test(code) ||
+    (!remove && !EXPERIENCE.includes(experience))
+  )
+    failed = true;
+  else
+    try {
+      await api(
+        remove
+          ? `/v1/me/disciplines/${code}?identity_id=${identityId}`
+          : `/v1/me/disciplines/${code}`,
+        remove
+          ? { method: 'DELETE', token }
+          : { method: 'PUT', token, body: { identity_id: identityId, experience } },
+      );
+    } catch {
+      failed = true;
+    }
+  redirect(failed ? '/empezar?error=profile' : '/empezar');
 }
