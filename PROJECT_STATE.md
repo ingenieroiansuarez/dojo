@@ -57,7 +57,7 @@ Hecho:
 Comandos y resultados (local):
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` → OK.
 - `pnpm test` → api 22/22, contracts 4/4, web 2/2, mobile 2/2, knowledge-content 15/15. `python -m unittest discover -s 18_TESTING` → OK.
-- `pnpm db:migrate` + `pnpm db:seed` → OK. `pnpm test:integration` → 47/47, tres corridas seguidas estables.
+- `pnpm db:migrate` + `pnpm db:seed` → OK. `pnpm test:integration` → 48/48 (incluye clave de idempotencia reutilizada en otro tenant), estable en corridas repetidas.
 - Smoke HTTP real: decisión 200, reintento con la misma clave 200 con `Idempotency-Replayed: true`, worker publicó el evento.
 
 Hallazgo corregido: `INSERT ... RETURNING` en outbox exigía SELECT al runtime; el id ahora se genera en la app para mantener el outbox de solo escritura.

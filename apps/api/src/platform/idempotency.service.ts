@@ -56,7 +56,7 @@ export class IdempotencyService {
     }
     const fp = fingerprint(scope.request);
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [
-      `${scope.actorAccountId}:${scope.operation}:${scope.key}`,
+      `${scope.actorAccountId}:${scope.tenantId}:${scope.operation}:${scope.key}`,
     ]);
     const existing = await client.query<{
       request_fingerprint: string;
@@ -64,8 +64,8 @@ export class IdempotencyService {
       response_body: T;
     }>(
       `SELECT request_fingerprint, response_status, response_body FROM idempotency_key
-        WHERE actor_account_id = $1 AND scope = $2 AND key = $3`,
-      [scope.actorAccountId, scope.operation, scope.key],
+        WHERE actor_account_id = $1 AND tenant_id = $2 AND scope = $3 AND key = $4`,
+      [scope.actorAccountId, scope.tenantId, scope.operation, scope.key],
     );
     const row = existing.rows[0];
     if (row) {

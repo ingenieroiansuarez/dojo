@@ -71,7 +71,9 @@ CREATE TRIGGER outbox_replay_append_only BEFORE UPDATE OR DELETE OR TRUNCATE ON 
   FOR EACH STATEMENT EXECUTE FUNCTION app.reject_mutation();
 
 -- Idempotency keys -------------------------------------------------------------------------
--- unique (actor, scope, key); request fingerprint; response stored in the same transaction.
+-- unique (actor, tenant, scope, key): the tenant is part of the key so the uniqueness scope matches
+-- the RLS lookup scope; a key reused in another tenant context is a separate key, never a hidden
+-- collision. Request fingerprint; response stored in the same transaction.
 CREATE TABLE idempotency_key (
   actor_account_id uuid NOT NULL REFERENCES account(id),
   tenant_id uuid NOT NULL REFERENCES organization(id),
@@ -81,7 +83,7 @@ CREATE TABLE idempotency_key (
   response_status int NOT NULL,
   response_body jsonb NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (actor_account_id, scope, key)
+  PRIMARY KEY (actor_account_id, tenant_id, scope, key)
 );
 
 -- Affiliation decisions need to record who decided, without overwriting history elsewhere.

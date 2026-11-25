@@ -3,6 +3,7 @@ import request from 'supertest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { asOwner, asRuntime, createTestApp, persona, TENANT_A, TENANT_B } from './helpers';
+import { IdempotencyService } from '../../src/platform/idempotency.service';
 
 const APPLICANT_AFF = persona('demo-applicant').identity!.affiliationId!;
 const ownerA = persona('demo-owner').accountId;
@@ -318,5 +319,33 @@ describe('Database guards behind the API', () => {
         ),
       ),
     ).rejects.toThrow(/row-level security/);
+  });
+
+  it('the same key in another tenant context is an independent key, not a hidden 500', async () => {
+    // An account with roles in two tenants: the tenant-A record must neither block nor leak into B.
+    const svc = new IdempotencyService();
+    const scope = (tenantId: string) => ({
+      actorAccountId: ownerA,
+      tenantId,
+      operation: 'decideAffiliation',
+      key: 'shared-key-0001',
+      request: { same: true },
+    });
+    const bodies = await asRuntime({ accountId: ownerA, tenantId: TENANT_A }, async (c) => {
+      const a = await svc.run(c as never, scope(TENANT_A), async () => ({
+        status: 200,
+        body: { t: 'A' },
+      }));
+      await c.query("SELECT set_config('app.tenant_id', $1, true)", [TENANT_B]);
+      const b = await svc.run(c as never, scope(TENANT_B), async () => ({
+        status: 200,
+        body: { t: 'B' },
+      }));
+      return [a, b];
+    });
+    expect(bodies.map((r) => [r.body, r.replayed])).toEqual([
+      [{ t: 'A' }, false],
+      [{ t: 'B' }, false],
+    ]);
   });
 });
