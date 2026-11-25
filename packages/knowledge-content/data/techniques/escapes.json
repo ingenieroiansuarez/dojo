@@ -1,0 +1,998 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "escapes",
+  "techniques": [
+    {
+      "id": "T045",
+      "canonical_slug": "mount-escape-trap-and-roll",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-mount",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-closed-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": true,
+        "assets": []
+      },
+      "seed_ref": "T045",
+      "seed_title_es": "Escape de montada",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de montada",
+          "aliases": [
+            "Upa",
+            "Trap and roll",
+            "Puente y giro"
+          ],
+          "description": "Escape desde debajo de la montada en el que se atrapa un brazo y el pie del mismo lado del rival y se hace un puente explosivo hacia ese lado para voltearlo. Se usa cuando el rival se inclina hacia delante o apoya las manos. El objetivo es invertir la posición y quedar arriba dentro de su guardia cerrada.",
+          "key_points": [
+            "Atrapa el brazo del rival a tu pecho y bloquea su pie del mismo lado con tu pie.",
+            "Haz el puente por encima de tu hombro contrario (en diagonal), no hacia arriba.",
+            "Al caer arriba, mantén postura y cuidado con sus brazos dentro de la guardia."
+          ],
+          "common_errors": [
+            "Hacer el puente sin atrapar brazo y pie, por lo que el rival simplemente apoya y se estabiliza.",
+            "Puentear en vertical en lugar de en diagonal.",
+            "Empujar el pecho del rival con los brazos extendidos, exponiéndose al armlock."
+          ],
+          "safety": [
+            "Explota con el cuerpo, no con el cuello: evita empujar o girar con la cabeza atrapada."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Mount escape (trap and roll)",
+          "aliases": [
+            "Upa",
+            "Bridge and roll"
+          ],
+          "description": "An escape from under mount where you trap one of the opponent's arms and the foot on the same side and bridge explosively toward that side to roll them over. It is used when the opponent leans forward or posts their hands. The goal is to reverse the position and end up on top inside their closed guard.",
+          "key_points": [
+            "Trap the opponent's arm to your chest and block their same-side foot with your foot.",
+            "Bridge over your opposite shoulder (diagonally), not straight up.",
+            "When you land on top, keep posture and watch their arms inside the guard."
+          ],
+          "common_errors": [
+            "Bridging without trapping arm and foot, so the opponent just posts and stabilizes.",
+            "Bridging straight up instead of diagonally.",
+            "Pushing the opponent's chest with straight arms and exposing yourself to the armbar."
+          ],
+          "safety": [
+            "Explode with your body, not your neck: avoid bridging or turning with your head trapped."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga da montada",
+          "aliases": [
+            "Upa",
+            "Ponte e giro",
+            "Trap and roll"
+          ],
+          "description": "Fuga por baixo da montada em que se prende um braço e o pé do mesmo lado do oponente e se faz uma ponte explosiva para esse lado para virá-lo. É usada quando o oponente se inclina para frente ou apoia as mãos. O objetivo é inverter a posição e ficar por cima dentro da guarda fechada dele.",
+          "key_points": [
+            "Prenda o braço do oponente ao seu peito e bloqueie o pé do mesmo lado com o seu pé.",
+            "Faça a ponte por cima do ombro oposto (na diagonal), não para cima.",
+            "Ao cair por cima, mantenha a postura e cuidado com os braços dele dentro da guarda."
+          ],
+          "common_errors": [
+            "Fazer a ponte sem prender braço e pé, de modo que o oponente apenas apoia e se estabiliza.",
+            "Fazer a ponte na vertical em vez de na diagonal.",
+            "Empurrar o peito do oponente com os braços esticados, expondo-se ao armlock."
+          ],
+          "safety": [
+            "Exploda com o corpo, não com o pescoço: evite fazer ponte ou girar com a cabeça presa."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T067",
+      "canonical_slug": "mount-escape-elbow-knee",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-mount",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-half-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de montada codo-rodilla",
+          "aliases": [
+            "Elbow-knee escape",
+            "Escape de cadera",
+            "Shrimp escape from mount"
+          ],
+          "description": "Escape desde debajo de la montada en el que se crea espacio con marcos y un desplazamiento de cadera (camarón) para meter la rodilla entre las piernas del rival y recuperar una pierna. Se usa cuando el rival tiene buena base contra el puente o se sienta alto. El objetivo es atrapar una de sus piernas y llegar a la media guardia inferior, para seguir luego hacia la guardia completa.",
+          "key_points": [
+            "Enmarca con antebrazos en su cadera o pecho; no empujes con brazos extendidos.",
+            "Gira de lado y desplaza la cadera para llevar el codo y la rodilla a juntarse.",
+            "Atrapa su pierna con las tuyas y ponte de lado para no quedar aplanado en media guardia."
+          ],
+          "common_errors": [
+            "Hacer el camarón de espalda plana, sin girar de lado.",
+            "Dejar los codos lejos del cuerpo, abriendo espacio para que el rival suba la montada.",
+            "Quedarse plano tras atrapar la pierna y sufrir el crossface."
+          ],
+          "safety": [
+            "Explota con el cuerpo, no con el cuello: evita empujar o girar con la cabeza atrapada."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Elbow-knee mount escape",
+          "aliases": [
+            "Elbow escape",
+            "Shrimp escape",
+            "Knee-elbow escape"
+          ],
+          "description": "An escape from under mount where you create space with frames and a hip escape (shrimp) to insert your knee between the opponent's legs and recover a leg. It is used when the opponent has a good base against the bridge or sits high. The goal is to trap one of their legs and reach bottom half guard, then continue toward full guard.",
+          "key_points": [
+            "Frame with your forearms on their hip or chest; do not push with straight arms.",
+            "Turn on your side and shrimp so your elbow and knee come together.",
+            "Trap their leg with yours and stay on your side so you are not flattened in half guard."
+          ],
+          "common_errors": [
+            "Shrimping flat on your back without turning to the side.",
+            "Letting your elbows flare away from your body, giving room for the opponent to climb the mount.",
+            "Staying flat after trapping the leg and eating the crossface."
+          ],
+          "safety": [
+            "Explode with your body, not your neck: avoid bridging or turning with your head trapped."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga da montada cotovelo-joelho",
+          "aliases": [
+            "Fuga de quadril",
+            "Elbow-knee escape"
+          ],
+          "description": "Fuga por baixo da montada em que se cria espaço com enquadramento e fuga de quadril (camarão) para colocar o joelho entre as pernas do oponente e recuperar uma perna. É usada quando o oponente tem boa base contra a ponte ou senta alto. O objetivo é prender uma das pernas dele e chegar à meia-guarda por baixo, para seguir depois para a guarda completa.",
+          "key_points": [
+            "Faça enquadramento com os antebraços no quadril ou peito dele; não empurre com os braços esticados.",
+            "Vire de lado e faça a fuga de quadril para juntar cotovelo e joelho.",
+            "Prenda a perna dele com as suas e fique de lado para não ser achatado na meia-guarda."
+          ],
+          "common_errors": [
+            "Fazer o camarão de costas retas, sem virar de lado.",
+            "Deixar os cotovelos longe do corpo, abrindo espaço para o oponente subir a montada.",
+            "Ficar reto depois de prender a perna e sofrer o cross face."
+          ],
+          "safety": [
+            "Exploda com o corpo, não com o pescoço: evite fazer ponte ou girar com a cabeça presa."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T046",
+      "canonical_slug": "side-control-escape-reguard",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-side-control",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T046",
+      "seed_title_es": "Escape de control lateral",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de control lateral",
+          "aliases": [
+            "Reposición de guardia desde control lateral",
+            "Side control escape to guard"
+          ],
+          "description": "Escape desde debajo del control lateral en el que se usan marcos en cuello y cadera del rival para crear espacio, desplazar la cadera y meter la rodilla. Se usa en cuanto el rival estabiliza o al primer movimiento de cambio de base. El objetivo es reponer las piernas entre ambos y volver a una guardia abierta.",
+          "key_points": [
+            "Coloca los marcos pronto: antebrazo en el cuello o el hombro y mano en la cadera.",
+            "Usa el puente para mover al rival y aprovecha el espacio para desplazar la cadera.",
+            "Mete la rodilla y luego la espinilla como barrera antes de buscar la guardia."
+          ],
+          "common_errors": [
+            "Empujar con brazos extendidos, exponiendo el brazo a llaves.",
+            "Quedarse plano de espalda sin girar hacia el rival.",
+            "Intentar reponer la guardia sin haber creado espacio primero."
+          ],
+          "safety": [
+            "Explota con el cuerpo, no con el cuello: evita empujar o girar con la cabeza atrapada."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Side control escape to guard",
+          "aliases": [
+            "Guard replacement from side control",
+            "Shrimp to guard"
+          ],
+          "description": "An escape from under side control where you frame on the opponent's neck and hip to create space, shrimp your hips and insert a knee. It is used as soon as the opponent settles or on their first base change. The goal is to put your legs back between you and return to open guard.",
+          "key_points": [
+            "Set your frames early: forearm on the neck or shoulder and hand on the hip.",
+            "Use the bridge to move the opponent and use the space to shrimp your hips.",
+            "Insert the knee and then the shin as a barrier before looking for guard."
+          ],
+          "common_errors": [
+            "Pushing with straight arms and exposing the arm to locks.",
+            "Staying flat on your back without turning toward the opponent.",
+            "Trying to replace guard before creating space."
+          ],
+          "safety": [
+            "Explode with your body, not your neck: avoid bridging or turning with your head trapped."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga dos cem quilos",
+          "aliases": [
+            "Reposição de guarda dos cem quilos",
+            "Side control escape"
+          ],
+          "description": "Fuga por baixo dos cem quilos em que se usa enquadramento no pescoço e no quadril do oponente para criar espaço, deslocar o quadril e colocar o joelho. É usada assim que o oponente estabiliza ou no primeiro movimento de troca de base. O objetivo é repor as pernas entre os dois e voltar a uma guarda aberta.",
+          "key_points": [
+            "Faça o enquadramento cedo: antebraço no pescoço ou ombro e mão no quadril.",
+            "Use a ponte para mover o oponente e aproveite o espaço para deslocar o quadril.",
+            "Coloque o joelho e depois a canela como barreira antes de buscar a guarda."
+          ],
+          "common_errors": [
+            "Empurrar com os braços esticados, expondo o braço a chaves.",
+            "Ficar de costas retas sem virar para o oponente.",
+            "Tentar repor a guarda sem ter criado espaço antes."
+          ],
+          "safety": [
+            "Exploda com o corpo, não com o pescoço: evite fazer ponte ou girar com a cabeça presa."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T068",
+      "canonical_slug": "side-control-escape-to-knees",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-side-control",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-turtle",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de control lateral a rodillas",
+          "aliases": [
+            "Escape a tortuga",
+            "Side control escape to knees"
+          ],
+          "description": "Escape desde debajo del control lateral en el que, tras crear espacio con marcos y puente, se gira hacia el rival y se lleva el cuerpo a cuatro apoyos ganando un underhook o la posición de las rodillas. Se usa cuando el rival bloquea la reposición de guardia. El objetivo es llegar a la tortuga como paso intermedio para levantarse, derribar o reponer guardia.",
+          "key_points": [
+            "Crea espacio con marcos y puente antes de girar.",
+            "Gira hacia el rival, no de espaldas a él, llevando el brazo de abajo al underhook.",
+            "Llega a las rodillas con los codos pegados y la cabeza alta, sin quedarte quieto en tortuga."
+          ],
+          "common_errors": [
+            "Girar de espaldas al rival, ofreciendo la toma de espalda.",
+            "Quedarse en tortuga estática, con los codos abiertos.",
+            "Girar sin haber creado espacio, quedando aplastado a medio camino."
+          ],
+          "safety": [
+            "Explota con el cuerpo, no con el cuello: evita empujar o girar con la cabeza atrapada."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Side control escape to knees",
+          "aliases": [
+            "Escape to turtle",
+            "Running to knees"
+          ],
+          "description": "An escape from under side control where, after creating space with frames and a bridge, you turn into the opponent and come up on all fours, winning an underhook or a kneeling position. It is used when the opponent blocks guard replacement. The goal is to reach turtle as an intermediate step to stand up, take them down or recover guard.",
+          "key_points": [
+            "Create space with frames and a bridge before turning.",
+            "Turn into the opponent, not away from them, bringing the bottom arm to the underhook.",
+            "Come up to your knees with tight elbows and head up, without staying still in turtle."
+          ],
+          "common_errors": [
+            "Turning away from the opponent and offering the back.",
+            "Staying in a static turtle with open elbows.",
+            "Turning without creating space and getting flattened halfway."
+          ],
+          "safety": [
+            "Explode with your body, not your neck: avoid bridging or turning with your head trapped."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga dos cem quilos para quatro apoios",
+          "aliases": [
+            "Fuga para a tartaruga",
+            "Side control escape to knees"
+          ],
+          "description": "Fuga por baixo dos cem quilos em que, depois de criar espaço com enquadramento e ponte, se gira em direção ao oponente e se leva o corpo a quatro apoios, ganhando um underhook ou a posição de joelhos. É usada quando o oponente bloqueia a reposição de guarda. O objetivo é chegar à tartaruga como passo intermediário para levantar, derrubar ou repor a guarda.",
+          "key_points": [
+            "Crie espaço com enquadramento e ponte antes de girar.",
+            "Gire em direção ao oponente, não de costas para ele, levando o braço de baixo ao underhook.",
+            "Chegue aos joelhos com os cotovelos fechados e a cabeça alta, sem ficar parado na tartaruga."
+          ],
+          "common_errors": [
+            "Girar de costas para o oponente, oferecendo a pegada nas costas.",
+            "Ficar numa tartaruga estática, com os cotovelos abertos.",
+            "Girar sem ter criado espaço e ser achatado no meio do caminho."
+          ],
+          "safety": [
+            "Exploda com o corpo, não com o pescoço: evite fazer ponte ou girar com a cabeça presa."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T047",
+      "canonical_slug": "back-escape",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-back-control",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-half-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T047",
+      "seed_title_es": "Escape de espalda",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de espalda",
+          "aliases": [
+            "Back escape",
+            "Escape del control de espalda"
+          ],
+          "description": "Escape desde debajo del control de espalda en el que primero se defiende el cuello con las manos, luego se lleva la espalda al suelo del lado del brazo de abajo del rival y se libera un gancho. Se usa en cuanto el rival asegura los ganchos y el seatbelt. El objetivo es girar hacia el rival y quedar en media guardia inferior, para seguir reponiendo guardia.",
+          "key_points": [
+            "Prioriza la defensa del cuello: dos manos controlando el brazo que estrangula.",
+            "Desliza los hombros hacia el lado del brazo de abajo del rival hasta apoyar la espalda en el suelo.",
+            "Retira un gancho con la mano o la pierna y gira hacia él para atrapar su pierna."
+          ],
+          "common_errors": [
+            "Escapar hacia el lado del brazo de arriba, donde la estrangulación se ajusta más.",
+            "Soltar la defensa del cuello para quitar ganchos demasiado pronto.",
+            "Quedarse sentado en lugar de llevar la espalda al suelo."
+          ],
+          "safety": [
+            "Explota con el cuerpo, no con el cuello: evita empujar o girar con la cabeza atrapada.",
+            "Si la estrangulación está ajustada, da el tap a tiempo; el escape se practica primero sin presión en el cuello."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Back escape",
+          "aliases": [
+            "Escape from back control"
+          ],
+          "description": "An escape from under back control where you first defend the neck with your hands, then slide your back to the mat on the side of the opponent's bottom arm and clear a hook. It is used as soon as the opponent secures hooks and seatbelt. The goal is to turn into the opponent and end up in bottom half guard, then keep recovering guard.",
+          "key_points": [
+            "Prioritize neck defense: two hands controlling the choking arm.",
+            "Slide your shoulders toward the side of the opponent's bottom arm until your back reaches the mat.",
+            "Clear one hook with your hand or leg and turn in to trap their leg."
+          ],
+          "common_errors": [
+            "Escaping toward the top-arm side, where the choke gets tighter.",
+            "Dropping neck defense too early to clear hooks.",
+            "Staying seated instead of getting your back to the mat."
+          ],
+          "safety": [
+            "Explode with your body, not your neck: avoid bridging or turning with your head trapped.",
+            "If the choke is tight, tap in time; drill the escape first with no pressure on the neck."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga das costas",
+          "aliases": [
+            "Back escape",
+            "Fuga da pegada nas costas"
+          ],
+          "description": "Fuga por baixo da pegada nas costas em que primeiro se defende o pescoço com as mãos, depois se leva as costas ao chão do lado do braço de baixo do oponente e se libera um gancho. É usada assim que o oponente garante os ganchos e o seatbelt. O objetivo é girar em direção ao oponente e ficar na meia-guarda por baixo, para seguir repondo a guarda.",
+          "key_points": [
+            "Priorize a defesa do pescoço: as duas mãos controlando o braço que estrangula.",
+            "Deslize os ombros para o lado do braço de baixo do oponente até apoiar as costas no chão.",
+            "Retire um gancho com a mão ou a perna e gire para ele para prender a perna dele."
+          ],
+          "common_errors": [
+            "Fugir para o lado do braço de cima, onde o estrangulamento fica mais justo.",
+            "Soltar a defesa do pescoço cedo demais para tirar os ganchos.",
+            "Ficar sentado em vez de levar as costas ao chão."
+          ],
+          "safety": [
+            "Exploda com o corpo, não com o pescoço: evite fazer ponte ou girar com a cabeça presa.",
+            "Se o estrangulamento estiver encaixado, bata a tempo; pratique a fuga primeiro sem pressão no pescoço."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T048",
+      "canonical_slug": "guard-recovery",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T048",
+      "seed_title_es": "Recuperación de guardia",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Recuperación de guardia",
+          "aliases": [
+            "Reposición de guardia",
+            "Guard retention",
+            "Guard recovery"
+          ],
+          "description": "Conjunto de movimientos desde la guardia abierta inferior para impedir que el rival complete el pase y volver a colocar las piernas entre ambos. Combina marcos, desplazamientos de cadera, giros sobre los hombros e inversiones según el pase del rival. El objetivo es mantenerse o volver a la guardia abierta, con pies y rodillas de nuevo en juego.",
+          "key_points": [
+            "Mantén las rodillas y los codos conectados para proteger el espacio de la cadera.",
+            "Mueve la cadera lejos del rival antes de que asiente el pecho.",
+            "Reconecta pies o espinillas a caderas, bíceps o piernas del rival en cuanto haya espacio."
+          ],
+          "common_errors": [
+            "Confiar solo en agarres con las manos y dejar la cadera inmóvil.",
+            "Esperar a que el rival estabilice el control lateral para empezar a moverse.",
+            "Dar la espalda al rival al girar, ofreciendo la toma de espalda."
+          ],
+          "safety": [
+            "Las inversiones sobre los hombros cargan el cuello: aprende el giro progresivamente y evita apoyar el peso sobre la cabeza."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Guard recovery",
+          "aliases": [
+            "Guard retention",
+            "Guard replacement"
+          ],
+          "description": "A set of movements from bottom open guard to stop the opponent from completing the pass and put your legs back between you. It combines frames, hip escapes, shoulder rolls and inversions depending on the opponent's pass. The goal is to stay in or return to open guard, with your feet and knees back in play.",
+          "key_points": [
+            "Keep knees and elbows connected to protect the hip space.",
+            "Move your hips away from the opponent before their chest settles.",
+            "Reconnect feet or shins to the opponent's hips, biceps or legs as soon as there is space."
+          ],
+          "common_errors": [
+            "Relying only on hand grips and leaving the hips still.",
+            "Waiting until the opponent stabilizes side control to start moving.",
+            "Turning your back to the opponent and offering the back take."
+          ],
+          "safety": [
+            "Shoulder inversions load the neck: learn the roll progressively and avoid bearing weight on your head."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Reposição de guarda",
+          "aliases": [
+            "Recuperação de guarda",
+            "Guard retention"
+          ],
+          "description": "Conjunto de movimentos a partir da guarda aberta por baixo para impedir que o oponente complete a passagem e recolocar as pernas entre os dois. Combina enquadramento, fugas de quadril, giros sobre os ombros e inversões conforme a passagem do oponente. O objetivo é manter-se ou voltar à guarda aberta, com pés e joelhos de novo em jogo.",
+          "key_points": [
+            "Mantenha joelhos e cotovelos conectados para proteger o espaço do quadril.",
+            "Afaste o quadril do oponente antes que ele assente o peito.",
+            "Reconecte pés ou canelas ao quadril, bíceps ou pernas do oponente assim que houver espaço."
+          ],
+          "common_errors": [
+            "Confiar só nas pegadas com as mãos e deixar o quadril parado.",
+            "Esperar o oponente estabilizar os cem quilos para começar a se mover.",
+            "Dar as costas ao oponente ao girar, oferecendo a pegada nas costas."
+          ],
+          "safety": [
+            "As inversões sobre os ombros sobrecarregam o pescoço: aprenda o giro de forma progressiva e evite apoiar o peso na cabeça."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T049",
+      "canonical_slug": "north-south-escape",
+      "discipline": "bjj",
+      "family": "escape",
+      "kind": "technique",
+      "game_phase": "pin_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-north-south",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T049",
+      "seed_title_es": "Escape de norte-sur",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de norte-sur",
+          "aliases": [
+            "North-south escape",
+            "Escape del control norte-sur"
+          ],
+          "description": "Escape desde debajo del control norte-sur en el que se enmarcan las caderas o los hombros del rival, se gira hacia un lado y se desplaza la cadera para meter una rodilla. Se usa cuando el rival se asienta en norte-sur o pasa por él al cambiar de control. El objetivo es reorientarse hacia el rival y reponer una guardia abierta.",
+          "key_points": [
+            "Protege el cuello con los brazos cerca de la cara: el norte-sur esconde una estrangulación.",
+            "Enmarca en la cadera del rival y gira de lado para crear un ángulo.",
+            "Desplaza la cadera y mete la rodilla entre ambos para recuperar la guardia."
+          ],
+          "common_errors": [
+            "Dejar los brazos lejos del cuerpo, expuestos a la kimura o la estrangulación.",
+            "Hacer puente hacia arriba sin girar, empujando contra todo su peso.",
+            "Girar hacia el lado en el que el rival tiene control de brazo."
+          ],
+          "safety": [
+            "Explota con el cuerpo, no con el cuello: evita empujar o girar con la cabeza atrapada."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "North-south escape",
+          "aliases": [
+            "Escape from north-south"
+          ],
+          "description": "An escape from under north-south where you frame on the opponent's hips or shoulders, turn to one side and shrimp to insert a knee. It is used when the opponent settles in north-south or passes through it while switching controls. The goal is to reorient toward the opponent and replace an open guard.",
+          "key_points": [
+            "Protect your neck with arms close to your face: north-south hides a choke.",
+            "Frame on the opponent's hip and turn to your side to create an angle.",
+            "Shrimp and insert a knee between you to recover guard."
+          ],
+          "common_errors": [
+            "Leaving the arms away from the body, exposed to the kimura or the choke.",
+            "Bridging straight up without turning, pushing against all their weight.",
+            "Turning toward the side where the opponent has arm control."
+          ],
+          "safety": [
+            "Explode with your body, not your neck: avoid bridging or turning with your head trapped."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga do norte-sul",
+          "aliases": [
+            "North-south escape"
+          ],
+          "description": "Fuga por baixo do norte-sul em que se faz enquadramento no quadril ou nos ombros do oponente, gira-se para um lado e desloca-se o quadril para colocar um joelho. É usada quando o oponente se assenta no norte-sul ou passa por ele ao trocar de controle. O objetivo é se reorientar em direção ao oponente e repor uma guarda aberta.",
+          "key_points": [
+            "Proteja o pescoço com os braços perto do rosto: o norte-sul esconde um estrangulamento.",
+            "Faça enquadramento no quadril do oponente e vire de lado para criar ângulo.",
+            "Desloque o quadril e coloque o joelho entre os dois para recuperar a guarda."
+          ],
+          "common_errors": [
+            "Deixar os braços longe do corpo, expostos à kimura ou ao estrangulamento.",
+            "Fazer ponte para cima sem girar, empurrando contra todo o peso dele.",
+            "Girar para o lado em que o oponente tem controle do braço."
+          ],
+          "safety": [
+            "Exploda com o corpo, não com o pescoço: evite fazer ponte ou girar com a cabeça presa."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}

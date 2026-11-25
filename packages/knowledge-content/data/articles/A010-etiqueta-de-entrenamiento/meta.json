@@ -1,0 +1,64 @@
+{
+  "id": "A010",
+  "slug": "etiqueta-de-entrenamiento",
+  "discipline": "bjj",
+  "category": "etiquette",
+  "title": {
+    "es": "Etiqueta de entrenamiento",
+    "en": "Training Etiquette",
+    "pt": "Etiqueta de treino"
+  },
+  "summary": {
+    "es": "Prácticas habituales de saludo, puntualidad, higiene y sparring, con la aclaración de que cada academia define su propia etiqueta.",
+    "en": "Common practices for greeting, punctuality, hygiene and sparring, noting that each academy sets its own etiquette.",
+    "pt": "Práticas comuns de cumprimento, pontualidade, higiene e rola, com a ressalva de que cada academia define sua própria etiqueta."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Higiene en competición: gi sin roturas, limpio, seco y sin olor (8.1.6); uñas cortas (8.2.1); pelo largo recogido (8.2.2)",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-mcdonald-2017",
+      "supports": "La infección cutánea fue la condición con diagnóstico médico más frecuente en el entrenamiento de BJJ",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-wilson-2013",
+      "supports": "Infecciones más reportadas en lucha: herpes gladiatorum, bacterianas y tiña",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-zalewski-2022",
+      "supports": "Educación de atletas y entrenadores como medida preventiva clave frente a la tiña gladiatorum",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Las normas de saludo, puntualidad y sparring son práctica general no citada; cada academia define las suyas: validar con instructor.",
+    "Las normas de higiene IBJJF son de competición; el texto aclara que se usan solo como referencia.",
+    "Wilson 2013 trata la lucha, no el BJJ: el texto lo atribuye a la lucha; revisar traducción 'luta olímpica' en PT.",
+    "Revisar que 'no entrenes y consulta a un profesional' no se interprete como diagnóstico."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

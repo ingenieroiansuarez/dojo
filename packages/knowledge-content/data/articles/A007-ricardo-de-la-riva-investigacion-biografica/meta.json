@@ -1,0 +1,58 @@
+{
+  "id": "A007",
+  "slug": "ricardo-de-la-riva-investigacion-biografica",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "Ricardo De La Riva: investigación biográfica",
+    "en": "Ricardo De La Riva: Biographical Research",
+    "pt": "Ricardo De La Riva: pesquisa biográfica"
+  },
+  "summary": {
+    "es": "Datos públicos sobre Ricardo De La Riva atribuidos a su fuente, el relato sobre el origen de su guardia y pasos para completar la investigación.",
+    "en": "Public information on Ricardo De La Riva attributed to its source, the account of his guard's origin, and steps to complete the research.",
+    "pt": "Dados públicos sobre Ricardo De La Riva atribuídos à sua fonte, o relato sobre a origem de sua guarda e passos para completar a pesquisa."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-bjjheroes-delariva",
+      "supports": "Nombre completo, nacimiento en Río (1965), negro bajo Carlson Gracie (1986), academia, resultados de 1985, 2002 y 2003",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-bjjheroes-delariva",
+      "supports": "Relato del origen de la guardia ('guarda pudim') y de la popularización del nombre tras 1985",
+      "evidence": "oral_tradition"
+    }
+  ],
+  "related_techniques": [
+    "T013"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "NO CONFIRMADO: año y lugar de nacimiento (1965, Río de Janeiro), segundo apellido 'Goded', año de graduación a negro (1986).",
+    "NO CONFIRMADO: victoria sobre Royler Gracie en la Copa Cantão de 1985, bronce en el Mundial 2002 y participación en ADCC 2003; contrastar con resultados oficiales o prensa.",
+    "NO CONFIRMADO: relato del origen de la guardia y del nombre 'guarda pudim'.",
+    "Única fuente: BJJ Heroes (divulgativa; sources.json advierte no usarla para fechas sin contraste). Página leída hoy vía Firecrawl; actualizar sus notas de verificación.",
+    "Persona viva: revisar tono neutral y, si es posible, ofrecer al interesado o a su equipo la revisión de la ficha.",
+    "La descripción técnica general de la guardia no está citada: validar con instructor."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

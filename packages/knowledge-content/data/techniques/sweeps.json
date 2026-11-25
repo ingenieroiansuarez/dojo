@@ -1,0 +1,1370 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "sweeps",
+  "techniques": [
+    {
+      "id": "T033",
+      "canonical_slug": "scissor-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-closed-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": true,
+        "assets": []
+      },
+      "seed_ref": "T033",
+      "seed_title_es": "Raspado tijera",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado tijera",
+          "aliases": [
+            "Scissor sweep",
+            "Tesoura"
+          ],
+          "description": "Raspado clásico desde la guardia cerrada, con agarres de manga y cuello, en el que una espinilla cruza el abdomen del rival y la otra pierna barre la suya a ras de suelo. Se usa cuando el rival tiene el peso hacia delante o una rodilla adelantada. El objetivo es derribarlo de lado y terminar montado.",
+          "key_points": [
+            "Abre la guardia y gira la cadera a un lado para colocar la espinilla en el abdomen del rival.",
+            "Tira de la manga y el cuello hacia ti para cargar su peso sobre la espinilla.",
+            "Corta con la pierna de abajo y la espinilla de arriba a la vez, en sentido contrario (tijera).",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Hacer el raspado de espalda plana, sin ángulo de cadera.",
+            "No controlar la manga, permitiendo que el rival apoye la mano y se estabilice.",
+            "Quedarse abajo después de derribar en lugar de subir directo a la montada."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Scissor sweep",
+          "aliases": [
+            "Tesoura"
+          ],
+          "description": "A classic closed guard sweep with sleeve and collar grips where one shin crosses the opponent's belly and the other leg chops their leg at mat level. It is used when the opponent's weight is forward or one knee is advanced. The goal is to tip them sideways and finish in mount.",
+          "key_points": [
+            "Open the guard and angle your hips to place your shin across the opponent's belly.",
+            "Pull the sleeve and collar toward you to load their weight onto the shin.",
+            "Chop with the bottom leg and the top shin at the same time in opposite directions (scissor).",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Sweeping flat on your back with no hip angle.",
+            "Not controlling the sleeve, letting the opponent post and stabilize.",
+            "Staying on the bottom after the sweep instead of coming up into mount."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem de tesoura",
+          "aliases": [
+            "Tesoura",
+            "Scissor sweep"
+          ],
+          "description": "Raspagem clássica da guarda fechada, com pegadas de manga e gola, em que uma canela cruza o abdômen do oponente e a outra perna ceifa a dele rente ao chão. É usada quando o oponente está com o peso à frente ou com um joelho adiantado. O objetivo é derrubá-lo de lado e terminar na montada.",
+          "key_points": [
+            "Abra a guarda e gire o quadril para um lado para colocar a canela no abdômen do oponente.",
+            "Puxe a manga e a gola em sua direção para carregar o peso dele sobre a canela.",
+            "Ceife com a perna de baixo e a canela de cima ao mesmo tempo, em sentidos opostos (tesoura).",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Raspar com as costas retas no chão, sem ângulo de quadril.",
+            "Não controlar a manga, permitindo que o oponente apoie a mão e se estabilize.",
+            "Ficar por baixo depois de derrubar em vez de subir direto para a montada."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T034",
+      "canonical_slug": "butterfly-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-butterfly-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T034",
+      "seed_title_es": "Raspado mariposa",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "final_position = montada: en la práctica el raspado mariposa suele terminar también en control lateral o media guardia; validar."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado mariposa",
+          "aliases": [
+            "Butterfly sweep",
+            "Raspado con gancho"
+          ],
+          "description": "Raspado desde la guardia mariposa, sentado, en el que un gancho bajo el muslo del rival lo eleva mientras se le controla el tren superior y se cae de lado. Se usa cuando el rival tiene el peso sobre ti o adelanta la postura. El objetivo es girarlo sobre el lado bloqueado y terminar arriba en la montada.",
+          "key_points": [
+            "Siéntate erguido con un underhook o control de cinturón y la cabeza pegada al rival.",
+            "Bloquea el brazo del lado hacia el que vas a caer para que no apoye la mano.",
+            "Cae de lado y eleva con el gancho al mismo tiempo, siguiendo el giro hasta quedar arriba.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Caer de espalda en lugar de hacia el lado, sin fuerza en el gancho.",
+            "No bloquear el brazo de apoyo del rival, que se estabiliza con la mano.",
+            "Soltar el control del tronco al girar y perder la posición final."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Butterfly sweep",
+          "aliases": [
+            "Hook sweep"
+          ],
+          "description": "A seated butterfly guard sweep where a hook under the opponent's thigh lifts them while their upper body is controlled and you fall to the side. It is used when the opponent leans their weight on you or comes forward. The goal is to roll them over the blocked side and finish on top in mount.",
+          "key_points": [
+            "Sit up tall with an underhook or belt grip and your head tight to the opponent.",
+            "Block the arm on the side you fall toward so they cannot post.",
+            "Fall to your side and elevate with the hook at the same time, following the roll to the top.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Falling straight back instead of to the side, with no power in the hook.",
+            "Not blocking the opponent's posting arm, letting them stabilize.",
+            "Releasing torso control during the roll and losing the final position."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem de borboleta",
+          "aliases": [
+            "Raspagem com gancho",
+            "Butterfly sweep"
+          ],
+          "description": "Raspagem a partir da guarda borboleta, sentado, em que um gancho sob a coxa do oponente o eleva enquanto se controla o tronco e se cai de lado. É usada quando o oponente coloca o peso sobre você ou avança a postura. O objetivo é girá-lo sobre o lado bloqueado e terminar por cima na montada.",
+          "key_points": [
+            "Sente-se ereto com underhook ou pegada na faixa e a cabeça colada ao oponente.",
+            "Bloqueie o braço do lado para o qual vai cair para que ele não apoie a mão.",
+            "Caia de lado e eleve com o gancho ao mesmo tempo, acompanhando o giro até ficar por cima.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Cair de costas em vez de cair de lado, sem força no gancho.",
+            "Não bloquear o braço de apoio do oponente, que se estabiliza com a mão.",
+            "Soltar o controle do tronco ao girar e perder a posição final."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T035",
+      "canonical_slug": "pendulum-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-closed-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T035",
+      "seed_title_es": "Raspado péndulo",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado péndulo",
+          "aliases": [
+            "Pendulum sweep",
+            "Flower sweep"
+          ],
+          "description": "Raspado desde la guardia cerrada en el que se controla un brazo del rival y se pasa el brazo propio bajo su pierna, usando el balanceo de la pierna libre como péndulo para desequilibrarlo. Se usa cuando el rival mantiene postura pero deja una pierna accesible. El objetivo es girarlo sobre el brazo controlado y terminar montado.",
+          "key_points": [
+            "Controla firmemente la manga o el brazo del lado hacia el que lo vas a girar.",
+            "Pasa tu brazo por debajo de su rodilla o muslo del lado contrario.",
+            "Balancea la pierna libre con fuerza mientras levantas su pierna, y sigue el giro a la montada.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Soltar la manga, lo que permite al rival apoyar y frenar el giro.",
+            "No crear ángulo antes del balanceo, quedando debajo de su peso.",
+            "Hacer el movimiento sin coordinación entre pierna y brazo."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Pendulum sweep",
+          "aliases": [
+            "Flower sweep"
+          ],
+          "description": "A closed guard sweep where one of the opponent's arms is controlled and your arm reaches under their leg, using the swing of your free leg like a pendulum to off-balance them. It is used when the opponent keeps posture but leaves a leg reachable. The goal is to roll them over the controlled arm and finish in mount.",
+          "key_points": [
+            "Firmly control the sleeve or arm on the side you will roll them toward.",
+            "Reach your arm under their knee or thigh on the opposite side.",
+            "Swing your free leg hard while lifting their leg, and follow the roll into mount.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Letting go of the sleeve, which allows the opponent to post and stop the roll.",
+            "Not creating an angle before the swing, staying under their weight.",
+            "Moving the leg and arm without coordination."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem de pêndulo",
+          "aliases": [
+            "Pêndulo",
+            "Flower sweep"
+          ],
+          "description": "Raspagem da guarda fechada em que se controla um braço do oponente e se passa o próprio braço por baixo da perna dele, usando o balanço da perna livre como um pêndulo para desequilibrá-lo. É usada quando o oponente mantém a postura mas deixa uma perna acessível. O objetivo é girá-lo sobre o braço controlado e terminar na montada.",
+          "key_points": [
+            "Controle firmemente a manga ou o braço do lado para o qual vai girá-lo.",
+            "Passe o braço por baixo do joelho ou da coxa dele do lado oposto.",
+            "Balance a perna livre com força enquanto levanta a perna dele e acompanhe o giro até a montada.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Soltar a manga, permitindo que o oponente apoie e freie o giro.",
+            "Não criar ângulo antes do balanço, ficando sob o peso dele.",
+            "Fazer o movimento sem coordenação entre perna e braço."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T036",
+      "canonical_slug": "hip-bump-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-closed-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T036",
+      "seed_title_es": "Raspado hip bump",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado hip bump",
+          "aliases": [
+            "Hip bump",
+            "Raspado de cadera"
+          ],
+          "description": "Raspado desde la guardia cerrada en el que se sienta hacia el rival, se apoya una mano y se empuja con la cadera hacia arriba y hacia delante para volcarlo. Se usa cuando el rival se endereza o se sienta sobre sus talones. El objetivo es derribarlo de lado y terminar montado; combina bien con la kimura y la guillotina.",
+          "key_points": [
+            "Aprovecha el momento en que el rival se endereza para sentarte hacia él.",
+            "Apoya una mano atrás y pasa el otro brazo por encima de su hombro para bloquear su apoyo.",
+            "Empuja con la cadera hacia arriba y en diagonal mientras abres la guardia.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Intentarlo cuando el rival tiene el peso hacia delante y bien postural.",
+            "No bloquear el brazo del lado de la caída.",
+            "Sentarse sin levantar la cadera, empujando solo con los brazos."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Hip bump sweep",
+          "aliases": [
+            "Hip bump",
+            "Sit-up sweep"
+          ],
+          "description": "A closed guard sweep where you sit up into the opponent, post one hand and drive your hips up and forward to tip them over. It is used when the opponent postures up or sits back on their heels. The goal is to topple them sideways and finish in mount; it chains well with kimura and guillotine.",
+          "key_points": [
+            "Use the moment the opponent postures up to sit up into them.",
+            "Post one hand behind you and reach the other arm over their shoulder to block their post.",
+            "Drive your hips up and diagonally while opening your guard.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Trying it when the opponent's weight is forward and posture is solid.",
+            "Not blocking the arm on the falling side.",
+            "Sitting up without lifting the hips, pushing only with the arms."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem hip bump",
+          "aliases": [
+            "Hip bump",
+            "Raspagem de quadril"
+          ],
+          "description": "Raspagem da guarda fechada em que se senta em direção ao oponente, apoia-se uma mão e empurra-se com o quadril para cima e para frente para derrubá-lo. É usada quando o oponente se endireita ou senta sobre os calcanhares. O objetivo é derrubá-lo de lado e terminar na montada; combina bem com a kimura e a guilhotina.",
+          "key_points": [
+            "Aproveite o momento em que o oponente se endireita para sentar em direção a ele.",
+            "Apoie uma mão atrás e passe o outro braço por cima do ombro dele para bloquear o apoio.",
+            "Empurre com o quadril para cima e na diagonal enquanto abre a guarda.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Tentar quando o oponente está com o peso à frente e boa postura.",
+            "Não bloquear o braço do lado da queda.",
+            "Sentar sem levantar o quadril, empurrando só com os braços."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T037",
+      "canonical_slug": "x-guard-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-x-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T037",
+      "seed_title_es": "Raspado de guardia X",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado de guardia X",
+          "aliases": [
+            "X-guard sweep",
+            "Raspado técnico desde X"
+          ],
+          "description": "Raspado desde la guardia X, con el cuerpo bajo el rival y los ganchos cruzados en una de sus piernas, que lo desequilibra extendiendo los ganchos hacia direcciones opuestas. Se usa cuando el rival está de pie con el peso sobre la pierna enganchada. El objetivo es derribarlo, levantarse con control de pierna y estabilizar arriba en control lateral.",
+          "key_points": [
+            "Abraza la pierna enganchada y mantén tu cadera debajo de su centro de gravedad.",
+            "Extiende los ganchos para separar sus piernas y llevarlo hacia atrás o hacia un lado.",
+            "Levántate con control de la pierna y pasa a control lateral antes de que recupere guardia.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Quedarse lejos de la pierna, sin poder desequilibrarlo.",
+            "Soltar la pierna al levantarse, dejando que el rival vuelva a la guardia.",
+            "Extender los ganchos sin dirección clara."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "X-guard sweep",
+          "aliases": [
+            "Technical stand-up from X"
+          ],
+          "description": "A sweep from X-guard, with your body under the opponent and your hooks crossed on one of their legs, that off-balances them by extending the hooks in opposite directions. It is used when the opponent is standing with weight on the hooked leg. The goal is to knock them down, come up with leg control and stabilize on top in side control.",
+          "key_points": [
+            "Hug the hooked leg and keep your hips under their center of gravity.",
+            "Extend the hooks to split their legs and send them backward or to the side.",
+            "Stand up holding the leg and move to side control before they recover guard.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Staying far from the leg, unable to off-balance them.",
+            "Letting go of the leg while standing up, allowing the opponent to recover guard.",
+            "Extending the hooks without a clear direction."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem da guarda X",
+          "aliases": [
+            "X-guard sweep",
+            "Raspagem técnica da X"
+          ],
+          "description": "Raspagem a partir da guarda X, com o corpo sob o oponente e os ganchos cruzados em uma das pernas dele, que o desequilibra estendendo os ganchos em direções opostas. É usada quando o oponente está em pé com o peso na perna enganchada. O objetivo é derrubá-lo, levantar com controle da perna e estabilizar por cima nos cem quilos.",
+          "key_points": [
+            "Abrace a perna enganchada e mantenha o quadril sob o centro de gravidade dele.",
+            "Estenda os ganchos para separar as pernas dele e levá-lo para trás ou para o lado.",
+            "Levante com controle da perna e vá para os cem quilos antes que ele reponha a guarda.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Ficar longe da perna, sem conseguir desequilibrá-lo.",
+            "Soltar a perna ao levantar, deixando o oponente voltar para a guarda.",
+            "Estender os ganchos sem direção clara."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T038",
+      "canonical_slug": "half-guard-underhook-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-half-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T038",
+      "seed_title_es": "Raspado de media guardia",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "Registro genérico de raspado de media guardia con underhook: validar si la variante de referencia es old school, salida a la espalda u otra."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado de media guardia",
+          "aliases": [
+            "Raspado con underhook desde media guardia",
+            "Half guard underhook sweep"
+          ],
+          "description": "Raspado desde la media guardia inferior en el que se gana el underhook, se pone de lado y se lleva la cabeza bajo el rival para salir hacia su espalda o volcarlo. Se usa cuando el rival no logra aplanarte ni controlar el brazo de abajo. El objetivo es pasar a la posición superior y estabilizar en control lateral.",
+          "key_points": [
+            "Ponte de lado, nunca de espalda plana, con el underhook profundo.",
+            "Coloca la cabeza bajo la axila o el pecho del rival para quitarle base.",
+            "Avanza con las rodillas o empuja con la pierna atrapada para volcarlo y subir.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Quedarse de espalda plana, permitiendo el crossface.",
+            "Tener el underhook superficial, sin llegar a la espalda del rival.",
+            "Levantar la cabeza, lo que expone a la guillotina."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Half guard underhook sweep",
+          "aliases": [
+            "Half guard sweep",
+            "Old school sweep (variant)"
+          ],
+          "description": "A bottom half guard sweep where you win the underhook, come up on your side and get your head under the opponent to come out the back or tip them over. It is used when the opponent fails to flatten you or control your bottom arm. The goal is to reach the top position and stabilize in side control.",
+          "key_points": [
+            "Stay on your side, never flat on your back, with a deep underhook.",
+            "Place your head under the opponent's armpit or chest to take their base.",
+            "Drive forward on your knees or push with the trapped leg to topple them and come up.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Lying flat on your back, giving up the crossface.",
+            "Having a shallow underhook that does not reach the opponent's back.",
+            "Lifting your head, which exposes you to the guillotine."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem de meia-guarda",
+          "aliases": [
+            "Raspagem com underhook da meia",
+            "Half guard sweep"
+          ],
+          "description": "Raspagem a partir da meia-guarda por baixo em que se ganha o underhook, fica-se de lado e leva-se a cabeça para baixo do oponente para sair pelas costas ou derrubá-lo. É usada quando o oponente não consegue achatar você nem controlar o braço de baixo. O objetivo é chegar à posição de cima e estabilizar nos cem quilos.",
+          "key_points": [
+            "Fique de lado, nunca de costas retas, com o underhook profundo.",
+            "Coloque a cabeça sob a axila ou o peito do oponente para tirar a base dele.",
+            "Avance com os joelhos ou empurre com a perna presa para derrubá-lo e subir.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Ficar de costas retas, permitindo o cross face.",
+            "Ter um underhook raso, que não chega às costas do oponente.",
+            "Levantar a cabeça, expondo-se à guilhotina."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T063",
+      "canonical_slug": "tripod-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado trípode",
+          "aliases": [
+            "Tripod sweep",
+            "Raspado de tobillo"
+          ],
+          "description": "Raspado de guardia abierta contra un rival de pie en el que se controla un tobillo, un pie empuja la cadera o el muslo de esa pierna y el otro engancha detrás de su otro tobillo. Se usa cuando el rival está de pie frente a ti con el peso repartido. El objetivo es derribarlo hacia atrás, levantarse y llegar al control lateral.",
+          "key_points": [
+            "Controla el tobillo o el pantalón del lado del pie que empuja.",
+            "Engancha detrás del tobillo cercano y empuja la cadera o el muslo contrario con el otro pie.",
+            "Tras la caída, levántate de inmediato hacia sus piernas para pasar a control lateral.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Empujar sin controlar el tobillo, lo que permite al rival dar un paso atrás.",
+            "Quedarse en el suelo después del derribo.",
+            "Empujar hacia el lado en lugar de hacia atrás y por encima del tobillo bloqueado."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Tripod sweep",
+          "aliases": [
+            "Ankle pick sweep from open guard"
+          ],
+          "description": "An open guard sweep against a standing opponent where you control one ankle, one foot pushes the hip or thigh of that leg, and the other foot hooks behind their other ankle. It is used when the opponent stands in front of you with balanced weight. The goal is to knock them backward, come up and reach side control.",
+          "key_points": [
+            "Control the ankle or pants on the side of the pushing foot.",
+            "Hook behind the near ankle and push the opposite hip or thigh with your other foot.",
+            "After they fall, come up immediately toward their legs to pass into side control.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Pushing without ankle control, letting the opponent step back.",
+            "Staying on the ground after the knockdown.",
+            "Pushing sideways instead of backward over the blocked ankle."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem tripé",
+          "aliases": [
+            "Tripod sweep",
+            "Raspagem de tornozelo"
+          ],
+          "description": "Raspagem de guarda aberta contra um oponente em pé em que se controla um tornozelo, um pé empurra o quadril ou a coxa dessa perna e o outro engancha atrás do outro tornozelo dele. É usada quando o oponente está em pé à sua frente com o peso distribuído. O objetivo é derrubá-lo para trás, levantar e chegar aos cem quilos.",
+          "key_points": [
+            "Controle o tornozelo ou a calça do lado do pé que empurra.",
+            "Enganche atrás do tornozelo próximo e empurre o quadril ou a coxa oposta com o outro pé.",
+            "Após a queda, levante imediatamente em direção às pernas dele para passar aos cem quilos.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Empurrar sem controlar o tornozelo, permitindo que o oponente dê um passo para trás.",
+            "Ficar no chão depois da derrubada.",
+            "Empurrar para o lado em vez de para trás, por cima do tornozelo bloqueado."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T064",
+      "canonical_slug": "sickle-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado hoz",
+          "aliases": [
+            "Sickle sweep",
+            "Raspado de gancho al tobillo"
+          ],
+          "description": "Raspado de guardia abierta, emparentado con el trípode, en el que se controla un tobillo del rival de pie y la otra pierna barre por detrás de su otra rodilla o tobillo como una hoz. Se usa cuando el rival se aleja del pie de empuje o como continuación del trípode. El objetivo es derribarlo, levantarse y llegar al control lateral.",
+          "key_points": [
+            "Mantén abrazado o agarrado el tobillo cercano para que no pueda dar un paso.",
+            "Barre con la pierna libre por detrás de la pierna lejana, a la altura de la rodilla o el tobillo.",
+            "Siéntate y avanza hacia el rival tras el derribo para terminar arriba.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Barrer sin bloquear el tobillo, de modo que el rival solo cambia de base.",
+            "Barrer demasiado alto, sobre el muslo, sin efecto de palanca.",
+            "No levantarse a tiempo y permitir que el rival vuelva a la posición superior."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Sickle sweep",
+          "aliases": [
+            "Ankle hook sweep"
+          ],
+          "description": "An open guard sweep, related to the tripod, where you control one ankle of the standing opponent and your other leg reaps behind their other knee or ankle like a sickle. It is used when the opponent steps away from the pushing foot or as a follow-up to the tripod. The goal is to knock them down, come up and reach side control.",
+          "key_points": [
+            "Keep the near ankle hugged or gripped so they cannot step.",
+            "Reap with your free leg behind the far leg at knee or ankle height.",
+            "Sit up and move toward the opponent after they fall to finish on top.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Reaping without blocking the ankle, so the opponent just shifts base.",
+            "Reaping too high, on the thigh, with no leverage.",
+            "Not coming up in time and letting the opponent regain top position."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem foice",
+          "aliases": [
+            "Sickle sweep",
+            "Raspagem de gancho no tornozelo"
+          ],
+          "description": "Raspagem de guarda aberta, aparentada com a tripé, em que se controla um tornozelo do oponente em pé e a outra perna ceifa por trás do outro joelho ou tornozelo dele como uma foice. É usada quando o oponente se afasta do pé que empurra ou como continuação da tripé. O objetivo é derrubá-lo, levantar e chegar aos cem quilos.",
+          "key_points": [
+            "Mantenha o tornozelo próximo abraçado ou segurado para que ele não dê o passo.",
+            "Ceife com a perna livre por trás da perna distante, na altura do joelho ou do tornozelo.",
+            "Sente e avance em direção ao oponente após a queda para terminar por cima.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Ceifar sem bloquear o tornozelo, de modo que o oponente apenas troca a base.",
+            "Ceifar alto demais, na coxa, sem efeito de alavanca.",
+            "Não levantar a tempo e permitir que o oponente retome a posição de cima."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T065",
+      "canonical_slug": "spider-guard-sweep",
+      "discipline": "bjj",
+      "family": "sweep",
+      "kind": "technique",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-spider-guard",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "sweep",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "Registro genérico de 'raspado de guardia araña' (varias variantes): validar qué variante concreta representa y si la final_position montada es la adecuada."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Raspado de guardia araña",
+          "aliases": [
+            "Spider guard sweep",
+            "Raspado desde araña"
+          ],
+          "description": "Raspado desde la guardia araña, con agarres de manga y pies en los bíceps, en el que se combina el empuje de un pie con el tirón de la manga contraria y un barrido o gancho en la pierna del rival. Se usa en gi cuando el rival intenta acercarse o se inclina hacia un lado. El objetivo es desequilibrarlo, girarlo y terminar arriba en la montada.",
+          "key_points": [
+            "Mantén las mangas bien agarradas y las piernas activas sobre los bíceps.",
+            "Crea ángulo con la cadera antes de lanzar el raspado.",
+            "Combina empuje y tirón en direcciones opuestas y sigue el giro hasta montar.",
+            "Según IBJJF, la raspada suma 2 puntos al terminar arriba y estabilizar; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Tener las piernas rectas y pasivas, sin tensión sobre los brazos del rival.",
+            "Raspar sin ángulo, de frente a su base fuerte.",
+            "Soltar la manga al final y perder el control de la caída."
+          ],
+          "safety": [
+            "Controla la caída del compañero (mangas o brazo) para que no caiga de cabeza ni apoye el brazo extendido.",
+            "Los agarres de manga sostenidos cargan los dedos: suelta si notas dolor articular."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Spider guard sweep",
+          "aliases": [
+            "Sweep from spider"
+          ],
+          "description": "A sweep from spider guard, with sleeve grips and feet on the biceps, that combines one foot's push with a pull on the opposite sleeve and a reap or hook on the opponent's leg. It is used in the gi when the opponent tries to close the distance or leans to one side. The goal is to off-balance them, roll them over and finish on top in mount.",
+          "key_points": [
+            "Keep strong sleeve grips and active legs on the biceps.",
+            "Create an angle with your hips before launching the sweep.",
+            "Combine push and pull in opposite directions and follow the roll into mount.",
+            "Under IBJJF rules, a sweep scores 2 points when you finish on top and stabilize; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Keeping straight, passive legs with no tension on the opponent's arms.",
+            "Sweeping without an angle, straight into their strong base.",
+            "Letting go of the sleeve at the end and losing control of the fall."
+          ],
+          "safety": [
+            "Control your partner's fall (sleeve or arm) so they do not land on their head or post on a straight arm.",
+            "Sustained sleeve grips load the fingers: let go if you feel joint pain."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Raspagem da guarda aranha",
+          "aliases": [
+            "Spider guard sweep",
+            "Raspagem da aranha"
+          ],
+          "description": "Raspagem a partir da guarda aranha, com pegadas de manga e pés nos bíceps, que combina o empurrão de um pé com a puxada da manga oposta e uma ceifada ou gancho na perna do oponente. É usada com kimono quando o oponente tenta se aproximar ou se inclina para um lado. O objetivo é desequilibrá-lo, girá-lo e terminar por cima na montada.",
+          "key_points": [
+            "Mantenha as mangas bem seguras e as pernas ativas sobre os bíceps.",
+            "Crie ângulo com o quadril antes de lançar a raspagem.",
+            "Combine empurrão e puxada em direções opostas e acompanhe o giro até a montada.",
+            "Segundo a IBJJF, a raspagem vale 2 pontos ao terminar por cima e estabilizar; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Deixar as pernas retas e passivas, sem tensão sobre os braços do oponente.",
+            "Raspar sem ângulo, de frente para a base forte dele.",
+            "Soltar a manga no final e perder o controle da queda."
+          ],
+          "safety": [
+            "Controle a queda do parceiro (manga ou braço) para que ele não caia de cabeça nem apoie o braço esticado.",
+            "Pegadas de manga prolongadas sobrecarregam os dedos: solte se sentir dor articular."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}

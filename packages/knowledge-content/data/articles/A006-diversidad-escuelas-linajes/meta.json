@@ -1,0 +1,58 @@
+{
+  "id": "A006",
+  "slug": "diversidad-escuelas-linajes",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "Diversidad de escuelas y linajes",
+    "en": "Diversity of Schools and Lineages",
+    "pt": "Diversidade de escolas e linhagens"
+  },
+  "summary": {
+    "es": "Qué es un linaje en el BJJ, por qué no es una línea recta y por qué la plataforma lo registra de forma colaborativa, con fuentes y sin asumir relaciones no confirmadas.",
+    "en": "What a lineage is in BJJ, why it is not a straight line, and why the platform records it collaboratively, with sources and without assuming unconfirmed relationships.",
+    "pt": "O que é uma linhagem no BJJ, por que não é uma linha reta e por que a plataforma a registra de forma colaborativa, com fontes e sem presumir relações não confirmadas."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Carlos Gracie aprendió con Maeda y con Jacyntho Ferro",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-ibjjf-graduation-2026",
+      "supports": "Ascensos firmados por profesor negro afiliado; negro firmado por negro con al menos 2 grados",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-bjjheroes-delariva",
+      "supports": "Ejemplo de dato divulgativo: De La Riva cinturón negro bajo Carlson Gracie",
+      "evidence": "documented"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Verificar que la referencia al principio D02-07 ('linaje colaborativo, explorable, con fuentes y validación') es adecuada para contenido visible al usuario o si debe omitirse el código interno.",
+    "Confirmar el artículo exacto del sistema de graduación IBJJF de junio de 2026 sobre quién firma los ascensos (6.1-6.2 según sources.json).",
+    "BJJ Heroes es fuente divulgativa; se usa solo como ejemplo de dato secundario."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

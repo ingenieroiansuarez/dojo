@@ -1,0 +1,74 @@
+{
+  "id": "A016",
+  "slug": "federaciones-reglamentos",
+  "discipline": "bjj",
+  "category": "rules",
+  "title": {
+    "es": "Federaciones y reglamentos",
+    "en": "Federations and Rulesets",
+    "pt": "Federações e regulamentos"
+  },
+  "summary": {
+    "es": "Por qué no existe un reglamento único de BJJ: documentos vigentes de la IBJJF y diferencias con los reglamentos de ADCC y AJP, consultados el 25 de noviembre de 2026.",
+    "en": "Why there is no single BJJ ruleset: current IBJJF documents and differences with the ADCC and AJP rules, consulted on November 25, 2026.",
+    "pt": "Por que não existe um regulamento único de jiu-jitsu: documentos vigentes da IBJJF e diferenças com os regulamentos de ADCC e AJP, consultados em 25 de novembro de 2026."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Rules Book v6.2 (junio 2024); montada 4 puntos y pase de guardia 3",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Cambios vigentes desde 2027-01-01",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-graduation-2026",
+      "supports": "Sistema de graduación de junio de 2026",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-wiki-carlos-gracie-jr",
+      "supports": "Fundación de la IBJJF en 1994 atribuida a Carlos Gracie Jr. (fuente secundaria)",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-adcc-rules",
+      "supports": "Reglamento ADCC: periodo sin puntos en eliminatorias, valores de puntos, puntos negativos, llaves de pierna legales",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ajp-regulations",
+      "supports": "Reglamento general AJP: grupos de divisiones e inscripción en el cinturón actual sin poder bajar",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Fuentes nuevas propuestas (src-adcc-rules, src-ajp-regulations) en sources.proposed.rules-science.json: el integrador debe aprobarlas.",
+    "La página de ADCC no muestra versión ni fecha: confirmar que sigue vigente al publicar.",
+    "Fundación de la IBJJF (1994, Carlos Gracie Jr.) solo con fuente secundaria (Wikipedia): confirmar con fuente institucional.",
+    "No se leyó la página de reglas de combate de AJP ni nada de la UAEJJF: no se afirma nada sobre su puntuación."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

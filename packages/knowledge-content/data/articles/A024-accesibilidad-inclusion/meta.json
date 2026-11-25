@@ -1,0 +1,59 @@
+{
+  "id": "A024",
+  "slug": "accesibilidad-inclusion",
+  "discipline": "bjj",
+  "category": "sports_science",
+  "title": {
+    "es": "Accesibilidad e inclusión en el BJJ",
+    "en": "Accessibility and Inclusion in BJJ",
+    "pt": "Acessibilidade e inclusão no BJJ"
+  },
+  "summary": {
+    "es": "Cómo adaptar el BJJ a más personas, qué dice la evidencia sobre judo y jujutsu adaptados y con qué nivel, y el marco de la OMS 2020.",
+    "en": "How to adapt BJJ for more people, what the evidence on adapted judo and jujutsu says and at what level, and the WHO 2020 framework.",
+    "pt": "Como adaptar o BJJ para mais pessoas, o que a evidência sobre judô e jujutsu adaptados diz e com que nível, e o marco da OMS 2020."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-bull-2020-who",
+      "supports": "Directrices OMS 2020: primeras recomendaciones para personas con discapacidad o condiciones crónicas; adultos 150-300 min/semana de actividad moderada",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-descamps-2024",
+      "supports": "Revisión de 16 estudios de intervención en judo y trastornos del neurodesarrollo: beneficios descritos, heterogeneidad, sin ECA",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-inoue-2025",
+      "supports": "Reporte de caso único: parálisis cerebral y para-jujutsu",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Las adaptaciones listadas son práctica general no citada: deben validarlas un instructor con experiencia en deporte adaptado y, si procede, profesionales de la salud.",
+    "Inoue 2025: confirmar en el texto completo si el 'para-jujutsu' descrito es BJJ adaptado (sources.json lo describe así) u otra modalidad de jujutsu.",
+    "Descamps 2024 trata judo, no BJJ: el texto lo advierte.",
+    "Revisar terminología respetuosa de discapacidad en los tres idiomas (revisión lingüística)."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

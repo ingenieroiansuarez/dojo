@@ -1,0 +1,64 @@
+{
+  "id": "A004",
+  "slug": "mitsuyo-maeda-fuentes-biograficas",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "Mitsuyo Maeda: fuentes biográficas",
+    "en": "Mitsuyo Maeda: Biographical Sources",
+    "pt": "Mitsuyo Maeda: fontes biográficas"
+  },
+  "summary": {
+    "es": "Qué dicen la NDL de Japón y el historiador José Cairus sobre Maeda, y cómo distinguir lo documentado de la tradición oral.",
+    "en": "What Japan's NDL and historian José Cairus say about Maeda, and how to tell documented facts from oral tradition.",
+    "pt": "O que a NDL do Japão e o historiador José Cairus dizem sobre Maeda, e como distinguir o documentado da tradição oral."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ndl-conde-koma",
+      "supports": "Nacimiento 1878 en Aomori; Kodokan 1897; salida de Japón en 1907 con Tomita; gira por EE. UU., Europa y América Latina; Santos 1914, Belém 1915; apoyo a la colonización amazónica; muerte en noviembre de 1941",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Coincidencias 1878/1897/1914; Belém a fines de 1915 y escuela en el Teatro Moderno; uso del término 'jiu-jitsu' frente a 'judo Kodokan'; Carlos Gracie aprendió con Maeda y Jacyntho Ferro no más de tres años",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Existencia de entrevistas y relatos familiares posteriores, contrastados con la prensa",
+      "evidence": "oral_tradition"
+    },
+    {
+      "source_id": "src-wiki-maeda",
+      "supports": "Solo como punto de partida divulgativo",
+      "evidence": "documented"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Año de salida de Japón: la NDL dice 1907; otras fuentes divulgativas dan años distintos. El texto no afirma cuál es correcto: el revisor debe contrastar.",
+    "El dato de Cairus sobre el uso del término 'jiu-jitsu' por Maeda se leyó hoy en el PDF y no figura en las notas de sources.json: confirmar página.",
+    "Confirmar que 'Conde Koma' es el apodo con que lo identifica la propia NDL (aparece en el título de la página).",
+    "No se reproducen anécdotas familiares concretas (p. ej., por qué Maeda enseñó a los Gracie) por no estar verificadas."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

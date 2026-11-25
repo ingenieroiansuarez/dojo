@@ -1,0 +1,47 @@
+{
+  "id": "A022",
+  "slug": "diario-deportivo",
+  "discipline": "bjj",
+  "category": "methodology",
+  "title": {
+    "es": "Diario deportivo",
+    "en": "Training Journal",
+    "pt": "Diário de treino"
+  },
+  "summary": {
+    "es": "Para qué sirve un diario de entrenamiento, qué anotar, sus límites y cómo se protege su privacidad en la plataforma.",
+    "en": "What a training journal is for, what to write down, its limits and how its privacy is protected on the platform.",
+    "pt": "Para que serve um diário de treino, o que anotar, seus limites e como sua privacidade é protegida na plataforma."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-halson-2014",
+      "supports": "Cuestionarios y diarios como herramientas de monitoreo; ningún marcador único definitivo; individualizar",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "La sección de privacidad refleja la decisión D04-13 (datos y diario mediante permisos explícitos): producto/privacidad debe confirmar la redacción 'privado por defecto' y si el consentimiento es revocable antes de publicar.",
+    "Las sugerencias de qué anotar son práctica general sin fuente."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

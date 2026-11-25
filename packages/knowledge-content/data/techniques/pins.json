@@ -1,0 +1,1031 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "pins",
+  "techniques": [
+    {
+      "id": "T039",
+      "canonical_slug": "mount-control",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-mount",
+      "japanese_name": "tate-shiho-gatame",
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 4,
+          "summary": "mount",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T039",
+      "seed_title_es": "Montada",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Montada",
+          "aliases": [
+            "Mount",
+            "Tate-shiho-gatame (equivalente en judo)"
+          ],
+          "description": "Control en el que se está sentado sobre el torso del rival, de espalda en el suelo, con las rodillas a sus costados. La estructura se basa en una base amplia (rodillas y pies o ganchos), la cadera pesada y el control de cabeza y brazos. Los objetivos son mantener, desgastar y crear aperturas; desde aquí amenazan las estrangulaciones de cuello, el armlock, el triángulo de brazo y la toma de espalda cuando el rival gira.",
+          "key_points": [
+            "Mantén la cadera pesada y baja, con las rodillas cerca de sus axilas cuando sea posible.",
+            "Ajusta la base al escape del rival: amplía apoyos ante el puente y cierra los pies ante el codo-rodilla.",
+            "Controla cabeza y brazos antes de atacar; las sumisiones salen de la presión, no al revés.",
+            "Según IBJJF, llegar a la montada y estabilizarla suma 4 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Sentarse demasiado bajo, sobre el abdomen, donde el rival puede hacer puente y rodar.",
+            "Apoyar las manos lejos y sin base, facilitando el escape de upa.",
+            "Atacar sumisiones sin control y perder la posición."
+          ],
+          "safety": [
+            "No te dejes caer con todo el peso sobre el tórax del compañero; deja que respire y ajusta la presión en el entrenamiento."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Mount",
+          "aliases": [
+            "Full mount",
+            "Tate-shiho-gatame (judo equivalent)"
+          ],
+          "description": "A control where you sit on the torso of an opponent who is flat on their back, with your knees on either side of them. The structure relies on a wide base (knees and feet or grapevines), heavy hips and control of the head and arms. The aims are to hold, wear the opponent down and create openings; threats from here include collar and neck chokes, the armbar, the arm triangle and the back take when the opponent turns.",
+          "key_points": [
+            "Keep your hips heavy and low, with your knees high toward their armpits when possible.",
+            "Adjust your base to the opponent's escape: widen your posts against the bridge and lock the feet against the elbow-knee escape.",
+            "Control the head and arms before attacking; submissions come from pressure, not the other way around.",
+            "Under IBJJF rules, reaching and stabilizing mount scores 4 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Sitting too low on the belly, where the opponent can bridge and roll you.",
+            "Posting your hands far away with no base, making the bridge-and-roll easy.",
+            "Going for submissions without control and losing the position."
+          ],
+          "safety": [
+            "Do not drop your full weight onto your partner's chest; let them breathe and adjust pressure in training."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Montada",
+          "aliases": [
+            "Mount",
+            "Tate-shiho-gatame (equivalente no judô)"
+          ],
+          "description": "Controle em que se está sentado sobre o tronco do oponente, de costas no chão, com os joelhos ao lado dele. A estrutura se baseia em uma base ampla (joelhos e pés ou ganchos), quadril pesado e controle de cabeça e braços. Os objetivos são manter, desgastar e criar aberturas; daqui ameaçam os estrangulamentos de gola e pescoço, o armlock, o triângulo de braço e a pegada nas costas quando o oponente gira.",
+          "key_points": [
+            "Mantenha o quadril pesado e baixo, com os joelhos próximos das axilas dele quando possível.",
+            "Ajuste a base à fuga do oponente: amplie os apoios contra a ponte e feche os pés contra o cotovelo-joelho.",
+            "Controle cabeça e braços antes de atacar; as finalizações saem da pressão, não o contrário.",
+            "Segundo a IBJJF, chegar à montada e estabilizá-la vale 4 pontos; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Sentar baixo demais, sobre o abdômen, onde o oponente pode fazer ponte e rolar.",
+            "Apoiar as mãos longe e sem base, facilitando a fuga de upa.",
+            "Atacar finalizações sem controle e perder a posição."
+          ],
+          "safety": [
+            "Não despeje todo o peso sobre o tórax do parceiro; deixe-o respirar e ajuste a pressão no treino."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T040",
+      "canonical_slug": "side-control-pin",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-side-control",
+      "japanese_name": "yoko-shiho-gatame",
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T040",
+      "seed_title_es": "Control lateral",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Control lateral",
+          "aliases": [
+            "Side control",
+            "Cien kilos",
+            "Yoko-shiho-gatame (equivalente en judo)"
+          ],
+          "description": "Control perpendicular al rival, pecho contra pecho, con el cuerpo cruzado sobre su torso y las caderas bajas. La estructura combina el control de la cabeza (crossface) y de la cadera cercana para impedir que el rival gire o meta la rodilla. Los objetivos son estabilizar tras un pase, desgastar y avanzar; desde aquí amenazan la montada, la rodilla al abdomen, el norte-sur, la kimura y el americana.",
+          "key_points": [
+            "Bloquea la cadera cercana con el codo o la rodilla para impedir que meta la rodilla.",
+            "Usa el crossface para girarle la cabeza en dirección contraria y limitar su giro.",
+            "Mantén las caderas bajas y cambia de base (cadera hacia la cabeza o hacia los pies) según su escape."
+          ],
+          "common_errors": [
+            "Dejar espacio entre la cadera y su cadera, permitiendo el reemplazo de guardia.",
+            "Apoyarse en las rodillas con la cadera alta.",
+            "Olvidar el brazo cercano del rival, que encuadra y crea espacio."
+          ],
+          "safety": [
+            "Ajusta la presión del crossface sobre la mandíbula y el cuello; en el entrenamiento controla sin forzar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Side control",
+          "aliases": [
+            "Side mount",
+            "Cross side",
+            "Yoko-shiho-gatame (judo equivalent)"
+          ],
+          "description": "A control perpendicular to the opponent, chest to chest, with your body across their torso and your hips low. The structure combines head control (crossface) and near-hip control so the opponent cannot turn in or insert a knee. The aims are to stabilize after a pass, wear down and advance; threats from here include mount, knee on belly, north-south, kimura and americana.",
+          "key_points": [
+            "Block the near hip with your elbow or knee so they cannot insert a knee.",
+            "Use the crossface to turn their head away and limit their rotation.",
+            "Keep your hips low and switch your base (hips toward the head or toward the feet) according to their escape."
+          ],
+          "common_errors": [
+            "Leaving space between your hips and theirs, allowing guard replacement.",
+            "Resting on your knees with high hips.",
+            "Ignoring the opponent's near arm, which frames and creates space."
+          ],
+          "safety": [
+            "Adjust crossface pressure on the jaw and neck; in training, control without forcing."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Cem quilos",
+          "aliases": [
+            "Side control",
+            "Controle lateral",
+            "Yoko-shiho-gatame (equivalente no judô)"
+          ],
+          "description": "Controle perpendicular ao oponente, peito com peito, com o corpo atravessado sobre o tronco dele e o quadril baixo. A estrutura combina o controle da cabeça (cross face) e do quadril próximo para impedir que o oponente gire ou coloque o joelho. Os objetivos são estabilizar após uma passagem, desgastar e avançar; daqui ameaçam a montada, o joelho na barriga, o norte-sul, a kimura e a americana.",
+          "key_points": [
+            "Bloqueie o quadril próximo com o cotovelo ou o joelho para impedir a entrada do joelho.",
+            "Use o cross face para virar a cabeça dele para o outro lado e limitar o giro.",
+            "Mantenha o quadril baixo e troque a base (quadril para a cabeça ou para os pés) conforme a fuga dele."
+          ],
+          "common_errors": [
+            "Deixar espaço entre o seu quadril e o dele, permitindo a reposição de guarda.",
+            "Apoiar-se nos joelhos com o quadril alto.",
+            "Esquecer o braço próximo do oponente, que faz enquadramento e cria espaço."
+          ],
+          "safety": [
+            "Ajuste a pressão do cross face sobre a mandíbula e o pescoço; no treino controle sem forçar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T041",
+      "canonical_slug": "north-south-pin",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-north-south",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-north-south",
+      "japanese_name": "kami-shiho-gatame",
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T041",
+      "seed_title_es": "Control norte-sur",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Control norte-sur",
+          "aliases": [
+            "North-south",
+            "Kami-shiho-gatame (equivalente en judo)"
+          ],
+          "description": "Control en el que se está alineado con el rival en sentido opuesto, pecho sobre su pecho y cabeza hacia sus caderas. La estructura se apoya en el peso del pecho, el control de los brazos o el cinturón y la movilidad de las piernas para seguir sus giros. Los objetivos son inmovilizar y transitar; desde aquí amenazan la estrangulación norte-sur, la kimura y el regreso al control lateral o la montada.",
+          "key_points": [
+            "Coloca el pecho sobre el esternón del rival y mantén la cadera baja.",
+            "Controla los brazos cerca de su cuerpo o agarra el cinturón/pantalón por los costados.",
+            "Camina con las piernas para seguir su giro en lugar de quedarte fijo."
+          ],
+          "common_errors": [
+            "Quedarse con la cadera alta, permitiendo que el rival meta las rodillas.",
+            "Dejar sus brazos libres para empujar las caderas.",
+            "No reaccionar a su giro y perder el ángulo."
+          ],
+          "safety": [
+            "Evita apoyar el abdomen directamente sobre la cara del compañero; deja vías para respirar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "North-south",
+          "aliases": [
+            "North-south control",
+            "Kami-shiho-gatame (judo equivalent)"
+          ],
+          "description": "A control where you are aligned with the opponent head to head in the opposite direction, chest on their chest and your head toward their hips. The structure relies on chest weight, control of the arms or belt and leg mobility to follow their turns. The aims are to immobilize and transition; threats from here include the north-south choke, the kimura and a return to side control or mount.",
+          "key_points": [
+            "Place your chest on the opponent's sternum and keep your hips low.",
+            "Control the arms close to their body or grip the belt/pants at the sides.",
+            "Walk your legs to follow their rotation instead of staying fixed."
+          ],
+          "common_errors": [
+            "Keeping the hips high, letting the opponent insert their knees.",
+            "Leaving their arms free to push on your hips.",
+            "Not reacting to their turn and losing the angle."
+          ],
+          "safety": [
+            "Avoid pressing your belly directly over your partner's face; leave them room to breathe."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Norte-sul",
+          "aliases": [
+            "North-south",
+            "Kami-shiho-gatame (equivalente no judô)"
+          ],
+          "description": "Controle em que se está alinhado com o oponente em sentido oposto, peito sobre o peito dele e cabeça em direção ao quadril dele. A estrutura se apoia no peso do peito, no controle dos braços ou da faixa e na mobilidade das pernas para acompanhar os giros. Os objetivos são imobilizar e transitar; daqui ameaçam o estrangulamento norte-sul, a kimura e o retorno aos cem quilos ou à montada.",
+          "key_points": [
+            "Coloque o peito sobre o esterno do oponente e mantenha o quadril baixo.",
+            "Controle os braços perto do corpo dele ou segure a faixa/calça pelos lados.",
+            "Caminhe com as pernas para acompanhar o giro dele em vez de ficar parado."
+          ],
+          "common_errors": [
+            "Ficar com o quadril alto, permitindo que o oponente coloque os joelhos.",
+            "Deixar os braços dele livres para empurrar seu quadril.",
+            "Não reagir ao giro dele e perder o ângulo."
+          ],
+          "safety": [
+            "Evite apoiar o abdômen diretamente sobre o rosto do parceiro; deixe espaço para respirar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T042",
+      "canonical_slug": "back-control-hooks",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-back-control",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-back-control",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 4,
+          "summary": "back_control",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T042",
+      "seed_title_es": "Control de espalda",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "Triángulo de cuerpo mencionado como alternativa a los ganchos: confirmar criterio de puntuación IBJJF vigente antes de publicar."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Control de espalda",
+          "aliases": [
+            "Back control",
+            "Back mount",
+            "Espalda con ganchos"
+          ],
+          "description": "Control desde detrás del rival, con el pecho pegado a su espalda, los ganchos (talones) dentro de sus muslos y un control cruzado del tronco (cinturón de seguridad o seatbelt). La estructura busca que el rival no pueda girar hacia ti ni apoyar la espalda en el suelo. Los objetivos son mantener y atacar; desde aquí amenazan el mata león, las estrangulaciones con solapa y el armlock, y se pasa a la montada si el rival gira.",
+          "key_points": [
+            "Usa el seatbelt con el brazo de arriba sobre el hombro y el otro bajo la axila.",
+            "Mantén los ganchos activos dentro de los muslos o cambia a un triángulo de cuerpo según el reglamento y el contexto.",
+            "Pega tu cabeza a la suya del lado del brazo de arriba para limitar su giro.",
+            "Según IBJJF, el control de espalda con ganchos estabilizado suma 4 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Cruzar los tobillos delante del rival, lo que permite una llave de tobillo o pie.",
+            "Perder el pecho a espalda y dejar que el rival caiga de espaldas al suelo.",
+            "Concentrarse solo en la estrangulación y descuidar el control de brazos."
+          ],
+          "safety": [
+            "Las estrangulaciones desde la espalda se aplican de forma lenta y controlada; suelta de inmediato al tap y no las practiques sin supervisión."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Back control",
+          "aliases": [
+            "Back mount",
+            "Back with hooks"
+          ],
+          "description": "A control from behind the opponent, chest glued to their back, hooks (heels) inside their thighs and a cross-body grip on the torso (seatbelt). The structure aims to stop the opponent from turning into you or getting their back to the mat. The aims are to hold and attack; threats from here include the rear-naked choke, lapel chokes and the armbar, with a switch to mount if the opponent turns.",
+          "key_points": [
+            "Use the seatbelt with the top arm over the shoulder and the other under the armpit.",
+            "Keep active hooks inside the thighs or switch to a body triangle as the ruleset and context allow.",
+            "Glue your head to theirs on the top-arm side to limit their rotation.",
+            "Under IBJJF rules, stabilized back control with hooks scores 4 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Crossing your ankles in front of the opponent, which exposes you to a foot lock.",
+            "Losing chest-to-back contact and letting the opponent fall back to the mat.",
+            "Focusing only on the choke and neglecting arm control."
+          ],
+          "safety": [
+            "Chokes from the back are applied slowly and with control; release immediately on the tap and do not practice them unsupervised."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Pegada nas costas",
+          "aliases": [
+            "Back control",
+            "Costas com ganchos"
+          ],
+          "description": "Controle por trás do oponente, com o peito colado às costas dele, os ganchos (calcanhares) dentro das coxas e uma pegada cruzada no tronco (cinto de segurança ou seatbelt). A estrutura busca que o oponente não consiga girar para você nem encostar as costas no chão. Os objetivos são manter e atacar; daqui ameaçam o mata-leão, os estrangulamentos com a lapela e o armlock, e passa-se à montada se o oponente girar.",
+          "key_points": [
+            "Use o seatbelt com o braço de cima sobre o ombro e o outro por baixo da axila.",
+            "Mantenha os ganchos ativos dentro das coxas ou troque para um triângulo de corpo conforme a regra e o contexto.",
+            "Cole a cabeça na dele do lado do braço de cima para limitar o giro.",
+            "Segundo a IBJJF, a pegada nas costas com ganchos estabilizada vale 4 pontos; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Cruzar os tornozelos na frente do oponente, o que expõe a uma chave de pé.",
+            "Perder o contato peito-costas e deixar o oponente cair de costas no chão.",
+            "Concentrar-se só no estrangulamento e descuidar do controle dos braços."
+          ],
+          "safety": [
+            "Estrangulamentos pelas costas são aplicados de forma lenta e controlada; solte imediatamente ao tap e não pratique sem supervisão."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T043",
+      "canonical_slug": "knee-on-belly-pin",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-knee-on-belly",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-knee-on-belly",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "knee_on_belly",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T043",
+      "seed_title_es": "Rodilla al abdomen",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Rodilla al abdomen",
+          "aliases": [
+            "Knee on belly",
+            "Joelho na barriga",
+            "Knee ride"
+          ],
+          "description": "Control dinámico en el que una rodilla se apoya sobre el abdomen o el pecho del rival y la otra pierna queda extendida y abierta como base. La estructura depende de transferir el peso a la rodilla mientras las manos controlan cuello y cadera o manga. Los objetivos son presionar, provocar reacciones y transitar; desde aquí amenazan la montada, el armlock lejano, las estrangulaciones de cuello y la toma de espalda.",
+          "key_points": [
+            "Pon la rodilla en diagonal sobre el abdomen y el pie de atrás lejos para tener base.",
+            "Controla el cuello y la cadera o el pantalón para seguir los giros del rival.",
+            "Úsala como posición de paso: cuando el rival empuje, transita a montada o sumisión.",
+            "Según IBJJF, la rodilla al abdomen estabilizada suma 2 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Dejar el peso en el pie de atrás, sin presión real sobre la rodilla.",
+            "Quedarse rígido y no seguir el movimiento del rival.",
+            "Colocar la rodilla demasiado baja, sobre la cadera, donde el rival la empuja con facilidad."
+          ],
+          "safety": [
+            "La rodilla sobre el abdomen puede presionar costillas y esternón: aplica el peso de forma gradual y suelta si el compañero lo indica."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Knee on belly",
+          "aliases": [
+            "Knee ride",
+            "Knee on stomach"
+          ],
+          "description": "A dynamic control where one knee rests on the opponent's belly or chest and the other leg is extended and wide as a base. The structure depends on transferring weight onto the knee while the hands control the collar and hip or sleeve. The aims are to pressure, force reactions and transition; threats from here include mount, the far-side armbar, collar chokes and the back take.",
+          "key_points": [
+            "Place the knee diagonally across the belly and the back foot far out for base.",
+            "Control the collar and hip or pants to follow the opponent's turns.",
+            "Use it as a passing position: when the opponent pushes, transition to mount or a submission.",
+            "Under IBJJF rules, stabilized knee on belly scores 2 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Leaving your weight on the back foot with no real pressure through the knee.",
+            "Staying rigid and not following the opponent's movement.",
+            "Placing the knee too low, on the hip, where it is easily pushed off."
+          ],
+          "safety": [
+            "A knee on the belly can load the ribs and sternum: apply weight gradually and ease off if your partner signals."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Joelho na barriga",
+          "aliases": [
+            "Knee on belly",
+            "Knee ride"
+          ],
+          "description": "Controle dinâmico em que um joelho se apoia sobre o abdômen ou o peito do oponente e a outra perna fica estendida e aberta como base. A estrutura depende de transferir o peso para o joelho enquanto as mãos controlam a gola e o quadril ou a manga. Os objetivos são pressionar, provocar reações e transitar; daqui ameaçam a montada, o armlock do lado distante, os estrangulamentos de gola e a pegada nas costas.",
+          "key_points": [
+            "Coloque o joelho em diagonal sobre o abdômen e o pé de trás longe para ter base.",
+            "Controle a gola e o quadril ou a calça para acompanhar os giros do oponente.",
+            "Use como posição de passagem: quando o oponente empurrar, transite para a montada ou uma finalização.",
+            "Segundo a IBJJF, o joelho na barriga estabilizado vale 2 pontos; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Deixar o peso no pé de trás, sem pressão real no joelho.",
+            "Ficar rígido e não acompanhar o movimento do oponente.",
+            "Colocar o joelho baixo demais, sobre o quadril, onde é facilmente empurrado."
+          ],
+          "safety": [
+            "O joelho na barriga pode pressionar costelas e esterno: aplique o peso de forma gradual e alivie se o parceiro sinalizar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T044",
+      "canonical_slug": "turtle-control",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-turtle",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-turtle",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T044",
+      "seed_title_es": "Control de tortuga",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Control de tortuga",
+          "aliases": [
+            "Turtle control",
+            "Control de cuatro apoyos"
+          ],
+          "description": "Control sobre un rival en posición de tortuga (rodillas y codos en el suelo, protegiéndose), desde el costado o desde detrás. La estructura usa el peso del pecho sobre su espalda, el control de la cadera o el cinturón y el bloqueo de un brazo para que no se levante ni gire a guardia. Los objetivos son impedir la recuperación y avanzar; desde aquí amenazan la toma de espalda, la estrangulación de reloj, el giro a control lateral y ataques al brazo.",
+          "key_points": [
+            "Mantén el peso sobre su espalda o sus hombros, no sobre tus rodillas.",
+            "Controla la cadera o el cinturón y bloquea el brazo cercano para frenar su giro.",
+            "Muévete alrededor del rival en lugar de quedarte fijo en un lado."
+          ],
+          "common_errors": [
+            "Colocarse delante de la cabeza sin control y exponerse a una entrada de pierna.",
+            "Meter los ganchos sin controlar el tronco, lo que permite rodar y escapar.",
+            "Dejar espacio entre tu pecho y su espalda."
+          ],
+          "safety": [
+            "Evita forzar el cuello del compañero hacia abajo al presionar; trabaja con el peso del pecho."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Turtle control",
+          "aliases": [
+            "Turtle top",
+            "Riding the turtle"
+          ],
+          "description": "A control over an opponent in turtle (knees and elbows on the mat, protecting themselves), from the side or from behind. The structure uses chest weight on their back, hip or belt control and blocking one arm so they cannot stand up or roll to guard. The aims are to prevent recovery and advance; threats from here include the back take, the clock choke, turning them into side control and arm attacks.",
+          "key_points": [
+            "Keep your weight on their back or shoulders, not on your knees.",
+            "Control the hip or belt and block the near arm to stop their rotation.",
+            "Move around the opponent instead of staying fixed on one side."
+          ],
+          "common_errors": [
+            "Positioning in front of the head without control and exposing yourself to a leg entry.",
+            "Inserting hooks without torso control, letting them roll and escape.",
+            "Leaving space between your chest and their back."
+          ],
+          "safety": [
+            "Avoid forcing your partner's neck down while applying pressure; work with chest weight."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Controle da tartaruga",
+          "aliases": [
+            "Turtle control",
+            "Controle do quatro apoios"
+          ],
+          "description": "Controle sobre um oponente na posição de tartaruga (joelhos e cotovelos no chão, protegendo-se), pelo lado ou por trás. A estrutura usa o peso do peito sobre as costas dele, o controle do quadril ou da faixa e o bloqueio de um braço para que ele não levante nem gire para a guarda. Os objetivos são impedir a recuperação e avançar; daqui ameaçam a pegada nas costas, o estrangulamento relógio, a virada para os cem quilos e ataques ao braço.",
+          "key_points": [
+            "Mantenha o peso sobre as costas ou os ombros dele, não sobre os seus joelhos.",
+            "Controle o quadril ou a faixa e bloqueie o braço próximo para frear o giro.",
+            "Movimente-se ao redor do oponente em vez de ficar parado de um lado."
+          ],
+          "common_errors": [
+            "Posicionar-se na frente da cabeça sem controle e se expor a uma entrada de perna.",
+            "Colocar os ganchos sem controlar o tronco, permitindo que ele role e escape.",
+            "Deixar espaço entre o seu peito e as costas dele."
+          ],
+          "safety": [
+            "Evite forçar o pescoço do parceiro para baixo ao pressionar; trabalhe com o peso do peito."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T066",
+      "canonical_slug": "kesa-gatame-pin",
+      "discipline": "bjj",
+      "family": "pin",
+      "kind": "position",
+      "game_phase": "pin_top",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-kesa-gatame",
+        "role": "top"
+      },
+      "final_position": null,
+      "position_ref": "pos-kesa-gatame",
+      "japanese_name": "kesa-gatame",
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "Kesa-gatame: validar si se añade nota sobre su tratamiento en puntuación IBJJF (no hay regla registrada)."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Kesa-gatame",
+          "aliases": [
+            "Control de bufanda",
+            "Scarf hold"
+          ],
+          "description": "Control lateral de origen judoka en el que se está sentado junto al rival, de cara a su cabeza, rodeando su cuello con un brazo y atrapando su brazo cercano bajo la axila. La estructura se basa en una base de piernas abiertas (una adelante y otra atrás) y el peso de la cadera y la espalda sobre su pecho. Los objetivos son inmovilizar y atacar; desde aquí amenazan las llaves de brazo sobre el brazo atrapado y la transición a montada o control lateral.",
+          "key_points": [
+            "Atrapa su brazo cercano firmemente bajo tu axila; sin ese control la posición se pierde.",
+            "Abre las piernas en tijera para tener base ante el puente del rival.",
+            "Mantén la cadera pegada a su costado y la cabeza baja."
+          ],
+          "common_errors": [
+            "Dejar el brazo del rival suelto, lo que le permite girar hacia ti y tomar la espalda.",
+            "Juntar las piernas y perder base frente al puente.",
+            "Quedarse demasiado vertical, sin peso sobre su pecho."
+          ],
+          "safety": [
+            "Al rodear el cuello, evita apretar la cabeza del compañero hacia delante como si fuera una llave cervical; controla sin torcer el cuello."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Kesa-gatame",
+          "aliases": [
+            "Scarf hold"
+          ],
+          "description": "A side control of judo origin where you sit next to the opponent facing their head, wrapping their neck with one arm and trapping their near arm under your armpit. The structure relies on a wide split-leg base (one leg forward, one back) and the weight of your hips and back on their chest. The aims are to immobilize and attack; threats from here include arm locks on the trapped arm and transitions to mount or side control.",
+          "key_points": [
+            "Trap their near arm firmly under your armpit; without that control the position is lost.",
+            "Split your legs wide for base against the opponent's bridge.",
+            "Keep your hips tight to their side and your head low."
+          ],
+          "common_errors": [
+            "Leaving the opponent's arm free, letting them turn in and take the back.",
+            "Bringing your legs together and losing base against the bridge.",
+            "Sitting too upright, with no weight on their chest."
+          ],
+          "safety": [
+            "When wrapping the neck, avoid cranking your partner's head forward like a neck lock; control without twisting the neck."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Kesa-gatame",
+          "aliases": [
+            "Controle de cachecol",
+            "Scarf hold"
+          ],
+          "description": "Controle lateral de origem no judô em que se está sentado ao lado do oponente, de frente para a cabeça dele, envolvendo o pescoço com um braço e prendendo o braço próximo sob a axila. A estrutura se baseia em uma base de pernas abertas (uma à frente e outra atrás) e no peso do quadril e das costas sobre o peito dele. Os objetivos são imobilizar e atacar; daqui ameaçam as chaves de braço sobre o braço preso e a transição para a montada ou os cem quilos.",
+          "key_points": [
+            "Prenda firmemente o braço próximo dele sob a sua axila; sem esse controle a posição se perde.",
+            "Abra as pernas em tesoura para ter base contra a ponte do oponente.",
+            "Mantenha o quadril colado ao lado dele e a cabeça baixa."
+          ],
+          "common_errors": [
+            "Deixar o braço do oponente solto, permitindo que ele gire para você e pegue as costas.",
+            "Juntar as pernas e perder base diante da ponte.",
+            "Ficar vertical demais, sem peso sobre o peito dele."
+          ],
+          "safety": [
+            "Ao envolver o pescoço, evite puxar a cabeça do parceiro para frente como uma chave cervical; controle sem torcer o pescoço."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}

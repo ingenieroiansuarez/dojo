@@ -1,0 +1,1382 @@
+{
+  "schema_version": "1.0.0",
+  "relations": [
+    "variant_of",
+    "prerequisite",
+    "transitions_to",
+    "counters",
+    "related"
+  ],
+  "edges": [
+    {
+      "from": "T039",
+      "to": "T045",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T045",
+      "to": "T009",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T039",
+      "to": "T067",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T067",
+      "to": "T011",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T046",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T046",
+      "to": "T010",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T068",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T068",
+      "to": "T044",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T042",
+      "to": "T047",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T047",
+      "to": "T011",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T048",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T048",
+      "to": "T010",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T041",
+      "to": "T049",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T049",
+      "to": "T010",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T044",
+      "to": "T024",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T025",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T025",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T011",
+      "to": "T026",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T026",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T027",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T027",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T028",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T028",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T029",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T029",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T030",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T030",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T031",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T031",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T011",
+      "to": "T032",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T032",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T062",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T062",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T069",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T039",
+      "to": "T070",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T071",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T072",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T039",
+      "to": "T052",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T053",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T039",
+      "to": "T073",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T054",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T042",
+      "to": "T055",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T042",
+      "to": "T056",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T074",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T075",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T039",
+      "to": "T077",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T079",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T033",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T033",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T012",
+      "to": "T034",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T034",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T035",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T035",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T036",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T036",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T015",
+      "to": "T037",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T037",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T011",
+      "to": "T038",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T038",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T063",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T063",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T010",
+      "to": "T064",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T064",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T017",
+      "to": "T065",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T065",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T058",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T059",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T060",
+      "to": "T042",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T081",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T082",
+      "to": "T066",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T083",
+      "to": "T010",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T084",
+      "to": "T040",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T044",
+      "to": "T085",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T085",
+      "to": "T042",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T013",
+      "to": "T086",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T086",
+      "to": "T042",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T087",
+      "relation": "transitions_to",
+      "context": "entry",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T087",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "result",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T069",
+      "to": "T050",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T070",
+      "to": "T050",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T071",
+      "to": "T051",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T072",
+      "to": "T051",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T073",
+      "to": "T053",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T067",
+      "to": "T045",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T068",
+      "to": "T046",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T052",
+      "to": "T051",
+      "relation": "related",
+      "context": "misma familia ude-garami en dirección opuesta",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T014",
+      "to": "T013",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T016",
+      "to": "T015",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T020",
+      "to": "T011",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T017",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T018",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T019",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T013",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T012",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T023",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T021",
+      "to": "T010",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T062",
+      "to": "T031",
+      "relation": "variant_of",
+      "context": "variante",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T077",
+      "to": "T074",
+      "relation": "related",
+      "context": "estrangulación de manga/antebrazo emparentada",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T002",
+      "to": "T045",
+      "relation": "prerequisite",
+      "context": "el puente es base del escape upa",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T003",
+      "to": "T046",
+      "relation": "prerequisite",
+      "context": "el escape de cadera crea espacio para reponer guardia",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T003",
+      "to": "T048",
+      "relation": "prerequisite",
+      "context": "el escape de cadera es base de la recuperación",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T003",
+      "to": "T067",
+      "relation": "prerequisite",
+      "context": "escape codo-rodilla usa el escape de cadera",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T005",
+      "to": "T081",
+      "relation": "prerequisite",
+      "context": "saber caer antes de practicar proyecciones",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T005",
+      "to": "T082",
+      "relation": "prerequisite",
+      "context": "saber caer antes de practicar proyecciones",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T006",
+      "to": "T058",
+      "relation": "prerequisite",
+      "context": "saber caer antes de practicar derribos",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T001",
+      "to": "T008",
+      "relation": "prerequisite",
+      "context": "base y postura sostienen el control de distancia",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T007",
+      "to": "T048",
+      "relation": "prerequisite",
+      "context": "movilidad de cadera para reponer guardia",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T004",
+      "to": "T008",
+      "relation": "prerequisite",
+      "context": "levantarse con seguridad manteniendo distancia",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T009",
+      "to": "T069",
+      "relation": "prerequisite",
+      "context": "dominar la guardia cerrada antes del armbar",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T087",
+      "relation": "prerequisite",
+      "context": "estabilizar el control lateral antes de progresar",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T042",
+      "to": "T055",
+      "relation": "prerequisite",
+      "context": "control de espalda antes de finalizar",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T042",
+      "to": "T056",
+      "relation": "prerequisite",
+      "context": "control de espalda antes de finalizar",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T045",
+      "to": "T039",
+      "relation": "counters",
+      "context": "escape de la montada",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T067",
+      "to": "T039",
+      "relation": "counters",
+      "context": "escape de la montada",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T046",
+      "to": "T040",
+      "relation": "counters",
+      "context": "escape del control lateral",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T068",
+      "to": "T040",
+      "relation": "counters",
+      "context": "escape del control lateral",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T047",
+      "to": "T042",
+      "relation": "counters",
+      "context": "escape de la espalda",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T049",
+      "to": "T041",
+      "relation": "counters",
+      "context": "escape del norte-sur",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T061",
+      "to": "T058",
+      "relation": "counters",
+      "context": "defensa del derribo a dos piernas",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T061",
+      "to": "T059",
+      "relation": "counters",
+      "context": "defensa del derribo a una pierna",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T048",
+      "to": "T025",
+      "relation": "counters",
+      "context": "reponer guardia ante el pase",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T048",
+      "to": "T026",
+      "relation": "counters",
+      "context": "reponer guardia ante el pase",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T062",
+      "to": "T053",
+      "relation": "counters",
+      "context": "apilar es una defensa común del triángulo",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T036",
+      "to": "T062",
+      "relation": "counters",
+      "context": "el hip bump castiga la postura erguida",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T036",
+      "to": "T071",
+      "relation": "related",
+      "context": "combinación clásica hip bump / kimura",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T071",
+      "to": "T036",
+      "relation": "related",
+      "context": "combinación clásica kimura / hip bump",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T069",
+      "to": "T053",
+      "relation": "related",
+      "context": "combinación armbar / triángulo",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T053",
+      "to": "T054",
+      "relation": "related",
+      "context": "combinación triángulo / omoplata",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T043",
+      "to": "T039",
+      "relation": "transitions_to",
+      "context": "de rodilla en el abdomen a montada",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T040",
+      "to": "T043",
+      "relation": "transitions_to",
+      "context": "del control lateral a rodilla en el abdomen",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T057",
+      "to": "T080",
+      "relation": "related",
+      "context": "ambas desde el control frontal de cabeza",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T035",
+      "to": "T069",
+      "relation": "related",
+      "context": "péndulo y armbar comparten el agarre",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T074",
+      "to": "T069",
+      "relation": "related",
+      "context": "amenazas combinadas desde guardia cerrada",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T016",
+      "to": "T076",
+      "relation": "transitions_to",
+      "context": "entry: la single leg X expone el tobillo",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T022",
+      "to": "T076",
+      "relation": "transitions_to",
+      "context": "entry: la 50/50 expone el tobillo",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T022",
+      "to": "T078",
+      "relation": "transitions_to",
+      "context": "entry: la 50/50 expone la rodilla",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    },
+    {
+      "from": "T076",
+      "to": "T078",
+      "relation": "related",
+      "context": "ambas son ataques a la pierna desde enredos",
+      "source": "editorial:mas-v1-draft",
+      "source_id": null,
+      "version": "0.1.0",
+      "status": "draft"
+    }
+  ]
+}

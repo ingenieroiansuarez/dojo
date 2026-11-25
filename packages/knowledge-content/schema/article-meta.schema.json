@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mas.local/schemas/knowledge/article-meta.schema.json",
+  "title": "Article metadata (Knowledge V1). Body lives in es.md / en.md / pt.md next to meta.json",
+  "type": "object",
+  "required": ["id","slug","discipline","category","title","summary","source_refs","related_techniques","audience","rollout_phase","status","ai_draft","visibility","license","review","version","created_at"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^A[0-9]{3}$"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "discipline": {"const": "bjj"},
+    "category": {"enum": ["history","philosophy","culture","etiquette","equipment","rules","sports_science","methodology","reference"]},
+    "title": {"type": "object", "required": ["es","en","pt"]},
+    "summary": {"type": "object", "required": ["es","en","pt"]},
+    "source_refs": {"type": "array", "minItems": 1, "items": {"$ref": "technique.schema.json#/$defs/sourceRef"}},
+    "related_techniques": {"type": "array", "items": {"type": "string", "pattern": "^T[0-9]{3}$"}},
+    "audience": {"enum": ["all","adults","instructors","guardians"]},
+    "rollout_phase": {"const": "V1"},
+    "status": {"$ref": "technique.schema.json#/$defs/status"},
+    "ai_draft": {"type": "boolean"},
+    "visibility": {"enum": ["editorial_only","demo_with_notice","public"]},
+    "license": {"type": "string"},
+    "review": {"$ref": "technique.schema.json#/$defs/review"},
+    "review_flags": {"type": "array", "items": {"type": "string"}},
+    "version": {"type": "string"},
+    "created_at": {"type": "string"}
+  }
+}

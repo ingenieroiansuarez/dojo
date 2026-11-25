@@ -1,0 +1,48 @@
+{
+  "id": "A014",
+  "slug": "cinturones-adultos-esquemas",
+  "discipline": "bjj",
+  "category": "rules",
+  "title": {
+    "es": "Cinturones adultos y esquemas de graduación",
+    "en": "Adult Belts and Ranking Systems",
+    "pt": "Faixas adultas e sistemas de graduação"
+  },
+  "summary": {
+    "es": "El sistema de cinturones adultos de la IBJJF (junio de 2026), sus edades y tiempos mínimos, y por qué otras academias y federaciones pueden usar esquemas distintos.",
+    "en": "The IBJJF adult belt system (June 2026), its minimum ages and times, and why other academies and federations may use different schemes.",
+    "pt": "O sistema de faixas adultas da IBJJF (junho de 2026), suas idades e tempos mínimos, e por que outras academias e federações podem usar esquemas diferentes."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-graduation-2026",
+      "supports": "Orden de cinturones adultos, 4 grados de blanco a marrón, edades mínimas (azul/morado 16, marrón 18, negro 19), tiempos mínimos (azul 2 años, morado 1,5, marrón 1) y quién firma los ascensos",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Edad mínima de cinturón negro: la extracción del PDF fue ambigua (18/19); confirmar en el original antes de publicar.",
+    "Confirmar que los tiempos mínimos (2 / 1,5 / 1 años) se refieren a la permanencia en azul, morado y marrón respectivamente.",
+    "La sección sobre la plataforma (sin ascensos por XP ni por IA) describe una política de producto: el responsable de producto debe confirmarla."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

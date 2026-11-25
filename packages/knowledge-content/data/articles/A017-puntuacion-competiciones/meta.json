@@ -1,0 +1,60 @@
+{
+  "id": "A017",
+  "slug": "puntuacion-competiciones",
+  "discipline": "bjj",
+  "category": "rules",
+  "title": {
+    "es": "Puntuación en competiciones",
+    "en": "Competition Scoring",
+    "pt": "Pontuação em competições"
+  },
+  "summary": {
+    "es": "Cómo se gana y se puntúa según el IBJJF Rules Book v6.2: puntos, ventajas, penalizaciones, desempate, duración de combates y cambios desde 2027.",
+    "en": "How matches are won and scored under the IBJJF Rules Book v6.2: points, advantages, penalties, tiebreakers, match length and changes from 2027.",
+    "pt": "Como se vence e se pontua segundo o IBJJF Rules Book v6.2: pontos, vantagens, punições, desempate, duração das lutas e mudanças a partir de 2027."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Valores de puntos, estabilización 3 s (3.1), desempate (2.5.3, 2.5.4, 2.6), escala de faltas graves (7.2.1) y duración de combates",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Salto a guardia cerrada como falta grave con descalificación; progresión en el pase de guardia; derribo ante guardia cerrada colgada (4.1.12); 2 puntos por finalización interrumpida (1.3.7)",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [
+    "T025",
+    "T033",
+    "T039",
+    "T042",
+    "T043",
+    "T058"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "La definición de ventaja es una paráfrasis general sin cita: el revisor debe ajustarla al texto del reglamento.",
+    "Detalles de 4.1.12 y 1.3.7 leídos de la página oficial de cambios 2027 vía WebFetch el 2026-11-25; no constan en las notas de sources.json.",
+    "Confirmar que la duración de 5 min para juvenil es la general y no por cinturón."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

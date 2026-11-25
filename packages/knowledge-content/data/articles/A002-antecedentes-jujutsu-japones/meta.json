@@ -1,0 +1,66 @@
+{
+  "id": "A002",
+  "slug": "antecedentes-jujutsu-japones",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "Antecedentes del jujutsu japonés",
+    "en": "Background of Japanese Jujutsu",
+    "pt": "Antecedentes do jujutsu japonês"
+  },
+  "summary": {
+    "es": "Panorama general de las escuelas antiguas de jujutsu y del contexto político de los periodos Edo y Meiji que precedió al judo.",
+    "en": "A general overview of the old jujutsu schools and the political context of the Edo and Meiji periods that preceded judo.",
+    "pt": "Panorama geral das escolas antigas de jujutsu e do contexto político dos períodos Edo e Meiji que antecedeu o judô."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-japansociety-meiji",
+      "supports": "Periodo Tokugawa c. 1600-1868 y más de 250 años de estabilidad; golpe del 3-ene-1868; abolición de dominios y de la clase samurái; rebelión de Satsuma 1877",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Jujutsu en la modernización Meiji como educación física, recurso policial y espectáculo; Kodokan como versión moderna; cambio oficial de bujutsu a budo en 1919",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-ijf-history",
+      "supports": "Fukuda Hachinosuke enseñó jujutsu a Kano",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-tsukuba-kano",
+      "supports": "Kano transformó el jujutsu tradicional en judo",
+      "evidence": "documented"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "No se encontró una fuente institucional o académica específica sobre las escuelas koryu de jujutsu: la sección 'Escuelas antiguas' es descripción general sin cita y debe validarla un experto (idealmente con bibliografía del Kodokan o de historiadores del budo).",
+    "La interpretación de que en Edo las artes marciales se conservaron como disciplina y educación es general y no está citada.",
+    "src-japansociety-meiji es fuente propuesta (sources.proposed.history.json); trata el contexto político, no el jujutsu.",
+    "src-ijf-history: leído hoy vía Firecrawl (Fukuda enseñó a Kano; judo creado en mayo de 1882; olímpico desde 1964; IJF en 1951); su entrada en sources.json todavía dice que no se extrajeron datos: actualizar.",
+    "Detalles de Cairus (educación física/policía/espectáculo; bujutsu→budo en 1919) leídos hoy en el PDF; no figuran en las notas de sources.json: confirmar página.",
+    "No se nombran las escuelas de Kano (Tenjin Shin'yo-ryu, Kito-ryu) por falta de fuente institucional leída; añadir si se registra una."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}
