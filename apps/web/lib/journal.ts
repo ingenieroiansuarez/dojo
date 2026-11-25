@@ -1,4 +1,4 @@
-/** E02-03 training diary and sparring (types and form parsing shared by pages and actions). */
+/** E02-03 / E02-04 training diary, sparring and competition results (types and form parsing). */
 export const MODALITIES = ['gi', 'nogi'] as const;
 export const RESULTS = [
   'submitted_partner',
@@ -23,7 +23,7 @@ export interface SparringRound {
 export interface JournalEntry {
   entry_id: string;
   identity_id: string;
-  kind: 'diary' | 'sparring';
+  kind: 'diary' | 'sparring' | 'competition';
   discipline_code: string;
   modality: (typeof MODALITIES)[number];
   occurred_on: string;
@@ -37,10 +37,22 @@ export interface JournalEntry {
   validated_by: string[];
   shares: { affiliation_id: string; academy_name: string; shared_at: string }[];
   rounds: SparringRound[];
+  competition: CompetitionResult | null;
   media: JournalMedia[];
   version: number;
   created_at: string;
   updated_at: string;
+}
+
+/** D03-11: one event as the subject typed it. A result never promotes anyone. */
+export interface CompetitionResult {
+  event_name: string;
+  organizer: string | null;
+  division: string | null;
+  placement: number | null;
+  matches_won: number;
+  matches_lost: number;
+  evidence_url: string | null;
 }
 
 export type RoundInput = Omit<SparringRound, 'round_no'>;
@@ -130,4 +142,32 @@ export function parseTags(raw: string): string[] {
         .filter((t) => t.length > 0 && t.length <= 30),
     ),
   ].slice(0, 10);
+}
+
+const EVIDENCE_URL = /^https:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?(\/\S*)?$/;
+
+/** Whether a link may be shown as evidence: https only, as the API stores it. */
+export const safeEvidenceUrl = (v: string | null): string | null =>
+  v !== null && EVIDENCE_URL.test(v) ? v : null;
+
+/**
+ * Reads the competition form. Empty optional fields become null or 0; the API validates the rest
+ * (an http:// or malformed link comes back as an error instead of being dropped silently).
+ */
+export function parseCompetition(form: { get(name: string): unknown }): CompetitionResult {
+  const str = (name: string) => String(form.get(name) ?? '').trim();
+  const opt = (name: string) => str(name) || null;
+  const int = (name: string) => {
+    const v = str(name);
+    return v === '' ? null : Number(v);
+  };
+  return {
+    event_name: str('event_name'),
+    organizer: opt('organizer'),
+    division: opt('division'),
+    placement: int('placement'),
+    matches_won: int('matches_won') ?? 0,
+    matches_lost: int('matches_lost') ?? 0,
+    evidence_url: opt('evidence_url'),
+  };
 }

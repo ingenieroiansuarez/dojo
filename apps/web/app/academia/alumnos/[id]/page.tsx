@@ -14,6 +14,7 @@ import {
 import { sessionToken } from '../../../../lib/session';
 import { DecisionForms } from '../components';
 import { closeGoal, createGoal, proposePromotion, validateSparring } from '../actions';
+import { CompetitionView } from '../../../diario/competition';
 import { MediaList } from '../../../diario/media';
 import type { JournalEntry } from '../../../../lib/journal';
 import { positionCatalog } from '../../../../lib/techniques';
@@ -233,6 +234,7 @@ export default async function StudentDetail({
               {t(lang, k(`jour.modality.${e.modality}`))} ·{' '}
               {e.provenance === 'validated' ? t(lang, 'jour.validatedHere') : t(lang, 'jour.self')}
               {e.title ? ` · ${e.title}` : null}
+              {e.competition ? <CompetitionView lang={lang} result={e.competition} /> : null}
               {e.notes ? <p>{e.notes}</p> : null}
               {e.rounds.length > 0 ? (
                 <ol>
@@ -248,13 +250,15 @@ export default async function StudentDetail({
                 </ol>
               ) : null}
               <MediaList lang={lang} media={e.media} tenantId={tenantId} />
-              {e.kind === 'sparring' && e.provenance === 'self' ? (
+              {e.kind !== 'diary' && e.provenance === 'self' ? (
                 <form action={validateSparring}>
                   <input type="hidden" name="tenant_id" value={tenantId} />
                   <input type="hidden" name="affiliation_id" value={id} />
                   <input type="hidden" name="entry_id" value={e.entry_id} />
                   <input type="hidden" name="version" value={e.version} />
-                  <button type="submit">{t(lang, 'jour.validate')}</button>
+                  <button type="submit">
+                    {t(lang, e.kind === 'competition' ? 'comp.verify' : 'jour.validate')}
+                  </button>
                 </form>
               ) : null}
             </li>

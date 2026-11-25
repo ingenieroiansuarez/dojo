@@ -544,3 +544,28 @@ Deuda:
 - Los audios y videos conservan los metadatos de su contenedor (pueden traer ubicación); quitarlos necesita un remuxer.
 - Seed sin medios de demo; los archivos de entradas demo borradas por el reset del seed quedan huérfanos en el directorio local.
 - Sin miniaturas ni transcodificación; el video se reproduce en el formato que se subió.
+
+## Sesión 2026-11-25 · E02-04 parte 1: resultados de competencia verificados (rama `claude/project-thread-h5wcmi`)
+Cubre D03-11. E02-04 sigue READY hasta la parte 2 (panel del acudiente, D03-14).
+
+Decisiones de diseño (dentro de lo aprobado; la especificación solo nombra "competencias verificadas e integraciones viables"):
+- Un resultado es una entrada del diario de tipo `competition`, con un detalle: evento, organizador, categoría, puesto (1 = oro; vacío = sin puesto), combates ganados y perdidos, y un enlace https opcional a los resultados publicados. Así hereda todo lo del diario: privado por defecto, se comparte por academia y se revoca, lo registra el titular o el acudiente de un menor, y admite fotos o video como evidencia (D03-07).
+- "Verificado" es la validación del diario: el equipo docente de una academia con la que se compartió confirma la versión vigente; nunca el titular ni su acudiente. Editar el resultado o sus medios lo vuelve a "registrado por ti".
+- Un resultado nunca gradúa a nadie ni cuenta para una graduación.
+- El enlace de evidencia solo se muestra (con `rel="noopener noreferrer nofollow"`); la plataforma nunca lo descarga.
+- Integraciones con plataformas de torneos: ninguna es viable en V1 (no hay proveedor aprobado dentro de los USD 30/mes y no se usan datos reales). Queda el enlace de evidencia como puente.
+
+Hecho:
+- Migración `0015_competitions.sql`: tipo `competition` en `journal_entry`; tabla `competition_result` (1 por entrada, RLS como `sparring_round`, trigger que toma el dueño de la entrada y bloquea cambios mientras haya validación de la versión vigente); trigger diferido que exige el detalle al confirmar; la validación acepta sparring y competencia, no diario.
+- API (OpenAPI 0.17.0): `competition` en crear y editar entradas y en `JournalEntry` (`CompetitionResult`); `kind=competition` en la lista; `POST /v1/journal/{id}/validation` verifica resultados; `HistoryItem.placement`; métricas por modalidad con competencias, verificadas, podios y combates ganados/perdidos.
+- Web: formulario "Registrar resultado de competencia" en `/diario`, vista del resultado en `/diario` y en la ficha del alumno con botón "Verificar resultado", línea en `/historial` y filas nuevas en la tabla de métricas. i18n es/en/pt.
+
+Evidencia:
+- `competition.int-spec.ts` (3 pruebas): privado hasta compartir; la academia lo ve y lo verifica, otra academia no ve ni el detalle; historial y métricas lo cuentan; el número de graduaciones no cambia; por SQL no se borra el detalle de una versión verificada y el staff no lo toca; editar lo vuelve a "registrado por ti"; cuerpos inválidos (sin detalle, puesto 0, 31 combates, `http://`, `javascript:`, campos extra, rondas en una competencia, detalle en diario o sparring) 422; una entrada de competencia sin detalle no se confirma; no hay detalle en un sparring ni en la entrada de otra persona, ni dos por entrada; menores: el acudiente lo registra y comparte, la academia lo verifica, el acudiente no puede y otro adulto no lo ve.
+- `journal.test.mjs` (web): lectura del formulario y solo enlaces https.
+- `pnpm test:integration` → 123/123 (18 suites). `lint`, `typecheck`, `test`, `build` y `format:check` → OK.
+- Recorrido en Chromium (local, sin commitear): el alumno registra un resultado (puesto 2, 3-1, con enlace) y lo comparte; el instructor lo ve en la ficha y lo verifica; `/historial` lo muestra como "validado por una academia" y las métricas Gi cuentan 1 competencia verificada, 1 podio, 3 ganados y 1 perdido.
+
+Deuda:
+- Integraciones con plataformas de torneos (sin proveedor aprobado).
+- Sin catálogo de eventos ni de categorías: el evento y la categoría son texto libre.

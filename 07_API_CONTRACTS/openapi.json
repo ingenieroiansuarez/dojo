@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.16.0",
+    "version": "0.17.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections."
   },
   "servers": [
@@ -8018,7 +8018,7 @@
         "operationId": "listMyJournal",
         "x-implementation": "nest",
         "summary": "listMyJournal",
-        "description": "Subject side (no tenant): diary and sparring entries of the caller and of minors they are the verified guardian of, newest first (200 max).",
+        "description": "Subject side (no tenant): diary, sparring and competition entries of the caller and of minors they are the verified guardian of, newest first (200 max).",
         "parameters": [
           {
             "name": "kind",
@@ -8028,7 +8028,8 @@
               "type": "string",
               "enum": [
                 "diary",
-                "sparring"
+                "sparring",
+                "competition"
               ]
             }
           },
@@ -8106,7 +8107,7 @@
         "operationId": "createJournalEntry",
         "x-implementation": "nest",
         "summary": "createJournalEntry",
-        "description": "Creates a private entry for oneself or a minor one is the verified guardian of. A diary entry needs a title or notes. Retry with the same entry_id returns it (200). Audited without notes.",
+        "description": "Creates a private entry for oneself or a minor one is the verified guardian of. A diary entry needs a title or notes; a competition entry needs its competition detail. Retry with the same entry_id returns it (200). Audited without notes.",
         "parameters": [],
         "responses": {
           "201": {
@@ -8196,7 +8197,8 @@
                     "type": "string",
                     "enum": [
                       "diary",
-                      "sparring"
+                      "sparring",
+                      "competition"
                     ]
                   },
                   "discipline_code": {
@@ -8305,7 +8307,72 @@
                         }
                       }
                     },
-                    "description": "1-30 rounds for sparring; empty or absent for a diary entry."
+                    "description": "1-30 rounds for sparring; empty or absent otherwise."
+                  },
+                  "competition": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "event_name"
+                        ],
+                        "description": "Required for a competition entry; absent or null otherwise.",
+                        "properties": {
+                          "event_name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "organizer": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 120
+                          },
+                          "division": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 120
+                          },
+                          "placement": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 999,
+                            "description": "1 = gold; null = took part without a placement."
+                          },
+                          "matches_won": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "default": 0
+                          },
+                          "matches_lost": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "default": 0
+                          },
+                          "evidence_url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 500,
+                            "pattern": "^https://"
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -8324,7 +8391,7 @@
         "operationId": "updateJournalEntry",
         "x-implementation": "nest",
         "summary": "updateJournalEntry",
-        "description": "Replaces content and rounds; the version increments, so earlier validations no longer apply.",
+        "description": "Replaces content, rounds and competition detail; the version increments, so earlier validations no longer apply.",
         "parameters": [
           {
             "name": "id",
@@ -8521,7 +8588,72 @@
                         }
                       }
                     },
-                    "description": "1-30 rounds for sparring; empty or absent for a diary entry."
+                    "description": "1-30 rounds for sparring; empty or absent otherwise."
+                  },
+                  "competition": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "event_name"
+                        ],
+                        "description": "Required for a competition entry; absent or null otherwise.",
+                        "properties": {
+                          "event_name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "organizer": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 120
+                          },
+                          "division": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 120
+                          },
+                          "placement": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 999,
+                            "description": "1 = gold; null = took part without a placement."
+                          },
+                          "matches_won": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "default": 0
+                          },
+                          "matches_lost": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 30,
+                            "default": 0
+                          },
+                          "evidence_url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "maxLength": 500,
+                            "pattern": "^https://"
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -8852,7 +8984,7 @@
         "operationId": "validateSparring",
         "x-implementation": "nest",
         "summary": "validateSparring",
-        "description": "US05 'distingue auto/validado': teaching staff confirm a sparring entry shared with the academy, at its current version. Never the subject or their guardian. Retry returns 200. Audited.",
+        "description": "US05 'distingue auto/validado' and D03-11 'competencias verificadas': teaching staff confirm a sparring or competition entry shared with the academy, at its current version. Never the subject or their guardian, never a diary entry. Verifying promotes nobody. Retry returns 200. Audited.",
         "parameters": [
           {
             "$ref": "#/components/parameters/TenantContext"
@@ -11897,7 +12029,7 @@
       "JournalEntry": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Diary or sparring entry (D03-05, D03-06, D03-07, D03-16, US05). Belongs to the subject, private by default; shared per academy and revocably. provenance is 'validated' only while an academy's validation matches the current version. Teaching staff see only their own academy's shares and validations.",
+        "description": "Diary, sparring or competition entry (D03-11, D03-05, D03-06, D03-07, D03-16, US05). Belongs to the subject, private by default; shared per academy and revocably. provenance is 'validated' only while an academy's validation matches the current version. Teaching staff see only their own academy's shares and validations.",
         "required": [
           "entry_id",
           "identity_id",
@@ -11915,6 +12047,7 @@
           "validated_by",
           "shares",
           "rounds",
+          "competition",
           "media",
           "version",
           "created_at",
@@ -11933,7 +12066,8 @@
             "type": "string",
             "enum": [
               "diary",
-              "sparring"
+              "sparring",
+              "competition"
             ]
           },
           "discipline_code": {
@@ -12038,6 +12172,17 @@
               "$ref": "#/components/schemas/SparringRound"
             }
           },
+          "competition": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompetitionResult"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Competition entries only."
+          },
           "media": {
             "type": "array",
             "maxItems": 6,
@@ -12073,6 +12218,7 @@
           "modality",
           "rank",
           "rounds",
+          "placement",
           "provenance"
         ],
         "properties": {
@@ -12083,7 +12229,8 @@
               "promotion",
               "goal",
               "diary",
-              "sparring"
+              "sparring",
+              "competition"
             ]
           },
           "on": {
@@ -12161,6 +12308,14 @@
             ],
             "minimum": 0
           },
+          "placement": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Competition items only: 1 = gold, null = no placement."
+          },
           "provenance": {
             "oneOf": [
               {
@@ -12187,6 +12342,11 @@
           "diary_entries",
           "sparring_entries",
           "validated_sparring",
+          "competitions",
+          "verified_competitions",
+          "podiums",
+          "matches_won",
+          "matches_lost",
           "rounds",
           "minutes",
           "results"
@@ -12213,6 +12373,28 @@
             "minimum": 0
           },
           "validated_sparring": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "competitions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified_competitions": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Verified by an academy at their current version."
+          },
+          "podiums": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Placements 1-3."
+          },
+          "matches_won": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "matches_lost": {
             "type": "integer",
             "minimum": 0
           },
@@ -12381,6 +12563,68 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "CompetitionResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "D03-11: one event as the subject typed it. Verified when an academy it is shared with validates the entry's current version. A result never promotes anyone; evidence_url is never fetched by the platform.",
+        "required": [
+          "event_name",
+          "organizer",
+          "division",
+          "placement",
+          "matches_won",
+          "matches_lost",
+          "evidence_url"
+        ],
+        "properties": {
+          "event_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "organizer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "division": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "placement": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 999,
+            "description": "1 = gold; null = took part without a placement."
+          },
+          "matches_won": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "matches_lost": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500,
+            "pattern": "^https://"
           }
         }
       }

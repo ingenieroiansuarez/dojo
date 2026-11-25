@@ -441,7 +441,7 @@ const es = {
   'jour.positions': 'Posiciones',
   'jour.sharedTitle': 'Diario compartido',
   'jour.sharedNote':
-    'Solo lo que el alumno compartió con esta academia. Validar confirma que la ronda ocurrió como está escrita.',
+    'Solo lo que el alumno compartió con esta academia. Validar o verificar confirma que el sparring o el resultado ocurrió como está escrito; no gradúa a nadie.',
   'jour.noneShared': 'El alumno no ha compartido entradas.',
   'jour.validate': 'Validar sparring',
   'hist.title': 'Historial y métricas',
@@ -479,6 +479,29 @@ const es = {
   'jour.mediaUpload': 'Subir',
   'jour.mediaNote':
     'Puedes adjuntar hasta 6 archivos por entrada: fotos de hasta 5 MB, notas de voz de hasta 10 MB y videos cortos de hasta 25 MB. A las fotos les quitamos los datos ocultos (ubicación, teléfono); los audios y videos los conservan. Adjuntar o quitar un archivo vuelve la entrada a «registrado por ti» hasta que la academia la valide de nuevo. No subas imágenes de otras personas sin su permiso.',
+  'jour.kind.competition': 'Competencia',
+  'hist.kind.competition': 'Competencia',
+  'hist.metric.competitions': 'Competencias registradas',
+  'hist.metric.verified_competitions': 'Competencias verificadas por una academia',
+  'hist.metric.podiums': 'Podios (1.º a 3.º)',
+  'hist.metric.matches_won': 'Combates ganados',
+  'hist.metric.matches_lost': 'Combates perdidos',
+  'comp.new': 'Registrar resultado de competencia',
+  'comp.note':
+    'Lo registras tú. Si lo compartes con tu academia, el equipo docente puede verificarlo. Un resultado nunca te gradúa: las graduaciones las decide la academia. Puedes adjuntar fotos o video como evidencia después de guardar.',
+  'comp.event': 'Evento',
+  'comp.organizer': 'Organizador (opcional)',
+  'comp.division': 'Categoría (opcional)',
+  'comp.divisionHint': 'edad, cinturón, peso',
+  'comp.placement': 'Puesto (1 = oro; vacío si no hubo puesto)',
+  'comp.won': 'Combates ganados',
+  'comp.lost': 'Combates perdidos',
+  'comp.evidence': 'Enlace a resultados oficiales (opcional, https)',
+  'comp.placeLine': 'puesto {n}',
+  'comp.noPlace': 'sin puesto',
+  'comp.matchesLine': '{won} ganados, {lost} perdidos',
+  'comp.evidenceLink': 'Ver resultados publicados (sitio externo)',
+  'comp.verify': 'Verificar resultado',
 } as const;
 
 export type MessageKey = keyof typeof es;
@@ -907,7 +930,7 @@ const en: Catalog = {
   'jour.positions': 'Positions',
   'jour.sharedTitle': 'Shared journal',
   'jour.sharedNote':
-    'Only what the student shared with this academy. Validating confirms the round happened as written.',
+    'Only what the student shared with this academy. Validating or verifying confirms the sparring or result happened as written; it promotes nobody.',
   'jour.noneShared': 'The student has not shared any entries.',
   'jour.validate': 'Validate sparring',
   'hist.title': 'History and metrics',
@@ -945,6 +968,29 @@ const en: Catalog = {
   'jour.mediaUpload': 'Upload',
   'jour.mediaNote':
     'You can attach up to 6 files per entry: photos up to 5 MB, voice notes up to 10 MB and short videos up to 25 MB. Photos lose their hidden data (location, phone); audio and video keep it. Adding or removing a file makes the entry self-recorded again until the academy validates it again. Do not upload images of other people without their permission.',
+  'jour.kind.competition': 'Competition',
+  'hist.kind.competition': 'Competition',
+  'hist.metric.competitions': 'Competitions logged',
+  'hist.metric.verified_competitions': 'Competitions verified by an academy',
+  'hist.metric.podiums': 'Podiums (1st to 3rd)',
+  'hist.metric.matches_won': 'Matches won',
+  'hist.metric.matches_lost': 'Matches lost',
+  'comp.new': 'Log a competition result',
+  'comp.note':
+    'You log it. If you share it with your academy, the teaching staff can verify it. A result never promotes you: the academy decides promotions. You can attach photos or video as evidence after saving.',
+  'comp.event': 'Event',
+  'comp.organizer': 'Organizer (optional)',
+  'comp.division': 'Division (optional)',
+  'comp.divisionHint': 'age, belt, weight',
+  'comp.placement': 'Placement (1 = gold; empty if none)',
+  'comp.won': 'Matches won',
+  'comp.lost': 'Matches lost',
+  'comp.evidence': 'Link to official results (optional, https)',
+  'comp.placeLine': 'place {n}',
+  'comp.noPlace': 'no placement',
+  'comp.matchesLine': '{won} won, {lost} lost',
+  'comp.evidenceLink': 'See published results (external site)',
+  'comp.verify': 'Verify result',
 };
 
 const pt: Catalog = {
@@ -1374,7 +1420,7 @@ const pt: Catalog = {
   'jour.positions': 'Posições',
   'jour.sharedTitle': 'Diário compartilhado',
   'jour.sharedNote':
-    'Somente o que o aluno compartilhou com esta academia. Validar confirma que o round aconteceu como está escrito.',
+    'Somente o que o aluno compartilhou com esta academia. Validar ou verificar confirma que o sparring ou o resultado aconteceu como está escrito; não gradua ninguém.',
   'jour.noneShared': 'O aluno não compartilhou entradas.',
   'jour.validate': 'Validar sparring',
   'hist.title': 'Histórico e métricas',
@@ -1412,6 +1458,29 @@ const pt: Catalog = {
   'jour.mediaUpload': 'Enviar',
   'jour.mediaNote':
     'Você pode anexar até 6 arquivos por entrada: fotos de até 5 MB, notas de voz de até 10 MB e vídeos curtos de até 25 MB. As fotos perdem os dados ocultos (localização, telefone); áudios e vídeos os mantêm. Anexar ou remover um arquivo faz a entrada voltar a «registrado por você» até a academia validá-la de novo. Não envie imagens de outras pessoas sem permissão.',
+  'jour.kind.competition': 'Competição',
+  'hist.kind.competition': 'Competição',
+  'hist.metric.competitions': 'Competições registradas',
+  'hist.metric.verified_competitions': 'Competições verificadas por uma academia',
+  'hist.metric.podiums': 'Pódios (1º a 3º)',
+  'hist.metric.matches_won': 'Lutas vencidas',
+  'hist.metric.matches_lost': 'Lutas perdidas',
+  'comp.new': 'Registrar resultado de competição',
+  'comp.note':
+    'Você registra. Se compartilhar com sua academia, a equipe de ensino pode verificá-lo. Um resultado nunca gradua você: as graduações são decididas pela academia. Você pode anexar fotos ou vídeo como evidência depois de salvar.',
+  'comp.event': 'Evento',
+  'comp.organizer': 'Organizador (opcional)',
+  'comp.division': 'Categoria (opcional)',
+  'comp.divisionHint': 'idade, faixa, peso',
+  'comp.placement': 'Colocação (1 = ouro; vazio se não houve colocação)',
+  'comp.won': 'Lutas vencidas',
+  'comp.lost': 'Lutas perdidas',
+  'comp.evidence': 'Link para resultados oficiais (opcional, https)',
+  'comp.placeLine': '{n}º lugar',
+  'comp.noPlace': 'sem colocação',
+  'comp.matchesLine': '{won} vencidas, {lost} perdidas',
+  'comp.evidenceLink': 'Ver resultados publicados (site externo)',
+  'comp.verify': 'Verificar resultado',
 };
 
 export const CATALOGS: Record<Locale, Catalog> = { es, en, pt };

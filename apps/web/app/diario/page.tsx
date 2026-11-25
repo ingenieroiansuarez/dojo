@@ -21,6 +21,7 @@ import {
   shareEntry,
   unshareEntry,
 } from './actions';
+import { CompetitionView } from './competition';
 import { MediaList } from './media';
 
 export const dynamic = 'force-dynamic';
@@ -142,6 +143,7 @@ export default async function JournalPage({
                     ? t(lang, 'jour.validated', { academies: e.validated_by.join(', ') })
                     : t(lang, 'jour.self')}
                 </p>
+                {e.competition ? <CompetitionView lang={lang} result={e.competition} /> : null}
                 {e.title ? <p>{e.title}</p> : null}
                 {e.notes ? <p>{e.notes}</p> : null}
                 {e.tags.length > 0 ? <p>#{e.tags.join(' #')}</p> : null}
@@ -288,6 +290,53 @@ export default async function JournalPage({
         <label>
           {t(lang, 'jour.tags')}
           <input name="tags" maxLength={320} placeholder={t(lang, 'jour.tagsHint')} />
+        </label>
+        <button type="submit">{t(lang, 'jour.save')}</button>
+      </form>
+
+      <form action={createEntry} className="mas-form">
+        <h2>{t(lang, 'comp.new')}</h2>
+        <p>{t(lang, 'comp.note')}</p>
+        <input type="hidden" name="entry_id" value={randomUUID()} />
+        <input type="hidden" name="kind" value="competition" />
+        {common}
+        <label>
+          {t(lang, 'comp.event')}
+          <input name="event_name" required maxLength={120} />
+        </label>
+        <label>
+          {t(lang, 'comp.organizer')}
+          <input name="organizer" maxLength={120} />
+        </label>
+        <label>
+          {t(lang, 'comp.division')}
+          <input name="division" maxLength={120} placeholder={t(lang, 'comp.divisionHint')} />
+        </label>
+        <label>
+          {t(lang, 'comp.placement')}
+          <input type="number" name="placement" min={1} max={999} />
+        </label>
+        <label>
+          {t(lang, 'comp.won')}
+          <input type="number" name="matches_won" min={0} max={30} defaultValue={0} />
+        </label>
+        <label>
+          {t(lang, 'comp.lost')}
+          <input type="number" name="matches_lost" min={0} max={30} defaultValue={0} />
+        </label>
+        <label>
+          {t(lang, 'comp.evidence')}
+          <input
+            type="url"
+            name="evidence_url"
+            maxLength={500}
+            pattern="https://.*"
+            placeholder="https://"
+          />
+        </label>
+        <label>
+          {t(lang, 'jour.notes')}
+          <textarea name="notes" maxLength={4000} rows={3} />
         </label>
         <button type="submit">{t(lang, 'jour.save')}</button>
       </form>

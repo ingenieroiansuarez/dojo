@@ -33,6 +33,7 @@ function line(lang: Locale, i: HistoryItem): string {
   if (i.title) parts.push(i.title);
   if (i.modality) parts.push(t(lang, k(`jour.modality.${i.modality}`)));
   if (i.rounds) parts.push(t(lang, 'hist.rounds', { n: i.rounds }));
+  if (i.placement) parts.push(t(lang, 'comp.placeLine', { n: i.placement }));
   if (i.provenance)
     parts.push(t(lang, i.provenance === 'validated' ? 'hist.validated' : 'jour.self'));
   if (i.academy_name) parts.push(i.academy_name);
