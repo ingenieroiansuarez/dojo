@@ -9,6 +9,11 @@ export interface AppConfig {
   demoAuthSecret: Uint8Array;
   storageDir: string;
   storageSigningSecret: Uint8Array;
+  /**
+   * Feature flag for diary photos, voice and video (D03-07). On by default in local/test/demo;
+   * JOURNAL_MEDIA=off turns the routes off. Uploads are type-checked but not virus-scanned yet.
+   */
+  journalMedia: boolean;
 }
 
 function secretFrom(name: string, value: string | undefined): Uint8Array {
@@ -39,6 +44,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     demoAuthSecret: secretFrom('AUTH_DEMO_SECRET', source.AUTH_DEMO_SECRET),
     storageDir: source.STORAGE_DIR ?? '.data/storage',
     storageSigningSecret: secretFrom('STORAGE_SIGNING_SECRET', source.STORAGE_SIGNING_SECRET),
+    journalMedia: (source.JOURNAL_MEDIA ?? 'on') !== 'off',
   };
 }
 

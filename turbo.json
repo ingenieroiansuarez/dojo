@@ -25,6 +25,8 @@
         "DATABASE_MIGRATION_URL",
         "DATABASE_WORKER_URL",
         "STORAGE_SIGNING_SECRET",
+        "STORAGE_DIR",
+        "JOURNAL_MEDIA",
         "AUTH_DEMO_SECRET",
         "MAS_ENV"
       ]

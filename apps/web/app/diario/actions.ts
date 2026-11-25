@@ -1,9 +1,9 @@
 'use server';
 
 import { randomUUID } from 'node:crypto';
-import { api } from '../../lib/api';
+import { api, ApiError, apiUpload } from '../../lib/api';
 import { field, token, UUID, write } from '../../lib/form';
-import { parseRounds, parseTags } from '../../lib/journal';
+import { mediaUpload, parseRounds, parseTags } from '../../lib/journal';
 
 const BACK = '/diario';
 const TECHNIQUE = /^T[0-9]{3,4}$/;
@@ -71,5 +71,38 @@ export async function deleteEntry(form: FormData): Promise<void> {
   const t = await token(BACK);
   await write(BACK, BACK, async () => {
     await api(`/v1/me/journal/${entryId(form)}`, { method: 'DELETE', token: t });
+  });
+}
+
+/** D03-07: attaches a photo, voice note or short video; the API checks its real type. */
+export async function addMedia(form: FormData): Promise<void> {
+  const t = await token(BACK);
+  const file = form.get('file');
+  const mediaId = field(form, 'media_id');
+  await write(BACK, BACK, async () => {
+    if (!(file instanceof File)) throw new ApiError(422, 'Invalid media');
+    const ok = mediaUpload(file);
+    if ('error' in ok)
+      throw new ApiError(
+        ok.error === 'type' ? 415 : 422,
+        ok.error === 'type'
+          ? 'Unsupported media type'
+          : ok.error === 'size'
+            ? 'Media too large'
+            : 'Invalid media',
+      );
+    await apiUpload(
+      `/v1/me/journal/${entryId(form)}/media/${UUID.test(mediaId) ? mediaId : randomUUID()}`,
+      { token: t, contentType: ok.contentType, bytes: await file.arrayBuffer() },
+    );
+  });
+}
+
+export async function removeMedia(form: FormData): Promise<void> {
+  const t = await token(BACK);
+  const mediaId = field(form, 'media_id');
+  await write(BACK, BACK, async () => {
+    if (!UUID.test(mediaId)) throw new ApiError(404, 'Media not found');
+    await api(`/v1/me/journal/${entryId(form)}/media/${mediaId}`, { method: 'DELETE', token: t });
   });
 }

@@ -11,6 +11,8 @@ describe('loadConfig', () => {
     const c = loadConfig({ ...base, MAS_ENV: 'local' });
     expect(c.env).toBe('local');
     expect(c.host).toBe('127.0.0.1');
+    expect(c.journalMedia).toBe(true);
+    expect(loadConfig({ ...base, JOURNAL_MEDIA: 'off' }).journalMedia).toBe(false);
   });
 
   it.each(['production', 'prod', 'staging', ''])('refuses MAS_ENV=%p', (env) => {

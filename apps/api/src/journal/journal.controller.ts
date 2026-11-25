@@ -25,6 +25,8 @@ import { intInRange, objectBody } from '../identity/secrets';
 import { AuditService } from '../platform/audit.service';
 import { TEACHING } from '../progress/shared';
 import { oneOf, uuid } from '../sessions/sessions.controller';
+import { StorageService, subjectOwner } from '../storage/storage.service';
+import type { JournalMedia } from './media.controller';
 
 export const KINDS = ['diary', 'sparring'] as const;
 export const MODALITIES = ['gi', 'nogi'] as const;
@@ -70,6 +72,8 @@ export interface JournalEntry {
   /** Active shares (staff see only their own academy's). */
   shares: { affiliation_id: string; academy_name: string; shared_at: string }[];
   rounds: SparringRound[];
+  /** Photos, voice notes and videos (D03-07); bytes are fetched one by one. */
+  media: JournalMedia[];
   version: number;
   created_at: string;
   updated_at: string;
@@ -108,7 +112,12 @@ export async function loadEntries(
                         JOIN journal_share s ON s.entry_id = v.entry_id AND s.tenant_id = v.tenant_id
                         JOIN affiliation af ON af.id = s.affiliation_id
                         JOIN academy a ON a.id = af.academy_id
-                       WHERE v.entry_id = e.id AND v.entry_version = e.version), '[]') AS validated_by
+                       WHERE v.entry_id = e.id AND v.entry_version = e.version), '[]') AS validated_by,
+            coalesce((SELECT json_agg(json_build_object(
+                        'media_id', m.id, 'entry_id', m.entry_id, 'kind', m.kind,
+                        'content_type', m.content_type, 'byte_size', m.byte_size,
+                        'created_at', m.created_at) ORDER BY m.created_at, m.id)
+                        FROM journal_media m WHERE m.entry_id = e.id), '[]') AS media
        FROM journal_entry e ${where}
       ORDER BY e.occurred_on DESC, e.created_at DESC, e.id
       LIMIT 200`,
@@ -118,6 +127,7 @@ export async function loadEntries(
     ...r,
     provenance: r.validated_by.length > 0 ? 'validated' : 'self',
     shares: r.shares.map((s) => ({ ...s, shared_at: new Date(s.shared_at).toISOString() })),
+    media: r.media.map((m) => ({ ...m, created_at: new Date(m.created_at).toISOString() })),
     created_at: r.created_at.toISOString(),
     updated_at: r.updated_at.toISOString(),
   }));
@@ -206,7 +216,7 @@ function entryFields(b: Record<string, unknown>, kind: (typeof KINDS)[number]): 
 }
 
 /** Maps trigger and constraint errors to problems; anything else is rethrown. */
-async function guarded<T>(c: PoolClient, name: string, fn: () => Promise<T>): Promise<T> {
+export async function guarded<T>(c: PoolClient, name: string, fn: () => Promise<T>): Promise<T> {
   await c.query(`SAVEPOINT ${name}`);
   try {
     const out = await fn();
@@ -251,6 +261,7 @@ export class MyJournalController {
   constructor(
     private readonly db: DatabaseService,
     private readonly audit: AuditService,
+    private readonly storage: StorageService,
   ) {}
 
   @Get()
@@ -420,7 +431,13 @@ export class MyJournalController {
     @Actor() actor: { accountId: string },
     @Req() req: WithRequestId,
   ): Promise<void> {
-    await this.db.withContext({ accountId: actor.accountId }, async (c) => {
+    const files = await this.db.withContext({ accountId: actor.accountId }, async (c) => {
+      const keys = (
+        await c.query<{ storage_key: string }>(
+          'SELECT storage_key FROM journal_media WHERE entry_id = $1',
+          [id],
+        )
+      ).rows.map((r) => r.storage_key);
       const gone = (
         await c.query<{ identity_id: string; kind: string }>(
           'DELETE FROM journal_entry WHERE id = $1 RETURNING identity_id, kind',
@@ -431,8 +448,12 @@ export class MyJournalController {
       await this.record(c, actor.accountId, gone.identity_id, 'journal.deleted', req, {
         entry_id: id,
         kind: gone.kind,
+        media: keys.length,
       });
+      return { owner: subjectOwner(gone.identity_id), keys };
     });
+    // After commit: the media rows went with the entry (cascade); now their bytes go too.
+    for (const key of files.keys) await this.storage.remove(key, files.owner);
   }
 
   /** D03-06: share one entry with one of the subject's academies. Safe to retry. */

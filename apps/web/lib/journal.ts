@@ -37,12 +37,55 @@ export interface JournalEntry {
   validated_by: string[];
   shares: { affiliation_id: string; academy_name: string; shared_at: string }[];
   rounds: SparringRound[];
+  media: JournalMedia[];
   version: number;
   created_at: string;
   updated_at: string;
 }
 
 export type RoundInput = Omit<SparringRound, 'round_no'>;
+
+export interface JournalMedia {
+  media_id: string;
+  entry_id: string;
+  kind: 'photo' | 'voice' | 'video';
+  content_type: string;
+  byte_size: number;
+  created_at: string;
+}
+
+/** What the diary accepts (D03-07), as the API checks it: type and size per kind. */
+export const MEDIA_TYPES: Record<string, { kind: JournalMedia['kind']; maxBytes: number }> = {
+  'image/jpeg': { kind: 'photo', maxBytes: 5 * 1048576 },
+  'image/png': { kind: 'photo', maxBytes: 5 * 1048576 },
+  'image/webp': { kind: 'photo', maxBytes: 5 * 1048576 },
+  'audio/mp4': { kind: 'voice', maxBytes: 10 * 1048576 },
+  'audio/x-m4a': { kind: 'voice', maxBytes: 10 * 1048576 },
+  'audio/webm': { kind: 'voice', maxBytes: 10 * 1048576 },
+  'audio/ogg': { kind: 'voice', maxBytes: 10 * 1048576 },
+  'audio/mpeg': { kind: 'voice', maxBytes: 10 * 1048576 },
+  'video/mp4': { kind: 'video', maxBytes: 25 * 1048576 },
+  'video/webm': { kind: 'video', maxBytes: 25 * 1048576 },
+  'video/quicktime': { kind: 'video', maxBytes: 25 * 1048576 },
+};
+export const MEDIA_ACCEPT = Object.keys(MEDIA_TYPES).join(',');
+export const MAX_MEDIA = 6;
+
+/**
+ * The Content-Type to send for a picked file, or why it cannot be sent. Browsers label .m4a as
+ * audio/x-m4a; the API knows it as audio/mp4. The API checks the real bytes either way.
+ */
+export function mediaUpload(file: {
+  type: string;
+  size: number;
+}): { contentType: string } | { error: 'type' | 'size' | 'empty' } {
+  const type = file.type.split(';')[0]!.trim().toLowerCase();
+  const spec = MEDIA_TYPES[type];
+  if (!spec) return { error: 'type' };
+  if (file.size === 0) return { error: 'empty' };
+  if (file.size > spec.maxBytes) return { error: 'size' };
+  return { contentType: type === 'audio/x-m4a' ? 'audio/mp4' : type };
+}
 
 const POSITION = /^pos-[a-z0-9-]{2,40}$/;
 
