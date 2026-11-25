@@ -1,5 +1,5 @@
 # Estado del proyecto
-- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation en curso (E00-01 y E00-02 mergeadas en PR #1; E00-03 en revisión).
+- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation en curso (E00-01/02 en PR #1 y E00-03 en PR #4, mergeadas sin CI; E00-04 en revisión).
 - Simulador Python y prototipo HTML siguen siendo de alcance limitado. No hay APK, testnet real ni deployment.
 - Estado de tareas: ver `20_ROADMAP/backlog.csv`; evidencia por decisión en `20_ROADMAP/traceability.csv`.
 - Bloqueos (no bloquean foundation local): permiso MAS y activos oficiales; hardware objetivo Android; proveedor auth y passkeys (ADR-010); spikes Matrix E2EE y GLB; benchmark modelos y redes; sandbox y claves; costos cloud dentro de USD 30; revisor experto de contenido técnico.
@@ -67,3 +67,29 @@ No verificado aquí: CI (facturación de Actions), gitleaks, Foundry.
 Deuda: storage solo sistema de archivos (S3/MinIO pendiente); consumidores de eventos simulados; Redis/BullMQ diferido (ADR-014); la decisión de afiliación todavía no notifica al solicitante ni cubre guardian (E01-01).
 
 Siguiente: E00-04 (tokens, i18n ES/EN/PT, navegación base, roles demo) y luego E00-05.
+
+## Sesión 2026-11-25 · E00-04 (rama `foundation/e00-04`)
+PR #4 (E00-03) mergeada sin CI ejecutado (facturación de Actions); E00-03 pasa a DONE con esa salvedad.
+
+Hecho:
+- Paquete `packages/design` (@mas/design), compartido por web y móvil:
+  - tokens idénticos a `13_UX_UI/tokens.json` (verificado por test);
+  - `resolveTheme` claro/oscuro/automático, y acento por academia que solo se aplica si cumple AA 4.5:1;
+  - catálogos ES/EN/PT con paridad de claves y placeholders;
+  - `negotiateLocale` para Accept-Language y la lista de locales del dispositivo;
+  - `formatMoney` desde minor units con exponentes ISO 4217 explícitos (CLDR redondea COP a 0 decimales y rompía los centavos);
+  - `formatDate` en America/Bogota;
+  - modelos de navegación: 5 pestañas, comunidad restringida para menores, módulos de workspace por rol y vistas demo.
+- Web: CSS variables por tema (prefers-color-scheme y data-theme), foco visible, reduced motion y objetivos táctiles de 44 px. Selector de vista demo, idioma y tema. Sidebar de workspace por rol. Aviso de que los permisos reales los valida la API.
+- Móvil: Tabs de expo-router (`expo-router/js-tabs`, sin dependencias nuevas) con 5 rutas, PrefsProvider (idioma del dispositivo, tema del sistema) y Perfil con selectores accesibles (radiogroup).
+
+Comandos y resultados (local):
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck` y `pnpm build` → OK. `pnpm test` → design 14/14, api 22/22, contracts 4/4, web 2/2, mobile 3/3, knowledge-content 15/15. `python -m unittest discover -s 18_TESTING` → OK. Integración API sin cambios (48/48 en E00-03).
+- `npx expo export --platform android` → bundle Hermes generado (2.4 MB).
+- `next start` + Playwright: 200 en ES/EN/PT, tema claro y oscuro, vista de menor con aviso de modo protegido. Parámetros inválidos (`view=<script>`, `lang=xx`, `theme=evil`) caen a los valores por defecto.
+
+No verificado aquí: render en dispositivo Android real o emulador; CI.
+
+Deuda: preferencias sin persistir (memoria en móvil, query string en web); tema por academia aún no viene de la API; las pestañas son placeholders hasta V1; contratos de componentes (Button, Belt, DataTable…) pendientes; `html lang` de la web fijo en `es` (el idioma va en el contenedor).
+
+Siguiente: E00-05 (gate foundation: pruebas de aislamiento, CI verde y secrets scan; depende de la facturación de Actions).

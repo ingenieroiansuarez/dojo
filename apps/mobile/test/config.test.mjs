@@ -14,3 +14,9 @@ test('preview profile produces an internal APK (ACCEPTANCE_CRITERIA showcase)', 
   assert.equal(eas.build.preview.distribution, 'internal');
   assert.equal(eas.build.preview.android.buildType, 'apk');
 });
+
+test('each of the five tabs has a route file (D07-06)', async () => {
+  const { existsSync } = await import('node:fs');
+  for (const route of ['index', 'journey', 'library', 'community', 'profile'])
+    assert.ok(existsSync(new URL(`../app/${route}.tsx`, import.meta.url)), route);
+});

@@ -111,10 +111,10 @@ D06-23,E05-01,"Becas, patrocinios, intercambios y beneficios auditados",PENDING,
 D06-24,E06-02,Demo funcional de módulos principales con datos sintéticos; producción por fases,PENDING,
 D07-01,E00-04,MAS nombre provisional; marca universal después,PENDING,
 D07-02,E00-04,Martial Premium + Martial Future,PENDING,
-D07-03,E00-04,Design system white-label con activos y tipografía,PENDING,
+D07-03,E00-04,Design system white-label con activos y tipografía,PARTIAL,"PR foundation/e00-04: packages/design (tokens = 13_UX_UI/tokens.json verificado por test, acento por academia solo si cumple AA); tipografía y activos de marca pendientes"
 D07-04,E08-01,App universal y variantes white-label cuando se requieran,PENDING,
-D07-05,E00-04,"Claro, oscuro, automático y tema por academia",PENDING,
-D07-06,E00-04,Cinco accesos inferiores y navegación contextual,PENDING,
+D07-05,E00-04,"Claro, oscuro, automático y tema por academia",PARTIAL,"PR foundation/e00-04: resolveTheme light/dark/system en web (prefers-color-scheme + data-theme) y móvil (useColorScheme); tema por academia con rechazo por contraste; persistencia y configuración por academia en API pendientes"
+D07-06,E00-04,Cinco accesos inferiores y navegación contextual,PARTIAL,"PR foundation/e00-04: Tabs de expo-router con 5 rutas (bundle Android exportado), workspace web por rol, comunidad restringida para menores; contenido de cada pestaña en V1"
 D07-07,E01-01,"Onboarding por rol, academia, disciplina y experiencia",PENDING,
 D07-08,E00-02,"Correo, teléfono, Google, Apple y passkeys compatibles",BLOCKED,PR foundation/e00: Proveedor de auth pendiente (ADR-010 spike); V0 usa login demo de personas sintéticas
 D07-09,E00-02,Selector de academia y rol en sesión respetando permisos,PARTIAL,"PR foundation/e00: GET /v1/me/contexts + X-Tenant-Id validado contra role_assignment; test ""owner A requesting tenant B context gets 403"""
@@ -125,10 +125,10 @@ D07-13,E03-04,Sensei contextual y chat propio,PENDING,
 D07-14,E03-03,"Atlas, editor, cámara 360°, reproducción y comparativas por fases",PENDING,
 D07-15,E00-04,"Inicio por rol, academia, objetivos y preferencias",PENDING,
 D07-16,E06-01,"Workspace web con módulos, búsqueda, filtros, exportación y permisos",PENDING,
-D07-17,E00-04,"Inventario, flujos, wireframes, prototipos, tokens y componentes",PENDING,
+D07-17,E00-04,"Inventario, flujos, wireframes, prototipos, tokens y componentes",PARTIAL,"PR foundation/e00-04: tokens compartidos web/móvil; contratos de componentes (Button, Belt, DataTable...) pendientes"
 D07-18,E06-03,"Demo integral APK, flujos reales, datos sintéticos, sandbox, testnet y 3D",PENDING,
 D07-19,E06-02,Modo demo con roles precargados y reset controlado,PENDING,
-D07-20,E00-04,"ES, EN, PT; formatos y traducciones administrables",PENDING,
+D07-20,E00-04,"ES, EN, PT; formatos y traducciones administrables",PARTIAL,"PR foundation/e00-04: catálogos ES/EN/PT con paridad de claves y placeholders por test, negociación Accept-Language, dinero en minor units ISO 4217 y fechas America/Bogota; traducciones administrables pendientes"
 D07-21,E06-03,"APK, web, recorrido guiado, presentación ejecutiva y todos los roles",PENDING,
 D07-22,E08-01,Control inicial del creador; cuentas de academias cuando proceda,PENDING,
 D08-01,E00-01,Monolito modular NestJS y servicios administrados,PARTIAL,"PR foundation/e00: apps/api NestJS 11 modular (auth, db, me, students, health); PR foundation/e00-03: platform (audit, outbox, idempotency), affiliations, outbox relay, storage"
