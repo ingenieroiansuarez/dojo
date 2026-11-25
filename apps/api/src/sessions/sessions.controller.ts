@@ -21,7 +21,7 @@ import type { WithRequestId } from '../common/request-id';
 import { DatabaseService } from '../db/database.service';
 import { intInRange, newSecret, objectBody } from '../identity/secrets';
 import { AuditService } from '../platform/audit.service';
-import { IdempotencyService } from '../platform/idempotency.service';
+import { IdempotencyService, type IdempotentResult } from '../platform/idempotency.service';
 import { OutboxService } from '../platform/outbox.service';
 
 /** A code lives at most this long (DB caps it at 60 s); screens ask for a new one well before. */
@@ -152,6 +152,26 @@ export async function loadAttendance(c: PoolClient, id: string): Promise<Attenda
   ).rows[0];
   if (!row) throw new ProblemException(HttpStatus.NOT_FOUND, 'Attendance not found');
   return { ...row, recorded_at: row.recorded_at.toISOString() };
+}
+
+/**
+ * An idempotent replay returns the stored response without running the handler. For attendance
+ * that response names a person, so it is only returned while the attendance is still visible to
+ * the caller (RLS): e.g. a minor whose guardian revoked consent is not revealed by a retry.
+ */
+async function replayVisible(
+  c: PoolClient,
+  run: Promise<IdempotentResult<AttendanceRow>>,
+): Promise<IdempotentResult<AttendanceRow>> {
+  const result = await run;
+  if (result.replayed) {
+    const seen = await c.query('SELECT 1 FROM attendance WHERE id = $1', [
+      result.body.attendance_id,
+    ]);
+    if (seen.rowCount === 0)
+      throw new ProblemException(HttpStatus.NOT_FOUND, 'Attendance not found');
+  }
+  return result;
 }
 
 /**
@@ -385,82 +405,86 @@ export class SessionsController {
     const reason = oneOf(b.reason, MANUAL_REASONS, 'reason');
     const tenantId = actor.tenant.tenantId;
     const result = await this.db.withContext({ accountId: actor.accountId, tenantId }, (c) =>
-      this.idempotency.run<AttendanceRow>(
+      replayVisible(
         c,
-        {
-          actorAccountId: actor.accountId,
-          tenantId,
-          operation: 'manualCheckIn',
-          key,
-          request: { id, affiliation_id: affiliationId, reason },
-        },
-        async () => {
-          // Locking the session serializes seat accounting with QR check-ins.
-          const s = (
-            await c.query<{
-              academy_id: string;
-              status: string;
-              open: boolean;
-              closed: boolean;
-              seats_taken: number;
-              capacity: number;
-            }>(
-              `SELECT academy_id, status, capacity, seats_taken,
+        this.idempotency.run<AttendanceRow>(
+          c,
+          {
+            actorAccountId: actor.accountId,
+            tenantId,
+            operation: 'manualCheckIn',
+            key,
+            request: { id, affiliation_id: affiliationId, reason },
+          },
+          async () => {
+            // Locking the session serializes seat accounting with QR check-ins.
+            const s = (
+              await c.query<{
+                academy_id: string;
+                status: string;
+                open: boolean;
+                closed: boolean;
+                seats_taken: number;
+                capacity: number;
+              }>(
+                `SELECT academy_id, status, capacity, seats_taken,
                       now() >= starts_at - make_interval(mins => checkin_opens_minutes) AS open,
                       now() > ends_at + make_interval(days => $2) AS closed
                  FROM class_session WHERE id = $1 FOR UPDATE`,
-              [id, MANUAL_GRACE_DAYS],
-            )
-          ).rows[0];
-          if (!s) throw new ProblemException(HttpStatus.NOT_FOUND, 'Session not found');
-          if (s.status !== 'scheduled' || !s.open || s.closed)
-            throw new ProblemException(HttpStatus.CONFLICT, 'Check-in not open');
-          const af = (
-            await c.query<{ academy_id: string; status: string; minor: boolean; ok: boolean }>(
-              `SELECT academy_id, status, subject_is_minor AS minor,
+                [id, MANUAL_GRACE_DAYS],
+              )
+            ).rows[0];
+            if (!s) throw new ProblemException(HttpStatus.NOT_FOUND, 'Session not found');
+            if (s.status !== 'scheduled' || !s.open || s.closed)
+              throw new ProblemException(HttpStatus.CONFLICT, 'Check-in not open');
+            const af = (
+              await c.query<{ academy_id: string; status: string; minor: boolean; ok: boolean }>(
+                `SELECT academy_id, status, subject_is_minor AS minor,
                       (NOT subject_is_minor
                        OR app.has_consent(identity_id, tenant_id, 'minor_tenant_participation')) AS ok
                  FROM affiliation WHERE id = $1`,
-              [affiliationId],
-            )
-          ).rows[0];
-          if (!af || af.academy_id !== s.academy_id)
-            throw new ProblemException(HttpStatus.NOT_FOUND, 'Student not found');
-          if (af.status !== 'approved')
-            throw new ProblemException(HttpStatus.CONFLICT, 'Affiliation not approved');
-          if (!af.ok) throw new ProblemException(HttpStatus.CONFLICT, 'Guardian consent required');
-          const existing = await c.query(
-            `SELECT 1 FROM attendance WHERE session_id = $1 AND affiliation_id = $2
+                [affiliationId],
+              )
+            ).rows[0];
+            if (!af || af.academy_id !== s.academy_id)
+              throw new ProblemException(HttpStatus.NOT_FOUND, 'Student not found');
+            if (af.status !== 'approved')
+              throw new ProblemException(HttpStatus.CONFLICT, 'Affiliation not approved');
+            if (!af.ok)
+              throw new ProblemException(HttpStatus.CONFLICT, 'Guardian consent required');
+            const existing = await c.query(
+              `SELECT 1 FROM attendance WHERE session_id = $1 AND affiliation_id = $2
                 AND status IN ('pending', 'confirmed')`,
-            [id, affiliationId],
-          );
-          if ((existing.rowCount ?? 0) > 0)
-            throw new ProblemException(HttpStatus.CONFLICT, 'Already checked in');
-          if (s.seats_taken >= s.capacity)
-            throw new ProblemException(HttpStatus.CONFLICT, 'Session full');
-          const { rows } = await c.query<{ id: string }>(
-            `INSERT INTO attendance (tenant_id, session_id, affiliation_id, status, method, manual_reason, recorded_by)
+              [id, affiliationId],
+            );
+            if ((existing.rowCount ?? 0) > 0)
+              throw new ProblemException(HttpStatus.CONFLICT, 'Already checked in');
+            if (s.seats_taken >= s.capacity)
+              throw new ProblemException(HttpStatus.CONFLICT, 'Session full');
+            const { rows } = await c.query<{ id: string }>(
+              `INSERT INTO attendance (tenant_id, session_id, affiliation_id, status, method, manual_reason, recorded_by)
              VALUES ($1, $2, $3, 'confirmed', 'manual', $4, $5) RETURNING id`,
-            [tenantId, id, affiliationId, reason, actor.accountId],
-          );
-          const attendanceId = rows[0]!.id;
-          await this.audit.record(c, {
-            tenantId,
-            actorAccountId: actor.accountId,
-            action: 'attendance.confirmed',
-            resourceType: 'attendance',
-            resourceId: attendanceId,
-            requestId: req.requestId,
-            outcome: 'succeeded',
-            details: { method: 'manual', reason, minor: af.minor },
-          });
-          await this.outbox.enqueue(c, {
-            tenantId,
-            type: 'attendance.confirmed',
-            payload: { attendance_id: attendanceId, session_id: id, student_id: affiliationId },
-          });
-          return { status: 201, body: await loadAttendance(c, attendanceId) };
-        },
+              [tenantId, id, affiliationId, reason, actor.accountId],
+            );
+            const attendanceId = rows[0]!.id;
+            await this.audit.record(c, {
+              tenantId,
+              actorAccountId: actor.accountId,
+              action: 'attendance.confirmed',
+              resourceType: 'attendance',
+              resourceId: attendanceId,
+              requestId: req.requestId,
+              outcome: 'succeeded',
+              details: { method: 'manual', reason, minor: af.minor },
+            });
+            await this.outbox.enqueue(c, {
+              tenantId,
+              type: 'attendance.confirmed',
+              payload: { attendance_id: attendanceId, session_id: id, student_id: affiliationId },
+            });
+            return { status: 201, body: await loadAttendance(c, attendanceId) };
+          },
+        ),
       ),
     );
     res.status(result.status);
@@ -507,74 +531,78 @@ export class AttendanceController {
       );
     const tenantId = actor.tenant.tenantId;
     const result = await this.db.withContext({ accountId: actor.accountId, tenantId }, (c) =>
-      this.idempotency.run<AttendanceRow>(
+      replayVisible(
         c,
-        {
-          actorAccountId: actor.accountId,
-          tenantId,
-          operation: 'correctAttendance',
-          key,
-          request: { id, reason, expected_version: expected },
-        },
-        async () => {
-          const cur = (
-            await c.query<{
-              status: string;
-              version: number;
-              session_id: string;
-              affiliation_id: string;
-            }>('SELECT status, version, session_id, affiliation_id FROM attendance WHERE id = $1', [
-              id,
-            ])
-          ).rows[0];
-          if (!cur) throw new ProblemException(HttpStatus.NOT_FOUND, 'Attendance not found');
-          // Same lock order as check-in (session, then attendance): seats move in this transaction.
-          await c.query('SELECT 1 FROM class_session WHERE id = $1 FOR UPDATE', [cur.session_id]);
-          const locked = (
-            await c.query<{ status: string; version: number }>(
-              'SELECT status, version FROM attendance WHERE id = $1 FOR UPDATE',
-              [id],
-            )
-          ).rows[0]!;
-          if (locked.version !== expected)
-            throw new ProblemException(
-              HttpStatus.CONFLICT,
-              'Version conflict',
-              `current version is ${locked.version}`,
-            );
-          if (locked.status !== 'confirmed')
-            throw new ProblemException(
-              HttpStatus.CONFLICT,
-              'Invalid transition',
-              `attendance is ${locked.status}`,
-            );
-          await c.query(
-            `UPDATE attendance SET status = 'corrected', version = version + 1,
+        this.idempotency.run<AttendanceRow>(
+          c,
+          {
+            actorAccountId: actor.accountId,
+            tenantId,
+            operation: 'correctAttendance',
+            key,
+            request: { id, reason, expected_version: expected },
+          },
+          async () => {
+            const cur = (
+              await c.query<{
+                status: string;
+                version: number;
+                session_id: string;
+                affiliation_id: string;
+              }>(
+                'SELECT status, version, session_id, affiliation_id FROM attendance WHERE id = $1',
+                [id],
+              )
+            ).rows[0];
+            if (!cur) throw new ProblemException(HttpStatus.NOT_FOUND, 'Attendance not found');
+            // Same lock order as check-in (session, then attendance): seats move in this transaction.
+            await c.query('SELECT 1 FROM class_session WHERE id = $1 FOR UPDATE', [cur.session_id]);
+            const locked = (
+              await c.query<{ status: string; version: number }>(
+                'SELECT status, version FROM attendance WHERE id = $1 FOR UPDATE',
+                [id],
+              )
+            ).rows[0]!;
+            if (locked.version !== expected)
+              throw new ProblemException(
+                HttpStatus.CONFLICT,
+                'Version conflict',
+                `current version is ${locked.version}`,
+              );
+            if (locked.status !== 'confirmed')
+              throw new ProblemException(
+                HttpStatus.CONFLICT,
+                'Invalid transition',
+                `attendance is ${locked.status}`,
+              );
+            await c.query(
+              `UPDATE attendance SET status = 'corrected', version = version + 1,
                     corrected_by = $2, corrected_at = now(), correction_reason = $3
               WHERE id = $1`,
-            [id, actor.accountId, reason],
-          );
-          await this.audit.record(c, {
-            tenantId,
-            actorAccountId: actor.accountId,
-            action: 'attendance.corrected',
-            resourceType: 'attendance',
-            resourceId: id,
-            requestId: req.requestId,
-            outcome: 'succeeded',
-            details: { from: 'confirmed', to: 'corrected', reason, version: locked.version + 1 },
-          });
-          await this.outbox.enqueue(c, {
-            tenantId,
-            type: 'attendance.corrected',
-            payload: {
-              attendance_id: id,
-              session_id: cur.session_id,
-              student_id: cur.affiliation_id,
-            },
-          });
-          return { status: 200, body: await loadAttendance(c, id) };
-        },
+              [id, actor.accountId, reason],
+            );
+            await this.audit.record(c, {
+              tenantId,
+              actorAccountId: actor.accountId,
+              action: 'attendance.corrected',
+              resourceType: 'attendance',
+              resourceId: id,
+              requestId: req.requestId,
+              outcome: 'succeeded',
+              details: { from: 'confirmed', to: 'corrected', reason, version: locked.version + 1 },
+            });
+            await this.outbox.enqueue(c, {
+              tenantId,
+              type: 'attendance.corrected',
+              payload: {
+                attendance_id: id,
+                session_id: cur.session_id,
+                student_id: cur.affiliation_id,
+              },
+            });
+            return { status: 200, body: await loadAttendance(c, id) };
+          },
+        ),
       ),
     );
     res.setHeader('Idempotency-Replayed', String(result.replayed));

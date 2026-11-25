@@ -7,6 +7,7 @@ import { requestLocale } from '../../../../lib/locale';
 import { sessionToken } from '../../../../lib/session';
 import { correctAttendance, recordManual } from '../actions';
 import type { SessionSummary } from '../page';
+import { RefreshAt } from './refresh-at';
 import { RotatingQr } from './rotating-qr';
 
 export const dynamic = 'force-dynamic';
@@ -95,6 +96,7 @@ export default async function ClassDetail({
         <RotatingQr lang={lang} tenantId={tenantId} sessionId={id} />
       ) : phase === 'not_yet' ? (
         <p>
+          <RefreshAt at={session.checkin_opens_at} />
           {t(lang, 'session.qrClosed', {
             date: formatDateTime(new Date(session.checkin_opens_at), lang, tz),
           })}
