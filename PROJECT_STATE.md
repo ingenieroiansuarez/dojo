@@ -336,3 +336,43 @@ Deuda:
 - La emisión de códigos no se audita (sería una fila cada 15 segundos).
 - E2E web en CI.
 - Revisión Codex del PR #15 (2 hallazgos P2, corregidos): (1) repetir un registro manual o una corrección con la misma Idempotency-Key devolvía la respuesta guardada sin pasar por RLS, y podía nombrar a un menor después de revocado el consentimiento; ahora la repetición responde 404 si la asistencia ya no es visible, con una prueba que falla sin el arreglo; (2) una pantalla de clase abierta antes de la apertura del check-in se refresca sola a esa hora.
+
+## Sesión 2026-11-25 · E02-01 parte 2: currículo y plan de la clase (rama `claude/e02-01-curriculum`)
+Cubre D03-02 (currículo universal y propio de academia) y la parte de currículo de D03-13 (planificador). Ian eligió cerrar E02-01 con este PR (tarjeta de decisión, 2026-11-25).
+
+Hecho:
+- Migración `0009_curriculum.sql`:
+  - `curriculum`: sin tenant es universal (global); con tenant pertenece a una academia. Estados `draft` → `published` → `archived`, versión, `based_on` y `is_synthetic`. Un trigger fija la propiedad, prohíbe editar título o descripción después de publicar y exige al menos una unidad para publicar.
+  - `curriculum_unit`: posición, título, objetivos y hasta 30 técnicas por id de `@mas/knowledge-content` (forma `T001`, revisada por CHECK). Un trigger copia el tenant del currículo y solo deja agregar o quitar unidades mientras es borrador.
+  - `class_session.curriculum_unit_id`: FK compuesta con el tenant y un trigger que exige una unidad de un currículo publicado del mismo tenant.
+- RLS: el staff lee y escribe los currículos de su tenant; los universales publicados se leen desde cualquier contexto y nadie los escribe con el rol runtime. Las unidades se ven donde se ve su currículo.
+- API:
+  - `GET/POST /v1/curricula` (crear vacío o copiando un currículo publicado, universal o propio) y `GET /v1/curricula/{id}`;
+  - `POST /v1/curricula/{id}/units` y `DELETE /v1/curricula/{id}/units/{unitId}` (solo borradores);
+  - `POST /v1/curricula/{id}/publish` y `/archive` con `expected_version`;
+  - `PUT /v1/sessions/{id}/plan` (owner o instructor; misma academia; `null` quita el plan). Las sesiones devuelven `plan`.
+  - Escrituras auditadas (`curriculum.*`, `class_session.planned`); creación y unidades con Idempotency-Key. OpenAPI 0.11.0.
+- Web:
+  - `/academia/curriculos`: universales (con aviso de contenido sintético sin revisión) y de la academia; crear un borrador vacío o copiado.
+  - `/academia/curriculos/[id]`: unidades con títulos de técnicas en el idioma del lector; en borrador agregar unidades eligiendo técnicas por familia y quitarlas; publicar, archivar y copiar.
+  - `/academia/clases/[id]`: plan de la clase (unidad, objetivos y técnicas) y selector de unidad para owner e instructor.
+  - `@mas/web` depende de `@mas/knowledge-content` (enlace del workspace, sin dependencias de terceros); `next.config.mjs` lo deja fuera del bundle porque lee sus JSON del disco.
+- Seed: un currículo universal sintético "Fundamentos BJJ (sintético)" con 4 unidades, una copia publicada en cada academia demo y la clase abierta planificada en su unidad 1.
+
+Evidencia:
+- `curricula.int-spec.ts` (4 pruebas):
+  - lista de universales y propios, 404 al currículo de otro tenant, 403 a alumnos, llaves del contrato;
+  - copiar, replay idempotente, validación de técnicas, agregar y quitar unidades, versión optimista, publicar, no editar publicado, no publicar vacío, no tocar universales, no copiar borradores ni currículos de otro tenant, archivar y auditoría completa;
+  - plan de la clase con unidad propia publicada; 404 a unidad universal o de otro tenant, 409 a borrador, 403 a alumno; quitar el plan;
+  - RLS y triggers directos: el tenant B no ve unidades de A, sin tenant solo se ven universales, no se insertan universales, no se tocan unidades publicadas, CHECK de técnicas, transiciones y planes inválidos rechazados por SQL.
+- `pnpm test:integration` → 101/101. Ruta de actualización: base migrada y sembrada en 0008, luego 0009 y seed (dos veces) → OK.
+- `lint`, `typecheck`, `build` y `test` → OK.
+- Recorrido en Chromium (Playwright, local, sin commitear): el instructor copia el universal, agrega una unidad con dos técnicas, publica y planifica la clase abierta con esa unidad; el detalle de la clase muestra el plan.
+
+Deuda:
+- Edición de currículos universales por el rol editor con revisión humana (E03).
+- Materiales y evaluaciones del planificador (E02-02).
+- Reordenar o editar unidades de un borrador (hoy se quitan y se agregan).
+- Mostrar el plan al alumno en su historial.
+
+Cierre de E02-01: pasa a DONE porque su criterio de aceptación (check-in dinámico, replay y manual) está probado en integración (`sessions.int-spec.ts`, `curricula.int-spec.ts`, CI verde en los PR #15 a #17). Sus dependientes directos E02-02 y E02-03 pasan a READY. D03-01, D03-02 y D03-13 siguen PARTIAL en la trazabilidad con lo que falta. Deuda que queda de E02-01: escaneo desde la app móvil, flujo `pending` con validación del maestro, cancelar o editar sesiones, permisos por sede y la deuda de currículo listada arriba.

@@ -145,6 +145,9 @@ importers:
       '@mas/design':
         specifier: workspace:*
         version: link:../../packages/design
+      '@mas/knowledge-content':
+        specifier: workspace:*
+        version: link:../../packages/knowledge-content
       next:
         specifier: 15.5.29
         version: 15.5.29(@types/node@22.20.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)

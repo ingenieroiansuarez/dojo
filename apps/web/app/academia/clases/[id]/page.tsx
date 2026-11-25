@@ -6,6 +6,9 @@ import { checkinPhase } from '../../../../lib/checkin';
 import { requestLocale } from '../../../../lib/locale';
 import { sessionToken } from '../../../../lib/session';
 import { correctAttendance, recordManual } from '../actions';
+import { planSession } from '../../curriculos/actions';
+import type { CurriculumDetail, CurriculumSummary } from '../../../../lib/curricula';
+import { techniqueTitles } from '../../../../lib/techniques';
 import type { SessionSummary } from '../page';
 import { RefreshAt } from './refresh-at';
 import { RotatingQr } from './rotating-qr';
@@ -67,6 +70,29 @@ export default async function ClassDetail({
   }
   const phase = checkinPhase(session);
   const canCorrect = roles.includes('owner') || roles.includes('instructor');
+  // Units a planner can choose: published curricula of this class's academy.
+  const units = canCorrect
+    ? (
+        await Promise.all(
+          (await api<{ items: CurriculumSummary[] }>('/v1/curricula', { token, tenantId })).items
+            .filter(
+              (c) =>
+                c.scope === 'academy' &&
+                c.status === 'published' &&
+                c.academy_id === session.academy_id,
+            )
+            .map((c) =>
+              api<CurriculumDetail>(`/v1/curricula/${c.curriculum_id}`, { token, tenantId }),
+            ),
+        )
+      ).flatMap((c) =>
+        c.units.map((u) => ({
+          value: u.unit_id,
+          label: `${c.title} · ${t(lang, 'curr.unit', { position: u.position, title: u.title })}`,
+        })),
+      )
+    : [];
+  const plan = session.plan;
   const active = new Set(
     session.attendance.filter((a) => a.status === 'confirmed').map((a) => a.affiliation_id),
   );
@@ -88,6 +114,52 @@ export default async function ClassDetail({
       {result?.startsWith('error:') ? (
         <p role="alert">
           {t(lang, 'error.generic', { reason: decodeURIComponent(result.slice(6)) })}
+        </p>
+      ) : null}
+
+      <h2>{t(lang, 'plan.title')}</h2>
+      {plan ? (
+        <>
+          <p>
+            {t(lang, 'plan.unit', {
+              curriculum: plan.curriculum_title,
+              position: plan.unit_position,
+              unit: plan.unit_title,
+            })}
+          </p>
+          {plan.objectives ? <p>{plan.objectives}</p> : null}
+          {plan.technique_refs.length > 0 ? (
+            <ul>
+              {techniqueTitles(lang, plan.technique_refs).map((title, i) => (
+                <li key={plan.technique_refs[i]}>{title}</li>
+              ))}
+            </ul>
+          ) : null}
+        </>
+      ) : (
+        <p>{t(lang, 'plan.none')}</p>
+      )}
+      {canCorrect && (units.length > 0 || plan) ? (
+        <form action={planSession} className="mas-form">
+          <input type="hidden" name="tenant_id" value={tenantId} />
+          <input type="hidden" name="session_id" value={id} />
+          <label>
+            {t(lang, 'plan.choose')}
+            <select name="curriculum_unit_id" defaultValue={plan?.unit_id ?? ''}>
+              <option value="">{t(lang, 'plan.noneOption')}</option>
+              {units.map((u) => (
+                <option key={u.value} value={u.value}>
+                  {u.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button type="submit">{t(lang, 'plan.submit')}</button>
+        </form>
+      ) : null}
+      {canCorrect && units.length === 0 ? (
+        <p>
+          <a href="/academia/curriculos">{t(lang, 'plan.noCurricula')}</a>
         </p>
       ) : null}
 

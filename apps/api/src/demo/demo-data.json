@@ -163,5 +163,41 @@
       "sessionIdSuffix": "000000-0000-4000-8000-0000000000d3",
       "recordedBy": "demo-instructor"
     }
-  ]
+  ],
+  "curricula": {
+    "_note": "Synthetic content for the demo, not a real academy curriculum. Technique ids from @mas/knowledge-content (draft, pending instructor review).",
+    "universal": {
+      "id": "00000000-0000-4000-8000-0000000000c1",
+      "title": "Fundamentos BJJ (sintético)",
+      "description": "Ruta de ejemplo para cinturón blanco: movimiento, escapes, guardia y controles. Contenido sintético de demostración, sin revisión de un instructor.",
+      "units": [
+        {
+          "title": "Movimiento y caídas",
+          "objectives": "Moverse con seguridad en el tatami y caer sin lesionarse.",
+          "technique_refs": ["T001", "T002", "T003", "T005", "T006"]
+        },
+        {
+          "title": "Escapes de montada y control lateral",
+          "objectives": "Recuperar la guardia desde las posiciones inferiores más comunes.",
+          "technique_refs": ["T045", "T067", "T046", "T048"]
+        },
+        {
+          "title": "Guardia cerrada",
+          "objectives": "Mantener la postura del rival rota y controlar la distancia.",
+          "technique_refs": ["T009", "T008"]
+        },
+        {
+          "title": "Controles",
+          "objectives": "Estabilizar la montada y el control lateral.",
+          "technique_refs": ["T039", "T040", "T043"]
+        }
+      ]
+    },
+    "academyCopy": {
+      "idSuffix": "000000-0000-4000-8000-0000000000c2",
+      "title": "Fundamentos BJJ de la academia (demo)",
+      "planSessionIdSuffix": "000000-0000-4000-8000-0000000000d1",
+      "planUnitPosition": 1
+    }
+  }
 }

@@ -60,6 +60,17 @@ async function main(): Promise<void> {
     await db.query('DELETE FROM attendance WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM class_session_code WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM class_session WHERE tenant_id = ANY($1)', [demoTenants]);
+    // Units of published curricula are frozen for every role (curriculum_unit_guard); same
+    // sanctioned rewrite, for demo tenants and the synthetic universal curriculum only.
+    const universalId = data.curricula.universal.id;
+    await db.query('ALTER TABLE curriculum_unit DISABLE TRIGGER curriculum_unit_guard');
+    await db.query('DELETE FROM curriculum_unit WHERE tenant_id = ANY($1) OR curriculum_id = $2', [
+      demoTenants,
+      universalId,
+    ]);
+    await db.query('ALTER TABLE curriculum_unit ENABLE TRIGGER curriculum_unit_guard');
+    await db.query('DELETE FROM curriculum WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM curriculum WHERE id = $1 AND is_synthetic', [universalId]);
     await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
@@ -209,6 +220,50 @@ async function main(): Promise<void> {
           ],
         );
       }
+    }
+    // A synthetic universal curriculum, and in each demo academy a published copy of it with the
+    // open class planned on its first unit (E02-01 part 2).
+    const u = data.curricula.universal;
+    await db.query(
+      `INSERT INTO curriculum (id, title, description, is_synthetic) VALUES ($1, $2, $3, true)`,
+      [u.id, u.title, u.description],
+    );
+    const addUnits = async (curriculumId: string) => {
+      for (const [i, unit] of u.units.entries())
+        await db.query(
+          `INSERT INTO curriculum_unit (curriculum_id, position, title, objectives, technique_refs)
+           VALUES ($1, $2, $3, $4, $5)`,
+          [curriculumId, i + 1, unit.title, unit.objectives, unit.technique_refs],
+        );
+    };
+    await addUnits(u.id);
+    await db.query(
+      `UPDATE curriculum SET status = 'published', published_at = now() WHERE id = $1`,
+      [u.id],
+    );
+    const copy = data.curricula.academyCopy;
+    for (const o of data.organizations) {
+      const owner = (data.personas as Persona[]).find(
+        (p) => p.tenant === o.key && (p.roles as readonly string[]).includes('owner'),
+      )!;
+      const id = `${o.id.slice(0, 2)}${copy.idSuffix}`;
+      await db.query(
+        `INSERT INTO curriculum (id, tenant_id, academy_id, title, description, based_on,
+                                 is_synthetic, created_by)
+         VALUES ($1, $2, $3, $4, $5, $6, true, $7)`,
+        [id, o.id, o.academy.id, copy.title, u.description, u.id, owner.accountId],
+      );
+      await addUnits(id);
+      await db.query(
+        `UPDATE curriculum SET status = 'published', published_at = now() WHERE id = $1`,
+        [id],
+      );
+      await db.query(
+        `UPDATE class_session SET curriculum_unit_id =
+           (SELECT id FROM curriculum_unit WHERE curriculum_id = $2 AND position = $3)
+          WHERE id = $1`,
+        [`${o.id.slice(0, 2)}${copy.planSessionIdSuffix}`, id, copy.planUnitPosition],
+      );
     }
     for (const a of data.seedAttendance) {
       const p = (data.personas as Persona[]).find((x) => x.key === a.persona);
