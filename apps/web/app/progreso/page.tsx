@@ -56,7 +56,8 @@ export default async function MyProgressPage({
       <h1>{t(lang, 'prog.mine')}</h1>
       <p>{t(lang, 'prog.mineIntro')}</p>
       <p>
-        <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a>
+        <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a> ·{' '}
+        <a href="/diario">{t(lang, 'jour.title')}</a>
       </p>
       {result === 'saved' ? <p role="status">{t(lang, 'session.saved')}</p> : null}
       {result?.startsWith('error:') ? (

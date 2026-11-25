@@ -40,3 +40,15 @@ export const techniqueTitles = (lang: Locale, ids: string[]): string[] => {
   const catalog = techniqueCatalog(lang);
   return ids.map((id) => catalog.get(id)?.title ?? id);
 };
+
+interface RawPosition {
+  id: string;
+  name?: Partial<Record<Locale, string>>;
+}
+
+/** Positions a sparring round can name, in the reader's language (server only). */
+export function positionCatalog(lang: Locale): { id: string; name: string }[] {
+  return (loadContent().positions as RawPosition[])
+    .map((p) => ({ id: p.id, name: p.name?.[lang] ?? p.name?.es ?? p.id }))
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
+}
