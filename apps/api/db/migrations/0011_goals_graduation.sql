@@ -142,21 +142,40 @@ CREATE UNIQUE INDEX promotion_one_proposed ON promotion (tenant_id, affiliation_
   WHERE status = 'proposed';
 CREATE INDEX promotion_identity ON promotion (identity_id, discipline_code, decided_at DESC);
 
--- Current rank of an identity in a discipline: the highest approved promotion the caller can see
--- (staff: their tenant; the subject: all of their own, across academies). Highest, not latest, so
--- a lower rank approved later in another academy never makes the subject's rank go down. Staff
--- cannot see other tenants' promotions (no SECURITY DEFINER, foundation gate): verifying ranks held
--- elsewhere is E01-02 (historical validation) and the public passport (E01-05).
+-- The rank an approved promotion gives, without anything private about how it was earned: no
+-- evaluation, proposer, decider or academy. Written by the approval itself (trigger below) and
+-- read across academies (Ian, 2026-11-25: an academy sees the belt a student earned elsewhere), so
+-- that no academy approves a rank lower than one held in another. Evaluations, indicators and the
+-- promotion rows themselves stay inside their tenant.
+CREATE TABLE rank_record (
+  promotion_id uuid PRIMARY KEY,
+  tenant_id uuid NOT NULL,
+  identity_id uuid NOT NULL REFERENCES martial_identity(id),
+  discipline_code text NOT NULL REFERENCES discipline(code),
+  scheme_code text NOT NULL,
+  level_code text NOT NULL,
+  stripes int NOT NULL CHECK (stripes BETWEEN 0 AND 10),
+  decided_at timestamptz NOT NULL,
+  FOREIGN KEY (tenant_id, promotion_id) REFERENCES promotion (tenant_id, id),
+  FOREIGN KEY (scheme_code, level_code) REFERENCES rank_level (scheme_code, code)
+);
+CREATE INDEX rank_record_identity ON rank_record (identity_id, discipline_code);
+CREATE TRIGGER rank_record_append_only BEFORE UPDATE OR TRUNCATE ON rank_record
+  FOR EACH STATEMENT EXECUTE FUNCTION app.reject_mutation();
+
+-- Current rank of an identity in a discipline: the highest rank on record across academies, as far
+-- as the caller may see it (staff: students of their tenant; the subject: their own). Highest, not
+-- latest. No SECURITY DEFINER (foundation gate): visibility comes from rank_record's policies.
 CREATE FUNCTION app.current_rank(identity uuid, discipline text)
 RETURNS TABLE (scheme_code text, level_code text, stripes int, rank_position int, audience text,
                since timestamptz)
 LANGUAGE sql STABLE AS $$
-  SELECT p.scheme_code, p.level_code, p.stripes, l.position, s.audience, p.decided_at
-    FROM promotion p
-    JOIN rank_level l ON l.scheme_code = p.scheme_code AND l.code = p.level_code
-    JOIN rank_scheme s ON s.code = p.scheme_code
-   WHERE p.identity_id = identity AND p.discipline_code = discipline AND p.status = 'approved'
-   ORDER BY s.audience = 'adult' DESC, l.position DESC, p.stripes DESC, p.decided_at DESC, p.id DESC
+  SELECT r.scheme_code, r.level_code, r.stripes, l.position, s.audience, r.decided_at
+    FROM rank_record r
+    JOIN rank_level l ON l.scheme_code = r.scheme_code AND l.code = r.level_code
+    JOIN rank_scheme s ON s.code = r.scheme_code
+   WHERE r.identity_id = identity AND r.discipline_code = discipline
+   ORDER BY s.audience = 'adult' DESC, l.position DESC, r.stripes DESC, r.decided_at DESC
    LIMIT 1
 $$;
 GRANT EXECUTE ON FUNCTION app.current_rank(uuid, text) TO mas_runtime;
@@ -246,12 +265,36 @@ END $$;
 CREATE TRIGGER promotion_no_delete BEFORE DELETE ON promotion
   FOR EACH ROW EXECUTE FUNCTION app.promotion_no_delete();
 
+-- The approval writes the portable rank in the same transaction.
+CREATE FUNCTION app.promotion_record_rank() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.status = 'approved' AND OLD.status = 'proposed' THEN
+    INSERT INTO rank_record (promotion_id, tenant_id, identity_id, discipline_code, scheme_code,
+                             level_code, stripes, decided_at)
+    VALUES (NEW.id, NEW.tenant_id, NEW.identity_id, NEW.discipline_code, NEW.scheme_code,
+            NEW.level_code, NEW.stripes, NEW.decided_at);
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER promotion_record_rank AFTER UPDATE ON promotion
+  FOR EACH ROW EXECUTE FUNCTION app.promotion_record_rank();
+CREATE FUNCTION app.rank_record_no_delete() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF current_setting('app.demo_reset', true) IS DISTINCT FROM 'on' THEN
+    RAISE EXCEPTION 'ranks on record are history' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  RETURN OLD;
+END $$;
+CREATE TRIGGER rank_record_no_delete BEFORE DELETE ON rank_record
+  FOR EACH ROW EXECUTE FUNCTION app.rank_record_no_delete();
+
 
 -- RLS ----------------------------------------------------------------------------------------
 ALTER TABLE rank_scheme ENABLE ROW LEVEL SECURITY;        ALTER TABLE rank_scheme FORCE ROW LEVEL SECURITY;
 ALTER TABLE rank_level ENABLE ROW LEVEL SECURITY;         ALTER TABLE rank_level FORCE ROW LEVEL SECURITY;
 ALTER TABLE goal ENABLE ROW LEVEL SECURITY;               ALTER TABLE goal FORCE ROW LEVEL SECURITY;
 ALTER TABLE promotion ENABLE ROW LEVEL SECURITY;          ALTER TABLE promotion FORCE ROW LEVEL SECURITY;
+ALTER TABLE rank_record ENABLE ROW LEVEL SECURITY;        ALTER TABLE rank_record FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY rank_scheme_read ON rank_scheme FOR SELECT TO mas_runtime USING (true);
 CREATE POLICY rank_level_read ON rank_level FOR SELECT TO mas_runtime USING (true);
@@ -308,6 +351,25 @@ CREATE POLICY promotion_minor_consent ON promotion AS RESTRICTIVE TO mas_runtime
             AND (NOT af.subject_is_minor
                  OR app.has_consent(af.identity_id, af.tenant_id, 'minor_tenant_participation'))));
 
+-- Ranks on record: written only by the approval of a promotion of the active tenant; read by the
+-- teaching staff of any academy where the student is approved (whatever academy granted the rank)
+-- and by the subject. Minors: only with live consent for the reading tenant.
+CREATE POLICY rank_from_approval ON rank_record FOR INSERT TO mas_runtime
+  WITH CHECK (tenant_id = app.current_tenant() AND app.has_tenant_role(ARRAY['master_issuer'])
+              AND promotion_id IN (SELECT p.id FROM promotion p WHERE p.status = 'approved'
+                                     AND p.decided_by = app.current_account()));
+CREATE POLICY rank_staff_read ON rank_record FOR SELECT TO mas_runtime
+  USING (app.current_tenant() IS NOT NULL
+         AND app.has_tenant_role(ARRAY['owner', 'instructor', 'master_issuer'])
+         AND EXISTS (SELECT 1 FROM affiliation af
+                      WHERE af.identity_id = rank_record.identity_id
+                        AND af.tenant_id = app.current_tenant() AND af.status = 'approved'
+                        AND (NOT af.subject_is_minor
+                             OR app.has_consent(af.identity_id, af.tenant_id,
+                                                'minor_tenant_participation'))));
+CREATE POLICY rank_subject_read ON rank_record FOR SELECT TO mas_runtime
+  USING (app.current_tenant() IS NULL AND app.may_act_for(identity_id));
+
 -- Audit of subject-side goal changes (global data, no tenant), only for identities one acts for.
 CREATE POLICY audit_personal_goal ON audit_log FOR INSERT TO mas_runtime
   WITH CHECK (actor_account_id = app.current_account() AND app.current_tenant() IS NULL
@@ -316,6 +378,10 @@ CREATE POLICY audit_personal_goal ON audit_log FOR INSERT TO mas_runtime
 
 GRANT SELECT ON rank_scheme, rank_level TO mas_runtime;
 GRANT SELECT, INSERT ON goal, promotion TO mas_runtime;
+-- Which academy granted a rank, and through which promotion, is not readable from rank_record.
+GRANT INSERT ON rank_record TO mas_runtime;
+GRANT SELECT (identity_id, discipline_code, scheme_code, level_code, stripes, decided_at)
+  ON rank_record TO mas_runtime;
 GRANT UPDATE (status, closed_by, closed_at, version) ON goal TO mas_runtime;
 GRANT UPDATE (status, decided_by, decided_at, reject_reason, from_scheme_code, from_level_code,
               from_stripes, version) ON promotion TO mas_runtime;

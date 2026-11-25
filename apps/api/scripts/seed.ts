@@ -62,6 +62,7 @@ async function main(): Promise<void> {
     // Graduations and goals (E02-02): decided promotions are history; the demo reset is the one
     // sanctioned delete, for demo tenants only and inside this transaction.
     await db.query("SELECT set_config('app.demo_reset', 'on', true)");
+    await db.query('DELETE FROM rank_record WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM goal WHERE tenant_id = ANY($1)', [demoTenants]);
     // Personal goals have no tenant: deleted for the demo identities only.

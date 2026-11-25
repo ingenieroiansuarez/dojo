@@ -96,6 +96,11 @@ describe('E02-02 goals and graduations', () => {
     await asOwner(async (c) => {
       await c.query('BEGIN');
       await c.query("SELECT set_config('app.demo_reset', 'on', true)");
+      await c.query(
+        `DELETE FROM rank_record WHERE promotion_id IN
+           (SELECT id FROM promotion WHERE id = ANY($1) OR evaluation_id = ANY($2))`,
+        [promotions, evaluations],
+      );
       await c.query('DELETE FROM promotion WHERE id = ANY($1) OR evaluation_id = ANY($2)', [
         promotions,
         evaluations,
@@ -221,6 +226,52 @@ describe('E02-02 goals and graduations', () => {
     promotions.push(own2.body.promotion_id);
     await decide(own2.body.promotion_id, { decision: 'approve', expected_version: 1 }).expect(200);
     expect(await rank()).toMatchObject({ level_code: 'blue', stripes: 0 });
+
+    // Another academy sees the belt (Ian, 2026-11-25), not where or how it was earned.
+    const affB = (
+      await asOwner((c) =>
+        c.query(
+          `INSERT INTO affiliation (tenant_id, academy_id, identity_id, status, is_primary)
+           VALUES ($1, $2, $3, 'approved', false) RETURNING id`,
+          [TENANT_B, data.organizations[1]!.academy.id, persona('demo-student').identity!.id],
+        ),
+      )
+    ).rows[0].id as string;
+    try {
+      const inB = await http()
+        .get(`/v1/students/${affB}/progress`)
+        .set(staff('demo-other', TENANT_B))
+        .expect(200);
+      expect(inB.body.current_rank).toMatchObject({ level_code: 'blue', stripes: 0 });
+      expect(inB.body.promotions).toEqual([]);
+      const asB = { accountId: persona('demo-other').accountId, tenantId: TENANT_B };
+      await expect(
+        asRuntime(asB, (c) => c.query('SELECT tenant_id FROM rank_record')),
+      ).rejects.toThrow(/permission denied/);
+      await expect(
+        asRuntime(asB, (c) => c.query('SELECT promotion_id FROM rank_record')),
+      ).rejects.toThrow(/permission denied/);
+      const seen = await asRuntime(asB, (c) =>
+        c.query('SELECT * FROM app.current_rank($1, $2)', [
+          persona('demo-student').identity!.id,
+          'bjj',
+        ]),
+      );
+      expect(seen.rows[0]).toMatchObject({ level_code: 'blue', stripes: 0 });
+      // Nobody writes a rank on record by hand, not even a master of the tenant.
+      await expect(
+        asRuntime({ accountId: persona('demo-master').accountId, tenantId: TENANT_A }, (c) =>
+          c.query(
+            `INSERT INTO rank_record (promotion_id, tenant_id, identity_id, discipline_code,
+                                      scheme_code, level_code, stripes, decided_at)
+             VALUES ($1, $2, $3, 'bjj', 'bjj_adult', 'black', 0, now())`,
+            [own.body.promotion_id, TENANT_A, persona('demo-student').identity!.id],
+          ),
+        ),
+      ).rejects.toThrow(/row-level security/);
+    } finally {
+      await asOwner((c) => c.query('DELETE FROM affiliation WHERE id = $1', [affB]));
+    }
 
     // Nobody proposes or decides their own graduation.
     const masterEval = await official(masterAf);

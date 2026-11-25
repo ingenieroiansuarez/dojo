@@ -424,12 +424,15 @@ Cierra E02-02. Cubre D03-08 (objetivos personales y del maestro, sin los sugerid
 
 Decisión de Ian (2026-11-25): un `master_issuer` puede aprobar una graduación aunque él mismo la haya propuesto. Nadie propone ni decide su propia graduación.
 
+Decisión de Ian (2026-11-25): una academia ve el cinturón que el alumno obtuvo en otra, solo el cinturón (grado, franjas y fecha), nunca evaluaciones, indicadores ni qué academia lo otorgó. Así ninguna academia aprueba un grado menor al que el alumno ya tiene.
+
 Hecho:
 - Migración `0011_goals_graduation.sql`:
   - `rank_scheme` y `rank_level`: catálogo global BJJ adultos (blanco a negro; negro hasta 6 grados) y juvenil (13 cinturones). Solo estructura; los clientes traducen los códigos.
   - `goal`: personal (sin tenant; política `personal_own`, la academia no lo ve ni por SQL) o del maestro (por afiliación aprobada; el alumno lo lee). Solo cambia de `open` a `achieved`/`dropped`, con versión. Menores: consentimiento vigente.
   - `promotion`: `proposed` → `approved`/`rejected` (motivo de una lista cerrada). `promotion_guard` exige una evaluación oficial aprobada del mismo alumno, impide proponer o decidir la propia, limita los grados juveniles a menores, exige un grado superior al vigente al aprobar (o el paso de juvenil a adulto) y fija el grado anterior. Una sola propuesta abierta por alumno y disciplina. Las decididas no se borran (`promotion_no_delete`, salvo el reinicio demo con `app.demo_reset`). Solo `master_issuer` actualiza (RLS `master_decides`); el alumno solo ve las aprobadas.
-  - `app.current_rank(identity, discipline)`: el grado vigente según las graduaciones aprobadas visibles.
+  - `rank_record`: el grado que deja cada aprobación (trigger `promotion_record_rank`), sin evaluación, autor ni academia. Lo leen el equipo docente de cualquier academia donde el alumno está aprobado (menores: con consentimiento para esa academia) y el propio alumno o su acudiente. `tenant_id` y `promotion_id` no se pueden leer (grants por columna). Append-only; nadie lo escribe a mano.
+  - `app.current_rank(identity, discipline)`: el grado más alto en `rank_record` (no el más reciente), sin SECURITY DEFINER.
 - API (OpenAPI 0.13.0):
   - `/v1/rank-schemes`;
   - `/v1/promotions` (lista, proponer con Idempotency-Key) y `POST {id}/decision` (`@Roles('master_issuer')`, emite `promotion.approved` con ids solamente);
@@ -445,7 +448,7 @@ Hecho:
 - Seed: una evaluación anterior aprobada por `demo-master`, la graduación blanco 2 franjas que se apoya en ella y un objetivo del maestro.
 
 Evidencia:
-- `graduation.int-spec.ts` (3 pruebas): graduaciones (solo sobre evaluación aprobada, solo el maestro decide, nunca baja, nadie la suya, RLS y trigger por SQL, sin fuga a otro tenant), objetivos (personales invisibles para la academia incluso por SQL directo) y progreso del alumno (menores sin consentimiento → 404; grados juveniles con consentimiento).
+- `graduation.int-spec.ts` (3 pruebas): graduaciones (solo sobre evaluación aprobada, solo el maestro decide, nunca baja, nadie la suya, RLS y trigger por SQL, sin fuga a otro tenant; otra academia ve el cinturón pero no `tenant_id` ni `promotion_id`; nadie escribe un grado a mano; el replay de un objetivo respeta el consentimiento revocado), objetivos (personales invisibles para la academia incluso por SQL directo) y progreso del alumno (menores sin consentimiento → 404; grados juveniles con consentimiento).
 - `pnpm test:integration` → 108/108 sobre base nueva. `lint`, `typecheck`, `test`, `build` y `format:check` → OK.
 - Recorrido en Chromium (Playwright, local, sin commitear): el instructor propone cinturón azul y no puede decidir; `demo-master` la aprueba desde graduaciones por decidir; el alumno ve el grado nuevo, crea y cierra un objetivo personal; el acudiente puede crear objetivos para su menor.
 
@@ -453,6 +456,5 @@ Deuda:
 - Objetivos sugeridos por IA (Sensei, E03).
 - Credencial firmada de la graduación (E01-03) y revocación con dos aprobadores (E01-05).
 - Grados propios por academia; hoy solo el catálogo BJJ global.
-- El grado vigente es el más alto aprobado que el lector ve. El equipo de una academia no ve los grados aprobados en otra, así que la regla de "nunca bajar" se aplica dentro del tenant; validar grados de otras academias llega con E01-02 y el pasaporte público (E01-05). Sin SECURITY DEFINER por el gate de foundation.
 - De la parte 1: no se edita una evaluación devuelta y la lista de alumnos no filtra por la academia de la rúbrica.
 - Al cerrar E02-02, E02-04 sigue BLOCKED hasta que cierre E02-03.

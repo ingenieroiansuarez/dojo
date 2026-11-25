@@ -62,7 +62,7 @@ export class MyProgressController {
                 coalesce(mi.account_id IS DISTINCT FROM $1, true) AS managed, d.discipline_code,
                 cr.scheme_code, cr.level_code, cr.stripes, cr.since
            FROM martial_identity mi
-           JOIN (SELECT DISTINCT identity_id, discipline_code FROM promotion) d ON d.identity_id = mi.id
+           JOIN (SELECT DISTINCT identity_id, discipline_code FROM rank_record) d ON d.identity_id = mi.id
            CROSS JOIN LATERAL app.current_rank(mi.id, d.discipline_code) cr
           WHERE app.may_act_for(mi.id)
           ORDER BY managed, mi.display_name, d.discipline_code`,
