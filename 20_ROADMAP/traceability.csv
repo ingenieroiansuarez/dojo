@@ -2,8 +2,8 @@ requirement,task,acceptance_intent,implementation_status,evidence
 D01-01,E00-02,Multiacademia desde el diseño; MAS primero,PARTIAL,"PR foundation/e00: 2 tenants demo aislados por RLS y API; apps/api/test/integration/{rls,api}.int-spec.ts"
 D01-02,E03-01,BJJ primero; arquitectura multidisciplina,PENDING,
 D01-03,E01-01,Estudiantes activos y antiguos,PENDING,
-D01-04,E01-01,"Invitación, QR y solicitud de ingreso",PARTIAL,"rama foundation/e01-01: invitación con secreto de un uso (solo hash), canje idempotente que crea afiliación requested; QR pendiente; apps/api/test/integration/identity.int-spec.ts"
-D01-05,E01-01,Menores supervisados por padres,PARTIAL,"rama foundation/e01-01: vínculo acudiente verificado por staff + código reclamado por el adulto, revocable; solo el acudiente solicita por el menor; consentimientos versionados pendientes"
+D01-04,E01-01,"Invitación, QR y solicitud de ingreso",PARTIAL,"PR #8: invitación con secreto de un uso (solo hash), canje idempotente que crea afiliación requested; QR pendiente; apps/api/test/integration/identity.int-spec.ts"
+D01-05,E01-01,Menores supervisados por padres,PARTIAL,"PR #8 + rama foundation/e01-01-consents: vínculo acudiente verificado por staff, revocable por el acudiente o por el staff (motivo codificado, auditado); consentimiento versionado minor_tenant_participation otorgado solo por el acudiente; sin él el tenant no ve ni aprueba al menor (RLS); revocación inmediata con evento consent.revoked; apps/api/test/integration/consents.int-spec.ts. Textos ficticios pendientes de revisión legal"
 D01-06,E01-05,Graduaciones por maestros e instructores autorizados,PENDING,
 D01-07,E01-02,Historial previo autodeclarado distinguible del verificado,PENDING,
 D01-08,E02-03,"Seguimiento completo de sparring, objetivos y estadísticas",PENDING,
@@ -13,15 +13,15 @@ D01-11,E05-01,"ERP completo con pagos, finanzas e inventario",PENDING,
 D01-12,E03-04,Asistente experto basado en biblioteca,PENDING,
 D01-13,E01-04,Testnet real para demo; mainnet tras aprobación,PENDING,
 D01-14,E07-01,Licencia gratuita para MAS; propiedad intelectual del creador,PENDING,
-D02-01,E01-01,Pasaporte vitalicio del estudiante,PARTIAL,"rama foundation/e01-01: identidad global con afiliaciones en varias academias visibles al titular; historial y credenciales en E01-02/03"
+D02-01,E01-01,Pasaporte vitalicio del estudiante,PARTIAL,"PR #8: identidad global con afiliaciones en varias academias visibles al titular; historial y credenciales en E01-02/03"
 D02-02,E01-03,Wallet invisible y recuperación de cuenta,PENDING,
 D02-03,E01-04,"Anclar identidad, cinturones, grados, certificados y logros oficiales",PENDING,
 D02-04,E01-05,Pasaporte público adulto completo configurable,PENDING,
 D02-05,E01-02,"Validación histórica por maestros, documentos y testimonios con niveles de confianza",PENDING,
 D02-06,E01-05,Revocación con revisión y doble autorización,PENDING,
 D02-07,E01-02,"Linaje colaborativo, explorable, con fuentes y validación",PENDING,
-D02-08,E01-01,Múltiples academias simultáneas y una principal,PARTIAL,"rama foundation/e01-01: alumno de B solicita A por invitación; GET /v1/me/affiliations lista todas; elección de principal pendiente"
-D02-09,E01-01,Credenciales de menores bajo control del acudiente sin perfil público,PARTIAL,"rama foundation/e01-01: identidad del menor visible solo a staff de su tenant y acudientes verificados (RLS); un menor no puede ser su propio acudiente; credenciales en E01-03"
+D02-08,E01-01,Múltiples academias simultáneas y una principal,PARTIAL,"PR #8: alumno de B solicita A por invitación; GET /v1/me/affiliations lista todas; elección de principal pendiente"
+D02-09,E01-01,Credenciales de menores bajo control del acudiente sin perfil público,PARTIAL,"PR #8 + rama foundation/e01-01-consents: identidad del menor visible solo a acudientes verificados y a staff de un tenant con consentimiento vigente del acudiente (RLS); un menor no puede ser acudiente; credenciales en E01-03"
 D02-10,E01-05,"PDF, QR, credencial digital y diseño personalizable",PENDING,
 D02-11,E01-04,Plataforma patrocina transacciones inicialmente; costos configurables,PENDING,
 D02-12,E01-04,"Evaluación de red por costo, seguridad, recuperación y escala",PENDING,

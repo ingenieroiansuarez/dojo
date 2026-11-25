@@ -83,8 +83,8 @@ export class GuardiansController {
     const { secret, hash } = newSecret();
     return this.db.withContext({ accountId: actor.accountId, tenantId }, async (c) => {
       const minor = await c.query(
-        `SELECT 1 FROM martial_identity mi JOIN affiliation af ON af.identity_id = mi.id
-          WHERE mi.id = $1 AND mi.is_minor AND af.status = 'approved'`,
+        // The affiliation carries the minor flag, so no consent is needed to issue the first code.
+        `SELECT 1 FROM affiliation WHERE identity_id = $1 AND subject_is_minor AND status = 'approved'`,
         [minorId],
       );
       // Same answer for unknown ids, adults and minors of other tenants.

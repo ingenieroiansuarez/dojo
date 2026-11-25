@@ -84,8 +84,15 @@ export class AffiliationsController {
         },
         async () => {
           // RLS hides other tenants' rows, so a foreign id is indistinguishable from a missing one.
-          const { rows } = await c.query<{ status: string; version: number }>(
-            'SELECT status, version FROM affiliation WHERE id = $1 FOR UPDATE',
+          const { rows } = await c.query<{
+            status: string;
+            version: number;
+            subject_is_minor: boolean;
+            consented: boolean;
+          }>(
+            `SELECT status, version, subject_is_minor,
+                    app.has_consent(identity_id, tenant_id, 'minor_tenant_participation') AS consented
+               FROM affiliation WHERE id = $1 FOR UPDATE`,
             [id],
           );
           const current = rows[0];
@@ -102,6 +109,14 @@ export class AffiliationsController {
               HttpStatus.CONFLICT,
               'Invalid transition',
               `affiliation is ${current.status}`,
+            );
+          }
+          // RLS enforces the same rule (affiliation_minor_approval); this gives a clear answer.
+          if (input.decision === 'approve' && current.subject_is_minor && !current.consented) {
+            throw new ProblemException(
+              HttpStatus.CONFLICT,
+              'Guardian consent required',
+              'a verified guardian must grant minor_tenant_participation to this academy first',
             );
           }
           const status = input.decision === 'approve' ? 'approved' : 'rejected';

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations."
   },
   "servers": [
@@ -2318,7 +2318,7 @@
             }
           },
           "409": {
-            "description": "Version conflict, invalid transition, or key reused with a different request",
+            "description": "Version conflict, invalid transition, or key reused with a different request; or Guardian consent required (approving a minor without an active minor_tenant_participation consent)",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3053,6 +3053,273 @@
           }
         }
       }
+    },
+    "/v1/consent-documents/current": {
+      "get": {
+        "operationId": "getCurrentConsentDocument",
+        "x-implementation": "nest",
+        "summary": "getCurrentConsentDocument",
+        "description": "Latest published version of a consent document.",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ConsentScope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentDocument"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No published document",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/consents": {
+      "post": {
+        "operationId": "grantConsent",
+        "x-implementation": "nest",
+        "summary": "grantConsent",
+        "description": "Subject side only (an adult for themselves, or a minor's verified guardian), never in a tenant context. Grants the current document version to the tenant of the affiliation. Scope, grant time and expiry are set by the database. A grant of a newer version supersedes the active one. minor_tenant_participation is required before tenant staff can read a minor's identity or approve the minor's affiliation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "affiliation_id",
+                  "document_id"
+                ],
+                "properties": {
+                  "affiliation_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "document_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Granted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Consent"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already granted for this version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Consent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Affiliation or document not found (also when the caller may not act for the subject)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Outdated document version",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body, or scope does not apply to this subject",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/consents/{id}/revoke": {
+      "post": {
+        "operationId": "revokeConsent",
+        "x-implementation": "nest",
+        "summary": "revokeConsent",
+        "description": "Withdraw at any time. Tenant staff lose access to the minor's identity in the same commit; a consent.revoked event tells consumers to purge caches.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revoked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Consent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Consent not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/consents": {
+      "get": {
+        "operationId": "listMyConsents",
+        "x-implementation": "nest",
+        "summary": "listMyConsents",
+        "description": "Consents of the caller and of the minors they are the verified guardian of.",
+        "responses": {
+          "200": {
+            "description": "Consents",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Consent"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -3507,6 +3774,111 @@
             "enum": [
               "verified"
             ]
+          }
+        }
+      },
+      "ConsentScope": {
+        "type": "string",
+        "enum": [
+          "minor_tenant_participation"
+        ]
+      },
+      "ConsentDocument": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "scope",
+          "version",
+          "title",
+          "body",
+          "body_sha256",
+          "validity_days",
+          "is_synthetic"
+        ],
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ConsentScope"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "body_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "validity_days": {
+            "type": "integer"
+          },
+          "is_synthetic": {
+            "type": "boolean",
+            "description": "Draft text without legal validity (legal review pending)."
+          }
+        }
+      },
+      "Consent": {
+        "type": "object",
+        "required": [
+          "consent_id",
+          "tenant_id",
+          "subject_identity_id",
+          "scope",
+          "document_version",
+          "status",
+          "granted_at",
+          "expires_at",
+          "revoked_at"
+        ],
+        "properties": {
+          "consent_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tenant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "subject_identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ConsentScope"
+          },
+          "document_version": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "granted",
+              "revoked",
+              "expired"
+            ],
+            "description": "expired is derived from expires_at."
+          },
+          "granted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revoked_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         }
       }

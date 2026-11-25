@@ -140,7 +140,7 @@ Evidencia:
 Gate Foundation: **aprobado** con las deudas ya listadas (auth real ADR-010, storage solo FS, Redis diferido). E00-05 → DONE. Siguiente: E01-01 (rama `foundation/e01-01`).
 
 ## Sesión 2026-11-25 · E01-01 parte 1 (rama `foundation/e01-01`)
-PR #7 mergeada: gate Foundation cerrado. Rama actualizada con `main`; E01-01 parte 1 en revisión (PR).
+PR #7 mergeada: gate Foundation cerrado. E01-01 parte 1 mergeada como PR #8.
 
 Hecho:
 - Migración `0003_invitations_guardians.sql`:
@@ -166,3 +166,35 @@ Comandos y resultados (local):
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
 
 Pendiente en E01-01: consentimientos versionados (pending → granted → revoked/expired), revocación de vínculo por staff, QR de invitación, elección de academia principal, onboarding por rol (D07-07) y UI web/móvil de estos flujos.
+
+## Sesión 2026-11-25 · E01-01 parte 2 (rama `foundation/e01-01-consents`)
+Decisión del dueño (2026-11-25, tarjeta de decisión): los consentimientos de menores registran y **bloquean**: sin consentimiento vigente del acudiente, la academia no ve ni aprueba al menor.
+
+Hecho:
+- Revocación de vínculos por el staff del tenant que los emitió:
+  - `GET /v1/guardian-links?minor_identity_id=`;
+  - `POST /v1/guardian-links/{id}/staff-revoke` con motivo de lista cerrada (sin texto libre en la auditoría).
+- Migración `0004_consents.sql`:
+  - `consent_document` versionado y append-only (trigger), con hash del texto y marca `is_synthetic`;
+  - `consent` granted → revoked (trigger), un activo por tenant/sujeto/ámbito; ámbito, fecha y expiración los fija la base desde el documento; `expired` se deriva de `expires_at`;
+  - `app.has_consent()` sin SECURITY DEFINER.
+- Bloqueo en RLS:
+  - `identity_read`: el staff ve a un menor solo con consentimiento vigente para su tenant;
+  - `affiliation_minor_approval` (RESTRICTIVE): no se aprueba la afiliación de un menor sin consentimiento;
+  - `affiliation.subject_is_minor` (copiado por trigger y no escribible por el runtime): el staff sabe que la solicitud es de un menor y puede emitir el primer código de acudiente sin leer su perfil.
+- Solo el lado del sujeto otorga y revoca, fuera de contexto de tenant: el adulto para sí mismo o el acudiente verificado del menor. El tenant nunca escribe consentimientos, tampoco en SQL.
+- Endpoints: `GET /v1/consent-documents/current`, `POST /v1/consents` (201 nuevo / 200 ya vigente / 409 versión desactualizada; una versión nueva reemplaza la anterior como `superseded`), `POST /v1/consents/{id}/revoke` (auditoría + evento `consent.revoked`), `GET /v1/me/consents`. La decisión de afiliación responde 409 "Guardian consent required".
+- Seed: documento v1 ficticio y consentimiento del acudiente demo para el menor demo A.
+- OpenAPI 0.6.0.
+
+Comandos y resultados (local, DB nueva, sin `.env`):
+- migrar ×2 y seed ×2;
+- `pnpm test:integration` → 7/7 suites, 77/77 (dos corridas seguidas). Nuevas: 3 de revocación por staff y 4 de consentimientos;
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
+
+No hecho y deuda:
+- Estado `pending` del consentimiento (solicitud iniciada por la academia), aún no implementado.
+- La expiración no tiene prueba con reloj simulado.
+- Qué pasa con los consentimientos vigentes al publicar una versión nueva sigue abierto (hoy siguen valiendo hasta vencer o revocarse): definirlo con revisión legal.
+- Textos legales reales, menores sin acudiente registrados por staff (importación US17), QR, academia principal, onboarding por rol y UI.
+
