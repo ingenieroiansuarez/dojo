@@ -2,6 +2,11 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { AcademiesController, BranchesController } from './academies/academies.controller';
 import { CurriculaController } from './curricula/curricula.controller';
+import {
+  EvaluationsController,
+  MyEvaluationsController,
+} from './evaluations/evaluations.controller';
+import { RubricsController } from './evaluations/rubrics.controller';
 import { DisciplinesController } from './disciplines/disciplines.controller';
 import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
@@ -48,6 +53,9 @@ export class AppModule implements NestModule {
         SessionsController,
         AttendanceController,
         CurriculaController,
+        RubricsController,
+        EvaluationsController,
+        MyEvaluationsController,
         CheckInController,
       ],
       providers: [

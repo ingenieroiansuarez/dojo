@@ -59,6 +59,17 @@ async function main(): Promise<void> {
     await db.query('ALTER TABLE attendance_history ENABLE TRIGGER attendance_history_append_only');
     await db.query('DELETE FROM attendance WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM class_session_code WHERE tenant_id = ANY($1)', [demoTenants]);
+    // Evaluations and rubrics (E02-02): scores are append-only and published criteria frozen
+    // for every role; same sanctioned demo-only rewrite.
+    await db.query('DELETE FROM evaluation_private WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('ALTER TABLE evaluation_score DISABLE TRIGGER evaluation_score_append_only');
+    await db.query('DELETE FROM evaluation_score WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('ALTER TABLE evaluation_score ENABLE TRIGGER evaluation_score_append_only');
+    await db.query('DELETE FROM evaluation WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('ALTER TABLE rubric_criterion DISABLE TRIGGER rubric_criterion_guard');
+    await db.query('DELETE FROM rubric_criterion WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('ALTER TABLE rubric_criterion ENABLE TRIGGER rubric_criterion_guard');
+    await db.query('DELETE FROM rubric WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM class_session WHERE tenant_id = ANY($1)', [demoTenants]);
     // Units of published curricula are frozen for every role (curriculum_unit_guard); same
     // sanctioned rewrite, for demo tenants and the synthetic universal curriculum only.
@@ -264,6 +275,61 @@ async function main(): Promise<void> {
           WHERE id = $1`,
         [`${o.id.slice(0, 2)}${copy.planSessionIdSuffix}`, id, copy.planUnitPosition],
       );
+    }
+    // A published synthetic rubric per demo academy, and one official evaluation of the demo
+    // student waiting for the owner's decision (E02-02).
+    const rb = data.rubric;
+    for (const o of data.organizations) {
+      const owner = (data.personas as Persona[]).find(
+        (p) => p.tenant === o.key && (p.roles as readonly string[]).includes('owner'),
+      )!;
+      const rubricId = `${o.id.slice(0, 2)}${rb.idSuffix}`;
+      await db.query(
+        `INSERT INTO rubric (id, tenant_id, academy_id, title, scale_max, is_synthetic, created_by)
+         VALUES ($1, $2, $3, $4, $5, true, $6)`,
+        [rubricId, o.id, o.academy.id, rb.title, rb.scaleMax, owner.accountId],
+      );
+      for (const [i, cr] of rb.criteria.entries())
+        await db.query(
+          `INSERT INTO rubric_criterion (tenant_id, rubric_id, position, dimension, title, technique_refs)
+           VALUES ($1, $2, $3, $4, $5, $6)`,
+          [o.id, rubricId, i + 1, cr.dimension, cr.title, cr.technique_refs],
+        );
+      await db.query(`UPDATE rubric SET status = 'published', published_at = now() WHERE id = $1`, [
+        rubricId,
+      ]);
+    }
+    {
+      const ev = rb.pendingEvaluation;
+      const p = (data.personas as Persona[]).find((x) => x.key === ev.persona);
+      const author = (data.personas as Persona[]).find((x) => x.key === ev.evaluator);
+      if (!p?.identity || !author) throw new Error('Unknown evaluation persona');
+      const o = org(p.tenant);
+      const rubricId = `${o.id.slice(0, 2)}${rb.idSuffix}`;
+      // The insert guards check the author against the transaction's account.
+      await db.query(`SELECT set_config('app.account_id', $1, true)`, [author.accountId]);
+      const id = (
+        await db.query<{ id: string }>(
+          `INSERT INTO evaluation (tenant_id, academy_id, rubric_id, affiliation_id, kind, status,
+                                   author_account_id, comment, evidence)
+           SELECT $1, $2, $3, af.id, 'official', 'submitted', $4, $5, $6
+             FROM affiliation af WHERE af.tenant_id = $1 AND af.identity_id = $7
+           RETURNING id`,
+          [o.id, o.academy.id, rubricId, author.accountId, ev.comment, ev.evidence, p.identity.id],
+        )
+      ).rows[0]!.id;
+      await db.query(
+        `INSERT INTO evaluation_score (evaluation_id, rubric_id, criterion_id, tenant_id, score)
+         SELECT $1, $2, rc.id, $3, ($4::int[])[rc.position]
+           FROM rubric_criterion rc WHERE rc.rubric_id = $2`,
+        [id, rubricId, o.id, ev.scores],
+      );
+      await db.query(
+        `INSERT INTO evaluation_private (evaluation_id, tenant_id, recommendation, indicators, updated_by)
+         VALUES ($1, $2, 'not_yet', 'Asistencia constante; revisar control de brazo en la próxima evaluación.', $3)`,
+        [id, o.id, author.accountId],
+      );
+      await db.query(`SELECT set_config('app.account_id', '', true)`);
     }
     for (const a of data.seedAttendance) {
       const p = (data.personas as Persona[]).find((x) => x.key === a.persona);
