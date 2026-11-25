@@ -59,6 +59,18 @@ async function main(): Promise<void> {
     await db.query('ALTER TABLE attendance_history ENABLE TRIGGER attendance_history_append_only');
     await db.query('DELETE FROM attendance WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM class_session_code WHERE tenant_id = ANY($1)', [demoTenants]);
+    // Graduations and goals (E02-02): decided promotions are history; the demo reset is the one
+    // sanctioned delete, for demo tenants only and inside this transaction.
+    await db.query("SELECT set_config('app.demo_reset', 'on', true)");
+    await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM goal WHERE tenant_id = ANY($1)', [demoTenants]);
+    // Personal goals have no tenant: deleted for the demo identities only.
+    await db.query('DELETE FROM goal WHERE tenant_id IS NULL AND identity_id = ANY($1)', [
+      [
+        ...(data.personas as Persona[]).flatMap((p) => (p.identity ? [p.identity.id] : [])),
+        ...data.managedIdentities.map((m) => m.id),
+      ],
+    ]);
     // Evaluations and rubrics (E02-02): scores are append-only and published criteria frozen
     // for every role; same sanctioned demo-only rewrite.
     await db.query('DELETE FROM evaluation_private WHERE tenant_id = ANY($1)', [demoTenants]);
@@ -330,6 +342,107 @@ async function main(): Promise<void> {
         [id, o.id, author.accountId],
       );
       await db.query(`SELECT set_config('app.account_id', '', true)`);
+    }
+    {
+      // An earlier evaluation a master approved, the graduation it supports and a teacher's goal.
+      // The guards check the acting account and its tenant role, as the API would.
+      const ev = rb.approvedEvaluation;
+      const gr = data.graduation;
+      const who = (key: string) => {
+        const x = (data.personas as Persona[]).find((p) => p.key === key);
+        if (!x) throw new Error(`Unknown persona ${key}`);
+        return x;
+      };
+      const p = who(ev.persona);
+      const o = org(p.tenant);
+      const rubricId = `${o.id.slice(0, 2)}${rb.idSuffix}`;
+      const act = (key: string) =>
+        db.query(
+          `SELECT set_config('app.account_id', $1, true), set_config('app.tenant_id', $2, true)`,
+          [who(key).accountId, o.id],
+        );
+      const affiliationId = (
+        await db.query<{ id: string }>(
+          'SELECT id FROM affiliation WHERE tenant_id = $1 AND identity_id = $2',
+          [o.id, p.identity!.id],
+        )
+      ).rows[0]!.id;
+      await act(ev.evaluator);
+      const id = (
+        await db.query<{ id: string }>(
+          `INSERT INTO evaluation (tenant_id, academy_id, rubric_id, affiliation_id, kind, status,
+                                   author_account_id, comment, evidence, created_at)
+           VALUES ($1, $2, $3, $4, 'official', 'submitted', $5, $6, $7, now() - interval '30 days')
+           RETURNING id`,
+          [
+            o.id,
+            o.academy.id,
+            rubricId,
+            affiliationId,
+            who(ev.evaluator).accountId,
+            ev.comment,
+            ev.evidence,
+          ],
+        )
+      ).rows[0]!.id;
+      await db.query(
+        `INSERT INTO evaluation_score (evaluation_id, rubric_id, criterion_id, tenant_id, score)
+         SELECT $1, $2, rc.id, $3, ($4::int[])[rc.position]
+           FROM rubric_criterion rc WHERE rc.rubric_id = $2`,
+        [id, rubricId, o.id, ev.scores],
+      );
+      await db.query(
+        `INSERT INTO evaluation_private (evaluation_id, tenant_id, recommendation, indicators, updated_by)
+         VALUES ($1, $2, 'ready', 'Lista para la segunda franja.', $3)`,
+        [id, o.id, who(ev.evaluator).accountId],
+      );
+      await act(ev.approvedBy);
+      await db.query(
+        `UPDATE evaluation SET status = 'approved', decided_by = $2, decided_at = now()
+          WHERE id = $1`,
+        [id, who(ev.approvedBy).accountId],
+      );
+      const pr = gr.promotion;
+      await act(pr.proposedBy);
+      const promotionId = (
+        await db.query<{ id: string }>(
+          `INSERT INTO promotion (tenant_id, affiliation_id, identity_id, discipline_code, evaluation_id,
+                                  scheme_code, level_code, stripes, proposed_by)
+           VALUES ($1, $2, $3, 'bjj', $4, $5, $6, $7, $8) RETURNING id`,
+          [
+            o.id,
+            affiliationId,
+            p.identity!.id,
+            id,
+            pr.scheme,
+            pr.level,
+            pr.stripes,
+            who(pr.proposedBy).accountId,
+          ],
+        )
+      ).rows[0]!.id;
+      await act(pr.decidedBy);
+      await db.query(
+        `UPDATE promotion SET status = 'approved', decided_by = $2, decided_at = now(),
+                version = version + 1 WHERE id = $1`,
+        [promotionId, who(pr.decidedBy).accountId],
+      );
+      const g = gr.goal;
+      await db.query(
+        `INSERT INTO goal (identity_id, tenant_id, affiliation_id, source, title, technique_refs, created_by)
+         VALUES ($1, $2, $3, 'instructor', $4, $5, $6)`,
+        [
+          p.identity!.id,
+          o.id,
+          affiliationId,
+          g.title,
+          g.technique_refs,
+          who(g.createdBy).accountId,
+        ],
+      );
+      await db.query(
+        `SELECT set_config('app.account_id', '', true), set_config('app.tenant_id', '', true)`,
+      );
     }
     for (const a of data.seedAttendance) {
       const p = (data.personas as Persona[]).find((x) => x.key === a.persona);

@@ -70,6 +70,19 @@
       "roles": ["owner"]
     },
     {
+      "key": "demo-master",
+      "accountId": "1a000000-0000-4000-8000-000000000008",
+      "name": "Maestro emisor ficticio A",
+      "tenant": "org-demo-a",
+      "roles": ["instructor", "master_issuer"],
+      "identity": {
+        "id": "2a000000-0000-4000-8000-000000000008",
+        "minor": false,
+        "affiliation": "approved",
+        "primary": true
+      }
+    },
+    {
       "key": "demo-platform_admin",
       "accountId": "1a000000-0000-4000-8000-000000000005",
       "name": "Superadmin demo",
@@ -228,6 +241,31 @@
       "scores": [4, 3, 3],
       "comment": "Buen puente; falta controlar el brazo antes de girar.",
       "evidence": "Observado en la clase de fundamentos y en dos rondas de sparring controlado."
+    },
+    "approvedEvaluation": {
+      "persona": "demo-student",
+      "evaluator": "demo-instructor",
+      "approvedBy": "demo-master",
+      "scores": [3, 3, 2],
+      "comment": "Evaluación anterior (sintética): base sólida para las dos franjas.",
+      "evidence": "Observado en clases de fundamentos."
+    }
+  },
+  "graduation": {
+    "_note": "Synthetic graduation and goal for the demo.",
+    "promotion": {
+      "persona": "demo-student",
+      "proposedBy": "demo-instructor",
+      "decidedBy": "demo-master",
+      "scheme": "bjj_adult",
+      "level": "white",
+      "stripes": 2
+    },
+    "goal": {
+      "persona": "demo-student",
+      "createdBy": "demo-instructor",
+      "title": "Escapar de la montada en 3 rolas seguidas",
+      "technique_refs": ["T045"]
     }
   }
 }

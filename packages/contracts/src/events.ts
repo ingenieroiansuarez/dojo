@@ -8,6 +8,7 @@ export const EVENT_CATALOG = {
     version: 1,
     payload_required: ['attendance_id', 'session_id', 'student_id'],
   },
+  'promotion.approved': { version: 1, payload_required: ['promotion_id', 'student_id'] },
   'credential.signed': { version: 1, payload_required: ['credential_id'] },
   'credential.anchored': { version: 1, payload_required: ['credential_id', 'batch_id'] },
   'credential.revoked': { version: 1, payload_required: ['credential_id'] },

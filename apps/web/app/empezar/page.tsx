@@ -31,7 +31,8 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
           <a href="/academia/clases">{t(lang, 'start.classes')}</a> ·{' '}
           <a href="/academia/curriculos">{t(lang, 'start.curricula')}</a> ·{' '}
           <a href="/academia/rubricas">{t(lang, 'start.rubrics')}</a> ·{' '}
-          <a href="/academia/evaluaciones">{t(lang, 'start.evaluations')}</a>
+          <a href="/academia/evaluaciones">{t(lang, 'start.evaluations')}</a> ·{' '}
+          <a href="/academia/alumnos">{t(lang, 'prog.students')}</a>
         </p>
       );
     case 'join':
@@ -44,7 +45,8 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
           {t(lang, 'start.member', { academies: step.academies.join(', ') })}{' '}
           {step.primary ? t(lang, 'start.primary', { academy: step.primary }) : null}{' '}
           <a href="/asistencia">{t(lang, 'start.attendance')}</a> ·{' '}
-          <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a>
+          <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a> ·{' '}
+          <a href="/progreso">{t(lang, 'prog.mine')}</a>
         </p>
       );
     case 'guardian':
@@ -52,7 +54,8 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
         <p>
           {t(lang, 'start.guardian', { minors: step.minors.join(', ') })}{' '}
           <a href="/asistencia">{t(lang, 'start.attendance')}</a> ·{' '}
-          <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a>
+          <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a> ·{' '}
+          <a href="/progreso">{t(lang, 'prog.mine')}</a>
         </p>
       );
     case 'claim':

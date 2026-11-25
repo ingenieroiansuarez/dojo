@@ -10,7 +10,7 @@ E01-03,Identity,VC signer y verificador independiente,E01-02,BLOCKED,"Firma est�
 E01-04,Identity,Anclaje testnet y benchmark Amoy,E01-03,BLOCKED,"Tx Base Sepolia, finality, benchmark",V1
 E01-05,Identity,"Revocación doble, PDF y QR",E01-04,BLOCKED,"Dos actores, revocation status y QR",V1
 E02-01,Sports,"Currículo, sesiones y QR",E00-05;E01-01,DONE,"Check-in dinámico, replay y manual",V1
-E02-02,Sports,"Evaluación, objetivos y graduación",E02-01,IN_PROGRESS,"Rúbrica, indicadores privados, aprobación",V1
+E02-02,Sports,"Evaluación, objetivos y graduación",E02-01,DONE,"Rúbrica, indicadores privados, aprobación",V1
 E02-03,Sports,"Diario, sparring, historial y métricas",E02-01,READY,"Privacidad, medios, procedencia, Gi/No-Gi",V1
 E02-04,Sports,Competencias y panel guardian,E02-02;E02-03,BLOCKED,Evidencia y panel limitado,V1
 E03-01,Knowledge & AI,"Ontología, edición, fuentes y licencias",E00-05,BLOCKED,"Versiones, revisión, 60/25 candidatos ampliados",V1

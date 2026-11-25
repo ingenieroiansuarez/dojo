@@ -165,7 +165,7 @@ function isoDate(v: unknown, field: string): Date {
   return d;
 }
 
-function oneOf<T extends string>(v: unknown, values: readonly T[], field: string): T {
+export function oneOf<T extends string>(v: unknown, values: readonly T[], field: string): T {
   if (typeof v !== 'string' || !(values as readonly string[]).includes(v))
     throw new ProblemException(
       HttpStatus.UNPROCESSABLE_ENTITY,
