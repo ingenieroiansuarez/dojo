@@ -439,7 +439,17 @@ describe('E02-03 training diary and sparring', () => {
         .send({ affiliation_id: minorAf, document_id: doc.document_id })
         .expect(201);
     }
-    // The guardian is not the academy: they never validate the minor's sparring, even if staff.
+    // The guardian is not the academy: they never validate the minor's sparring, even as staff of
+    // another academy, where the guardian link (issued by A) is not visible through RLS.
+    const inB = await asRuntime(
+      { accountId: persona('demo-guardian').accountId, tenantId: TENANT_B },
+      async (c) => ({
+        rls: (await c.query('SELECT app.may_act_for($1) AS v', [MINOR_A])).rows[0].v,
+        anywhere: (await c.query('SELECT app.acts_for_anywhere($1) AS v', [MINOR_A])).rows[0].v,
+        tenant: (await c.query('SELECT app.current_tenant() AS v')).rows[0].v,
+      }),
+    );
+    expect(inB).toEqual({ rls: false, anywhere: true, tenant: TENANT_B });
     const listed = await http()
       .get('/v1/me/journal')
       .query({ identity_id: MINOR_A })

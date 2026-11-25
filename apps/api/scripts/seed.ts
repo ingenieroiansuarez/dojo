@@ -59,19 +59,20 @@ async function main(): Promise<void> {
     await db.query('ALTER TABLE attendance_history ENABLE TRIGGER attendance_history_append_only');
     await db.query('DELETE FROM attendance WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM class_session_code WHERE tenant_id = ANY($1)', [demoTenants]);
+    const demoIdentities = [
+      ...(data.personas as Persona[]).flatMap((p) => (p.identity ? [p.identity.id] : [])),
+      ...data.managedIdentities.map((m) => m.id),
+    ];
+    // Diary and sparring (E02-03) belong to the subject, not a tenant: deleted for the demo
+    // identities only; rounds, shares and validations go with each entry. First: entries
+    // may point at goals deleted below.
+    await db.query('DELETE FROM journal_entry WHERE identity_id = ANY($1)', [demoIdentities]);
     // Graduations and goals (E02-02): decided promotions are history; the demo reset is the one
     // sanctioned delete, for demo tenants only and inside this transaction.
     await db.query("SELECT set_config('app.demo_reset', 'on', true)");
     await db.query('DELETE FROM rank_record WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM goal WHERE tenant_id = ANY($1)', [demoTenants]);
-    const demoIdentities = [
-      ...(data.personas as Persona[]).flatMap((p) => (p.identity ? [p.identity.id] : [])),
-      ...data.managedIdentities.map((m) => m.id),
-    ];
-    // Diary and sparring (E02-03) belong to the subject, not a tenant: deleted for the demo
-    // identities only; rounds, shares and validations go with each entry.
-    await db.query('DELETE FROM journal_entry WHERE identity_id = ANY($1)', [demoIdentities]);
     // Personal goals have no tenant: deleted for the demo identities only.
     await db.query('DELETE FROM goal WHERE tenant_id IS NULL AND identity_id = ANY($1)', [
       demoIdentities,

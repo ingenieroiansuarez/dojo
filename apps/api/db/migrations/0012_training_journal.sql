@@ -159,6 +159,25 @@ END $$;
 CREATE TRIGGER journal_share_guard BEFORE INSERT OR UPDATE ON journal_share
   FOR EACH ROW EXECUTE FUNCTION app.journal_share_guard();
 
+-- Whether the caller is the identity or its verified guardian, whatever the tenant context. Inside
+-- a tenant, guardian_link shows only links that tenant issued, so app.may_act_for would miss a
+-- guardian linked through another academy. The tenant setting is cleared for the one call and put
+-- back: the caller still sees only their own links (guardian_own), nothing it could not see anyway.
+CREATE FUNCTION app.acts_for_anywhere(identity uuid) RETURNS boolean LANGUAGE plpgsql AS $$
+DECLARE
+  tenant text := current_setting('app.tenant_id', true);
+  out boolean;
+BEGIN
+  PERFORM set_config('app.tenant_id', '', true);
+  out := app.may_act_for(identity);
+  PERFORM set_config('app.tenant_id', coalesce(tenant, ''), true);
+  RETURN out;
+EXCEPTION WHEN OTHERS THEN
+  PERFORM set_config('app.tenant_id', coalesce(tenant, ''), true);
+  RAISE;
+END $$;
+GRANT EXECUTE ON FUNCTION app.acts_for_anywhere(uuid) TO mas_runtime;
+
 -- Validations: a sparring entry shared with the tenant, at its current version, by someone who
 -- is not its subject.
 CREATE FUNCTION app.journal_validation_guard() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -176,7 +195,7 @@ BEGIN
     RAISE EXCEPTION 'entry changed; validate the current version' USING ERRCODE = 'check_violation';
   END IF;
   -- Neither the subject nor a guardian acting for them validates their own sparring.
-  IF app.may_act_for(e.identity_id) OR EXISTS (SELECT 1 FROM martial_identity mi
+  IF app.acts_for_anywhere(e.identity_id) OR EXISTS (SELECT 1 FROM martial_identity mi
               WHERE mi.id = e.identity_id AND mi.account_id = NEW.validated_by) THEN
     RAISE EXCEPTION 'nobody validates their own sparring' USING ERRCODE = 'check_violation';
   END IF;
