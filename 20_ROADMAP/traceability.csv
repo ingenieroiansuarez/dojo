@@ -147,7 +147,7 @@ D08-13,E05-03,"Adaptadores por país, Wompi sandbox candidato, factura simulada 
 D08-14,E06-04,Máximo USD 30/mes desarrollo y demo,PENDING,
 D08-15,E03-01,50–100 técnicas y 20–40 artículos con revisión pendiente explícita,PARTIAL,"packages/knowledge-content: 87 técnicas + 25 artículos en draft; node --test 14/14; pendiente revisión humana"
 D08-16,E03-02,"Offline selectivo, caché y sincronización",PENDING,
-D08-17,E00-05,"CI obligatorio: unit, integración, contratos, E2E, seguridad, IA, blockchain",PENDING,
+D08-17,E00-05,"CI obligatorio: unit, integración, contratos, E2E, seguridad, IA, blockchain",PARTIAL,"PR foundation/e00-05: CI con lint, typecheck, build, unit, integración RLS, gitleaks y Foundry, acciones fijadas por SHA; no ejecutada en GitHub (facturación de Actions); E2E, IA y dependency scan en CI pendientes"
 D08-18,E00-01,"ADRs, datos, OpenAPI, estados, simuladores, pruebas, wireframes, backlog",PARTIAL,"PR foundation/e00: ADR-013, OpenAPI 0.2.0 con rutas nest, migración SQL ejecutable. PR foundation/e00-03: ADR-014, OpenAPI 0.3.0 (decideAffiliation + Idempotency-Key), catálogo de eventos verificado contra 07_API_CONTRACTS/event_catalog.json"
 D08-19,E00-01,Agentes especializados con fases y checkpoints,PENDING,
 D08-20,E00-01,"Documentación, contratos ejecutables, esquemas, prototipos, scaffold y primer prompt",PENDING,

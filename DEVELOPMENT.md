@@ -18,6 +18,8 @@ Verificación (lo mismo que CI):
 pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test
 python -m unittest discover -s 18_TESTING -v
 pnpm test:integration           # requiere db:up + db:migrate + db:seed
+docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.28.0 detect --source /repo --redact --no-banner --config /repo/.gitleaks.toml
+pnpm audit --prod --audit-level high
 ```
 
 Probar la API protegida:
