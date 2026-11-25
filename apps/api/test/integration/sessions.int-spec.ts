@@ -413,6 +413,28 @@ describe('E02-01 class sessions, rotating QR check-in, manual check-in and corre
       (c) =>
         c.tenant_id === TENANT_A && c.subject_identity_id === MINOR_A && c.status === 'granted',
     )!;
+    // Staff record and correct the minor's attendance in another class, keeping their keys.
+    const minorAffiliation = (
+      await asOwner((c) =>
+        c.query('SELECT id FROM affiliation WHERE tenant_id = $1 AND identity_id = $2', [
+          TENANT_A,
+          MINOR_A,
+        ]),
+      )
+    ).rows[0].id as string;
+    const s2 = await createSession();
+    const manualKey = key();
+    const recorded = await http()
+      .post(`/v1/sessions/${s2.session_id}/attendance`)
+      .set({ ...staff('demo-owner'), 'Idempotency-Key': manualKey })
+      .send({ affiliation_id: minorAffiliation, reason: 'guardian_request' })
+      .expect(201);
+    const correctKey = key();
+    await http()
+      .post(`/v1/attendance/${recorded.body.attendance_id}/correct`)
+      .set({ ...staff('demo-instructor'), 'Idempotency-Key': correctKey })
+      .send({ reason: 'duplicate', expected_version: 1 })
+      .expect(200);
     await http()
       .post(`/v1/consents/${consent.consent_id}/revoke`)
       .set(auth('demo-guardian'))
@@ -421,6 +443,17 @@ describe('E02-01 class sessions, rotating QR check-in, manual check-in and corre
       expect((await detail()).map((a) => a.attendance_id)).not.toContain(minor.body.attendance_id);
       const fresh = await issue(s.session_id);
       await checkIn('demo-guardian', { code: fresh.code, identity_id: MINOR_A }).expect(409);
+      // A retry with the original key must not reveal the minor either.
+      await http()
+        .post(`/v1/sessions/${s2.session_id}/attendance`)
+        .set({ ...staff('demo-owner'), 'Idempotency-Key': manualKey })
+        .send({ affiliation_id: minorAffiliation, reason: 'guardian_request' })
+        .expect(404);
+      await http()
+        .post(`/v1/attendance/${recorded.body.attendance_id}/correct`)
+        .set({ ...staff('demo-instructor'), 'Idempotency-Key': correctKey })
+        .send({ reason: 'duplicate', expected_version: 1 })
+        .expect(404);
     } finally {
       const affiliation = (
         await http().get('/v1/me/affiliations').set(auth('demo-guardian')).expect(200)
