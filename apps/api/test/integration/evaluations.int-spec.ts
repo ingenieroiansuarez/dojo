@@ -143,6 +143,31 @@ describe('E02-02 rubrics, evaluations, self-assessment and private indicators', 
     rubrics.push(copy.body.rubric_id);
     expect(copy.body).toMatchObject({ status: 'draft', based_on: id, scale_max: 4 });
     expect(copy.body.criteria).toHaveLength(2);
+    // The limit counts criteria: with position 50 taken, a removal frees a position to reuse.
+    const copyId = copy.body.rubric_id as string;
+    await asOwner((c) =>
+      c.query(
+        `INSERT INTO rubric_criterion (tenant_id, rubric_id, position, dimension, title)
+         SELECT $1, $2, p, 'execution', 'Criterio ' || p FROM generate_series(3, 50) p`,
+        [TENANT_A, copyId],
+      ),
+    );
+    const addToCopy = (title: string) =>
+      http()
+        .post(`/v1/rubrics/${copyId}/criteria`)
+        .set({ ...staff('demo-owner'), 'Idempotency-Key': key() })
+        .send({ dimension: 'application', title });
+    await addToCopy('Uno más').expect(409);
+    await http()
+      .delete(`/v1/rubrics/${copyId}/criteria/${copy.body.criteria[0].criterion_id}`)
+      .set(staff('demo-owner'))
+      .expect(200);
+    const refilled = await addToCopy('Reemplazo').expect(201);
+    expect(refilled.body.criteria).toHaveLength(50);
+    expect(
+      refilled.body.criteria.find((x: { title: string }) => x.title === 'Reemplazo').position,
+    ).toBe(1);
+    await addToCopy('Uno más').expect(409);
     // An empty draft cannot be published, nor evaluated against.
     const empty = await http()
       .post('/v1/rubrics')

@@ -44,8 +44,9 @@ export default async function RubricPage({
   }
   const evaluator = roles.some((x) => EVALUATORS.includes(x));
   const editable = evaluator && r.status === 'draft';
+  // Only a published rubric can be copied (the API rejects drafts and archived ones).
   const academies =
-    r.status !== 'draft' && roles.some((x) => PLANNERS.includes(x))
+    r.status === 'published' && roles.some((x) => PLANNERS.includes(x))
       ? academyOptions(
           tenantId,
           (

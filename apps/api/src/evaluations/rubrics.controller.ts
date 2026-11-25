@@ -246,13 +246,22 @@ export class RubricsController {
         },
         async () => {
           await this.lockDraft(c, id);
-          const next = (
-            await c.query<{ n: number }>(
-              'SELECT coalesce(max(position), 0) + 1 AS n FROM rubric_criterion WHERE rubric_id = $1',
-              [id],
+          // Append after the last criterion; once position MAX is taken, reuse a position freed
+          // by a removal so the limit counts criteria, not positions.
+          const slot = (
+            await c.query<{ count: number; n: number | null }>(
+              `SELECT count(*)::int AS count,
+                      CASE WHEN coalesce(max(position), 0) < $2 THEN coalesce(max(position), 0) + 1
+                           ELSE (SELECT min(p) FROM generate_series(1, $2::int) p
+                                  WHERE NOT EXISTS (SELECT 1 FROM rubric_criterion x
+                                                     WHERE x.rubric_id = $1 AND x.position = p))
+                      END AS n
+                 FROM rubric_criterion WHERE rubric_id = $1`,
+              [id, MAX_CRITERIA],
             )
-          ).rows[0]!.n;
-          if (next > MAX_CRITERIA)
+          ).rows[0]!;
+          const next = slot.n ?? MAX_CRITERIA + 1;
+          if (slot.count >= MAX_CRITERIA || next > MAX_CRITERIA)
             throw new ProblemException(
               HttpStatus.CONFLICT,
               'Too many criteria',
