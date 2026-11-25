@@ -308,6 +308,22 @@ describe('E02-03 training diary and sparring', () => {
       mine.body.items.find((e: { entry_id: string }) => e.entry_id === body.entry_id),
     ).toMatchObject({ provenance: 'validated' });
 
+    // Rounds of a validated version cannot be changed behind the entry's back, even by SQL.
+    const asStudent = { accountId: persona('demo-student').accountId };
+    await expect(
+      asRuntime(asStudent, (c) =>
+        c.query('DELETE FROM sparring_round WHERE entry_id = $1', [body.entry_id]),
+      ),
+    ).rejects.toThrow(/new entry version/);
+    await expect(
+      asRuntime(asStudent, (c) =>
+        c.query(
+          `INSERT INTO sparring_round (entry_id, identity_id, round_no, minutes, result)
+           VALUES ($1, $2, 9, 5, 'submitted_partner')`,
+          [body.entry_id, persona('demo-student').identity!.id],
+        ),
+      ),
+    ).rejects.toThrow(/new entry version/);
     // Editing makes it self-recorded again until the academy validates the new version.
     const edited = await http()
       .put(`/v1/me/journal/${body.entry_id}`)

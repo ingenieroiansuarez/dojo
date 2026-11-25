@@ -112,17 +112,35 @@ END $$;
 CREATE TRIGGER journal_entry_guard BEFORE INSERT OR UPDATE ON journal_entry
   FOR EACH ROW EXECUTE FUNCTION app.journal_entry_guard();
 
--- Rounds take their owner from a sparring entry the caller can write.
+-- Rounds take their owner from a sparring entry the caller can write. Once an academy validated
+-- the entry's current version, its rounds change only after the entry's version moves on (the
+-- PUT bumps it first), so a validation never covers rounds it did not see. A cascade from a
+-- deleted entry finds no entry and passes.
 CREATE FUNCTION app.sparring_round_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE e record;
 BEGIN
-  SELECT e.identity_id INTO NEW.identity_id FROM journal_entry e
-   WHERE e.id = NEW.entry_id AND e.kind = 'sparring';
-  IF NOT FOUND THEN
+  SELECT j.identity_id, j.kind, j.version INTO e FROM journal_entry j
+   WHERE j.id = CASE WHEN TG_OP = 'DELETE' THEN OLD.entry_id ELSE NEW.entry_id END;
+  IF TG_OP = 'DELETE' THEN
+    IF FOUND AND EXISTS (SELECT 1 FROM journal_validation v
+                          WHERE v.entry_id = OLD.entry_id AND v.entry_version = e.version) THEN
+      RAISE EXCEPTION 'validated rounds change only with a new entry version'
+        USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN OLD;
+  END IF;
+  IF NOT FOUND OR e.kind <> 'sparring' THEN
     RAISE EXCEPTION 'rounds belong to a sparring entry' USING ERRCODE = 'check_violation';
   END IF;
+  IF EXISTS (SELECT 1 FROM journal_validation v
+              WHERE v.entry_id = NEW.entry_id AND v.entry_version = e.version) THEN
+    RAISE EXCEPTION 'validated rounds change only with a new entry version'
+      USING ERRCODE = 'check_violation';
+  END IF;
+  NEW.identity_id := e.identity_id;
   RETURN NEW;
 END $$;
-CREATE TRIGGER sparring_round_guard BEFORE INSERT OR UPDATE ON sparring_round
+CREATE TRIGGER sparring_round_guard BEFORE INSERT OR UPDATE OR DELETE ON sparring_round
   FOR EACH ROW EXECUTE FUNCTION app.sparring_round_guard();
 
 -- Shares: with one of the subject's own approved affiliations; for a minor, only while the
