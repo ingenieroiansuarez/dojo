@@ -52,6 +52,14 @@ async function main(): Promise<void> {
     );
     await db.query('DELETE FROM guardian_link WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM academy_invitation WHERE tenant_id = ANY($1)', [demoTenants]);
+    // Attendance history is append-only for every role; a demo reset is the one sanctioned rewrite,
+    // limited to demo tenants and to this transaction.
+    await db.query('ALTER TABLE attendance_history DISABLE TRIGGER attendance_history_append_only');
+    await db.query('DELETE FROM attendance_history WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('ALTER TABLE attendance_history ENABLE TRIGGER attendance_history_append_only');
+    await db.query('DELETE FROM attendance WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM class_session_code WHERE tenant_id = ANY($1)', [demoTenants]);
+    await db.query('DELETE FROM class_session WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM affiliation WHERE tenant_id = ANY($1)', [demoTenants]);
 
     for (const o of data.organizations) {
@@ -174,6 +182,45 @@ async function main(): Promise<void> {
         [org(m.tenant).id, m.id, guardian.accountId],
       );
       await db.query(`SELECT set_config('app.account_id', '', true)`);
+    }
+    // Class sessions relative to now, so a fresh demo always has one open for check-in (E02-01):
+    // one that started 10 minutes ago, one tomorrow and one yesterday with an attendance.
+    for (const o of data.organizations) {
+      const owner = (data.personas as Persona[]).find(
+        (p) => p.tenant === o.key && (p.roles as readonly string[]).includes('owner'),
+      );
+      if (!owner) throw new Error(`Owner missing for ${o.key}`);
+      for (const sess of data.sessions) {
+        await db.query(
+          `INSERT INTO class_session (id, tenant_id, academy_id, branch_id, title, starts_at, ends_at,
+                                      capacity, created_by)
+           VALUES ($1, $2, $3, $4, $5, now() + make_interval(mins => $6),
+                   now() + make_interval(mins => $6 + $7), $8, $9)`,
+          [
+            `${o.id.slice(0, 2)}${sess.idSuffix}`,
+            o.id,
+            o.academy.id,
+            o.branch.id,
+            sess.title,
+            sess.startsInMinutes,
+            sess.durationMinutes,
+            sess.capacity,
+            owner.accountId,
+          ],
+        );
+      }
+    }
+    for (const a of data.seedAttendance) {
+      const p = (data.personas as Persona[]).find((x) => x.key === a.persona);
+      const recorder = (data.personas as Persona[]).find((x) => x.key === a.recordedBy);
+      if (!p?.identity || !recorder) throw new Error(`Unknown attendance persona ${a.persona}`);
+      const o = org(p.tenant);
+      await db.query(
+        `INSERT INTO attendance (tenant_id, session_id, affiliation_id, status, method, manual_reason, recorded_by)
+         SELECT $1, $2, af.id, 'confirmed', 'manual', 'other', $3
+           FROM affiliation af WHERE af.tenant_id = $1 AND af.identity_id = $4`,
+        [o.id, `${o.id.slice(0, 2)}${a.sessionIdSuffix}`, recorder.accountId, p.identity.id],
+      );
     }
     await db.query('COMMIT');
     console.log(

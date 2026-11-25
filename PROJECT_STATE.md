@@ -284,3 +284,54 @@ Deuda que queda de E01-01:
 - Prueba de actualización de migraciones sobre datos en CI.
 - Verificar el QR con un lector real.
 - Ampliar el catálogo de disciplinas.
+
+## Sesión 2026-11-25 · E02-01 parte 1: sesiones de clase y check-in QR (rama `claude/project-thread-gkb12x`)
+E02-01 pasa a IN_PROGRESS. Este PR cubre el criterio "check-in dinámico, replay y manual" (US04, D03-01, D06-08, amenaza "QR replay"). El currículo (D03-02, D03-13) va en el siguiente PR.
+
+Hecho:
+- Migración `0008_class_sessions_attendance.sql`:
+  - `class_session`: academia, sede, disciplina, horario (máximo 8 horas), cupo y ventana de check-in (abre hasta 120 minutos antes y cierra al terminar). `seats_taken` lo mantiene un trigger; el bloqueo de la fila serializa el último cupo.
+  - `class_session_code`: códigos rotatorios de 32 bytes aleatorios. Se guarda solo el sha256, valen 45 segundos (la base no deja más de 60) y nunca después del final. Solo se emiten con el check-in abierto (trigger).
+  - `attendance`: `confirmed` al registrar, `corrected` con motivo; una sola asistencia activa por sesión y alumno. Transiciones y campos inmutables por trigger.
+  - `attendance_history`, append-only: una fila por versión.
+- RLS:
+  - El alumno, o el acudiente verificado de un menor, registra asistencia fuera de contexto de tenant solo si presenta un código vivo de esa sesión (`app.secret_hash()`, el mismo patrón de las invitaciones).
+  - Toda asistencia nueva es `confirmed`, versión 1, registrada por quien llama y para una afiliación aprobada.
+  - Sin consentimiento vigente del acudiente, nadie lee ni escribe la asistencia de un menor (política RESTRICTIVE).
+  - El staff trabaja solo dentro de su tenant; auditoría y outbox del check-in QR quedan atados al tenant del código.
+- API:
+  - `GET/POST /v1/sessions` y `GET /v1/sessions/{id}`;
+  - `POST /v1/sessions/{id}/checkin-codes` (pantalla del salón);
+  - `POST /v1/check-ins` (repetir el código devuelve la misma asistencia, 200);
+  - `POST /v1/sessions/{id}/attendance` (manual, con motivo de lista cerrada, hasta 7 días después);
+  - `POST /v1/attendance/{id}/correct` (owner o instructor, versión optimista);
+  - `GET /v1/me/attendance` y `GET /v1/branches`.
+  - Escrituras de staff con Idempotency-Key, auditoría y eventos `attendance.confirmed` y `attendance.corrected` (este último es nuevo en el catálogo). OpenAPI 0.10.0.
+- Web:
+  - `/academia/clases`: lista y programación de clases. La hora se escribe en la zona de la sede.
+  - `/academia/clases/[id]`: QR que rota cada 15 segundos y se detiene si la pestaña no está visible, lista de asistencia, registro manual y corrección.
+  - `/asistencia`: el alumno abre el QR, inicia sesión si hace falta y registra su asistencia o la del menor. Muestra el historial. El código va en el fragmento de la URL.
+  - Textos en es, en y pt.
+- Seed: tres clases por tenant relativas al momento del seed (una abierta, una mañana y una ayer con asistencia).
+
+Evidencia:
+- `sessions.int-spec.ts` (7 pruebas):
+  - crear y listar con idempotencia, aislamiento entre tenants y 403 a alumnos;
+  - check-in QR, replay del mismo código y de uno nuevo sin duplicar, con historial, evento y auditoría;
+  - códigos vencidos, inválidos y de otro tenant; alumno no aprobado; clase de mañana sin código, ni siquiera por SQL;
+  - dos alumnos compitiendo por el último cupo: uno 201 y otro 409;
+  - registro manual, replay, duplicado, corrección con versión, historial v1→v2 y liberación del cupo;
+  - acudiente que registra al menor; al revocar el consentimiento el staff deja de verlo y el acudiente recibe 409;
+  - RLS directa: sin código no hay inserción, nadie edita `seats_taken`, el tenant B no ve nada de A y el historial rechaza DELETE incluso con permiso.
+- `pnpm test:integration` → 97/97 en dos corridas seguidas; la prueba de sesiones, 3 corridas más. Ruta de actualización (base migrada y sembrada con `main`, luego 0008 y seed) → 97/97.
+- `apps/web/test/checkin.test.mjs` (3) y `design.test.js` (fecha y hora por zona). `format:check`, `lint`, `typecheck`, `build` y `test` → OK.
+- Recorrido en Chromium (Playwright, local, sin commitear): el instructor abre la clase y el QR cambia a los 15 segundos; el alumno abre el enlace en un viewport de teléfono, inicia sesión y queda registrado; el acudiente registra al menor; el instructor ve a ambos, registra a otro manualmente y corrige ese registro (v2, el cupo vuelve a 2).
+
+Decisión de lectura (para confirmar con Ian): un QR válido confirma la asistencia sin paso adicional del maestro. La "validación del maestro" de D03-01 queda cubierta por el registro manual y la corrección. El estado `pending` (solicitud del alumno que el maestro confirma o rechaza) existe en la base pero ningún flujo lo usa todavía.
+
+Deuda:
+- Escaneo desde la app móvil (hoy el QR se abre con la cámara del teléfono hacia la web).
+- Membresía y reservas en el acceso (E05-01/E05-02); cancelar o editar una sesión; permisos por sede (`role_assignment.branch_id`).
+- El historial del alumno muestra la hora en la zona de Bogotá, no en la de la sede.
+- La emisión de códigos no se audita (sería una fila cada 15 segundos).
+- E2E web en CI.

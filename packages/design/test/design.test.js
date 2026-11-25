@@ -90,6 +90,12 @@ test('dates format per locale in the pilot time zone', () => {
   assert.match(d.formatDate(date, 'es'), /24/);
 });
 
+test('date-times show the branch local time', () => {
+  const date = new Date('2026-11-26T00:30:00Z'); // 19:30 on 25 Nov in Bogotá
+  assert.match(d.formatDateTime(date, 'en'), /Nov 25, 2026.*7:30/);
+  assert.match(d.formatDateTime(date, 'en', 'UTC'), /Nov 26, 2026.*12:30/);
+});
+
 test('five tabs always; community is restricted for minors only', () => {
   const adult = d.tabsFor({ isMinor: false });
   assert.deepEqual(

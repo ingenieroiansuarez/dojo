@@ -18,6 +18,15 @@
       ]
     },
     {
+      "type": "attendance.corrected",
+      "version": 1,
+      "payload_required": [
+        "attendance_id",
+        "session_id",
+        "student_id"
+      ]
+    },
+    {
       "type": "credential.signed",
       "version": 1,
       "payload_required": [
