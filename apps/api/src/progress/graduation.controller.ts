@@ -98,9 +98,7 @@ async function currentRank(
 ): Promise<(Rank & { since: string | null; rank_position: number; audience: string }) | null> {
   const r = (
     await c.query<Rank & { rank_position: number; audience: string; since: Date | null }>(
-      `SELECT cr.*, (SELECT max(p.decided_at) FROM promotion p
-                      WHERE p.identity_id = $1 AND p.discipline_code = $2 AND p.status = 'approved') AS since
-         FROM app.current_rank($1, $2) cr`,
+      'SELECT cr.* FROM app.current_rank($1, $2) cr',
       [identityId, discipline],
     )
   ).rows[0];
@@ -482,6 +480,13 @@ export class GoalsController {
     );
     res.status(result.status);
     res.setHeader('Idempotency-Replayed', String(result.replayed));
+    // A replay re-reads under RLS: a minor whose consent was revoked since is not served from cache.
+    if (result.replayed)
+      return this.db.withContext({ accountId: actor.accountId, tenantId }, async (c) => {
+        const g = (await loadGoals(c, 'WHERE g.id = $1', [result.body.goal_id]))[0];
+        if (!g) throw new ProblemException(HttpStatus.NOT_FOUND, 'Student not found');
+        return g;
+      });
     return result.body;
   }
 

@@ -9,7 +9,7 @@ export class StudentsController {
   constructor(private readonly db: DatabaseService) {}
 
   @Get()
-  @Roles('instructor', 'owner', 'reception')
+  @Roles('instructor', 'owner', 'reception', 'master_issuer')
   async list(
     @Actor() actor: { accountId: string; tenant: TenantContext },
   ): Promise<{ items: StudentSummary[] }> {

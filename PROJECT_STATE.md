@@ -453,5 +453,6 @@ Deuda:
 - Objetivos sugeridos por IA (Sensei, E03).
 - Credencial firmada de la graduación (E01-03) y revocación con dos aprobadores (E01-05).
 - Grados propios por academia; hoy solo el catálogo BJJ global.
+- El grado vigente es el más alto aprobado que el lector ve. El equipo de una academia no ve los grados aprobados en otra, así que la regla de "nunca bajar" se aplica dentro del tenant; validar grados de otras academias llega con E01-02 y el pasaporte público (E01-05). Sin SECURITY DEFINER por el gate de foundation.
 - De la parte 1: no se edita una evaluación devuelta y la lista de alumnos no filtra por la academia de la rúbrica.
 - Al cerrar E02-02, E02-04 sigue BLOCKED hasta que cierre E02-03.

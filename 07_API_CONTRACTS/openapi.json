@@ -321,7 +321,7 @@
             "BearerAuth": []
           }
         ],
-        "description": "Roles: instructor, owner, reception in the requested tenant. Rows scoped by PostgreSQL RLS."
+        "description": "Roles: instructor, owner, reception, master_issuer in the requested tenant. Rows scoped by PostgreSQL RLS."
       }
     },
     "/v1/attendance": {

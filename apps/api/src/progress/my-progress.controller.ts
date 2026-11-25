@@ -60,10 +60,7 @@ export class MyProgressController {
       const ranks = await c.query<MyProgress['ranks'][number] & { since: Date | null }>(
         `SELECT mi.id AS identity_id, mi.display_name,
                 coalesce(mi.account_id IS DISTINCT FROM $1, true) AS managed, d.discipline_code,
-                cr.scheme_code, cr.level_code, cr.stripes,
-                (SELECT max(p.decided_at) FROM promotion p
-                  WHERE p.identity_id = mi.id AND p.discipline_code = d.discipline_code
-                    AND p.status = 'approved') AS since
+                cr.scheme_code, cr.level_code, cr.stripes, cr.since
            FROM martial_identity mi
            JOIN (SELECT DISTINCT identity_id, discipline_code FROM promotion) d ON d.identity_id = mi.id
            CROSS JOIN LATERAL app.current_rank(mi.id, d.discipline_code) cr

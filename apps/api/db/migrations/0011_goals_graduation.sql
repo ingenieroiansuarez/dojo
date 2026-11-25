@@ -142,17 +142,21 @@ CREATE UNIQUE INDEX promotion_one_proposed ON promotion (tenant_id, affiliation_
   WHERE status = 'proposed';
 CREATE INDEX promotion_identity ON promotion (identity_id, discipline_code, decided_at DESC);
 
--- Current rank of an identity in a discipline, among the promotions the caller can see (staff:
--- their tenant; the subject: all of their own).
+-- Current rank of an identity in a discipline: the highest approved promotion the caller can see
+-- (staff: their tenant; the subject: all of their own, across academies). Highest, not latest, so
+-- a lower rank approved later in another academy never makes the subject's rank go down. Staff
+-- cannot see other tenants' promotions (no SECURITY DEFINER, foundation gate): verifying ranks held
+-- elsewhere is E01-02 (historical validation) and the public passport (E01-05).
 CREATE FUNCTION app.current_rank(identity uuid, discipline text)
-RETURNS TABLE (scheme_code text, level_code text, stripes int, rank_position int, audience text)
+RETURNS TABLE (scheme_code text, level_code text, stripes int, rank_position int, audience text,
+               since timestamptz)
 LANGUAGE sql STABLE AS $$
-  SELECT p.scheme_code, p.level_code, p.stripes, l.position, s.audience
+  SELECT p.scheme_code, p.level_code, p.stripes, l.position, s.audience, p.decided_at
     FROM promotion p
     JOIN rank_level l ON l.scheme_code = p.scheme_code AND l.code = p.level_code
     JOIN rank_scheme s ON s.code = p.scheme_code
    WHERE p.identity_id = identity AND p.discipline_code = discipline AND p.status = 'approved'
-   ORDER BY p.decided_at DESC, p.id DESC
+   ORDER BY s.audience = 'adult' DESC, l.position DESC, p.stripes DESC, p.decided_at DESC, p.id DESC
    LIMIT 1
 $$;
 GRANT EXECUTE ON FUNCTION app.current_rank(uuid, text) TO mas_runtime;

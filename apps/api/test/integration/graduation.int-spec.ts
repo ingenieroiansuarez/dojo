@@ -425,6 +425,14 @@ describe('E02-02 goals and graduations', () => {
 
     // A minor: without consent the academy sees no progress and cannot propose a graduation.
     const e = await official(minorAf);
+    const goalKey = key();
+    const minorGoal = { affiliation_id: minorAf, title: 'Caer con seguridad' };
+    const created = await http()
+      .post('/v1/goals')
+      .set({ ...staff('demo-instructor'), 'Idempotency-Key': goalKey })
+      .send(minorGoal)
+      .expect(201);
+    goals.push(created.body.goal_id);
     const consent = (
       (await http().get('/v1/me/consents').set(auth('demo-guardian')).expect(200)).body.items as {
         consent_id: string;
@@ -444,6 +452,12 @@ describe('E02-02 goals and graduations', () => {
       await http()
         .get(`/v1/students/${minorAf}/progress`)
         .set(staff('demo-instructor'))
+        .expect(404);
+      // A replay is re-read under RLS, so revoked consent is not bypassed through the cache.
+      await http()
+        .post('/v1/goals')
+        .set({ ...staff('demo-instructor'), 'Idempotency-Key': goalKey })
+        .send(minorGoal)
         .expect(404);
       await propose({
         affiliation_id: minorAf,
