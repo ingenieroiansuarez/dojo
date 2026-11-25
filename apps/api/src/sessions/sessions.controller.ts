@@ -54,6 +54,7 @@ export interface ClassSession {
   branch_name: string;
   timezone: string;
   discipline_code: string;
+  modality: 'gi' | 'nogi';
   title: string;
   starts_at: string;
   ends_at: string;
@@ -97,6 +98,7 @@ interface SessionRow {
   branch_name: string;
   timezone: string;
   discipline_code: string;
+  modality: 'gi' | 'nogi';
   title: string;
   starts_at: Date;
   ends_at: Date;
@@ -115,7 +117,7 @@ interface SessionRow {
 
 const SESSION_SELECT = `
   SELECT s.id AS session_id, s.academy_id, a.name AS academy_name, s.branch_id, b.name AS branch_name,
-         b.timezone, s.discipline_code, s.title, s.starts_at, s.ends_at,
+         b.timezone, s.discipline_code, s.modality, s.title, s.starts_at, s.ends_at,
          s.starts_at - make_interval(mins => s.checkin_opens_minutes) AS checkin_opens_at,
          s.capacity, s.seats_taken, s.status,
          cu.id AS curriculum_id, cu.title AS curriculum_title, u.id AS unit_id,
@@ -277,7 +279,10 @@ export class SessionsController {
       'capacity',
       'checkin_opens_minutes',
       'discipline_code',
+      'modality',
     ]);
+    const modality =
+      b.modality === undefined ? 'gi' : oneOf(b.modality, ['gi', 'nogi'] as const, 'modality');
     const branchId = uuid(b.branch_id, 'branch_id');
     if (typeof b.title !== 'string' || b.title.trim().length < 1 || b.title.trim().length > 120)
       throw new ProblemException(HttpStatus.UNPROCESSABLE_ENTITY, 'Invalid body', 'title: 1-120');
@@ -309,7 +314,7 @@ export class SessionsController {
           tenantId,
           operation: 'createSession',
           key,
-          request: { ...b, title, capacity, checkin_opens_minutes: opens, discipline },
+          request: { ...b, title, capacity, checkin_opens_minutes: opens, discipline, modality },
         },
         async () => {
           const branch = (
@@ -325,8 +330,9 @@ export class SessionsController {
             throw new ProblemException(HttpStatus.UNPROCESSABLE_ENTITY, 'Unknown discipline');
           const { rows } = await c.query<{ id: string }>(
             `INSERT INTO class_session (tenant_id, academy_id, branch_id, discipline_code, title,
-                                        starts_at, ends_at, capacity, checkin_opens_minutes, created_by)
-             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+                                        starts_at, ends_at, capacity, checkin_opens_minutes, created_by,
+                                        modality)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id`,
             [
               tenantId,
               branch.academy_id,
@@ -338,6 +344,7 @@ export class SessionsController {
               capacity,
               opens,
               actor.accountId,
+              modality,
             ],
           );
           const id = rows[0]!.id;

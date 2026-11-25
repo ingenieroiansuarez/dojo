@@ -224,7 +224,7 @@ async function main(): Promise<void> {
       await db.query(`SELECT set_config('app.account_id', '', true)`);
     }
     // Class sessions relative to now, so a fresh demo always has one open for check-in (E02-01):
-    // one that started 10 minutes ago, one tomorrow and one yesterday with an attendance.
+    // one that started 10 minutes ago, one tomorrow and one yesterday (No-Gi) with an attendance.
     for (const o of data.organizations) {
       const owner = (data.personas as Persona[]).find(
         (p) => p.tenant === o.key && (p.roles as readonly string[]).includes('owner'),
@@ -233,9 +233,9 @@ async function main(): Promise<void> {
       for (const sess of data.sessions) {
         await db.query(
           `INSERT INTO class_session (id, tenant_id, academy_id, branch_id, title, starts_at, ends_at,
-                                      capacity, created_by)
+                                      capacity, created_by, modality)
            VALUES ($1, $2, $3, $4, $5, now() + make_interval(mins => $6),
-                   now() + make_interval(mins => $6 + $7), $8, $9)`,
+                   now() + make_interval(mins => $6 + $7), $8, $9, $10)`,
           [
             `${o.id.slice(0, 2)}${sess.idSuffix}`,
             o.id,
@@ -246,6 +246,7 @@ async function main(): Promise<void> {
             sess.durationMinutes,
             sess.capacity,
             owner.accountId,
+            sess.modality,
           ],
         );
       }

@@ -151,6 +151,7 @@
     {
       "idSuffix": "000000-0000-4000-8000-0000000000d1",
       "title": "Fundamentos BJJ (demo)",
+      "modality": "gi",
       "startsInMinutes": -10,
       "durationMinutes": 60,
       "capacity": 20
@@ -158,13 +159,15 @@
     {
       "idSuffix": "000000-0000-4000-8000-0000000000d2",
       "title": "Clase avanzada (demo)",
+      "modality": "gi",
       "startsInMinutes": 1440,
       "durationMinutes": 90,
       "capacity": 2
     },
     {
       "idSuffix": "000000-0000-4000-8000-0000000000d3",
-      "title": "Open mat (demo)",
+      "title": "Open mat No-Gi (demo)",
+      "modality": "nogi",
       "startsInMinutes": -1440,
       "durationMinutes": 60,
       "capacity": 30

@@ -106,8 +106,9 @@ export default async function ClassDetail({
       </p>
       <h1>{session.title}</h1>
       <p>
-        {formatDateTime(new Date(session.starts_at), lang, tz)} · {session.academy_name} ·{' '}
-        {session.branch_name} ·{' '}
+        {formatDateTime(new Date(session.starts_at), lang, tz)} ·{' '}
+        {t(lang, session.modality === 'nogi' ? 'jour.modality.nogi' : 'jour.modality.gi')} ·{' '}
+        {session.academy_name} · {session.branch_name} ·{' '}
         {t(lang, 'classes.seats', { taken: session.seats_taken, capacity: session.capacity })}
       </p>
       {result === 'saved' ? <p role="status">{t(lang, 'session.saved')}</p> : null}

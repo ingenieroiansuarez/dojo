@@ -94,7 +94,8 @@ export default async function JournalPage({
       <p role="note">{t(lang, 'app.demoBanner')}</p>
       <p>
         <a href="/empezar">{t(lang, 'prog.home')}</a> ·{' '}
-        <a href="/progreso">{t(lang, 'prog.mine')}</a>
+        <a href="/progreso">{t(lang, 'prog.mine')}</a> ·{' '}
+        <a href="/historial">{t(lang, 'hist.title')}</a>
       </p>
       <h1>{t(lang, 'jour.title')}</h1>
       <p>{t(lang, 'jour.intro')}</p>

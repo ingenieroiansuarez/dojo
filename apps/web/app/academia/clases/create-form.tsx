@@ -39,6 +39,13 @@ export function CreateClassForm({
         <input name="title" required maxLength={120} />
       </label>
       <label>
+        {t(lang, 'jour.modality')}
+        <select name="modality" defaultValue="gi">
+          <option value="gi">{t(lang, 'jour.modality.gi')}</option>
+          <option value="nogi">{t(lang, 'jour.modality.nogi')}</option>
+        </select>
+      </label>
+      <label>
         {t(lang, 'classes.start')}
         <input name="starts_at" type="datetime-local" required />
       </label>

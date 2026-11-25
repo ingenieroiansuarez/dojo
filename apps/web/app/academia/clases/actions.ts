@@ -55,6 +55,7 @@ export async function createClass(
         starts_at: start.toISOString(),
         ends_at: new Date(start.getTime() + minutes * 60_000).toISOString(),
         capacity: Number(field(form, 'capacity')),
+        modality: field(form, 'modality') === 'nogi' ? 'nogi' : 'gi',
       },
     });
     id = s.session_id;

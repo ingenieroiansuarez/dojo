@@ -17,6 +17,7 @@ export interface SessionSummary {
   academy_name: string;
   branch_name: string;
   timezone: string;
+  modality: 'gi' | 'nogi';
   title: string;
   starts_at: string;
   ends_at: string;
@@ -97,7 +98,9 @@ export default async function Classes() {
             {x.sessions.map((s) => (
               <li key={s.session_id}>
                 <a href={`/academia/clases/${s.session_id}?t=${x.id}`}>
-                  {s.title} · {formatDateTime(new Date(s.starts_at), lang, s.timezone)}
+                  {s.title} ·{' '}
+                  {t(lang, s.modality === 'nogi' ? 'jour.modality.nogi' : 'jour.modality.gi')} ·{' '}
+                  {formatDateTime(new Date(s.starts_at), lang, s.timezone)}
                 </a>{' '}
                 · {s.academy_name} · {s.branch_name} ·{' '}
                 {t(lang, 'classes.seats', { taken: s.seats_taken, capacity: s.capacity })}
