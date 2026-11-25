@@ -1,38 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { notFound, redirect } from 'next/navigation';
-import { t, type Locale, type MessageKey } from '@mas/design';
+import { t, type MessageKey } from '@mas/design';
 import { api, ApiError } from '../../../../lib/api';
 import { academyOptions, PLANNERS, type CurriculumDetail } from '../../../../lib/curricula';
 import { requestLocale } from '../../../../lib/locale';
 import { sessionToken } from '../../../../lib/session';
-import { techniqueCatalog, type TechniqueOption } from '../../../../lib/techniques';
+import { techniqueCatalog } from '../../../../lib/techniques';
+import { TechniquePicker } from '../../../../components/technique-picker';
 import { addUnit, createCurriculum, removeUnit, transitionCurriculum } from '../actions';
 
 export const dynamic = 'force-dynamic';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function TechniquePicker({ lang, catalog }: { lang: Locale; catalog: TechniqueOption[] }) {
-  const families = [...new Set(catalog.map((x) => x.family))];
-  return (
-    <fieldset>
-      <legend>{t(lang, 'curr.techniques')}</legend>
-      <p>{t(lang, 'curr.techniquesHelp')}</p>
-      {families.map((f) => (
-        <details key={f}>
-          <summary>{t(lang, `family.${f}` as MessageKey)}</summary>
-          {catalog
-            .filter((x) => x.family === f)
-            .map((x) => (
-              <label key={x.id} className="mas-check">
-                <input type="checkbox" name="technique_refs" value={x.id} /> {x.title}
-              </label>
-            ))}
-        </details>
-      ))}
-    </fieldset>
-  );
-}
 
 export default async function CurriculumPage({
   params,
@@ -145,7 +124,7 @@ export default async function CurriculumPage({
               {t(lang, 'curr.objectives')}
               <textarea name="objectives" maxLength={1000} rows={3} />
             </label>
-            <TechniquePicker lang={lang} catalog={[...catalog.values()]} />
+            <TechniquePicker lang={lang} catalog={[...catalog.values()]} legend="curr.techniques" />
             <button type="submit">{t(lang, 'curr.unitSubmit')}</button>
           </form>
         </section>

@@ -199,5 +199,35 @@
       "planSessionIdSuffix": "000000-0000-4000-8000-0000000000d1",
       "planUnitPosition": 1
     }
+  },
+  "rubric": {
+    "_note": "Synthetic rubric for the demo, not a real academy rubric.",
+    "idSuffix": "000000-0000-4000-8000-0000000000e1",
+    "title": "Rúbrica de fundamentos (sintética)",
+    "scaleMax": 5,
+    "criteria": [
+      {
+        "dimension": "execution",
+        "title": "Escape de montada con puente",
+        "technique_refs": ["T045", "T002"]
+      },
+      {
+        "dimension": "comprehension",
+        "title": "Explica cuándo usar el escape de cadera",
+        "technique_refs": ["T003"]
+      },
+      {
+        "dimension": "application",
+        "title": "Recupera la guardia en sparring controlado",
+        "technique_refs": ["T048"]
+      }
+    ],
+    "pendingEvaluation": {
+      "persona": "demo-student",
+      "evaluator": "demo-instructor",
+      "scores": [4, 3, 3],
+      "comment": "Buen puente; falta controlar el brazo antes de girar.",
+      "evidence": "Observado en la clase de fundamentos y en dos rondas de sparring controlado."
+    }
   }
 }

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections."
   },
   "servers": [
@@ -1574,25 +1574,59 @@
       }
     },
     "/v1/evaluations": {
-      "post": {
-        "operationId": "evaluate",
-        "x-implementation": "planned",
-        "summary": "evaluate",
-        "parameters": [],
+      "get": {
+        "operationId": "listEvaluations",
+        "x-implementation": "nest",
+        "summary": "listEvaluations",
+        "description": "Official evaluations of the active tenant and self-assessments their students shared. Optional affiliation_id filter. Owner, instructor or master_issuer.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "affiliation_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "Evaluations",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "additionalProperties": true
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Evaluation"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
-          "400": {
-            "description": "Error",
+          "422": {
+            "description": "Invalid query",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1602,37 +1636,7 @@
             }
           },
           "403": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Error",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Error",
+            "description": "Role or tenant not allowed",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1642,29 +1646,180 @@
             }
           }
         },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createEvaluation",
+        "x-implementation": "nest",
+        "summary": "createEvaluation",
+        "description": "Official evaluation (US06) of an approved student of the rubric's academy against a published rubric: one score per criterion, comment, evidence and optional private recommendation and indicators. Stays submitted until a master decides. Respects guardian consent. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffEvaluation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric or student not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rubric not published, student not in the rubric academy, or guardian consent required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body or scores",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
+                "additionalProperties": false,
                 "required": [
-                  "student_id",
+                  "affiliation_id",
                   "rubric_id",
-                  "score"
+                  "scores"
                 ],
                 "properties": {
-                  "student_id": {
-                    "type": "string"
+                  "affiliation_id": {
+                    "type": "string",
+                    "format": "uuid"
                   },
                   "rubric_id": {
-                    "type": "string"
+                    "type": "string",
+                    "format": "uuid"
                   },
-                  "score": {
-                    "type": "integer"
+                  "scores": {
+                    "type": "array",
+                    "description": "One score per criterion of the rubric, 1..scale_max",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "criterion_id",
+                        "score"
+                      ],
+                      "properties": {
+                        "criterion_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "score": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10
+                        }
+                      }
+                    }
+                  },
+                  "comment": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "recommendation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "ready",
+                      "not_yet",
+                      "needs_work",
+                      null
+                    ]
+                  },
+                  "indicators": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
                   }
-                },
-                "additionalProperties": false
+                }
               }
             }
           }
@@ -5447,6 +5602,1412 @@
           }
         }
       }
+    },
+    "/v1/rubrics": {
+      "get": {
+        "operationId": "listRubrics",
+        "x-implementation": "nest",
+        "summary": "listRubrics",
+        "description": "Rubrics of the active tenant (D03-17). Owner, instructor or master_issuer.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rubrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Rubric"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createRubric",
+        "x-implementation": "nest",
+        "summary": "createRubric",
+        "description": "New draft rubric of an academy of the active tenant, empty or copied (criteria and scale) from a published rubric of this tenant. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Academy or source rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Source rubric not published",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "academy_id",
+                  "title"
+                ],
+                "properties": {
+                  "academy_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000
+                  },
+                  "scale_max": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  },
+                  "based_on": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rubrics/{id}": {
+      "get": {
+        "operationId": "getRubric",
+        "x-implementation": "nest",
+        "summary": "getRubric",
+        "description": "A rubric and its criteria in order.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rubric",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/rubrics/{id}/criteria": {
+      "post": {
+        "operationId": "addRubricCriterion",
+        "x-implementation": "nest",
+        "summary": "addRubricCriterion",
+        "description": "Appends a criterion (execution, comprehension or application) to a draft rubric. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Idempotency-Key required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rubric is not a draft, or too many criteria",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dimension",
+                  "title"
+                ],
+                "properties": {
+                  "dimension": {
+                    "type": "string",
+                    "enum": [
+                      "execution",
+                      "comprehension",
+                      "application"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500
+                  },
+                  "technique_refs": {
+                    "type": "array",
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^T[0-9]{3,4}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rubrics/{id}/criteria/{criterionId}": {
+      "delete": {
+        "operationId": "removeRubricCriterion",
+        "x-implementation": "nest",
+        "summary": "removeRubricCriterion",
+        "description": "Removes a criterion from a draft rubric. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "criterionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric or criterion not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Rubric is not a draft",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/rubrics/{id}/publish": {
+      "post": {
+        "operationId": "publishRubric",
+        "x-implementation": "nest",
+        "summary": "publishRubric",
+        "description": "draft -> published. Needs at least one criterion; frozen afterwards. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict, invalid transition or empty rubric",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rubrics/{id}/archive": {
+      "post": {
+        "operationId": "archiveRubric",
+        "x-implementation": "nest",
+        "summary": "archiveRubric",
+        "description": "published -> archived. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archived",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict or invalid transition",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/{id}": {
+      "get": {
+        "operationId": "getEvaluation",
+        "x-implementation": "nest",
+        "summary": "getEvaluation",
+        "description": "An evaluation with its scores and, for roles allowed by RLS, the private indicators.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evaluation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffEvaluation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Evaluation not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/evaluations/{id}/decision": {
+      "post": {
+        "operationId": "decideEvaluation",
+        "x-implementation": "nest",
+        "summary": "decideEvaluation",
+        "description": "submitted -> approved | returned (D03-04). Owner or master_issuer, never the evaluator (403). The student sees the evaluation once approved. Nothing here promotes anyone. Audited.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Decided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffEvaluation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Evaluation not found (self-assessments are never decided)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict or invalid transition",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "decision",
+                  "expected_version"
+                ],
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approve",
+                      "return"
+                    ]
+                  },
+                  "note": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 1000
+                  },
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evaluations/{id}/private": {
+      "put": {
+        "operationId": "setEvaluationPrivate",
+        "x-implementation": "nest",
+        "summary": "setEvaluationPrivate",
+        "description": "Sets the master's private recommendation and graduation indicators of an official evaluation (D03-18). Readable only by owner, instructor and master_issuer (RLS). Audited without content.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffEvaluation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Evaluation not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Self-assessments have no indicators",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role or tenant not allowed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "recommendation",
+                  "indicators"
+                ],
+                "properties": {
+                  "recommendation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "ready",
+                      "not_yet",
+                      "needs_work",
+                      null
+                    ]
+                  },
+                  "indicators": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/rubrics": {
+      "get": {
+        "operationId": "listMyRubrics",
+        "x-implementation": "nest",
+        "summary": "listMyRubrics",
+        "description": "Published rubrics of academies where the caller (or a minor they guard) is an approved member.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Rubrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Rubric"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/rubrics/{id}": {
+      "get": {
+        "operationId": "getMyRubric",
+        "x-implementation": "nest",
+        "summary": "getMyRubric",
+        "description": "A published rubric of one of the caller's academies, with criteria.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rubric",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RubricDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/evaluations": {
+      "get": {
+        "operationId": "listMyEvaluations",
+        "x-implementation": "nest",
+        "summary": "listMyEvaluations",
+        "description": "The caller's (and guarded minors') approved official evaluations and own self-assessments. Never the master's indicators.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Evaluations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Evaluation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/self-assessments": {
+      "post": {
+        "operationId": "createSelfAssessment",
+        "x-implementation": "nest",
+        "summary": "createSelfAssessment",
+        "description": "Self-assessment (D03-03) against a published rubric of the caller's academy, by the holder or a minor's verified guardian. Private unless shared; never approvable. Audited.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evaluation"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a member, or not allowed to act for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Rubric not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Guardian consent required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body or scores",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "rubric_id",
+                  "scores"
+                ],
+                "properties": {
+                  "rubric_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "scores": {
+                    "type": "array",
+                    "description": "One score per criterion of the rubric, 1..scale_max",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "criterion_id",
+                        "score"
+                      ],
+                      "properties": {
+                        "criterion_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "score": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10
+                        }
+                      }
+                    }
+                  },
+                  "comment": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 2000
+                  },
+                  "shared_with_academy": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/self-assessments/{id}/share": {
+      "put": {
+        "operationId": "shareSelfAssessment",
+        "x-implementation": "nest",
+        "summary": "shareSelfAssessment",
+        "description": "Shares a self-assessment with the academy's evaluators, or stops sharing it. Audited.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evaluation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Self-assessment not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "shared"
+                ],
+                "properties": {
+                  "shared": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6598,6 +8159,502 @@
             }
           }
         ]
+      },
+      "RubricCriterion": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "position",
+          "dimension",
+          "title",
+          "description",
+          "technique_refs"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "execution",
+              "comprehension",
+              "application"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "technique_refs": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^T[0-9]{3,4}$"
+            }
+          }
+        }
+      },
+      "Rubric": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rubric_id",
+          "academy_id",
+          "academy_name",
+          "discipline_code",
+          "title",
+          "description",
+          "scale_max",
+          "status",
+          "based_on",
+          "is_synthetic",
+          "version",
+          "published_at",
+          "criterion_count"
+        ],
+        "properties": {
+          "rubric_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academy_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academy_name": {
+            "type": "string"
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "scale_max": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "archived"
+            ]
+          },
+          "based_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "is_synthetic": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "criterion_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "RubricDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Rubric"
+          },
+          {
+            "type": "object",
+            "required": [
+              "criteria"
+            ],
+            "properties": {
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RubricCriterion"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "EvaluationScore": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "position",
+          "dimension",
+          "title",
+          "score"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "integer"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "execution",
+              "comprehension",
+              "application"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        }
+      },
+      "Evaluation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evaluation_id",
+          "academy_id",
+          "academy_name",
+          "rubric_id",
+          "rubric_title",
+          "rubric_version",
+          "scale_max",
+          "affiliation_id",
+          "identity_id",
+          "display_name",
+          "kind",
+          "status",
+          "by_me",
+          "comment",
+          "evidence",
+          "shared_with_academy",
+          "decided_at",
+          "decision_note",
+          "version",
+          "created_at",
+          "scores"
+        ],
+        "properties": {
+          "evaluation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academy_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academy_name": {
+            "type": "string"
+          },
+          "rubric_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rubric_title": {
+            "type": "string"
+          },
+          "rubric_version": {
+            "type": "integer"
+          },
+          "scale_max": {
+            "type": "integer"
+          },
+          "affiliation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "official",
+              "self"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "approved",
+              "returned",
+              "self_recorded"
+            ]
+          },
+          "by_me": {
+            "type": "boolean",
+            "description": "Written by the caller"
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "shared_with_academy": {
+            "type": "boolean"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "decision_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluationScore"
+            }
+          }
+        },
+        "description": "Subject view: never carries the master's private indicators."
+      },
+      "EvaluationPrivate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recommendation",
+          "indicators",
+          "updated_at"
+        ],
+        "properties": {
+          "recommendation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ready",
+              "not_yet",
+              "needs_work",
+              null
+            ]
+          },
+          "indicators": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "StaffEvaluation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evaluation_id",
+          "academy_id",
+          "academy_name",
+          "rubric_id",
+          "rubric_title",
+          "rubric_version",
+          "scale_max",
+          "affiliation_id",
+          "identity_id",
+          "display_name",
+          "kind",
+          "status",
+          "by_me",
+          "comment",
+          "evidence",
+          "shared_with_academy",
+          "decided_at",
+          "decision_note",
+          "version",
+          "created_at",
+          "scores",
+          "private"
+        ],
+        "properties": {
+          "evaluation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academy_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "academy_name": {
+            "type": "string"
+          },
+          "rubric_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rubric_title": {
+            "type": "string"
+          },
+          "rubric_version": {
+            "type": "integer"
+          },
+          "scale_max": {
+            "type": "integer"
+          },
+          "affiliation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "official",
+              "self"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "approved",
+              "returned",
+              "self_recorded"
+            ]
+          },
+          "by_me": {
+            "type": "boolean",
+            "description": "Written by the caller"
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "shared_with_academy": {
+            "type": "boolean"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "decision_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluationScore"
+            }
+          },
+          "private": {
+            "description": "Recommendation and graduation indicators (D03-18): null when absent or when the caller's role may not read them.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EvaluationPrivate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
       }
     },
     "parameters": {

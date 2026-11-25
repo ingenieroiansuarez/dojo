@@ -72,7 +72,7 @@ const toCurriculum = ({ tenant_id, ...r }: CurriculumRow): Curriculum => ({
   published_at: r.published_at ? r.published_at.toISOString() : null,
 });
 
-function text(v: unknown, field: string, max: number, required: boolean): string | null {
+export function text(v: unknown, field: string, max: number, required: boolean): string | null {
   if (v === undefined || v === null || (typeof v === 'string' && v.trim() === '' && !required)) {
     if (required)
       throw new ProblemException(
@@ -91,22 +91,22 @@ function text(v: unknown, field: string, max: number, required: boolean): string
   return v.trim();
 }
 
-function techniqueRefs(v: unknown): string[] {
+export function techniqueRefs(v: unknown, max = MAX_TECHNIQUES): string[] {
   if (v === undefined) return [];
   if (
     !Array.isArray(v) ||
-    v.length > MAX_TECHNIQUES ||
+    v.length > max ||
     v.some((x) => typeof x !== 'string' || !TECHNIQUE_REF.test(x))
   )
     throw new ProblemException(
       HttpStatus.UNPROCESSABLE_ENTITY,
       'Invalid body',
-      `technique_refs: up to ${MAX_TECHNIQUES} technique ids (T001)`,
+      `technique_refs: up to ${max} technique ids (T001)`,
     );
   return [...new Set(v as string[])];
 }
 
-function expectedVersion(body: unknown): number {
+export function expectedVersion(body: unknown): number {
   const b = objectBody(body ?? {}, ['expected_version']);
   const v = intInRange(b.expected_version, 1, 1_000_000, 0, 'expected_version');
   if (v === 0)

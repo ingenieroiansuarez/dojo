@@ -376,3 +376,45 @@ Deuda:
 - Mostrar el plan al alumno en su historial.
 
 Cierre de E02-01: pasa a DONE porque su criterio de aceptación (check-in dinámico, replay y manual) está probado en integración (`sessions.int-spec.ts`, `curricula.int-spec.ts`, CI verde en los PR #15 a #17). Sus dependientes directos E02-02 y E02-03 pasan a READY. D03-01, D03-02 y D03-13 siguen PARTIAL en la trazabilidad con lo que falta. Deuda que queda de E02-01: escaneo desde la app móvil, flujo `pending` con validación del maestro, cancelar o editar sesiones, permisos por sede y la deuda de currículo listada arriba.
+
+## Sesión 2026-11-25 · E02-02 parte 1: rúbricas, evaluaciones y autoevaluación (rama `claude/e02-02`)
+Cubre D03-03 (autoevaluación y oficial diferenciadas), D03-04 (evaluación formal y aprobación del maestro), D03-17 (rúbricas por dimensión) y D03-18 (indicadores privados), y suma evaluaciones a D03-13. Objetivos (D03-08) y graduación quedan para las partes 2 y 3 de E02-02. Ninguna evaluación cambia un grado.
+
+Hecho:
+- Migración `0010_rubrics_evaluations.sql`:
+  - `rubric` y `rubric_criterion`: rúbrica por academia, escala 2-10, borrador editable → publicada fija → archivada, `based_on` y versión; criterios con dimensión `execution`/`comprehension`/`application` y hasta 10 técnicas. Triggers: criterios solo en borrador, publicar exige al menos un criterio, nada se edita después de publicar.
+  - `evaluation`: `official` (`submitted` → `approved`/`returned`) o `self` (`self_recorded`). CHECK: el que decide no es el autor; solo las autoevaluaciones se comparten. Trigger: solo owner o `master_issuer` decide, y el contenido no cambia.
+  - `evaluation_score`: append-only; un puntaje por criterio dentro de la escala.
+  - `evaluation_private`: recomendación e indicadores visibles solo para owner, instructor y `master_issuer` (función `app.has_tenant_role`). No tiene política del lado del sujeto.
+  - RLS del lado del sujeto: el alumno o su acudiente verificado ven sus oficiales aprobadas y sus autoevaluaciones. Un menor requiere consentimiento vigente.
+- API:
+  - `/v1/rubrics`: listar, ver, crear o copiar, agregar o quitar criterios, publicar y archivar.
+  - `/v1/evaluations`: listar, ver con indicadores, crear, `POST {id}/decision` y `PUT {id}/private`.
+  - `/v1/me/rubrics`, `/v1/me/evaluations`, `POST /v1/me/self-assessments` y `PUT /v1/me/self-assessments/{id}/share`.
+  - Escrituras auditadas (`rubric.*`, `evaluation.*`, `self_assessment.*`). Los indicadores se auditan sin su contenido. OpenAPI 0.12.0.
+- Web:
+  - `/academia/rubricas` y `/academia/rubricas/[id]`: crear, agregar criterios por dimensión con técnicas, publicar, archivar y copiar. El selector de técnicas pasó a `components/technique-picker.tsx`.
+  - `/academia/evaluaciones`: pendientes primero; nueva evaluación en dos pasos (alumno y rúbrica, luego puntajes, comentario, evidencia e indicadores privados).
+  - `/academia/evaluaciones/[id]`: puntajes, decisión (aprobar o devolver) para owner o `master_issuer` que no la escribió, e indicadores privados.
+  - `/mis-evaluaciones`: oficiales aprobadas y autoevaluaciones. Autoevaluarse (o al menor, si es acudiente), compartir y dejar de compartir.
+  - Enlaces desde `/empezar`. i18n es/en/pt.
+- Seed: una rúbrica sintética publicada por academia demo y una evaluación pendiente del instructor demo al alumno demo, con indicador privado.
+
+Evidencia:
+- `evaluations.int-spec.ts` (4 pruebas):
+  - ciclo de la rúbrica: borrador, publicada fija y copia;
+  - evaluación oficial: el autor no decide, el owner aprueba, el alumno solo la ve aprobada y nunca ve los indicadores;
+  - autoevaluación: privada hasta compartirla y nunca aprobable;
+  - RLS y triggers directos por SQL.
+- `pnpm test:integration` → 105/105. `lint`, `typecheck`, `build` y `test` → OK.
+- Recorrido en Chromium (Playwright, local, sin commitear):
+  - el instructor crea y publica una rúbrica, evalúa al alumno y ve que no puede aprobarla;
+  - el owner la aprueba con nota;
+  - el alumno la ve sin indicadores privados, se autoevalúa compartiendo y deja de compartir;
+  - la página del acudiente carga.
+
+Deuda:
+- Ningún persona demo tiene el rol `master_issuer`, así que hoy aprueba el owner.
+- No se puede editar una evaluación devuelta (se crea otra).
+- La lista de alumnos no filtra por la academia de la rúbrica: si no coinciden, la API responde 409.
+- Materiales del planificador (D03-13).
