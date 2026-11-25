@@ -1,0 +1,1073 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "takedowns",
+  "techniques": [
+    {
+      "id": "T058",
+      "canonical_slug": "double-leg-takedown",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": "morote-gari",
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "takedown",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T058",
+      "seed_title_es": "Doble pierna",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Doble pierna",
+          "aliases": [
+            "Double leg",
+            "Morote-gari",
+            "Baiana"
+          ],
+          "description": "Derribo en el que se baja el nivel, se penetra con una rodilla hacia el rival y se controlan ambas piernas a la altura de muslos o rodillas para llevarlo al suelo. Se usa de pie, especialmente cuando el rival adelanta la cadera o su postura es alta. Su objetivo es terminar arriba y pasar a control lateral u otra posición dominante.",
+          "key_points": [
+            "Bajar el nivel con las piernas, no inclinando la espalda.",
+            "Cabeza pegada al costado del rival y espalda recta durante la entrada.",
+            "Rodear ambas piernas y empujar en ángulo mientras se gira para terminar.",
+            "Según IBJJF, un derribo que termina arriba con la posición estabilizada puntúa 2 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Entrar desde demasiado lejos y quedar expuesto al sprawl o a la guillotina.",
+            "Bajar la cabeza y mirar al suelo.",
+            "Detener los pies tras el contacto en lugar de seguir empujando."
+          ],
+          "safety": [
+            "Practicar con compañeros que dominen la caída y con progresión de intensidad.",
+            "Al entrar, cabeza al costado del rival y nunca de frente contra su cuerpo."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Double leg takedown",
+          "aliases": [
+            "Double leg",
+            "Morote-gari"
+          ],
+          "description": "A takedown in which you change levels, penetrate with one knee toward the opponent and control both legs at thigh or knee height to bring them down. It is used standing, especially when the opponent's hips are forward or the stance is upright. The goal is to finish on top and move to side control or another dominant position.",
+          "key_points": [
+            "Change levels with the legs, not by bending the back.",
+            "Head tight to the opponent's side and back straight on entry.",
+            "Wrap both legs and drive at an angle while turning to finish.",
+            "Under IBJJF rules, a takedown that ends on top with the position stabilized scores 2 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Shooting from too far and getting caught in a sprawl or guillotine.",
+            "Dropping the head and looking at the mat.",
+            "Stopping the feet after contact instead of driving through."
+          ],
+          "safety": [
+            "Drill with partners who can breakfall and build intensity gradually.",
+            "On entry, keep the head to the side of the opponent, never straight into their body."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Baiana",
+          "aliases": [
+            "Double leg",
+            "Morote-gari",
+            "Queda de duas pernas"
+          ],
+          "description": "Queda em que se baixa o nível, se penetra com um joelho em direção ao oponente e se controlam as duas pernas na altura das coxas ou dos joelhos para levá-lo ao chão. É usada em pé, especialmente quando o oponente avança o quadril ou tem postura alta. O objetivo é terminar por cima e passar para o cem quilos ou outra posição dominante.",
+          "key_points": [
+            "Baixar o nível com as pernas, não curvando as costas.",
+            "Cabeça colada na lateral do oponente e costas retas durante a entrada.",
+            "Envolver as duas pernas e empurrar em ângulo enquanto gira para finalizar a queda.",
+            "Segundo a IBJJF, uma queda que termina por cima com a posição estabilizada vale 2 pontos; outras regras podem ser diferentes."
+          ],
+          "common_errors": [
+            "Entrar de muito longe e ficar exposto ao sprawl ou à guilhotina.",
+            "Baixar a cabeça e olhar para o chão.",
+            "Parar os pés após o contato em vez de continuar empurrando."
+          ],
+          "safety": [
+            "Treinar com parceiros que dominem o amortecimento de queda e com progressão de intensidade.",
+            "Na entrada, cabeça na lateral do oponente e nunca de frente contra o corpo dele."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T059",
+      "canonical_slug": "single-leg-takedown",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "takedown",
+          "source_id": "src-ibjjf-rules-2024"
+        },
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "restriction",
+          "summary": "head_outside_illegal_up_to_17_and_white",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T059",
+      "seed_title_es": "Una pierna",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Una pierna",
+          "aliases": [
+            "Single leg",
+            "Single leg takedown"
+          ],
+          "description": "Derribo en el que se controla una sola pierna del rival, normalmente a la altura de la rodilla o el muslo, y se termina desequilibrándolo sobre la pierna de apoyo. Se usa de pie cuando el rival adelanta una pierna o tras un amago. Su objetivo es llevarlo al suelo y terminar arriba en una posición dominante.",
+          "key_points": [
+            "Bajar el nivel y pegar el pecho a la pierna atrapada.",
+            "Mantener la cabeza en el lado interior del cuerpo del rival.",
+            "Terminar girando, levantando la pierna o barriendo la pierna de apoyo.",
+            "Según IBJJF, el single leg con la cabeza fuera del cuerpo del rival es ilegal hasta 17 años y para cinturón blanco; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Dejar la cabeza fuera del cuerpo del rival, exponiéndose a la guillotina y, según categoría, a una falta.",
+            "Quedarse colgado de la pierna sin moverse ni terminar.",
+            "Levantar la pierna solo con los brazos, sin usar la cadera."
+          ],
+          "safety": [
+            "Según IBJJF, la variante con la cabeza fuera del cuerpo del rival es ilegal hasta 17 años y para cinturón blanco; otras reglas pueden diferir.",
+            "Practicar con compañeros que dominen la caída y controlar la terminación para no torcer la rodilla atrapada."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Single leg takedown",
+          "aliases": [
+            "Single leg",
+            "Single"
+          ],
+          "description": "A takedown in which you control just one of the opponent's legs, usually at knee or thigh height, and finish by off-balancing them over the standing leg. It is used standing when the opponent leads with one leg or after a feint. The goal is to take them down and finish on top in a dominant position.",
+          "key_points": [
+            "Change levels and keep the chest tight to the trapped leg.",
+            "Keep the head on the inside of the opponent's body.",
+            "Finish by turning, lifting the leg or sweeping the standing leg.",
+            "Under IBJJF rules, a single leg with the head outside the opponent's body is illegal up to age 17 and for white belts; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Leaving the head outside the opponent's body, risking a guillotine and, depending on division, a foul.",
+            "Hanging on the leg without moving or finishing.",
+            "Lifting the leg with the arms only, without using the hips."
+          ],
+          "safety": [
+            "Under IBJJF rules, the head-outside variation is illegal up to age 17 and for white belts; other rulesets may differ.",
+            "Drill with partners who can breakfall and control the finish so the trapped knee is not twisted."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Single leg",
+          "aliases": [
+            "Queda de uma perna",
+            "Single leg takedown"
+          ],
+          "description": "Queda em que se controla apenas uma perna do oponente, normalmente na altura do joelho ou da coxa, e se finaliza desequilibrando-o sobre a perna de apoio. É usada em pé quando o oponente avança uma perna ou após uma finta. O objetivo é levá-lo ao chão e terminar por cima em uma posição dominante.",
+          "key_points": [
+            "Baixar o nível e colar o peito na perna presa.",
+            "Manter a cabeça do lado de dentro do corpo do oponente.",
+            "Finalizar a queda girando, levantando a perna ou varrendo a perna de apoio.",
+            "Segundo a IBJJF, o single leg com a cabeça fora do corpo do oponente é ilegal até 17 anos e para faixa branca; outras regras podem ser diferentes."
+          ],
+          "common_errors": [
+            "Deixar a cabeça fora do corpo do oponente, ficando exposto à guilhotina e, conforme a categoria, a uma falta.",
+            "Ficar pendurado na perna sem se mover nem finalizar.",
+            "Levantar a perna só com os braços, sem usar o quadril."
+          ],
+          "safety": [
+            "Segundo a IBJJF, a variação com a cabeça fora do corpo do oponente é ilegal até 17 anos e para faixa branca; outras regras podem ser diferentes.",
+            "Treinar com parceiros que dominem o amortecimento de queda e controlar a finalização para não torcer o joelho preso."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T060",
+      "canonical_slug": "arm-drag",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-back-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T060",
+      "seed_title_es": "Arm drag",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Arm drag",
+          "aliases": [
+            "Arrastre de brazo",
+            "Arrastre"
+          ],
+          "description": "Técnica en la que se tira del brazo del rival a través de su propio cuerpo, controlando muñeca y tríceps, para despejar el camino hacia su espalda. Desde de pie se usa para crear un ángulo y llegar a su costado o espalda sin necesidad de derribarlo de frente. Su objetivo es tomar la espalda y avanzar hacia el control de espalda.",
+          "key_points": [
+            "Controlar la muñeca y sujetar el brazo por encima del codo, cerca del tríceps.",
+            "Tirar en diagonal hacia la cadera propia mientras se da un paso al lado.",
+            "Pegar el pecho al costado del rival y buscar el cinturón o un cierre de manos por la espalda.",
+            "Encadenar con derribo o con la toma de espalda según la reacción."
+          ],
+          "common_errors": [
+            "Tirar solo con los brazos sin desplazar el cuerpo.",
+            "Agarrar demasiado abajo en el antebrazo, dejando que el rival libere el brazo.",
+            "Quedarse delante del rival en lugar de llegar a su costado."
+          ],
+          "safety": [
+            "Tirar del brazo con control y sin tirones bruscos que fuercen el hombro del compañero."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Arm drag",
+          "aliases": [
+            "Arm drag to the back"
+          ],
+          "description": "A technique in which you pull the opponent's arm across their own body, controlling the wrist and triceps, to clear a path to their back. From standing it is used to create an angle and get to the side or back without having to take them down head-on. The goal is to take the back and move toward back control.",
+          "key_points": [
+            "Control the wrist and grip the arm above the elbow, near the triceps.",
+            "Pull diagonally toward your own hip while stepping to the side.",
+            "Get your chest tight to the opponent's side and reach for the belt or a body lock from behind.",
+            "Chain into a takedown or back take depending on the reaction."
+          ],
+          "common_errors": [
+            "Pulling with the arms alone without moving the body.",
+            "Gripping too low on the forearm so the opponent can free the arm.",
+            "Staying in front of the opponent instead of getting to the side."
+          ],
+          "safety": [
+            "Pull the arm with control and avoid sudden jerks that strain your partner's shoulder."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Arm drag",
+          "aliases": [
+            "Arrastão de braço",
+            "Arrastão"
+          ],
+          "description": "Técnica em que se puxa o braço do oponente através do próprio corpo dele, controlando punho e tríceps, para abrir caminho até as costas. Em pé é usada para criar um ângulo e chegar à lateral ou às costas sem precisar derrubá-lo de frente. O objetivo é pegar as costas e avançar para a pegada nas costas.",
+          "key_points": [
+            "Controlar o punho e segurar o braço acima do cotovelo, perto do tríceps.",
+            "Puxar na diagonal em direção ao próprio quadril enquanto dá um passo para o lado.",
+            "Colar o peito na lateral do oponente e buscar a faixa ou um cadeado pelas costas.",
+            "Encadear com queda ou pegada nas costas conforme a reação."
+          ],
+          "common_errors": [
+            "Puxar só com os braços sem deslocar o corpo.",
+            "Segurar muito baixo no antebraço, deixando o oponente soltar o braço.",
+            "Ficar na frente do oponente em vez de chegar à lateral."
+          ],
+          "safety": [
+            "Puxar o braço com controle e sem trancos bruscos que forcem o ombro do parceiro."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T081",
+      "canonical_slug": "osoto-gari",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": "osoto-gari",
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "takedown",
+          "source_id": "src-ibjjf-rules-2024"
+        },
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "restriction",
+          "summary": "slam_illegal_all",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Osoto-gari",
+          "aliases": [
+            "Gran siega exterior",
+            "Osoto"
+          ],
+          "description": "Proyección de origen judoka en la que se desequilibra al rival hacia atrás sobre uno de sus talones y se siega su pierna de apoyo desde fuera con la propia pierna. Se usa con agarres de solapa y manga cuando el rival tiene el peso en la pierna adelantada o retrocede. Su objetivo es proyectarlo de espaldas y terminar arriba en control lateral.",
+          "key_points": [
+            "Romper el equilibrio hacia atrás y en diagonal antes de segar.",
+            "Pegar el pecho al rival y entrar con la pierna de apoyo al lado de la suya.",
+            "Segar con la parte posterior del muslo, de arriba hacia abajo.",
+            "Según IBJJF, un derribo que termina arriba con la posición estabilizada puntúa 2 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Intentar segar sin haber desequilibrado al rival.",
+            "Quedarse lejos y segar solo con la pierna.",
+            "Inclinarse hacia atrás y quedar expuesto al contraataque."
+          ],
+          "safety": [
+            "Según IBJJF, el slam está prohibido en todas las categorías; otras reglas pueden diferir. Acompañar la caída sin estampar al rival.",
+            "El compañero debe dominar la caída hacia atrás y la lateral; la nuca es la zona de riesgo en esta proyección."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Osoto-gari",
+          "aliases": [
+            "Major outer reap",
+            "Osoto"
+          ],
+          "description": "A judo-based throw in which you off-balance the opponent backward over one heel and reap their supporting leg from the outside with your own leg. It is used with lapel and sleeve grips when the opponent's weight is on the lead leg or they step back. The goal is to throw them onto their back and finish on top in side control.",
+          "key_points": [
+            "Break the balance backward and diagonally before reaping.",
+            "Get chest to chest and step your supporting foot beside theirs.",
+            "Reap with the back of the thigh, from top to bottom.",
+            "Under IBJJF rules, a takedown that ends on top with the position stabilized scores 2 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Trying to reap without having off-balanced the opponent.",
+            "Staying far away and reaping with the leg alone.",
+            "Leaning back and exposing yourself to a counter."
+          ],
+          "safety": [
+            "Under IBJJF rules, slamming is prohibited in all divisions; other rulesets may differ. Follow the fall down without slamming the opponent.",
+            "Your partner must know back and side breakfalls; the back of the head is the area at risk in this throw."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Osoto-gari",
+          "aliases": [
+            "Grande ceifada externa",
+            "Osoto"
+          ],
+          "description": "Projeção de origem no judô em que se desequilibra o oponente para trás sobre um dos calcanhares e se ceifa a perna de apoio dele por fora com a própria perna. É usada com pegadas de gola e manga quando o oponente tem o peso na perna da frente ou recua. O objetivo é projetá-lo de costas e terminar por cima no cem quilos.",
+          "key_points": [
+            "Quebrar o equilíbrio para trás e na diagonal antes de ceifar.",
+            "Colar o peito no oponente e entrar com a perna de apoio ao lado da dele.",
+            "Ceifar com a parte de trás da coxa, de cima para baixo.",
+            "Segundo a IBJJF, uma queda que termina por cima com a posição estabilizada vale 2 pontos; outras regras podem ser diferentes."
+          ],
+          "common_errors": [
+            "Tentar ceifar sem ter desequilibrado o oponente.",
+            "Ficar longe e ceifar só com a perna.",
+            "Inclinar-se para trás e ficar exposto ao contra-ataque."
+          ],
+          "safety": [
+            "Segundo a IBJJF, o slam é proibido em todas as categorias; outras regras podem ser diferentes. Acompanhar a queda sem bater o oponente contra o chão.",
+            "O parceiro deve dominar as quedas para trás e lateral; a nuca é a região de risco nesta projeção."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T082",
+      "canonical_slug": "o-goshi",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-kesa-gatame",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": "o-goshi",
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "takedown",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "O-goshi",
+          "aliases": [
+            "Gran cadera",
+            "Proyección de cadera"
+          ],
+          "description": "Proyección de cadera de origen judoka en la que se rodea la cintura o la espalda del rival, se coloca la cadera por delante de la suya y se le hace rodar sobre ella. Se usa con el rival cerca y con el peso hacia delante, a menudo tras controlar un brazo y la espalda. Su objetivo es proyectarlo de lado y terminar arriba en kesa-gatame.",
+          "key_points": [
+            "Desequilibrar al rival hacia delante, sobre las puntas de sus pies.",
+            "Meter la cadera más baja y más allá de la del rival, con las rodillas flexionadas.",
+            "Extender las piernas y girar el tronco para hacerlo rodar sobre la cadera.",
+            "Según IBJJF, un derribo que termina arriba con la posición estabilizada puntúa 2 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Quedarse con la cadera alta o a la altura de la del rival.",
+            "No pegar la espalda al pecho del rival y dejar espacio.",
+            "Soltar el control del brazo al proyectar y perder la posición final."
+          ],
+          "safety": [
+            "Mantener el control del brazo del compañero durante la caída para que pueda caer de lado.",
+            "El compañero debe dominar la caída lateral antes de practicar a intensidad."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "O-goshi",
+          "aliases": [
+            "Major hip throw",
+            "Hip throw"
+          ],
+          "description": "A judo-based hip throw in which you wrap the opponent's waist or back, place your hips in front of theirs and roll them over your hip. It is used when the opponent is close with their weight forward, often after controlling an arm and the back. The goal is to throw them onto their side and finish on top in kesa-gatame.",
+          "key_points": [
+            "Off-balance the opponent forward, onto their toes.",
+            "Get your hips lower than and past theirs, with knees bent.",
+            "Straighten the legs and turn the torso to roll them over the hip.",
+            "Under IBJJF rules, a takedown that ends on top with the position stabilized scores 2 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Keeping the hips high or level with the opponent's.",
+            "Leaving space instead of fitting your back against their chest.",
+            "Letting go of the arm during the throw and losing the finishing position."
+          ],
+          "safety": [
+            "Keep control of your partner's arm through the fall so they can land on their side.",
+            "Your partner must know the side breakfall before drilling at intensity."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "O-goshi",
+          "aliases": [
+            "Grande quadril",
+            "Projeção de quadril"
+          ],
+          "description": "Projeção de quadril de origem no judô em que se envolve a cintura ou as costas do oponente, se coloca o quadril à frente do dele e se faz o oponente rolar sobre ele. É usada com o oponente perto e com o peso para a frente, muitas vezes após controlar um braço e as costas. O objetivo é projetá-lo de lado e terminar por cima no kesa-gatame.",
+          "key_points": [
+            "Desequilibrar o oponente para a frente, sobre a ponta dos pés.",
+            "Colocar o quadril mais baixo e além do quadril do oponente, com os joelhos flexionados.",
+            "Estender as pernas e girar o tronco para fazê-lo rolar sobre o quadril.",
+            "Segundo a IBJJF, uma queda que termina por cima com a posição estabilizada vale 2 pontos; outras regras podem ser diferentes."
+          ],
+          "common_errors": [
+            "Ficar com o quadril alto ou na mesma altura do oponente.",
+            "Não colar as costas no peito do oponente e deixar espaço.",
+            "Soltar o controle do braço ao projetar e perder a posição final."
+          ],
+          "safety": [
+            "Manter o controle do braço do parceiro durante a queda para que ele caia de lado.",
+            "O parceiro deve dominar a queda lateral antes de treinar com intensidade."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T083",
+      "canonical_slug": "guard-pull",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rule-changes-2027",
+          "type": "restriction",
+          "summary": "double_guard_pull_20s_and_pants_grip_takedown",
+          "source_id": "src-ibjjf-rule-changes-2027"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Tirón a guardia",
+          "aliases": [
+            "Puxada para guarda",
+            "Guard pull",
+            "Sentarse a guardia"
+          ],
+          "description": "Acción de llevar el combate al suelo desde de pie sentándose y colocando al rival en la propia guardia, normalmente tras asegurar agarres. Se usa cuando se prefiere el juego de guardia al de derribos. Su objetivo es llegar a una guardia abierta con agarres y pies ya activos, sin conceder un pase inmediato.",
+          "key_points": [
+            "Asegurar al menos un buen agarre antes de sentarse.",
+            "Sentarse cerca del rival y conectar los pies a su cadera o piernas enseguida.",
+            "Llegar al suelo de lado o sentado, no plano de espaldas.",
+            "Según IBJJF, los cambios vigentes desde 2027-01-01 afectan al doble tirón a guardia (plazo de 20 s) y a los derribos con agarre al pantalón; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Sentarse lejos del rival sin agarres, regalando el pase de guardia.",
+            "Caer de golpe sobre la espalda o el coxis.",
+            "Saltar a la guardia cerrada, que según IBJJF está restringido."
+          ],
+          "safety": [
+            "Sentarse de forma controlada y no saltar sobre el compañero; según IBJJF saltar a guardia cerrada está restringido y desde 2027 es falta grave con descalificación.",
+            "Bajar apoyando la cadera de lado para proteger coxis y espalda."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Guard pull",
+          "aliases": [
+            "Pulling guard",
+            "Sitting to guard"
+          ],
+          "description": "The act of taking the match to the ground from standing by sitting down and bringing the opponent into your guard, usually after securing grips. It is used when you prefer guard play to takedowns. The goal is to land in an open guard with grips and feet already active, without giving up an immediate guard pass.",
+          "key_points": [
+            "Secure at least one good grip before sitting.",
+            "Sit close to the opponent and connect the feet to their hips or legs right away.",
+            "Land on your side or seated, not flat on your back.",
+            "Under IBJJF rules, changes in force from 2027-01-01 affect double guard pulls (20-second window) and takedowns with a pants grip; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Sitting far from the opponent with no grips, handing them the guard pass.",
+            "Dropping hard onto the back or tailbone.",
+            "Jumping to closed guard, which is restricted under IBJJF rules."
+          ],
+          "safety": [
+            "Sit down with control and do not jump onto your partner; under IBJJF rules jumping to closed guard is restricted and from 2027 it is a serious foul with disqualification.",
+            "Lower yourself onto the side of the hip to protect the tailbone and back."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Puxada para a guarda",
+          "aliases": [
+            "Puxar para a guarda",
+            "Guard pull"
+          ],
+          "description": "Ação de levar a luta para o chão a partir de em pé sentando e colocando o oponente na própria guarda, normalmente após garantir pegadas. É usada quando se prefere o jogo de guarda ao jogo de quedas. O objetivo é chegar a uma guarda aberta com pegadas e pés já ativos, sem conceder uma passagem de guarda imediata.",
+          "key_points": [
+            "Garantir pelo menos uma boa pegada antes de sentar.",
+            "Sentar perto do oponente e conectar os pés ao quadril ou às pernas dele imediatamente.",
+            "Chegar ao chão de lado ou sentado, não reto de costas.",
+            "Segundo a IBJJF, as mudanças vigentes desde 2027-01-01 afetam a puxada dupla para a guarda (prazo de 20 s) e as quedas com pegada na calça; outras regras podem ser diferentes."
+          ],
+          "common_errors": [
+            "Sentar longe do oponente sem pegadas, entregando a passagem de guarda.",
+            "Cair de uma vez sobre as costas ou o cóccix.",
+            "Pular na guarda fechada, o que é restrito segundo a IBJJF."
+          ],
+          "safety": [
+            "Sentar de forma controlada e não pular sobre o parceiro; segundo a IBJJF pular na guarda fechada é restrito e a partir de 2027 é falta grave com desclassificação.",
+            "Descer apoiando a lateral do quadril para proteger cóccix e costas."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T084",
+      "canonical_slug": "ankle-pick",
+      "discipline": "bjj",
+      "family": "takedown",
+      "kind": "technique",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": "kibisu-gaeshi",
+      "difficulty": 2,
+      "suggested_min_belt": "blue",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 2,
+          "summary": "takedown",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-kodokan-wiki-list",
+          "supports": "correspondencia con el nombre japonés",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Toma de tobillo",
+          "aliases": [
+            "Ankle pick",
+            "Kibisu-gaeshi"
+          ],
+          "description": "Derribo en el que se desequilibra al rival hacia delante o hacia un lado, normalmente tirando de la cabeza o el cuello del gi, y se recoge su tobillo adelantado para que caiga. Se usa de pie cuando el rival carga el peso en la pierna delantera o reacciona levantando la cabeza. Su objetivo es llevarlo al suelo y terminar arriba en control lateral.",
+          "key_points": [
+            "Crear el desequilibrio con la mano de arriba antes de ir al tobillo.",
+            "Bajar el nivel flexionando las piernas, no solo la espalda.",
+            "Recoger el tobillo y empujar en diagonal para que el rival caiga de espaldas o de lado.",
+            "Según IBJJF, un derribo que termina arriba con la posición estabilizada puntúa 2 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Ir al tobillo sin haber cargado el peso del rival en esa pierna.",
+            "Agacharse en exceso y quedar expuesto a un sprawl o a la guillotina.",
+            "No seguir hacia la posición superior tras la caída."
+          ],
+          "safety": [
+            "Controlar la terminación para que el compañero pueda caer; practicar con quien domine la caída hacia atrás y lateral."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Ankle pick",
+          "aliases": [
+            "Ankle pick takedown",
+            "Kibisu-gaeshi"
+          ],
+          "description": "A takedown in which you off-balance the opponent forward or to the side, usually by pulling the head or the gi collar, and scoop their lead ankle so they fall. It is used standing when the opponent loads weight onto the lead leg or reacts by lifting the head. The goal is to take them down and finish on top in side control.",
+          "key_points": [
+            "Create the off-balance with the top hand before reaching for the ankle.",
+            "Change levels by bending the legs, not just the back.",
+            "Scoop the ankle and drive diagonally so the opponent falls onto their back or side.",
+            "Under IBJJF rules, a takedown that ends on top with the position stabilized scores 2 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Reaching for the ankle before the opponent's weight is on that leg.",
+            "Bending over too far and leaving yourself open to a sprawl or guillotine.",
+            "Not following through to the top position after the fall."
+          ],
+          "safety": [
+            "Control the finish so your partner can breakfall; drill with someone who knows back and side breakfalls."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Ankle pick",
+          "aliases": [
+            "Pegada de tornozelo",
+            "Kibisu-gaeshi"
+          ],
+          "description": "Queda em que se desequilibra o oponente para a frente ou para o lado, normalmente puxando a cabeça ou a gola do kimono, e se recolhe o tornozelo da frente para que ele caia. É usada em pé quando o oponente carrega o peso na perna da frente ou reage levantando a cabeça. O objetivo é levá-lo ao chão e terminar por cima no cem quilos.",
+          "key_points": [
+            "Criar o desequilíbrio com a mão de cima antes de ir ao tornozelo.",
+            "Baixar o nível flexionando as pernas, não só as costas.",
+            "Recolher o tornozelo e empurrar na diagonal para que o oponente caia de costas ou de lado.",
+            "Segundo a IBJJF, uma queda que termina por cima com a posição estabilizada vale 2 pontos; outras regras podem ser diferentes."
+          ],
+          "common_errors": [
+            "Ir ao tornozelo sem ter carregado o peso do oponente naquela perna.",
+            "Abaixar demais e ficar exposto a um sprawl ou à guilhotina.",
+            "Não seguir para a posição por cima após a queda."
+          ],
+          "safety": [
+            "Controlar a finalização da queda para que o parceiro possa amortecer; treinar com quem domine as quedas para trás e lateral."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}

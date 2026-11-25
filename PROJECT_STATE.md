@@ -36,3 +36,9 @@ Deuda y criterios no cumplidos del gate Foundation:
 - Los Jest de integración usan la DB local compartida; aislar por esquema/DB efímera cuando crezca la suite.
 
 Siguiente: merge de la PR con CI verde → E00-03 y E00-04.
+
+## Sesión 2026-11-25 — contenido de conocimiento V1 (E03-01, parcial)
+- Paquete `packages/knowledge-content` (@mas/knowledge-content): 87 técnicas con variantes y grafo (137 aristas), 25 artículos ES/EN/PT, 37 fuentes verificadas, catálogo candidato de 390 técnicas.
+- Comandos: `node --test "test/**/*.test.mjs"` → 14/14; `node scripts/validate.mjs` → válido; 0 documentos elegibles para RAG (nada revisado).
+- Bloqueo: revisión de instructor autorizado (muestra mínima en `packages/knowledge-content/docs/REVIEW_GUIDE.md`).
+- Riesgo: reglas IBJJF cambian el 2027-01-01; tabla de técnicas ilegales extraída automáticamente, pendiente de cotejo.

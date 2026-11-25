@@ -1,0 +1,2240 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "guards",
+  "techniques": [
+    {
+      "id": "T009",
+      "canonical_slug": "closed-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-closed-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-closed-guard",
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "restriction",
+          "summary": "jump_closed_guard_restricted",
+          "source_id": "src-ibjjf-rules-2024"
+        },
+        {
+          "ruleset": "ibjjf-rule-changes-2027",
+          "type": "restriction",
+          "summary": "jump_closed_guard_severe_foul_2027",
+          "source_id": "src-ibjjf-rule-changes-2027"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T009",
+      "seed_title_es": "Guardia cerrada",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia cerrada",
+          "aliases": [
+            "Guardia completa",
+            "Closed guard",
+            "Guarda fechada"
+          ],
+          "description": "Posición desde abajo en la que las piernas rodean la cintura del rival con los tobillos cruzados y la cadera pegada a él. Es la guardia de referencia para controlar la postura del contrario y trabajar con calma, ya que impide que avance mientras las piernas estén cerradas. El objetivo es romper su postura, obtener agarres dominantes y atacar con barridos y sumisiones.",
+          "key_points": [
+            "Rodillas apretadas y tobillos cruzados por detrás de la espalda del rival.",
+            "Agarres de solapa y manga (o de cuello y muñeca sin gi) para controlar la postura.",
+            "Amenazas típicas: barridos, estrangulación de solapa, llave de brazo, triángulo y omoplata.",
+            "Si el rival se levanta o abre las piernas, pasar a guardia abierta en lugar de insistir."
+          ],
+          "common_errors": [
+            "Mantener las piernas cerradas sin hacer nada: posición estática y sin amenaza.",
+            "Dejar que el rival enderece la postura y controle la cadera.",
+            "Cruzar los tobillos sin apretar las rodillas, facilitando la apertura."
+          ],
+          "safety": [
+            "Según IBJJF, saltar a la guardia cerrada está restringido y desde 2027-01-01 se considera falta grave con descalificación; entrar siempre sentándose o tirando de forma controlada. Otras reglas pueden diferir."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Closed guard",
+          "aliases": [
+            "Full guard",
+            "Closed guard"
+          ],
+          "description": "A bottom position in which the legs wrap the opponent's waist with the ankles crossed and the hips tight to them. It is the reference guard for controlling the opponent's posture and working calmly, since they cannot advance while the legs stay closed. The goal is to break their posture, get dominant grips and attack with sweeps and submissions.",
+          "key_points": [
+            "Knees squeezed and ankles crossed behind the opponent's back.",
+            "Collar and sleeve grips (or neck and wrist in no-gi) to control posture.",
+            "Typical threats: sweeps, collar choke, armbar, triangle and omoplata.",
+            "If the opponent stands or opens the legs, switch to open guard rather than forcing it."
+          ],
+          "common_errors": [
+            "Holding the legs closed while doing nothing: static and non-threatening.",
+            "Letting the opponent straighten their posture and control the hips.",
+            "Crossing the ankles without squeezing the knees, making the guard easy to open."
+          ],
+          "safety": [
+            "Under IBJJF rules, jumping to closed guard is restricted and from 2027-01-01 counts as a serious foul with disqualification; always enter by sitting or pulling with control. Other rulesets may differ."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda fechada",
+          "aliases": [
+            "Guarda completa",
+            "Closed guard"
+          ],
+          "description": "Posição por baixo em que as pernas envolvem a cintura do oponente com os tornozelos cruzados e o quadril colado nele. É a guarda de referência para controlar a postura do adversário e trabalhar com calma, já que ele não avança enquanto as pernas estiverem fechadas. O objetivo é quebrar a postura dele, obter pegadas dominantes e atacar com raspagens e finalizações.",
+          "key_points": [
+            "Joelhos apertados e tornozelos cruzados atrás das costas do oponente.",
+            "Pegadas de gola e manga (ou de pescoço e punho no no-gi) para controlar a postura.",
+            "Ameaças típicas: raspagens, estrangulamento de gola, chave de braço, triângulo e omoplata.",
+            "Se o oponente levantar ou abrir as pernas, passar para a guarda aberta em vez de insistir."
+          ],
+          "common_errors": [
+            "Manter as pernas fechadas sem fazer nada: posição estática e sem ameaça.",
+            "Deixar o oponente endireitar a postura e controlar o quadril.",
+            "Cruzar os tornozelos sem apertar os joelhos, facilitando a abertura."
+          ],
+          "safety": [
+            "Segundo a IBJJF, pular na guarda fechada é restrito e a partir de 2027-01-01 é considerado falta grave com desclassificação; entrar sempre sentando ou puxando de forma controlada. Outras regras podem ser diferentes."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T010",
+      "canonical_slug": "open-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-open-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-open-guard",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T010",
+      "seed_title_es": "Guardia abierta",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia abierta",
+          "aliases": [
+            "Open guard",
+            "Guarda aberta"
+          ],
+          "description": "Familia de posiciones desde abajo en las que las piernas no están cerradas alrededor del rival y se usan junto a los brazos como puntos de contacto para controlarlo a distancia. Es la base del juego de guardia moderno y aparece en cuanto la guardia cerrada se abre o se tira a guardia. El objetivo es gestionar la distancia, impedir el pase y crear ángulos para barrer o atacar.",
+          "key_points": [
+            "Al menos un punto de contacto activo con los pies y otro con las manos.",
+            "Cadera móvil y orientada hacia el rival, nunca plana de espaldas.",
+            "Amenazas típicas: barridos, inversiones, toma de espalda y entradas a sumisión.",
+            "Si se pierden los puntos de contacto, recuperar media guardia o marcos y rearmar."
+          ],
+          "common_errors": [
+            "Dejar los pies apoyados en el suelo y los brazos lejos, sin contacto.",
+            "Quedarse plano de espaldas con las piernas estiradas.",
+            "Agarrar sin plan: contacto que no amenaza ni controla la distancia."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Open guard",
+          "aliases": [
+            "Open guard"
+          ],
+          "description": "A family of bottom positions in which the legs are not closed around the opponent and are used along with the arms as contact points to control them at range. It is the basis of the modern guard game and appears as soon as the closed guard opens or you pull guard. The goal is to manage distance, stop the pass and create angles to sweep or attack.",
+          "key_points": [
+            "At least one active contact point with the feet and one with the hands.",
+            "Mobile hips pointed at the opponent, never flat on your back.",
+            "Typical threats: sweeps, inversions, back takes and submission entries.",
+            "If you lose the contact points, recover half guard or frames and rebuild."
+          ],
+          "common_errors": [
+            "Leaving the feet on the mat and the arms away, with no contact.",
+            "Lying flat on the back with the legs extended.",
+            "Gripping with no plan: contact that neither threatens nor manages distance."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda aberta",
+          "aliases": [
+            "Open guard"
+          ],
+          "description": "Família de posições por baixo em que as pernas não estão fechadas em volta do oponente e são usadas junto com os braços como pontos de contato para controlá-lo à distância. É a base do jogo de guarda moderno e aparece assim que a guarda fechada se abre ou se puxa para a guarda. O objetivo é administrar a distância, impedir a passagem de guarda e criar ângulos para raspar ou atacar.",
+          "key_points": [
+            "Pelo menos um ponto de contato ativo com os pés e outro com as mãos.",
+            "Quadril móvel e apontado para o oponente, nunca reto de costas.",
+            "Ameaças típicas: raspagens, inversões, pegada nas costas e entradas de finalização.",
+            "Se perder os pontos de contato, repor a meia-guarda ou o enquadramento e rearmar."
+          ],
+          "common_errors": [
+            "Deixar os pés apoiados no chão e os braços longe, sem contato.",
+            "Ficar reto de costas com as pernas esticadas.",
+            "Fazer pegadas sem plano: contato que não ameaça nem controla a distância."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T011",
+      "canonical_slug": "half-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-half-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-half-guard",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T011",
+      "seed_title_es": "Media guardia",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Media guardia",
+          "aliases": [
+            "Half guard",
+            "Meia-guarda"
+          ],
+          "description": "Posición desde abajo en la que se controla una sola pierna del rival entre las propias, normalmente de lado y con el codo y la rodilla haciendo de marcos. Aparece a menudo como etapa intermedia cuando el rival está pasando la guardia o cuando se recupera desde una posición peor. El objetivo es recuperar el underhook y el ángulo para barrer, volver a guardia completa o buscar la espalda.",
+          "key_points": [
+            "Estar de lado, nunca plano de espaldas, con la rodilla de arriba como marco.",
+            "Disputar el underhook y evitar que el rival controle la cabeza y el brazo.",
+            "Amenazas típicas: barridos, toma de espalda y entradas a enredos de piernas.",
+            "Si el rival aplana la posición, reconstruir los marcos antes de atacar."
+          ],
+          "common_errors": [
+            "Quedarse plano y solo con los tobillos cruzados sobre la pierna del rival.",
+            "Dejar el brazo de abajo atrapado bajo el peso del rival.",
+            "Controlar la pierna tan abajo que el rival libere la rodilla con facilidad."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Half guard",
+          "aliases": [
+            "Half guard"
+          ],
+          "description": "A bottom position in which you control just one of the opponent's legs between your own, usually on your side with the elbow and knee acting as frames. It often appears as an intermediate stage when the opponent is passing or when you recover from a worse position. The goal is to regain the underhook and the angle to sweep, return to full guard or hunt the back.",
+          "key_points": [
+            "Stay on your side, never flat, with the top knee acting as a frame.",
+            "Fight for the underhook and stop the opponent controlling your head and arm.",
+            "Typical threats: sweeps, back takes and entries into leg entanglements.",
+            "If the opponent flattens you, rebuild the frames before attacking."
+          ],
+          "common_errors": [
+            "Lying flat with nothing but the ankles crossed over the opponent's leg.",
+            "Leaving the bottom arm trapped under the opponent's weight.",
+            "Controlling the leg so low that the opponent frees the knee easily."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Meia-guarda",
+          "aliases": [
+            "Half guard"
+          ],
+          "description": "Posição por baixo em que se controla apenas uma perna do oponente entre as próprias, normalmente de lado e com o cotovelo e o joelho servindo de enquadramento. Aparece muitas vezes como etapa intermediária quando o oponente está passando a guarda ou quando se recupera de uma posição pior. O objetivo é retomar o underhook e o ângulo para raspar, voltar à guarda completa ou buscar as costas.",
+          "key_points": [
+            "Ficar de lado, nunca reto de costas, com o joelho de cima como enquadramento.",
+            "Disputar o underhook e evitar que o oponente controle cabeça e braço.",
+            "Ameaças típicas: raspagens, pegada nas costas e entradas em enroscos de pernas.",
+            "Se o oponente achatar a posição, reconstruir o enquadramento antes de atacar."
+          ],
+          "common_errors": [
+            "Ficar reto de costas e só com os tornozelos cruzados sobre a perna do oponente.",
+            "Deixar o braço de baixo preso sob o peso do oponente.",
+            "Controlar a perna tão embaixo que o oponente libera o joelho com facilidade."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T012",
+      "canonical_slug": "butterfly-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-butterfly-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-butterfly-guard",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T012",
+      "seed_title_es": "Guardia mariposa",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia mariposa",
+          "aliases": [
+            "Butterfly guard",
+            "Guarda borboleta",
+            "Guardia de gancho"
+          ],
+          "description": "Guardia sentada en la que los empeines se colocan por dentro de los muslos del rival como ganchos, con la espalda activa y los brazos buscando control del tronco. Se usa a corta distancia, cuando el rival está de rodillas o agachado. El objetivo es elevar y desequilibrar con los ganchos para barrer y pasar arriba.",
+          "key_points": [
+            "Sentado con la espalda recta y la cadera cerca de la del rival.",
+            "Ganchos por dentro de los muslos, con las rodillas separadas.",
+            "Amenazas típicas: barrido de mariposa, barrido a un lado, toma de espalda y entradas a guardia X.",
+            "Buscar underhook o control de la cabeza y el brazo para dirigir el barrido."
+          ],
+          "common_errors": [
+            "Quedarse tumbado de espaldas en lugar de sentado y activo.",
+            "Ganchos superficiales, solo con la punta del pie.",
+            "Dejar que el rival aplaste la cadera y neutralice los ganchos."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Butterfly guard",
+          "aliases": [
+            "Butterfly guard",
+            "Hook guard"
+          ],
+          "description": "A seated guard in which the insteps are placed inside the opponent's thighs as hooks, with an active back and the arms hunting upper-body control. It is used at close range, when the opponent is on their knees or crouched. The goal is to lift and off-balance them with the hooks in order to sweep and come up on top.",
+          "key_points": [
+            "Sit up with a straight back and hips close to the opponent's.",
+            "Hooks inside the thighs, with the knees apart.",
+            "Typical threats: butterfly sweep, sweep to the side, back takes and X-guard entries.",
+            "Look for an underhook or head-and-arm control to steer the sweep."
+          ],
+          "common_errors": [
+            "Lying flat on the back instead of staying seated and active.",
+            "Shallow hooks using only the toes.",
+            "Letting the opponent flatten your hips and kill the hooks."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda borboleta",
+          "aliases": [
+            "Butterfly guard",
+            "Guarda de gancho"
+          ],
+          "description": "Guarda sentada em que os peitos dos pés são colocados por dentro das coxas do oponente como ganchos, com as costas ativas e os braços buscando controle do tronco. É usada na distância curta, quando o oponente está de joelhos ou agachado. O objetivo é elevar e desequilibrar com os ganchos para raspar e chegar por cima.",
+          "key_points": [
+            "Sentado com as costas retas e o quadril perto do quadril do oponente.",
+            "Ganchos por dentro das coxas, com os joelhos afastados.",
+            "Ameaças típicas: raspagem de borboleta, raspagem para o lado, pegada nas costas e entradas na guarda X.",
+            "Buscar underhook ou controle de cabeça e braço para direcionar a raspagem."
+          ],
+          "common_errors": [
+            "Ficar deitado de costas em vez de sentado e ativo.",
+            "Ganchos superficiais, só com a ponta do pé.",
+            "Deixar o oponente achatar o quadril e neutralizar os ganchos."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T013",
+      "canonical_slug": "de-la-riva-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-de-la-riva",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-de-la-riva",
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-bjjheroes-delariva",
+          "supports": "atribución del nombre de la guardia",
+          "evidence": "documented"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T013",
+      "seed_title_es": "Guardia De La Riva",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia De La Riva",
+          "aliases": [
+            "DLR",
+            "De La Riva",
+            "Guarda De La Riva"
+          ],
+          "description": "Guardia abierta en la que un pie engancha por fuera el muslo de la pierna adelantada del rival, con el otro pie en su cadera o bíceps y una mano controlando su tobillo. Se usa cuando el rival está de pie o con una rodilla arriba intentando pasar. El objetivo es mantenerlo desequilibrado sobre una pierna para barrer, invertir o llegar a su espalda.",
+          "key_points": [
+            "Gancho de De La Riva profundo, por fuera del muslo y con el talón enganchado.",
+            "Controlar el tobillo o el pantalón de la pierna enganchada con la mano del mismo lado.",
+            "Amenazas típicas: barridos de berimbolo y de tirón, toma de espalda y entradas a single leg X.",
+            "Mantener la cadera móvil y el otro pie activo en cadera o bíceps."
+          ],
+          "common_errors": [
+            "Gancho poco profundo que el rival retira con un paso atrás.",
+            "Perder el control del tobillo y quedar con la pierna colgando.",
+            "Quedarse plano y dejar que el rival aplaste la rodilla contra el pecho."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "De La Riva guard",
+          "aliases": [
+            "DLR",
+            "De La Riva"
+          ],
+          "description": "An open guard in which one foot hooks the outside of the opponent's lead thigh, with the other foot on their hip or biceps and a hand controlling their ankle. It is used when the opponent is standing or has a knee up trying to pass. The goal is to keep them off-balance over one leg so you can sweep, invert or get to their back.",
+          "key_points": [
+            "A deep De La Riva hook, outside the thigh with the heel engaged.",
+            "Control the ankle or pant leg of the hooked leg with the same-side hand.",
+            "Typical threats: berimbolo and pull sweeps, back takes and single leg X entries.",
+            "Keep the hips mobile and the other foot active on the hip or biceps."
+          ],
+          "common_errors": [
+            "A shallow hook the opponent removes by stepping back.",
+            "Losing the ankle control and leaving the leg dangling.",
+            "Going flat and letting the opponent staple your knee to your chest."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda De La Riva",
+          "aliases": [
+            "DLR",
+            "De La Riva"
+          ],
+          "description": "Guarda aberta em que um pé engancha por fora a coxa da perna da frente do oponente, com o outro pé no quadril ou no bíceps dele e uma mão controlando o tornozelo. É usada quando o oponente está em pé ou com um joelho levantado tentando passar. O objetivo é mantê-lo desequilibrado sobre uma perna para raspar, inverter ou chegar às costas.",
+          "key_points": [
+            "Gancho de De La Riva profundo, por fora da coxa e com o calcanhar engatado.",
+            "Controlar o tornozelo ou a calça da perna enganchada com a mão do mesmo lado.",
+            "Ameaças típicas: berimbolo e raspagens de puxada, pegada nas costas e entradas no single leg X.",
+            "Manter o quadril móvel e o outro pé ativo no quadril ou no bíceps."
+          ],
+          "common_errors": [
+            "Gancho raso que o oponente retira com um passo para trás.",
+            "Perder o controle do tornozelo e ficar com a perna solta.",
+            "Ficar reto de costas e deixar o oponente prensar o joelho contra o peito."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T014",
+      "canonical_slug": "reverse-de-la-riva-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-reverse-de-la-riva",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-reverse-de-la-riva",
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T014",
+      "seed_title_es": "Reverse De La Riva",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Reverse De La Riva",
+          "aliases": [
+            "RDLR",
+            "De La Riva invertida",
+            "Guarda De La Riva invertida"
+          ],
+          "description": "Guardia abierta en la que el gancho se coloca por dentro del muslo del rival, con la espinilla cruzada frente a su rodilla y la mano controlando su pierna o su cadera. Aparece sobre todo frente a pases de rodilla cortada y presiones por dentro. El objetivo es frenar la rodilla que pasa, girar la cadera y recuperar o atacar hacia barridos y enredos de piernas.",
+          "key_points": [
+            "Gancho por dentro del muslo, con la espinilla como marco frente a su rodilla.",
+            "Controlar el pantalón a la altura de la rodilla o el tobillo del rival.",
+            "Amenazas típicas: barridos, entradas a enredos de piernas y toma de espalda por debajo.",
+            "Mantener el codo del lado de la presión pegado para no perder el marco."
+          ],
+          "common_errors": [
+            "Dejar que el rival aplane la cadera y enderece la espinilla de marco.",
+            "Perder el agarre de la pierna y permitir el pase de rodilla cortada.",
+            "Quedarse de espaldas sin girar la cadera hacia el rival."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Reverse De La Riva guard",
+          "aliases": [
+            "RDLR",
+            "Reverse De La Riva"
+          ],
+          "description": "An open guard in which the hook goes inside the opponent's thigh, with the shin crossed in front of their knee and a hand controlling their leg or hip. It mostly appears against knee-cut passes and inside pressure. The goal is to stop the passing knee, turn the hips and recover or attack into sweeps and leg entanglements.",
+          "key_points": [
+            "Hook inside the thigh, with the shin framing in front of their knee.",
+            "Control the pant leg at the opponent's knee or ankle.",
+            "Typical threats: sweeps, leg entanglement entries and back takes from underneath.",
+            "Keep the elbow on the pressure side tight so you do not lose the frame."
+          ],
+          "common_errors": [
+            "Letting the opponent flatten your hips and straighten the framing shin.",
+            "Losing the leg grip and allowing the knee cut.",
+            "Staying on your back without turning the hips toward the opponent."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda De La Riva invertida",
+          "aliases": [
+            "RDLR",
+            "Reverse De La Riva"
+          ],
+          "description": "Guarda aberta em que o gancho é colocado por dentro da coxa do oponente, com a canela cruzada à frente do joelho dele e a mão controlando sua perna ou quadril. Aparece sobretudo contra passagens de joelho cortante e pressões por dentro. O objetivo é frear o joelho que passa, girar o quadril e repor a guarda ou atacar com raspagens e enroscos de pernas.",
+          "key_points": [
+            "Gancho por dentro da coxa, com a canela como enquadramento à frente do joelho dele.",
+            "Controlar a calça na altura do joelho ou do tornozelo do oponente.",
+            "Ameaças típicas: raspagens, entradas em enroscos de pernas e pegada nas costas por baixo.",
+            "Manter o cotovelo do lado da pressão colado para não perder o enquadramento."
+          ],
+          "common_errors": [
+            "Deixar o oponente achatar o quadril e esticar a canela de enquadramento.",
+            "Perder a pegada da perna e permitir a passagem de joelho cortante.",
+            "Ficar de costas sem girar o quadril em direção ao oponente."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T015",
+      "canonical_slug": "x-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-x-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-x-guard",
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T015",
+      "seed_title_es": "Guardia X",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia X",
+          "aliases": [
+            "X-guard",
+            "Guarda X"
+          ],
+          "description": "Guardia desde abajo en la que se trabaja por debajo del rival de pie, con las piernas formando una X alrededor de una de sus piernas y las manos controlando el otro tobillo o la cadera. Se usa cuando el rival está de pie y se ha conseguido meter la cadera por debajo de él. El objetivo es eliminar su base para barrerlo o levantarlo y terminar arriba.",
+          "key_points": [
+            "Cadera debajo del rival y pecho orientado hacia su pierna atrapada.",
+            "Una pierna por delante de su muslo y la otra enganchada tras su rodilla, formando la X.",
+            "Amenazas típicas: barridos a ambos lados, elevaciones, toma de espalda y entradas a single leg X.",
+            "Controlar el tobillo libre del rival para limitar sus pasos."
+          ],
+          "common_errors": [
+            "Quedarse al lado y no debajo, perdiendo la estructura de la X.",
+            "Soltar el tobillo libre y permitir que recupere la base.",
+            "Permanecer estático: el rival puede retirar la pierna y aplastar."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "X-guard",
+          "aliases": [
+            "X guard"
+          ],
+          "description": "A bottom guard in which you work underneath a standing opponent, with your legs forming an X around one of their legs and your hands controlling the other ankle or their hip. It is used when the opponent is standing and you have managed to get your hips underneath them. The goal is to take away their base so you can sweep or elevate them and finish on top.",
+          "key_points": [
+            "Hips underneath the opponent and chest facing their trapped leg.",
+            "One leg in front of their thigh and the other hooked behind their knee, forming the X.",
+            "Typical threats: sweeps to either side, elevations, back takes and single leg X entries.",
+            "Control the opponent's free ankle to limit their steps."
+          ],
+          "common_errors": [
+            "Sitting beside rather than underneath them, losing the X structure.",
+            "Releasing the free ankle and letting them rebuild base.",
+            "Staying static: the opponent can pull the leg out and flatten you."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda X",
+          "aliases": [
+            "X-guard"
+          ],
+          "description": "Guarda por baixo em que se trabalha debaixo do oponente em pé, com as pernas formando um X em volta de uma das pernas dele e as mãos controlando o outro tornozelo ou o quadril. É usada quando o oponente está em pé e se conseguiu colocar o quadril por baixo dele. O objetivo é retirar a base dele para raspar ou elevá-lo e terminar por cima.",
+          "key_points": [
+            "Quadril debaixo do oponente e peito voltado para a perna presa dele.",
+            "Uma perna à frente da coxa e a outra enganchada atrás do joelho, formando o X.",
+            "Ameaças típicas: raspagens para os dois lados, elevações, pegada nas costas e entradas no single leg X.",
+            "Controlar o tornozelo livre do oponente para limitar os passos dele."
+          ],
+          "common_errors": [
+            "Ficar ao lado e não embaixo, perdendo a estrutura do X.",
+            "Soltar o tornozelo livre e permitir que ele recupere a base.",
+            "Ficar estático: o oponente pode tirar a perna e achatar a posição."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T016",
+      "canonical_slug": "single-leg-x-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-single-leg-x",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-single-leg-x",
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T016",
+      "seed_title_es": "Single Leg X",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "El registro no incluye reglas ni fuente reglamentaria: si se quiere citar las restricciones IBJJF de llaves de pierna (kneebar solo marrón/negro adultos; llave recta de tobillo ilegal para blanca y juvenil 16-17 desde 2027-01-01), añadirlas antes en 'rules' y 'source_refs'."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Single Leg X",
+          "aliases": [
+            "SLX",
+            "Ashi garami",
+            "Single leg X"
+          ],
+          "description": "Guardia desde abajo en la que se atrapa una pierna del rival entre las propias, con un pie en su cadera y la otra pierna cruzada por detrás de su muslo. Se usa frente a un rival de pie o de rodillas y es una de las posiciones centrales del juego de piernas moderno. El objetivo es desequilibrarlo sobre una pierna para barrer, llegar a guardia X o entrar a ataques de pierna.",
+          "key_points": [
+            "Pie en la cadera del rival y rodillas apretadas sobre su muslo.",
+            "Pecho orientado hacia la pierna atrapada y cadera activa.",
+            "Amenazas típicas: barridos, elevaciones, paso a guardia X y entradas a llaves de pierna.",
+            "Mantener controlado su talón o tobillo para que no retire la pierna."
+          ],
+          "common_errors": [
+            "Tener las piernas sueltas alrededor de su pierna, sin pinza.",
+            "Dejar que el rival gire hacia el lado libre y aplaste la cadera.",
+            "Perder el pie de la cadera y quedar a distancia de pase."
+          ],
+          "safety": [
+            "Las entradas a llaves de pierna desde esta posición se trabajan despacio y con control; varias llaves de pierna tienen restricciones por cinturón y edad, así que conviene comprobar el reglamento vigente de la competición."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Single leg X",
+          "aliases": [
+            "SLX",
+            "Ashi garami",
+            "Single leg X guard"
+          ],
+          "description": "A bottom guard in which you trap one of the opponent's legs between your own, with one foot on their hip and the other leg crossed behind their thigh. It is used against a standing or kneeling opponent and is one of the central positions of the modern leg game. The goal is to off-balance them over one leg to sweep, move to X-guard or enter leg attacks.",
+          "key_points": [
+            "Foot on the opponent's hip and knees pinched over their thigh.",
+            "Chest facing the trapped leg with active hips.",
+            "Typical threats: sweeps, elevations, transition to X-guard and leg lock entries.",
+            "Keep their heel or ankle controlled so they cannot pull the leg out."
+          ],
+          "common_errors": [
+            "Leaving the legs loose around their leg, with no pinch.",
+            "Letting the opponent turn toward the free side and flatten your hips.",
+            "Losing the foot on the hip and ending up at passing range."
+          ],
+          "safety": [
+            "Leg lock entries from this position are drilled slowly and under control; several leg locks are restricted by belt and age, so check the ruleset in force for your competition."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Single leg X",
+          "aliases": [
+            "SLX",
+            "Ashi garami",
+            "Guarda single leg X"
+          ],
+          "description": "Guarda por baixo em que se prende uma perna do oponente entre as próprias, com um pé no quadril dele e a outra perna cruzada atrás da coxa. É usada contra um oponente em pé ou de joelhos e é uma das posições centrais do jogo de pernas moderno. O objetivo é desequilibrá-lo sobre uma perna para raspar, passar para a guarda X ou entrar em ataques de perna.",
+          "key_points": [
+            "Pé no quadril do oponente e joelhos apertados sobre a coxa dele.",
+            "Peito voltado para a perna presa e quadril ativo.",
+            "Ameaças típicas: raspagens, elevações, passagem para a guarda X e entradas de chaves de perna.",
+            "Manter o calcanhar ou o tornozelo dele controlado para que não retire a perna."
+          ],
+          "common_errors": [
+            "Deixar as pernas soltas em volta da perna dele, sem pinça.",
+            "Deixar o oponente girar para o lado livre e achatar o quadril.",
+            "Perder o pé no quadril e ficar na distância de passagem."
+          ],
+          "safety": [
+            "As entradas de chaves de perna a partir desta posição são treinadas devagar e com controle; várias chaves de perna têm restrições por faixa e idade, por isso convém verificar o regulamento vigente da competição."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T017",
+      "canonical_slug": "spider-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-spider-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-spider-guard",
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T017",
+      "seed_title_es": "Guardia araña",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "El registro no incluye reglas ni fuente reglamentaria: si se quiere citar que la omoplata es ilegal en IBJJF de 4 a 15 años, añadirlo antes en 'rules' y 'source_refs'."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia araña",
+          "aliases": [
+            "Spider guard",
+            "Guarda aranha"
+          ],
+          "description": "Guardia abierta de gi en la que se controlan las dos mangas del rival y se colocan los pies en sus bíceps, o uno en el bíceps y otro en la cadera. Se usa frente a un rival de pie o de rodillas con postura alta. El objetivo es estirar y desequilibrar sus brazos para abrir espacios, barrer o entrar a triángulos y omoplatas.",
+          "key_points": [
+            "Agarres firmes de ambas mangas, con los codos cerca del cuerpo.",
+            "Piernas extendidas o flexionadas según la distancia, empujando en los bíceps.",
+            "Amenazas típicas: barridos, triángulo, omoplata y paso a guardia lazo.",
+            "Alternar tensión y relajación de las piernas para romper la postura del rival."
+          ],
+          "common_errors": [
+            "Soltar una manga: la posición se desmonta casi siempre con una sola mano libre.",
+            "Dejar las piernas rígidas y estiradas, sin ajustar la distancia.",
+            "Permitir que el rival junte las rodillas y baje los codos para pasar."
+          ],
+          "safety": [
+            "La omoplata tiene restricciones por edad en competición: comprobar el reglamento vigente antes de usarla con menores."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Spider guard",
+          "aliases": [
+            "Spider guard"
+          ],
+          "description": "A gi open guard in which you control both of the opponent's sleeves and place your feet on their biceps, or one on a biceps and one on the hip. It is used against a standing or kneeling opponent with an upright posture. The goal is to stretch and off-balance their arms to open space, sweep or enter triangles and omoplatas.",
+          "key_points": [
+            "Strong grips on both sleeves, with the elbows close to the body.",
+            "Legs extended or bent depending on range, pushing into the biceps.",
+            "Typical threats: sweeps, triangle, omoplata and transition to lasso guard.",
+            "Alternate tension and relaxation in the legs to break the opponent's posture."
+          ],
+          "common_errors": [
+            "Losing one sleeve grip: the position usually collapses with one hand free.",
+            "Keeping the legs stiff and straight without adjusting range.",
+            "Letting the opponent bring the knees together and the elbows down to pass."
+          ],
+          "safety": [
+            "The omoplata is subject to age restrictions in competition: check the ruleset in force before using it with children."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda aranha",
+          "aliases": [
+            "Spider guard"
+          ],
+          "description": "Guarda aberta de kimono em que se controlam as duas mangas do oponente e se colocam os pés nos bíceps dele, ou um no bíceps e outro no quadril. É usada contra um oponente em pé ou de joelhos com postura alta. O objetivo é esticar e desequilibrar os braços dele para abrir espaços, raspar ou entrar em triângulos e omoplatas.",
+          "key_points": [
+            "Pegadas firmes nas duas mangas, com os cotovelos próximos ao corpo.",
+            "Pernas esticadas ou flexionadas conforme a distância, empurrando nos bíceps.",
+            "Ameaças típicas: raspagens, triângulo, omoplata e passagem para a guarda laço.",
+            "Alternar tensão e relaxamento das pernas para quebrar a postura do oponente."
+          ],
+          "common_errors": [
+            "Soltar uma manga: a posição quase sempre desmonta com uma mão livre.",
+            "Deixar as pernas rígidas e esticadas, sem ajustar a distância.",
+            "Permitir que o oponente junte os joelhos e baixe os cotovelos para passar."
+          ],
+          "safety": [
+            "A omoplata tem restrições por idade em competição: verificar o regulamento vigente antes de usá-la com crianças."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T018",
+      "canonical_slug": "lasso-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-lasso-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-lasso-guard",
+      "japanese_name": null,
+      "difficulty": 3,
+      "suggested_min_belt": "blue",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T018",
+      "seed_title_es": "Guardia lazo",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "El registro no incluye reglas ni fuente reglamentaria: si se quiere citar que la omoplata es ilegal en IBJJF de 4 a 15 años, añadirlo antes en 'rules' y 'source_refs'."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia lazo",
+          "aliases": [
+            "Lasso",
+            "Lasso guard",
+            "Guarda laço"
+          ],
+          "description": "Guardia abierta de gi en la que una pierna se enrosca por fuera del brazo del rival, con el pie pasando por debajo de su axila, mientras la mano controla esa manga. Se usa para neutralizar un brazo y limitar la movilidad del rival a corta y media distancia. El objetivo es mantenerlo atascado con un brazo fuera de juego para barrer o atacar el otro lado.",
+          "key_points": [
+            "Enroscar la pierna por fuera del brazo y mantener la manga controlada.",
+            "Segunda pierna activa en cadera, bíceps o rodilla del rival.",
+            "Amenazas típicas: barridos, omoplata, triángulo y paso a guardia araña.",
+            "Mantener la cadera móvil para evitar que el rival aplaste el lazo."
+          ],
+          "common_errors": [
+            "Enroscar la pierna pero soltar la manga, dejando que el rival saque el brazo.",
+            "Lazo demasiado superficial, que se deshace al girar el rival.",
+            "Quedarse plano y dejar que el rival avance por el lado libre."
+          ],
+          "safety": [
+            "La omoplata tiene restricciones por edad en competición: comprobar el reglamento vigente antes de usarla con menores."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Lasso guard",
+          "aliases": [
+            "Lasso"
+          ],
+          "description": "A gi open guard in which one leg wraps around the outside of the opponent's arm, with the foot passing under their armpit, while your hand controls that sleeve. It is used to neutralize one arm and limit the opponent's mobility at close and medium range. The goal is to keep them stuck with one arm out of play so you can sweep or attack the other side.",
+          "key_points": [
+            "Wrap the leg around the outside of the arm and keep the sleeve controlled.",
+            "Keep the second leg active on the hip, biceps or knee.",
+            "Typical threats: sweeps, omoplata, triangle and transition to spider guard.",
+            "Keep the hips mobile so the opponent cannot flatten the lasso."
+          ],
+          "common_errors": [
+            "Wrapping the leg but losing the sleeve, letting the opponent pull the arm out.",
+            "A shallow lasso that unwinds when the opponent turns.",
+            "Going flat and letting the opponent advance on the free side."
+          ],
+          "safety": [
+            "The omoplata is subject to age restrictions in competition: check the ruleset in force before using it with children."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda laço",
+          "aliases": [
+            "Lasso",
+            "Lasso guard"
+          ],
+          "description": "Guarda aberta de kimono em que uma perna enrosca por fora do braço do oponente, com o pé passando por baixo da axila dele, enquanto a mão controla aquela manga. É usada para neutralizar um braço e limitar a movimentação do oponente na distância curta e média. O objetivo é mantê-lo travado com um braço fora de jogo para raspar ou atacar o outro lado.",
+          "key_points": [
+            "Enroscar a perna por fora do braço e manter a manga controlada.",
+            "Segunda perna ativa no quadril, bíceps ou joelho do oponente.",
+            "Ameaças típicas: raspagens, omoplata, triângulo e passagem para a guarda aranha.",
+            "Manter o quadril móvel para evitar que o oponente achate o laço."
+          ],
+          "common_errors": [
+            "Enroscar a perna mas soltar a manga, deixando o oponente tirar o braço.",
+            "Laço raso, que se desfaz quando o oponente gira.",
+            "Ficar reto de costas e deixar o oponente avançar pelo lado livre."
+          ],
+          "safety": [
+            "A omoplata tem restrições por idade em competição: verificar o regulamento vigente antes de usá-la com crianças."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T019",
+      "canonical_slug": "collar-sleeve-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi"
+      ],
+      "initial_position": {
+        "position": "pos-collar-sleeve",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-collar-sleeve",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T019",
+      "seed_title_es": "Guardia collar y manga",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "El registro no incluye reglas ni fuente reglamentaria: si se quiere citar que la omoplata es ilegal en IBJJF de 4 a 15 años, añadirlo antes en 'rules' y 'source_refs'."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia collar y manga",
+          "aliases": [
+            "Collar sleeve",
+            "Collar and sleeve",
+            "Guarda gola e manga"
+          ],
+          "description": "Guardia abierta de gi en la que una mano controla la solapa a la altura del cuello y la otra una manga, con un pie en el bíceps o la cadera y la otra pierna en la rodilla o el costado del rival. Se usa frente a un rival de pie o de rodillas para mantenerlo lejos y con la postura rota. El objetivo es controlar la postura y el brazo para barrer o atacar con triángulo y llaves de brazo.",
+          "key_points": [
+            "Agarre de solapa profundo y codo pegado al cuerpo para sostener la tensión.",
+            "Pie en el bíceps del brazo de la manga controlada.",
+            "Amenazas típicas: barridos, triángulo, llave de brazo y omoplata.",
+            "Mantener el ángulo girando la cadera hacia el lado del agarre de manga."
+          ],
+          "common_errors": [
+            "Tirar de la solapa con el brazo estirado y perder fuerza.",
+            "Dejar que el rival libere la manga y junte los codos.",
+            "Quedarse de frente sin crear ángulo."
+          ],
+          "safety": [
+            "La omoplata tiene restricciones por edad en competición: comprobar el reglamento vigente antes de usarla con menores."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Collar-and-sleeve guard",
+          "aliases": [
+            "Collar sleeve",
+            "Collar and sleeve"
+          ],
+          "description": "A gi open guard in which one hand controls the lapel near the neck and the other a sleeve, with one foot on the biceps or hip and the other leg on the opponent's knee or side. It is used against a standing or kneeling opponent to keep them at range with broken posture. The goal is to control posture and one arm in order to sweep or attack with triangles and armbars.",
+          "key_points": [
+            "A deep collar grip with the elbow tight to the body to hold the tension.",
+            "Foot on the biceps of the arm whose sleeve you control.",
+            "Typical threats: sweeps, triangle, armbar and omoplata.",
+            "Keep the angle by turning your hips toward the sleeve-grip side."
+          ],
+          "common_errors": [
+            "Pulling the collar with a straight arm and losing power.",
+            "Letting the opponent strip the sleeve grip and bring the elbows together.",
+            "Staying square with no angle."
+          ],
+          "safety": [
+            "The omoplata is subject to age restrictions in competition: check the ruleset in force before using it with children."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda gola e manga",
+          "aliases": [
+            "Collar sleeve",
+            "Gola e manga"
+          ],
+          "description": "Guarda aberta de kimono em que uma mão controla a gola na altura do pescoço e a outra uma manga, com um pé no bíceps ou no quadril e a outra perna no joelho ou na lateral do oponente. É usada contra um oponente em pé ou de joelhos para mantê-lo longe e com a postura quebrada. O objetivo é controlar a postura e um braço para raspar ou atacar com triângulo e chaves de braço.",
+          "key_points": [
+            "Pegada de gola profunda e cotovelo colado ao corpo para sustentar a tensão.",
+            "Pé no bíceps do braço cuja manga se controla.",
+            "Ameaças típicas: raspagens, triângulo, chave de braço e omoplata.",
+            "Manter o ângulo girando o quadril para o lado da pegada de manga."
+          ],
+          "common_errors": [
+            "Puxar a gola com o braço esticado e perder força.",
+            "Deixar o oponente soltar a manga e juntar os cotovelos.",
+            "Ficar de frente sem criar ângulo."
+          ],
+          "safety": [
+            "A omoplata tem restrições por idade em competição: verificar o regulamento vigente antes de usá-la com crianças."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T020",
+      "canonical_slug": "z-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-z-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-z-guard",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T020",
+      "seed_title_es": "Guardia Z",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia Z",
+          "aliases": [
+            "Z-guard",
+            "Media guardia de rodilla escudo",
+            "Knee shield"
+          ],
+          "description": "Variante de media guardia en la que la rodilla de arriba se coloca atravesada sobre el pecho o el abdomen del rival como escudo, con el pie de abajo enganchando su pierna. Se usa cuando el rival presiona desde arriba en media guardia. El objetivo es mantener la distancia con el escudo de rodilla para barrer, recuperar la guardia completa o buscar la espalda.",
+          "key_points": [
+            "Rodilla cruzada sobre el pecho del rival y codo del mismo lado conectado a ella.",
+            "Estar de lado, con el pie de abajo enganchando su muslo.",
+            "Amenazas típicas: barridos, paso a mariposa o guardia X y toma de espalda.",
+            "Disputar el underhook o controlar su cabeza para no quedar aplastado."
+          ],
+          "common_errors": [
+            "Dejar la rodilla baja, a la altura del abdomen, y permitir que el rival la aplaste.",
+            "Quedarse plano de espaldas y perder el escudo.",
+            "Olvidar el pie de abajo y permitir que el rival libere la pierna."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Z-guard",
+          "aliases": [
+            "Knee shield half guard",
+            "Knee shield"
+          ],
+          "description": "A half guard variation in which the top knee is placed across the opponent's chest or stomach as a shield, with the bottom foot hooking their leg. It is used when the opponent applies pressure from the top in half guard. The goal is to keep distance with the knee shield so you can sweep, recover full guard or hunt the back.",
+          "key_points": [
+            "Knee across the opponent's chest with the same-side elbow connected to it.",
+            "Stay on your side, with the bottom foot hooking their thigh.",
+            "Typical threats: sweeps, transition to butterfly or X-guard, and back takes.",
+            "Fight for the underhook or control their head so you are not flattened."
+          ],
+          "common_errors": [
+            "Letting the knee slide low to the stomach, where the opponent can crush it.",
+            "Going flat on your back and losing the shield.",
+            "Forgetting the bottom foot and letting the opponent free the leg."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda Z",
+          "aliases": [
+            "Z-guard",
+            "Meia-guarda com escudo de joelho",
+            "Knee shield"
+          ],
+          "description": "Variação de meia-guarda em que o joelho de cima é colocado atravessado sobre o peito ou o abdômen do oponente como escudo, com o pé de baixo enganchando a perna dele. É usada quando o oponente pressiona por cima na meia-guarda. O objetivo é manter a distância com o escudo de joelho para raspar, repor a guarda completa ou buscar as costas.",
+          "key_points": [
+            "Joelho atravessado sobre o peito do oponente e cotovelo do mesmo lado conectado a ele.",
+            "Ficar de lado, com o pé de baixo enganchando a coxa dele.",
+            "Ameaças típicas: raspagens, passagem para a borboleta ou guarda X e pegada nas costas.",
+            "Disputar o underhook ou controlar a cabeça dele para não ser achatado."
+          ],
+          "common_errors": [
+            "Deixar o joelho baixo, na altura do abdômen, e permitir que o oponente o amasse.",
+            "Ficar reto de costas e perder o escudo.",
+            "Esquecer o pé de baixo e permitir que o oponente libere a perna."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T021",
+      "canonical_slug": "k-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-k-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-k-guard",
+      "japanese_name": null,
+      "difficulty": 4,
+      "suggested_min_belt": "purple",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T021",
+      "seed_title_es": "Guardia K",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "El registro no incluye reglas ni fuente reglamentaria: si se quiere citar las restricciones IBJJF de llaves de pierna (kneebar solo marrón/negro adultos; llave recta de tobillo ilegal para blanca y juvenil 16-17 desde 2027-01-01), añadirlas antes en 'rules' y 'source_refs'."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia K",
+          "aliases": [
+            "K-guard",
+            "Guarda K"
+          ],
+          "description": "Guardia abierta en la que, tumbado de lado o semiinvertido, se atrapa una pierna del rival con un brazo por dentro y las propias piernas forman una K alrededor de su muslo y su cadera. Se usa frente a un rival de rodillas o agachado y es habitual como entrada a ataques de pierna y a la espalda. El objetivo es controlar su pierna y su cadera para invertir, barrer o entrar a enredos de piernas.",
+          "key_points": [
+            "Brazo por dentro de la pierna del rival y mano controlando su cadera o pantalón.",
+            "Piernas formando la K: una espinilla frente a su cadera y la otra pierna cruzada.",
+            "Amenazas típicas: entradas a enredo de piernas, barridos e inversiones hacia la espalda.",
+            "Mantener la cabeza y los hombros activos para no quedar aplastado de espaldas."
+          ],
+          "common_errors": [
+            "Perder el control de la cadera del rival y quedar solo con la pierna.",
+            "Quedarse plano sin usar la inversión ni el giro.",
+            "Insistir en la K cuando el rival ya se ha puesto de pie y ha roto la estructura."
+          ],
+          "safety": [
+            "Las entradas a llaves de pierna desde esta posición se trabajan despacio y con control; varias llaves de pierna tienen restricciones por cinturón y edad, así que conviene comprobar el reglamento vigente de la competición."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "K-guard",
+          "aliases": [
+            "K guard"
+          ],
+          "description": "An open guard in which, lying on your side or semi-inverted, you trap one of the opponent's legs with an arm on the inside while your own legs form a K around their thigh and hip. It is used against a kneeling or crouched opponent and is a common entry to leg attacks and the back. The goal is to control their leg and hip so you can invert, sweep or enter leg entanglements.",
+          "key_points": [
+            "Arm inside the opponent's leg with the hand controlling their hip or pant leg.",
+            "Legs forming the K: one shin in front of their hip and the other leg crossed.",
+            "Typical threats: leg entanglement entries, sweeps and inversions to the back.",
+            "Keep head and shoulders active so you are not flattened onto your back."
+          ],
+          "common_errors": [
+            "Losing control of the opponent's hip and holding only the leg.",
+            "Staying flat without using inversion or rotation.",
+            "Insisting on the K after the opponent has stood up and broken the structure."
+          ],
+          "safety": [
+            "Leg lock entries from this position are drilled slowly and under control; several leg locks are restricted by belt and age, so check the ruleset in force for your competition."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda K",
+          "aliases": [
+            "K-guard"
+          ],
+          "description": "Guarda aberta em que, deitado de lado ou semi-invertido, se prende uma perna do oponente com um braço por dentro e as próprias pernas formam um K em volta da coxa e do quadril dele. É usada contra um oponente de joelhos ou agachado e é comum como entrada para ataques de perna e para as costas. O objetivo é controlar a perna e o quadril dele para inverter, raspar ou entrar em enroscos de pernas.",
+          "key_points": [
+            "Braço por dentro da perna do oponente e mão controlando o quadril ou a calça dele.",
+            "Pernas formando o K: uma canela à frente do quadril dele e a outra perna cruzada.",
+            "Ameaças típicas: entradas em enrosco de pernas, raspagens e inversões para as costas.",
+            "Manter cabeça e ombros ativos para não ser achatado de costas."
+          ],
+          "common_errors": [
+            "Perder o controle do quadril do oponente e ficar só com a perna.",
+            "Ficar reto de costas sem usar a inversão nem o giro.",
+            "Insistir no K quando o oponente já ficou em pé e quebrou a estrutura."
+          ],
+          "safety": [
+            "As entradas de chaves de perna a partir desta posição são treinadas devagar e com controle; várias chaves de perna têm restrições por faixa e idade, por isso convém verificar o regulamento vigente da competição."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T022",
+      "canonical_slug": "fifty-fifty-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-fifty-fifty",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-fifty-fifty",
+      "japanese_name": null,
+      "difficulty": 4,
+      "suggested_min_belt": "purple",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T022",
+      "seed_title_es": "Guardia 50/50",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "El registro no incluye reglas ni fuente reglamentaria: si se quiere citar las restricciones IBJJF de llaves de pierna (kneebar solo marrón/negro adultos; llave recta de tobillo ilegal para blanca y juvenil 16-17 desde 2027-01-01), añadirlas antes en 'rules' y 'source_refs'."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia 50/50",
+          "aliases": [
+            "50/50",
+            "Cincuenta cincuenta"
+          ],
+          "description": "Enredo de piernas simétrico en el que cada luchador tiene una pierna del otro entre las suyas, con los pies cruzados a la altura de la cadera, de modo que ambos tienen las mismas opciones. Aparece en el juego de piernas y en algunos barridos y es frecuente que ambos busquen a la vez barrido o ataque de pierna. El objetivo es ganar el ángulo y el control del talón antes que el rival para barrer o atacar la pierna.",
+          "key_points": [
+            "Posición simétrica: lo que uno puede hacer, el otro también.",
+            "Ganar el ángulo girando la cadera y controlando el pie o el talón del rival.",
+            "Amenazas típicas: barridos, llave recta de tobillo y, en categorías permitidas, kneebar.",
+            "Si no hay ventaja, salir hacia un pase o una posición de control en lugar de estancarse."
+          ],
+          "common_errors": [
+            "Estancarse sin ángulo ni control, intercambiando presión inútil.",
+            "Girar hacia el lado equivocado y regalar el ángulo al rival.",
+            "Buscar la sumisión antes de asegurar el control del talón y la cadera."
+          ],
+          "safety": [
+            "Toda llave de pierna desde aquí se aplica de forma lenta y controlada, soltando de inmediato al tap.",
+            "Varias llaves de pierna (llave recta de tobillo, kneebar) tienen restricciones por cinturón y edad: comprobar el reglamento vigente de la competición antes de usarlas."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "50/50 guard",
+          "aliases": [
+            "50/50",
+            "Fifty-fifty"
+          ],
+          "description": "A symmetrical leg entanglement in which each athlete has one of the other's legs between their own, with the feet crossed at hip height, so both have the same options. It appears in the leg game and in some sweeps, and both athletes often hunt a sweep or leg attack at the same time. The goal is to win the angle and heel control before your opponent in order to sweep or attack the leg.",
+          "key_points": [
+            "A symmetrical position: whatever you can do, your opponent can do too.",
+            "Win the angle by turning the hips and controlling the opponent's foot or heel.",
+            "Typical threats: sweeps, straight ankle lock and, in permitted divisions, kneebar.",
+            "If you have no advantage, exit toward a pass or a control position instead of stalling."
+          ],
+          "common_errors": [
+            "Stalling with no angle or control, trading useless pressure.",
+            "Turning the wrong way and handing the angle to the opponent.",
+            "Hunting the submission before securing heel and hip control."
+          ],
+          "safety": [
+            "Every leg lock from here is applied slowly and under control, releasing immediately on the tap.",
+            "Several leg locks (straight ankle lock, kneebar) are restricted by belt and age: check the ruleset in force for your competition before using them."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda 50/50",
+          "aliases": [
+            "50/50",
+            "Cinquenta e cinquenta"
+          ],
+          "description": "Enrosco de pernas simétrico em que cada lutador tem uma perna do outro entre as suas, com os pés cruzados na altura do quadril, de modo que ambos têm as mesmas opções. Aparece no jogo de pernas e em algumas raspagens, e é comum que os dois busquem ao mesmo tempo raspagem ou ataque de perna. O objetivo é ganhar o ângulo e o controle do calcanhar antes do oponente para raspar ou atacar a perna.",
+          "key_points": [
+            "Posição simétrica: o que um pode fazer, o outro também.",
+            "Ganhar o ângulo girando o quadril e controlando o pé ou o calcanhar do oponente.",
+            "Ameaças típicas: raspagens, chave reta de tornozelo e, nas categorias permitidas, kneebar.",
+            "Se não houver vantagem, sair para uma passagem ou posição de controle em vez de travar a luta."
+          ],
+          "common_errors": [
+            "Travar sem ângulo nem controle, trocando pressão inútil.",
+            "Girar para o lado errado e entregar o ângulo ao oponente.",
+            "Buscar a finalização antes de garantir o controle do calcanhar e do quadril."
+          ],
+          "safety": [
+            "Toda chave de perna daqui é aplicada de forma lenta e controlada, soltando imediatamente ao toque (tap).",
+            "Várias chaves de perna (chave reta de tornozelo, kneebar) têm restrições por faixa e idade: verificar o regulamento vigente da competição antes de usá-las."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T023",
+      "canonical_slug": "seated-guard-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-seated-guard",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-seated-guard",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T023",
+      "seed_title_es": "Guardia sentada",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia sentada",
+          "aliases": [
+            "Seated guard",
+            "Guarda sentada",
+            "Juego sentado"
+          ],
+          "description": "Posición de guardia en la que se permanece sentado frente al rival, con las manos apoyadas o agarrando y los pies libres para enganchar o hacer de marcos. Es el punto de partida de muchas guardias abiertas modernas y del juego de piernas, y aparece al tirar a guardia o al incorporarse desde abajo. El objetivo es mantenerse por delante del rival, disputar agarres y entrar a mariposa, single leg X o la espalda.",
+          "key_points": [
+            "Sentarse con la espalda activa y el peso listo para desplazarse, no apoyado hacia atrás.",
+            "Manos y pies peleando los agarres y los apoyos del rival.",
+            "Amenazas típicas: entradas a mariposa y guardia X, arm drag a la espalda y enredos de piernas.",
+            "Si el rival presiona la cabeza o los hombros, girar o recular en lugar de quedarse tumbado."
+          ],
+          "common_errors": [
+            "Dejarse caer de espaldas al primer empuje.",
+            "Sentarse con las piernas estiradas y pasivas.",
+            "Permitir que el rival controle la cabeza y rodee por el costado."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Seated guard",
+          "aliases": [
+            "Seated guard",
+            "Sitting guard"
+          ],
+          "description": "A guard position in which you stay seated facing the opponent, with the hands posted or gripping and the feet free to hook or frame. It is the starting point of many modern open guards and of the leg game, and appears when you pull guard or sit up from the bottom. The goal is to stay in front of the opponent, fight for grips and enter butterfly, single leg X or the back.",
+          "key_points": [
+            "Sit with an active back and your weight ready to move, not leaning back.",
+            "Hands and feet fighting for grips and for the opponent's posts.",
+            "Typical threats: butterfly and X-guard entries, arm drag to the back and leg entanglements.",
+            "If the opponent pressures your head or shoulders, turn or scoot back instead of lying down."
+          ],
+          "common_errors": [
+            "Falling onto your back at the first push.",
+            "Sitting with the legs straight and passive.",
+            "Letting the opponent control your head and circle around your side."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Guarda sentada",
+          "aliases": [
+            "Seated guard",
+            "Jogo sentado"
+          ],
+          "description": "Posição de guarda em que se permanece sentado de frente para o oponente, com as mãos apoiadas ou em pegada e os pés livres para enganchar ou servir de enquadramento. É o ponto de partida de muitas guardas abertas modernas e do jogo de pernas, e aparece ao puxar para a guarda ou ao se sentar a partir de baixo. O objetivo é ficar à frente do oponente, disputar pegadas e entrar na borboleta, no single leg X ou nas costas.",
+          "key_points": [
+            "Sentar com as costas ativas e o peso pronto para se deslocar, não apoiado para trás.",
+            "Mãos e pés disputando as pegadas e os apoios do oponente.",
+            "Ameaças típicas: entradas na borboleta e na guarda X, arrastão de braço para as costas e enroscos de pernas.",
+            "Se o oponente pressionar a cabeça ou os ombros, girar ou recuar em vez de ficar deitado."
+          ],
+          "common_errors": [
+            "Deixar-se cair de costas no primeiro empurrão.",
+            "Sentar com as pernas esticadas e passivas.",
+            "Permitir que o oponente controle a cabeça e contorne pela lateral."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T024",
+      "canonical_slug": "turtle-position",
+      "discipline": "bjj",
+      "family": "guard",
+      "kind": "position",
+      "game_phase": "guard_bottom",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-turtle",
+        "role": "bottom"
+      },
+      "final_position": null,
+      "position_ref": "pos-turtle",
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T024",
+      "seed_title_es": "Guardia tortuga",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Guardia tortuga",
+          "aliases": [
+            "Tortuga",
+            "Turtle",
+            "Tartaruga",
+            "Posición de tortuga"
+          ],
+          "description": "Posición defensiva en la que se está de rodillas y con los codos pegados a las rodillas, con la espalda redondeada y la cabeza protegida. Aparece al defender un derribo, al perder la guardia o al girar para evitar un control superior. El objetivo es protegerse del control de espalda y del cuello mientras se busca recuperar la guardia, levantarse o invertir la posición.",
+          "key_points": [
+            "Codos dentro, junto a las rodillas, sin dejar espacios para los ganchos del rival.",
+            "Cuello protegido: barbilla al pecho y manos listas para defender la solapa y las muñecas.",
+            "Amenazas que se reciben: toma de espalda, guillotina y estrangulaciones frontales.",
+            "Salidas habituales: recuperar guardia girando bajo el rival, levantarse o rodar a sentado."
+          ],
+          "common_errors": [
+            "Quedarse estático: cada segundo facilita la toma de espalda.",
+            "Dejar los codos fuera y permitir los ganchos o el cinturón.",
+            "Levantar la cabeza y exponer el cuello a una guillotina."
+          ],
+          "safety": [
+            "Las estrangulaciones frontales desde esta posición se aplican de forma lenta y controlada y se sueltan de inmediato al tap; no practicarlas sin supervisión."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Turtle",
+          "aliases": [
+            "Turtle position"
+          ],
+          "description": "A defensive position in which you are on your knees with the elbows tight to the knees, the back rounded and the head protected. It appears when defending a takedown, when losing the guard or when turning to avoid top control. The goal is to protect yourself from back control and from the neck being attacked while you work to recover guard, stand up or reverse the position.",
+          "key_points": [
+            "Elbows in, next to the knees, leaving no gaps for the opponent's hooks.",
+            "Neck protected: chin to chest and hands ready to defend the collar and wrists.",
+            "Threats you face: back takes, guillotine and front chokes.",
+            "Common exits: recovering guard by turning under the opponent, standing up, or rolling to seated."
+          ],
+          "common_errors": [
+            "Staying static: every second makes the back take easier.",
+            "Letting the elbows flare and allowing hooks or a belt grip.",
+            "Lifting the head and exposing the neck to a guillotine."
+          ],
+          "safety": [
+            "Front chokes from this position are applied slowly and under control and released immediately on the tap; do not drill them without supervision."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Tartaruga",
+          "aliases": [
+            "Turtle",
+            "Posição de tartaruga"
+          ],
+          "description": "Posição defensiva em que se fica de joelhos e com os cotovelos colados aos joelhos, com as costas arredondadas e a cabeça protegida. Aparece ao defender uma queda, ao perder a guarda ou ao girar para evitar um controle por cima. O objetivo é se proteger da pegada nas costas e dos ataques ao pescoço enquanto se busca repor a guarda, levantar ou inverter a posição.",
+          "key_points": [
+            "Cotovelos para dentro, junto aos joelhos, sem deixar espaços para os ganchos do oponente.",
+            "Pescoço protegido: queixo no peito e mãos prontas para defender a gola e os punhos.",
+            "Ameaças que se recebe: pegada nas costas, guilhotina e estrangulamentos frontais.",
+            "Saídas comuns: repor a guarda girando por baixo do oponente, levantar ou rolar para sentado."
+          ],
+          "common_errors": [
+            "Ficar estático: cada segundo facilita a pegada nas costas.",
+            "Deixar os cotovelos abertos e permitir os ganchos ou a pegada na faixa.",
+            "Levantar a cabeça e expor o pescoço a uma guilhotina."
+          ],
+          "safety": [
+            "Os estrangulamentos frontais a partir desta posição são aplicados de forma lenta e controlada e soltos imediatamente ao toque (tap); não treiná-los sem supervisão."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}

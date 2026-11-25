@@ -1,0 +1,58 @@
+{
+  "id": "A018",
+  "slug": "categorias-competicion",
+  "discipline": "bjj",
+  "category": "rules",
+  "title": {
+    "es": "Categorías de competición",
+    "en": "Competition Divisions",
+    "pt": "Categorias de competição"
+  },
+  "summary": {
+    "es": "Cómo se organizan las categorías de competición por edad, cinturón, peso y modalidad según el IBJJF Rules Book v6.2 y los cambios de 2027.",
+    "en": "How competition divisions are organized by age, belt, weight and format under the IBJJF Rules Book v6.2 and the 2027 changes.",
+    "pt": "Como se organizam as categorias de competição por idade, faixa, peso e modalidade segundo o IBJJF Rules Book v6.2 e as mudanças de 2027."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Divisiones de edad calculadas por año de nacimiento (General Competition Guidelines art. 1); pesaje con uniforme (8.3.3); existencia de categoría absoluta",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Nueva división Máster 8 (66+) y Máster 7 de 61 a 65 años",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ajp-regulations",
+      "supports": "AJP: no se puede volver a competir en un cinturón inferior",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Divisiones de edad leídas del PDF v6.2 con una sola consulta automática: confirmar contra el original.",
+    "La consulta al PDF no devolvió nombres de categorías de peso ni límites en kg: no se listan; el revisor puede añadirlos desde la tabla oficial.",
+    "La frase sobre competir con el cinturón registrado oficialmente en la IBJJF no tiene cita: confirmar."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

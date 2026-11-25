@@ -1,0 +1,55 @@
+{
+  "id": "A021",
+  "slug": "entrenamiento-cooperativo",
+  "discipline": "bjj",
+  "category": "methodology",
+  "title": {
+    "es": "Entrenamiento cooperativo y progresivo",
+    "en": "Cooperative and Progressive Training",
+    "pt": "Treino cooperativo e progressivo"
+  },
+  "summary": {
+    "es": "Del drilling cooperativo al sparring: qué aportan la dinámica ecológica y el enfoque basado en restricciones al diseño de juegos de posición y sparring progresivo.",
+    "en": "From cooperative drilling to sparring: what ecological dynamics and the constraints-led approach bring to designing positional games and progressive sparring.",
+    "pt": "Do drill cooperativo ao rola: o que a dinâmica ecológica e a abordagem baseada em restrições trazem ao planejamento de treinos de posição e rola progressivo."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-krabben-2019",
+      "supports": "Combate como sinergia interpersonal; sparring variado esencial; ejercicios sin oposición entrenan aspectos parciales",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-chow-2023",
+      "supports": "Enfoque basado en restricciones, pedagogía no lineal y entornos de aprendizaje representativos",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [
+    "T003",
+    "T048"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "La progresión en cuatro pasos y los ejemplos de restricciones son propuesta general sin fuente: validar con un instructor.",
+    "Confirmar que 'Chow y colaboradores' y 'Krabben y colaboradores' describen correctamente la autoría."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

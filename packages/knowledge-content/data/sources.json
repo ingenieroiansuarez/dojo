@@ -1,0 +1,791 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Registro de fuentes reales usadas como referencia. Ningún texto de estas fuentes se copió: el contenido MAS es redacción original que las cita. 'verification' describe cómo se comprobó que la fuente existe y qué se leyó de ella; no equivale a revisión experta del contenido MAS.",
+  "sources": [
+    {
+      "id": "src-ibjjf-rules-2024",
+      "kind": "rulebook",
+      "tier": "primary_rule",
+      "title": "IBJJF Rules Book, version 6.2 (June 2024)",
+      "authors": [
+        "International Brazilian Jiu-Jitsu Federation"
+      ],
+      "year": 2024,
+      "publisher": "IBJJF",
+      "url": "https://ibjjf.com/books-videos",
+      "language": "en",
+      "verification": {
+        "method": "pdf_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Leídos art. 2.5, 3.1, 4.1-4.6, 5, 6.2.2(W), 7.1-7.2, 8.1-8.3, tabla de movimientos ilegales y duración de combates. La tabla por cinturón se extrajo automáticamente del PDF: confirmar contra el original antes de publicar."
+      },
+      "license_note": "Reglamento citado como referencia; no se reproduce."
+    },
+    {
+      "id": "src-ibjjf-rule-changes-2027",
+      "kind": "rulebook",
+      "tier": "primary_rule",
+      "title": "IBJJF Rule Changes 2027 (vigentes desde 2027-01-01)",
+      "authors": [
+        "International Brazilian Jiu-Jitsu Federation"
+      ],
+      "year": 2026,
+      "publisher": "IBJJF",
+      "url": "https://ibjjf.com/rule-changes-2027",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Cambios: saltar a guardia cerrada pasa a falta grave con descalificación; la llave recta de tobillo pasa a ilegal para juveniles y cinturones blancos; nueva división Master 8; reglas de uniforme No-Gi, entre otros."
+      },
+      "license_note": "Citado como referencia."
+    },
+    {
+      "id": "src-ibjjf-graduation-2026",
+      "kind": "rulebook",
+      "tier": "primary_rule",
+      "title": "IBJJF General System of Graduation (June 2026)",
+      "authors": [
+        "International Brazilian Jiu-Jitsu Federation"
+      ],
+      "year": 2026,
+      "publisher": "IBJJF",
+      "url": "https://ibjjf.com/graduation-system",
+      "language": "en",
+      "verification": {
+        "method": "pdf_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Leídos art. 1.1-1.2 (orden de cinturones), 2.1-2.2 (edades, transición a los 16), 3.1 (tiempos mínimos), 4.1 (grados), 6.1-6.2 (quién firma). Edad mínima de negro: confirmar en el original (extracción ambigua 18/19)."
+      },
+      "license_note": "Citado como referencia."
+    },
+    {
+      "id": "src-kodokan-wiki-list",
+      "kind": "web",
+      "tier": "encyclopedic_secondary",
+      "title": "List of judo techniques (Wikipedia, en)",
+      "authors": [
+        "Wikipedia contributors"
+      ],
+      "year": 2026,
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/List_of_judo_techniques",
+      "language": "en",
+      "verification": {
+        "method": "search_excerpt",
+        "verified_at": "2026-11-25",
+        "notes": "Usado solo para la correspondencia de nombres japoneses (sankaku-jime, hadaka-jime, okuri-eri-jime, ude-garami, juji-gatame, kata-gatame, kesa-gatame, ashi-hishigi, sode-guruma-jime, morote-gari). Fuente secundaria: idealmente sustituir por la lista oficial del Kodokan."
+      },
+      "license_note": "CC BY-SA; solo se cita, no se copia texto."
+    },
+    {
+      "id": "src-tsukuba-kano",
+      "kind": "web",
+      "tier": "primary_institutional",
+      "title": "Dr. KANO Jigoro, The Pioneer of Judo",
+      "authors": [
+        "University of Tsukuba"
+      ],
+      "year": 2026,
+      "publisher": "University of Tsukuba",
+      "url": "https://www.tsukuba.ac.jp/en/about/history/kano/",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Kano nació en 1860; fundó el Kodokan en 1882; principios seiryoku-zenyo y jita-kyoei; 23 años director de la Escuela Normal Superior; primer miembro asiático del COI."
+      },
+      "license_note": "Citado como referencia."
+    },
+    {
+      "id": "src-ijf-history",
+      "kind": "web",
+      "tier": "primary_institutional",
+      "title": "History of Judo",
+      "authors": [
+        "International Judo Federation"
+      ],
+      "year": 2026,
+      "publisher": "IJF",
+      "url": "https://www.ijf.org/history",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Fukuda Hachinosuke enseñó jujutsu a Kano; judo creado en mayo de 1882; IJF fundada en 1951; judo olímpico desde 1964."
+      },
+      "license_note": "Citado como referencia."
+    },
+    {
+      "id": "src-cairus-2011",
+      "kind": "paper",
+      "tier": "academic_history",
+      "title": "Modernization, nationalism and the elite: the Genesis of Brazilian jiu-jitsu, 1905-1920",
+      "authors": [
+        "José Cairus"
+      ],
+      "year": 2011,
+      "publisher": "Revista Tempo e Argumento, v.3, n.2 (UDESC)",
+      "url": "https://revistas.udesc.br/index.php/tempo/article/download/2315/1910",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Maeda: nace 1878 en Aomori; Kodokan 1897; llega a Brasil 1914 y a Belém a fines de 1915; escuela en el Teatro Moderno; Carlos Gracie (n. 1902) aprende con Maeda y Jacyntho Ferro no más de tres años; contraste explícito entre entrevistas/tradición oral y prensa de época. También: jujutsu en la era Meiji como educación física, recurso policial y espectáculo; Maeda usaba 'jiu-jitsu' pero se presentaba como judoka del Kodokan; los Gracie se mudan a Río hacia 1919-1920."
+      },
+      "license_note": "Artículo académico citado; no se reproduce."
+    },
+    {
+      "id": "src-cairus-2012-thesis",
+      "kind": "thesis",
+      "tier": "academic_history",
+      "title": "The Gracie Clan and the Making of Brazilian Jiu-Jitsu: National Identity, Performance and Culture, 1905-1993",
+      "authors": [
+        "José Tufy Cairus"
+      ],
+      "year": 2012,
+      "publisher": "York University (PhD dissertation)",
+      "url": "https://dissdb.dev.rrchnm.org/dissertations/6950",
+      "language": "en",
+      "verification": {
+        "method": "search_listing",
+        "verified_at": "2026-11-25",
+        "notes": "Existencia confirmada en base de tesis de historia. Título completo y año: confirmar con el repositorio de York University."
+      },
+      "license_note": "Citada como referencia."
+    },
+    {
+      "id": "src-ndl-conde-koma",
+      "kind": "web",
+      "tier": "primary_institutional",
+      "title": "O invencível Conde Koma que desafiou a luta contra a Amazônia",
+      "authors": [
+        "National Diet Library (Japão)"
+      ],
+      "year": 2014,
+      "publisher": "National Diet Library — Cem anos de imigração japonesa no Brasil",
+      "url": "https://www.ndl.go.jp/brasil/pt/column/kodekoma.html",
+      "language": "pt",
+      "verification": {
+        "method": "web_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Maeda nace en 1878 (Aomori); Kodokan 1897; sale de Japón en 1907 con Tomita; recorre EE. UU., Europa y América Latina; llega a Santos en 1914 y a Belém en 1915; apoya la colonización japonesa en la Amazonía; muere en noviembre de 1941."
+      },
+      "license_note": "Citado como referencia."
+    },
+    {
+      "id": "src-wiki-maeda",
+      "kind": "web",
+      "tier": "encyclopedic_secondary",
+      "title": "Mitsuyo Maeda (Wikipedia, en)",
+      "authors": [
+        "Wikipedia contributors"
+      ],
+      "year": 2026,
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/Mitsuyo_Maeda",
+      "language": "en",
+      "verification": {
+        "method": "search_listing",
+        "verified_at": "2026-11-25",
+        "notes": "Solo como punto de partida; los datos se contrastan con NDL y Cairus."
+      },
+      "license_note": "CC BY-SA; solo se cita."
+    },
+    {
+      "id": "src-wiki-carlos-gracie-jr",
+      "kind": "web",
+      "tier": "encyclopedic_secondary",
+      "title": "Carlos Gracie Jr. (Wikipedia, en)",
+      "authors": [
+        "Wikipedia contributors"
+      ],
+      "year": 2026,
+      "publisher": "Wikimedia Foundation",
+      "url": "https://en.wikipedia.org/wiki/Carlos_Gracie_Jr.",
+      "language": "en",
+      "verification": {
+        "method": "search_excerpt",
+        "verified_at": "2026-11-25",
+        "notes": "Fuentes secundarias atribuyen a Carlos Gracie Jr. la fundación de la federación en 1994, pero varias fechan ese año la CBJJ (confederación brasileña) y no la IBJJF. No usar para afirmar la fecha de la IBJJF sin fuente institucional."
+      },
+      "license_note": "CC BY-SA; solo se cita."
+    },
+    {
+      "id": "src-bjjheroes-delariva",
+      "kind": "web",
+      "tier": "encyclopedic_secondary",
+      "title": "Ricardo De La Riva — BJJ Heroes",
+      "authors": [
+        "BJJ Heroes"
+      ],
+      "year": 2026,
+      "publisher": "BJJ Heroes",
+      "url": "https://www.bjjheroes.com/bjj-fighters/ricardo-de-la-riva-wiki-bio",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl",
+        "verified_at": "2026-11-25",
+        "notes": "Leída: nacimiento 1965 en Río, negro bajo Carlson Gracie en 1986, Copa Cantão 1985, nombre original 'guarda pudim'. Fuente divulgativa: confirmar con fuentes primarias o con el propio interesado."
+      },
+      "license_note": "Solo se cita."
+    },
+    {
+      "id": "src-book-gracie-theory",
+      "kind": "book",
+      "tier": "book",
+      "title": "Brazilian Jiu-Jitsu: Theory and Technique",
+      "authors": [
+        "Renzo Gracie",
+        "Royler Gracie",
+        "Kid Peligro",
+        "John Danaher"
+      ],
+      "year": 2001,
+      "publisher": "Invisible Cities Press",
+      "isbn": "9781931229081",
+      "url": "https://openlibrary.org/isbn/1931229082",
+      "language": "en",
+      "verification": {
+        "method": "catalog_listing",
+        "verified_at": "2026-11-25",
+        "notes": "Existencia e ISBN confirmados en catálogos. No se consultaron páginas concretas: el revisor debe añadir página o capítulo si quiere citarlo para una técnica."
+      },
+      "license_note": "Referencia bibliográfica; no se reproduce contenido."
+    },
+    {
+      "id": "src-book-jj-university",
+      "kind": "book",
+      "tier": "book",
+      "title": "Jiu-Jitsu University",
+      "authors": [
+        "Saulo Ribeiro",
+        "Kevin Howell"
+      ],
+      "year": 2008,
+      "publisher": "Victory Belt Publishing",
+      "isbn": "9780981504438",
+      "url": "https://openlibrary.org/isbn/9780981504438",
+      "language": "en",
+      "verification": {
+        "method": "catalog_listing",
+        "verified_at": "2026-11-25",
+        "notes": "Existencia e ISBN confirmados en catálogos. Organiza el currículo por supervivencia, escapes, guardia, pases y sumisiones. Sin páginas concretas consultadas."
+      },
+      "license_note": "Referencia bibliográfica; no se reproduce contenido."
+    },
+    {
+      "id": "src-scoggin-2014",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Assessment of Injuries During Brazilian Jiu-Jitsu Competition",
+      "authors": [
+        "James F Scoggin",
+        "Georgiy Brusovanik",
+        "Byron H Izuka",
+        "Eddy Zandee van Rilland",
+        "Olga Geling",
+        "Seren Tokumura"
+      ],
+      "year": 2014,
+      "publisher": "Orthopaedic Journal of Sports Medicine",
+      "doi": "10.1177/2325967114522184",
+      "url": "https://doi.org/10.1177/2325967114522184",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Primer estudio médico publicado sobre lesiones en competición de BJJ."
+      },
+      "license_note": "Citado, no copiado."
+    },
+    {
+      "id": "src-mcdonald-2017",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Prevalence of Injuries during Brazilian Jiu-Jitsu Training",
+      "authors": [
+        "Alex R McDonald",
+        "Fred A Murdock",
+        "Josh A McDonald",
+        "Christopher J Wolf"
+      ],
+      "year": 2017,
+      "publisher": "Sports 5(2):39",
+      "doi": "10.3390/sports5020039",
+      "url": "https://doi.org/10.3390/sports5020039",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Lesiones más comunes en mano/dedos, pie/dedos y brazo/codo; la condición con diagnóstico médico más frecuente fue la infección cutánea (n=38)."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-hinz-2021",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Injury Patterns, Risk Factors, and Return to Sport in Brazilian Jiu Jitsu: A Cross-sectional Survey of 1140 Athletes",
+      "authors": [
+        "Maximilian Hinz",
+        "Benjamin D Kleim",
+        "Daniel P Berthold",
+        "Stephanie Geyer",
+        "Christophe Lambert",
+        "Andreas B Imhoff",
+        "Julian Mehl"
+      ],
+      "year": 2021,
+      "publisher": "Orthopaedic Journal of Sports Medicine",
+      "doi": "10.1177/23259671211062568",
+      "url": "https://doi.org/10.1177/23259671211062568",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Encuesta transversal de 1140 atletas; incidencia a 3 años y factores de riesgo."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-hunker-2023",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Injuries Common to the Brazilian Jiu-Jitsu Practitioner",
+      "authors": [
+        "James J Hunker",
+        "Sandip P Tarpada",
+        "Joseph Khoury",
+        "Abraham Goch",
+        "Mani Kahn"
+      ],
+      "year": 2023,
+      "publisher": "Cureus 15(4):e37502",
+      "doi": "10.7759/cureus.37502",
+      "url": "https://doi.org/10.7759/cureus.37502",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "N=56; 85,3% de 156 lesiones ocurrieron en práctica y no en competición; 63% de blancos usa protector bucal vs 15% de negros. Muestra pequeña."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-santos-2024-review",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Epidemiology of Injuries and Their Implications in Jiu-Jitsu Practitioners: An Integrative Systematic Review",
+      "authors": [
+        "Sara Pereira Santos",
+        "Higor Henrique Pinheiro Soares",
+        "Sebastião Perez Neto",
+        "Luis Carlos Caseiro Filho",
+        "Carlos Eduardo Girasol"
+      ],
+      "year": 2024,
+      "publisher": "Revista Brasileira de Ortopedia",
+      "doi": "10.1055/s-0044-1785662",
+      "url": "https://doi.org/10.1055/s-0044-1785662",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "7 estudios, 2847 practicantes; mayor prevalencia en rodilla, tórax/costillas y hombro; más frecuente en entrenamiento, hombres >30 años y principiantes."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-spano-2019",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Epidemiology of Sports Related Concussion in Brazilian Jiu-Jitsu: A Cross-Sectional Study",
+      "authors": [
+        "Matthew Spano",
+        "Donald A Risucci",
+        "Mill Etienne",
+        "Kristina H Petersen"
+      ],
+      "year": 2019,
+      "publisher": "Sports 7(2):53",
+      "doi": "10.3390/sports7020053",
+      "url": "https://doi.org/10.3390/sports7020053",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "778 practicantes; prevalencia de por vida autorreportada de conmoción 25,2%; 30,3% volvió el mismo día."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-stellpflug-2020",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "The safety of sportive chokes: a cross-sectional survey-based study",
+      "authors": [
+        "Samuel J Stellpflug",
+        "Broc R Schindler",
+        "Jesse J Corry",
+        "Thomas R Menton",
+        "Robert C LeFevere"
+      ],
+      "year": 2020,
+      "publisher": "The Physician and Sportsmedicine",
+      "doi": "10.1080/00913847.2020.1754734",
+      "url": "https://doi.org/10.1080/00913847.2020.1754734",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Define la estrangulación deportiva como compresión de yugulares y carótidas que reduce la perfusión cerebral."
+      },
+      "license_note": "Citado, no copiado."
+    },
+    {
+      "id": "src-stellpflug-2022",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Cervical Artery Dissections and Ischemic Strokes Associated with Vascular Neck Compression Techniques (Sportive Chokes)",
+      "authors": [
+        "Samuel J Stellpflug",
+        "Matthew F Dummer",
+        "Christopher D Martin",
+        "Joshua A Vera",
+        "Robert C LeFevere"
+      ],
+      "year": 2022,
+      "publisher": "Journal of Emergency Medicine",
+      "doi": "10.1016/j.jemermed.2022.04.015",
+      "url": "https://doi.org/10.1016/j.jemermed.2022.04.015",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Serie de casos: se puede entrenar con seguridad, pero pueden ocurrir lesiones graves (disección arterial, ictus)."
+      },
+      "license_note": "Citado, no copiado."
+    },
+    {
+      "id": "src-zalewski-2022",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Tinea Gladiatorum: Epidemiology, Clinical Aspects, and Management",
+      "authors": [
+        "Adam Zalewski",
+        "Mohamad Goldust",
+        "Jacek Cezary Szepietowski"
+      ],
+      "year": 2022,
+      "publisher": "Journal of Clinical Medicine 11(14):4066",
+      "doi": "10.3390/jcm11144066",
+      "url": "https://doi.org/10.3390/jcm11144066",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Agente principal T. tonsurans; prevalencia muy variable; educación de atletas y entrenadores como medida preventiva clave."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-wilson-2013",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Cutaneous infections in wrestlers",
+      "authors": [
+        "Eugene K Wilson",
+        "Kevin Deweber",
+        "James W Berry",
+        "John H Wilckens"
+      ],
+      "year": 2013,
+      "publisher": "Sports Health",
+      "doi": "10.1177/1941738113481179",
+      "url": "https://doi.org/10.1177/1941738113481179",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Infecciones más reportadas: herpes gladiatorum, infecciones bacterianas de piel y tiña gladiatorum."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-guadagnoli-lee-2004",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Challenge point: a framework for conceptualizing the effects of various practice conditions in motor learning",
+      "authors": [
+        "Mark A Guadagnoli",
+        "Timothy D Lee"
+      ],
+      "year": 2004,
+      "publisher": "Journal of Motor Behavior 36(2):212-224",
+      "doi": "10.3200/JMBR.36.2.212-224",
+      "url": "https://doi.org/10.3200/JMBR.36.2.212-224",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "El efecto de las condiciones de práctica depende del nivel del aprendiz y de la dificultad de la tarea."
+      },
+      "license_note": "Citado, no copiado."
+    },
+    {
+      "id": "src-hodges-lohse-2022",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "An extended challenge-based framework for practice design in sports coaching",
+      "authors": [
+        "Nicola J Hodges",
+        "Keith R Lohse"
+      ],
+      "year": 2022,
+      "publisher": "Journal of Sports Sciences",
+      "doi": "10.1080/02640414.2021.2015917",
+      "url": "https://doi.org/10.1080/02640414.2021.2015917",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Dimensiones de dificultad funcional, motivación y especificidad para diseñar la práctica."
+      },
+      "license_note": "Citado, no copiado."
+    },
+    {
+      "id": "src-krabben-2019",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Combat as an Interpersonal Synergy: An Ecological Dynamics Approach to Combat Sports",
+      "authors": [
+        "Kai Krabben",
+        "Dominic Orth",
+        "John van der Kamp"
+      ],
+      "year": 2019,
+      "publisher": "Sports Medicine 49:1825-1836",
+      "doi": "10.1007/s40279-019-01173-y",
+      "url": "https://doi.org/10.1007/s40279-019-01173-y",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Los combatientes co-adaptan percepción y acción; el sparring variado se considera crítico; ejercicios sin oposición entrenan solo aspectos parciales."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-chow-2023",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Advice from \"pracademics\" of how to apply ecological dynamics theory to practice design",
+      "authors": [
+        "Jia Yi Chow",
+        "Chris Button",
+        "Miriam Chang Yi Lee",
+        "Craig Morris",
+        "Richard Shuttleworth"
+      ],
+      "year": 2023,
+      "publisher": "Frontiers in Sports and Active Living",
+      "doi": "10.3389/fspor.2023.1192332",
+      "url": "https://doi.org/10.3389/fspor.2023.1192332",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Enfoque basado en restricciones (CLA) y pedagogía no lineal; entornos de aprendizaje representativos."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-halson-2014",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Monitoring training load to understand fatigue in athletes",
+      "authors": [
+        "Shona L Halson"
+      ],
+      "year": 2014,
+      "publisher": "Sports Medicine 44(Suppl 2):S139-S147",
+      "doi": "10.1007/s40279-014-0253-z",
+      "url": "https://doi.org/10.1007/s40279-014-0253-z",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Cuestionarios y diarios entre las herramientas de monitoreo; ningún marcador único definitivo; importancia de individualizar."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-demorest-2016",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Youth Participation and Injury Risk in Martial Arts (AAP Clinical Report)",
+      "authors": [
+        "Rebecca A Demorest",
+        "Chris Koutures",
+        "AAP Council on Sports Medicine and Fitness"
+      ],
+      "year": 2016,
+      "publisher": "Pediatrics 138(6):e20163022",
+      "doi": "10.1542/peds.2016-3022",
+      "url": "https://doi.org/10.1542/peds.2016-3022",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Informe clínico de la Academia Americana de Pediatría sobre técnicas, lesiones y actividades de mayor riesgo en artes marciales juveniles."
+      },
+      "license_note": "Citado, no copiado."
+    },
+    {
+      "id": "src-bull-2020-who",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+      "authors": [
+        "Fiona C Bull",
+        "et al."
+      ],
+      "year": 2020,
+      "publisher": "British Journal of Sports Medicine 54:1451-1462",
+      "doi": "10.1136/bjsports-2020-102955",
+      "url": "https://doi.org/10.1136/bjsports-2020-102955",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Adultos 150-300 min/sem moderada o 75-150 vigorosa; niños 60 min/día promedio; incluye por primera vez recomendaciones para personas con discapacidad o condiciones crónicas."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-descamps-2024",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Benefits of Judo Practice for Individuals with Neurodevelopmental Disorders: A Systematic Literature Review",
+      "authors": [
+        "Gaston Descamps",
+        "Maria João Campos",
+        "Terry Rizzo",
+        "Viktorija Pečnikar Oblak",
+        "Alain Guy Massart"
+      ],
+      "year": 2024,
+      "publisher": "Sports 12(7):182",
+      "doi": "10.3390/sports12070182",
+      "url": "https://doi.org/10.3390/sports12070182",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "16 estudios de intervención; beneficios físicos, sociales, emocionales y cognitivos; heterogeneidad y falta de ECA. Evidencia de judo, no de BJJ: extrapolar con cautela."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-inoue-2025",
+      "kind": "paper",
+      "tier": "peer_reviewed",
+      "title": "Enhanced Physical and Mental Function and Promotion of Social Participation in a Cerebral Palsy Patient Through Participation in Para-Jujutsu",
+      "authors": [
+        "Tadatoshi Inoue",
+        "Shogo Sawamura",
+        "Nayu Iwasa",
+        "Kato Miu",
+        "Lisa Senba"
+      ],
+      "year": 2025,
+      "publisher": "Cureus 17(8):e89231",
+      "doi": "10.7759/cureus.89231",
+      "url": "https://doi.org/10.7759/cureus.89231",
+      "language": "en",
+      "verification": {
+        "method": "paper_index_abstract",
+        "verified_at": "2026-11-25",
+        "notes": "Reporte de caso único (parálisis cerebral, BJJ adaptado). Evidencia de bajo nivel: ilustrativa."
+      },
+      "license_note": "Acceso abierto; citado, no copiado."
+    },
+    {
+      "id": "src-japansociety-meiji",
+      "kind": "web",
+      "tier": "primary_institutional",
+      "title": "The Meiji Restoration Era, 1868-1889",
+      "authors": [
+        "James Huffman"
+      ],
+      "year": 2003,
+      "publisher": "Japan Society (texto escrito en 2003 para el sitio educativo 'Journey through Japan'; republicado en japansociety.org)",
+      "url": "https://japansociety.org/news/the-meiji-restoration-era-1868-1889/",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl_search",
+        "verified_at": "2026-11-25",
+        "notes": "Texto completo leído. Autor: James Huffman, profesor emérito de historia (Wittenberg University). Periodo Tokugawa 1600-1868 con más de 250 años de estabilidad relativa; golpe del 3 de enero de 1868 en nombre del emperador Meiji; abolición de los dominios (1871) y de la clase samurái y sus estipendios; rebelión de Satsuma (1877); Constitución de 1889. No trata el jujutsu: sirve solo como contexto político-social."
+      },
+      "license_note": "Citado como referencia; no se reproduce."
+    },
+    {
+      "id": "src-ufc-ufc1-2019",
+      "kind": "web",
+      "tier": "encyclopedic_secondary",
+      "title": "Revisiting UFC 1: The Beginning",
+      "authors": [
+        "Thomas Gerbasi"
+      ],
+      "year": 2019,
+      "publisher": "UFC (ufc.com)",
+      "url": "https://www.ufc.com/news/revisiting-ufc-1-beginning",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_firecrawl_search",
+        "verified_at": "2026-11-25",
+        "notes": "Texto completo leído (publicado el 11-nov-2019 por la propia organización). Primer evento el 12 de noviembre de 1993 en la McNichols Arena de Denver; torneo de ocho hombres en una noche; Royce Gracie, cinturón negro de BJJ, ganó tres combates por sumisión, la final ante Gerard Gordeau con mataleón (rear naked choke). Fuente de la parte interesada: usar para fechas y resultados, no para valoraciones. Coincide con la ficha de Wikipedia 'UFC 1', que remite a prensa de la época (Los Angeles Times, 15-nov-1993; no leída)."
+      },
+      "license_note": "Citado como referencia; no se reproduce."
+    },
+    {
+      "id": "src-adcc-rules",
+      "kind": "rulebook",
+      "tier": "primary_rule",
+      "title": "ADCC Championship Rules & Regulations",
+      "authors": [
+        "Abu Dhabi Combat Club (ADCC)"
+      ],
+      "year": 2026,
+      "publisher": "ADCC",
+      "url": "https://adcombat.com/adcc-rules-and-regulations/",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_webfetch",
+        "verified_at": "2026-11-25",
+        "notes": "Página oficial leída el 2026-11-25; no muestra número de versión ni fecha (year=2026 es el año de consulta). Secciones: overview, time limits, how you can win, legal/illegal techniques, positive points, negative points. Eliminatorias: primer periodo sin puntos y segundo con puntos; finales: primer periodo solo puntos negativos. Puntos: pase de guardia 3, espalda con ganchos 3, derribo o raspado limpio (termina fuera de la guardia) 4, montada 2, rodilla en el abdomen 2, derribo/raspado que termina en guardia o media guardia 2; posición mantenida 3 s. Puntos negativos por tirar a guardia o ir a tortuga para cortar un derribo, pasividad, huir del área, etc. Victoria por finalización, puntos, decisión arbitral o descalificación. Llaves de pierna y de tobillo descritas como legales; slam ilegal salvo si el que levanta está atrapado en una finalización. Tiempos según evento (Mundial: 10 min eliminatorias, 20 min finales). El resumen indicó que el gi es opcional: confirmar en el original."
+      },
+      "license_note": "Reglamento citado como referencia; no se reproduce."
+    },
+    {
+      "id": "src-ajp-regulations",
+      "kind": "rulebook",
+      "tier": "primary_rule",
+      "title": "AJP Competition Regulations",
+      "authors": [
+        "Abu Dhabi Jiu Jitsu Pro (AJP)"
+      ],
+      "year": 2026,
+      "publisher": "AJP",
+      "url": "https://ajptour.com/ajp-competition-regulations",
+      "language": "en",
+      "verification": {
+        "method": "web_read_via_webfetch",
+        "verified_at": "2026-11-25",
+        "notes": "Página oficial leída el 2026-11-25; sin versión ni fecha visibles (solo copyright 2026). Reglamento general de competición: el atleta se inscribe en su cinturón actual y no puede bajar de categoría; grupos Kids, Youth, Amateur, Professional y Master; categorías con pocos inscritos pueden combinarse por peso, cinturón o edad; formato según inscritos (eliminación, round robin con tres). No incluye valores de puntuación ni técnicas ilegales: remite a una página aparte (AJP Jiu-Jitsu Rules, https://ajptour.com/en/regulations/competition-rules/ajp-jiu-jitsu-rules, no leída). UAEJJF aparece como socio, no como editor del documento."
+      },
+      "license_note": "Reglamento citado como referencia; no se reproduce."
+    }
+  ]
+}

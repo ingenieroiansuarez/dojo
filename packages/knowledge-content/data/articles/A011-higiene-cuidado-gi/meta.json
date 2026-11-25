@@ -1,0 +1,63 @@
+{
+  "id": "A011",
+  "slug": "higiene-cuidado-gi",
+  "discipline": "bjj",
+  "category": "sports_science",
+  "title": {
+    "es": "Higiene y cuidado del Gi",
+    "en": "Gi Hygiene and Care",
+    "pt": "Higiene e cuidado do kimono"
+  },
+  "summary": {
+    "es": "Hábitos de higiene para el gi y el cuerpo, por qué importan en deportes de contacto y qué exige el reglamento IBJJF en competición.",
+    "en": "Hygiene habits for the gi and the body, why they matter in contact sports and what the IBJJF rules require in competition.",
+    "pt": "Hábitos de higiene para o kimono e o corpo, por que importam nos esportes de contato e o que o regulamento IBJJF exige em competição."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-wilson-2013",
+      "supports": "Infecciones cutáneas más reportadas en luchadores: herpes gladiatorum, bacterianas y tiña gladiatorum",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-mcdonald-2017",
+      "supports": "La infección cutánea fue la afección con diagnóstico médico más frecuente en practicantes de BJJ",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-zalewski-2022",
+      "supports": "T. tonsurans como agente principal de la tiña gladiatorum; educación de atletas y entrenadores como prevención clave",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Gi sin roturas, limpio, seco y sin olor (8.1.6); uñas cortas (8.2.1); pelo recogido (8.2.2); inspección de piel tras el pesaje (8.2.5)",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Verificar que el texto no se lea como diagnóstico o tratamiento; revisión por profesional sanitario recomendada.",
+    "Recomendaciones de lavado (agua fría, secado al aire, lavar el cinturón) son práctica general sin fuente: el instructor debe validarlas, en especial la costumbre de no lavar el cinturón.",
+    "Confirmar los números de artículo 8.1.6, 8.2.1, 8.2.2 y 8.2.5 contra el PDF original v6.2."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

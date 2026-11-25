@@ -1,0 +1,1220 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "fundamentals",
+  "techniques": [
+    {
+      "id": "T001",
+      "canonical_slug": "base-and-posture",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "concept",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T001",
+      "seed_title_es": "Base y postura",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Base y postura",
+          "aliases": [
+            "Base",
+            "Postura"
+          ],
+          "description": "La base es la capacidad de mantener el equilibrio y resistir empujes, tirones y barridos; la postura es la alineación de cabeza, espalda y cadera que protege y permite generar fuerza. Es un concepto transversal que se aplica de pie, dentro de la guardia y en las posiciones de control. Su objetivo es no ser desequilibrado ni quedar expuesto a sumisiones mientras se construye el propio ataque.",
+          "key_points": [
+            "Apoyos separados aproximadamente al ancho de los hombros y centro de gravedad bajo.",
+            "Cabeza alineada con la columna y mirada al frente, sin encorvar la espalda.",
+            "Ajustar la base hacia la dirección en la que el rival empuja o tira.",
+            "Codos cerca del cuerpo para proteger cuello y brazos."
+          ],
+          "common_errors": [
+            "Apoyar los pies demasiado juntos o en línea, perdiendo estabilidad lateral.",
+            "Bajar la cabeza y redondear la espalda, facilitando el control del cuello.",
+            "Colocar las manos en el suelo lejos del cuerpo, exponiendo los brazos."
+          ],
+          "safety": [
+            "Mantener la columna neutra al resistir presión; no forzar el cuello."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Base and posture",
+          "aliases": [
+            "Base",
+            "Posture"
+          ],
+          "description": "Base is the ability to stay balanced and resist pushes, pulls and sweeps; posture is the alignment of head, back and hips that protects you and lets you generate force. It is a cross-cutting concept that applies standing, inside the guard and in top control positions. The goal is to avoid being off-balanced or exposed to submissions while you build your own attack.",
+          "key_points": [
+            "Feet roughly shoulder-width apart with a low center of gravity.",
+            "Head in line with the spine and eyes forward, without rounding the back.",
+            "Adjust your base toward the direction the opponent pushes or pulls.",
+            "Elbows close to the body to protect the neck and arms."
+          ],
+          "common_errors": [
+            "Feet too close together or in line, losing lateral stability.",
+            "Dropping the head and rounding the back, making neck control easy.",
+            "Posting hands on the mat far from the body, exposing the arms."
+          ],
+          "safety": [
+            "Keep a neutral spine when resisting pressure; do not strain the neck."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Base e postura",
+          "aliases": [
+            "Base",
+            "Postura"
+          ],
+          "description": "A base é a capacidade de manter o equilíbrio e resistir a empurrões, puxões e raspagens; a postura é o alinhamento de cabeça, costas e quadril que protege e permite gerar força. É um conceito transversal que se aplica em pé, dentro da guarda e nas posições de controle. O objetivo é não ser desequilibrado nem ficar exposto a finalizações enquanto se constrói o próprio ataque.",
+          "key_points": [
+            "Pés afastados mais ou menos na largura dos ombros e centro de gravidade baixo.",
+            "Cabeça alinhada com a coluna e olhar para a frente, sem curvar as costas.",
+            "Ajustar a base para o lado em que o oponente empurra ou puxa.",
+            "Cotovelos próximos ao corpo para proteger pescoço e braços."
+          ],
+          "common_errors": [
+            "Pés muito juntos ou em linha, perdendo estabilidade lateral.",
+            "Baixar a cabeça e curvar as costas, facilitando o controle do pescoço.",
+            "Apoiar as mãos no tatame longe do corpo, expondo os braços."
+          ],
+          "safety": [
+            "Manter a coluna neutra ao resistir à pressão; não forçar o pescoço."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T002",
+      "canonical_slug": "bridge-upa",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T002",
+      "seed_title_es": "Puente",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Puente",
+          "aliases": [
+            "Upa",
+            "Bridge"
+          ],
+          "description": "Movimiento de elevar la cadera desde la espalda apoyando los pies cerca de los glúteos y empujando con las piernas, normalmente hacia un hombro. Se usa sobre todo desde abajo para desequilibrar al rival montado, crear espacio o invertir la posición. Su objetivo es generar fuerza explosiva con la cadera en lugar de empujar solo con los brazos.",
+          "key_points": [
+            "Pies firmes y cerca de los glúteos antes de elevar.",
+            "Empujar la cadera hacia arriba y en diagonal, por encima del hombro.",
+            "Combinar el puente con el control de un brazo y una pierna del rival cuando se usa como escape.",
+            "Encadenarlo con el escape de cadera según la reacción del rival."
+          ],
+          "common_errors": [
+            "Puentear solo hacia arriba, sin dirección diagonal.",
+            "Apoyar los pies lejos del cuerpo, perdiendo potencia.",
+            "Empujar con los brazos estirados contra el pecho del rival."
+          ],
+          "safety": [
+            "Apoyar sobre hombros y trapecios, no sobre el cuello; evitar cargar el peso en la cabeza."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Bridge",
+          "aliases": [
+            "Upa",
+            "Bridge"
+          ],
+          "description": "A movement that lifts the hips off the mat from the back, with the feet close to the glutes and the legs driving, usually toward one shoulder. It is used mainly from the bottom to off-balance a mounted opponent, create space or reverse the position. The goal is to generate explosive force from the hips instead of pushing with the arms alone.",
+          "key_points": [
+            "Feet planted and close to the glutes before lifting.",
+            "Drive the hips up and diagonally, over the shoulder.",
+            "Combine the bridge with trapping an arm and a leg when used as an escape.",
+            "Chain it with the hip escape depending on the opponent's reaction."
+          ],
+          "common_errors": [
+            "Bridging straight up with no diagonal direction.",
+            "Feet too far from the body, losing power.",
+            "Pushing on the opponent's chest with straight arms."
+          ],
+          "safety": [
+            "Rest on the shoulders and upper back, not the neck; avoid loading weight onto the head."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Ponte",
+          "aliases": [
+            "Upa",
+            "Bridge"
+          ],
+          "description": "Movimento de elevar o quadril a partir das costas, com os pés próximos aos glúteos e empurrando com as pernas, normalmente na direção de um ombro. É usado sobretudo por baixo para desequilibrar o oponente na montada, criar espaço ou inverter a posição. O objetivo é gerar força explosiva com o quadril em vez de empurrar só com os braços.",
+          "key_points": [
+            "Pés firmes e próximos aos glúteos antes de elevar.",
+            "Empurrar o quadril para cima e na diagonal, por cima do ombro.",
+            "Combinar a ponte com o controle de um braço e uma perna do oponente quando usada como fuga.",
+            "Encadear com a fuga de quadril conforme a reação do oponente."
+          ],
+          "common_errors": [
+            "Fazer a ponte só para cima, sem direção diagonal.",
+            "Apoiar os pés longe do corpo, perdendo potência.",
+            "Empurrar o peito do oponente com os braços esticados."
+          ],
+          "safety": [
+            "Apoiar sobre ombros e trapézio, não sobre o pescoço; evitar carregar o peso na cabeça."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T003",
+      "canonical_slug": "hip-escape-shrimp",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": true,
+        "assets": []
+      },
+      "seed_ref": "T003",
+      "seed_title_es": "Escape de cadera",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Escape de cadera",
+          "aliases": [
+            "Camarón",
+            "Shrimp",
+            "Fuga de cadera"
+          ],
+          "description": "Movimiento de desplazar la cadera lateralmente y hacia atrás, de lado y empujando con un pie en el suelo, para crear distancia respecto al rival. Se usa al defenderse en posiciones inferiores, para recuperar la guardia o para ajustar ángulos al atacar desde abajo. Su objetivo es generar espacio con todo el cuerpo y no solo con los brazos.",
+          "key_points": [
+            "Girar de lado antes de desplazar la cadera, nunca plano sobre la espalda.",
+            "Empujar con el pie del lado hacia el que se gira y llevar la cadera atrás.",
+            "Usar los brazos como marcos para sostener la distancia, no para empujar.",
+            "Recuperar la rodilla o la pierna en el espacio creado."
+          ],
+          "common_errors": [
+            "Quedarse plano sobre la espalda al intentar desplazarse.",
+            "Mover solo los hombros y dejar la cadera en el sitio.",
+            "Separar los codos del cuerpo y exponer los brazos."
+          ],
+          "safety": [
+            "Practicar primero en solitario y a velocidad controlada para cuidar rodillas y zona lumbar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Hip escape",
+          "aliases": [
+            "Shrimp",
+            "Shrimping"
+          ],
+          "description": "A movement that moves the hips sideways and backward, turned on one side and pushing off one foot, to create distance from the opponent. It is used when defending bottom positions, to recover guard or to adjust angles when attacking from the bottom. The goal is to create space with the whole body, not just the arms.",
+          "key_points": [
+            "Turn onto your side before moving the hips, never flat on your back.",
+            "Push off the foot on the side you turn toward and drive the hips back.",
+            "Use the arms as frames to hold distance, not to push.",
+            "Insert the knee or leg into the space you created."
+          ],
+          "common_errors": [
+            "Staying flat on the back while trying to move.",
+            "Moving only the shoulders and leaving the hips in place.",
+            "Letting the elbows flare away from the body and exposing the arms."
+          ],
+          "safety": [
+            "Drill solo and at controlled speed first to protect the knees and lower back."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Fuga de quadril",
+          "aliases": [
+            "Camarão",
+            "Shrimp"
+          ],
+          "description": "Movimento de deslocar o quadril para o lado e para trás, de lado e empurrando com um pé no chão, para criar distância do oponente. É usado ao se defender em posições por baixo, para repor a guarda ou para ajustar ângulos ao atacar por baixo. O objetivo é gerar espaço com o corpo inteiro e não só com os braços.",
+          "key_points": [
+            "Virar de lado antes de deslocar o quadril, nunca de costas reto no chão.",
+            "Empurrar com o pé do lado para onde se vira e levar o quadril para trás.",
+            "Usar os braços como enquadramento para segurar a distância, não para empurrar.",
+            "Repor o joelho ou a perna no espaço criado."
+          ],
+          "common_errors": [
+            "Ficar reto de costas ao tentar se deslocar.",
+            "Mover só os ombros e deixar o quadril parado.",
+            "Afastar os cotovelos do corpo e expor os braços."
+          ],
+          "safety": [
+            "Treinar primeiro sozinho e em velocidade controlada para proteger joelhos e lombar."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T004",
+      "canonical_slug": "technical-standup",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T004",
+      "seed_title_es": "Levantamiento técnico",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Levantamiento técnico",
+          "aliases": [
+            "Technical standup",
+            "Levantada técnica"
+          ],
+          "description": "Forma de pasar de sentado o tumbado a de pie apoyando una mano detrás y un pie delante, retirando la pierna libre por debajo del cuerpo. Se usa para recuperar la posición de pie de forma segura cuando hay espacio respecto al rival. Su objetivo es levantarse manteniendo la distancia y la protección, terminando en posición de pie con base.",
+          "key_points": [
+            "Mano de apoyo detrás de la cadera y mano libre delante protegiendo la cara.",
+            "Elevar la cadera y pasar la pierna por debajo hacia atrás, no hacia delante.",
+            "Terminar en postura de combate con la distancia ya creada.",
+            "Mantener la vista en el rival durante todo el movimiento."
+          ],
+          "common_errors": [
+            "Levantarse de frente sin apoyo, quedando expuesto a un derribo.",
+            "Dejar la pierna recogida delante y terminar muy cerca del rival.",
+            "Bajar la mirada al suelo durante el movimiento."
+          ],
+          "safety": [
+            "Cuidar la muñeca de apoyo: mano plana y codo ligeramente flexionado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Technical standup",
+          "aliases": [
+            "Technical stand-up",
+            "Standing in base"
+          ],
+          "description": "A way to get from sitting or lying to standing by posting one hand behind and one foot in front, and pulling the free leg back under the body. It is used to return to the feet safely when there is space from the opponent. The goal is to stand up while keeping distance and protection, finishing standing with base.",
+          "key_points": [
+            "Posting hand behind the hips and free hand in front protecting the face.",
+            "Lift the hips and swing the leg back underneath, not forward.",
+            "Finish in a fighting stance with the distance already created.",
+            "Keep your eyes on the opponent throughout."
+          ],
+          "common_errors": [
+            "Standing up straight with no post, leaving yourself open to a takedown.",
+            "Leaving the leg tucked in front and ending up too close to the opponent.",
+            "Looking down at the mat during the movement."
+          ],
+          "safety": [
+            "Protect the posting wrist: flat hand and slightly bent elbow."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Levantada técnica",
+          "aliases": [
+            "Technical standup",
+            "Levantar em base"
+          ],
+          "description": "Forma de passar de sentado ou deitado para em pé apoiando uma mão atrás e um pé à frente, recolhendo a perna livre por baixo do corpo. É usada para voltar a ficar em pé com segurança quando há espaço em relação ao oponente. O objetivo é levantar mantendo distância e proteção, terminando em pé com base.",
+          "key_points": [
+            "Mão de apoio atrás do quadril e mão livre à frente protegendo o rosto.",
+            "Elevar o quadril e passar a perna por baixo para trás, não para a frente.",
+            "Terminar em guarda de combate com a distância já criada.",
+            "Manter o olhar no oponente durante todo o movimento."
+          ],
+          "common_errors": [
+            "Levantar de frente sem apoio, ficando exposto a uma queda.",
+            "Deixar a perna recolhida na frente e terminar muito perto do oponente.",
+            "Olhar para o chão durante o movimento."
+          ],
+          "safety": [
+            "Cuidar do punho de apoio: mão espalmada e cotovelo levemente flexionado."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T005",
+      "canonical_slug": "back-breakfall",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": "ushiro-ukemi",
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T005",
+      "seed_title_es": "Caída hacia atrás",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Caída hacia atrás",
+          "aliases": [
+            "Ushiro-ukemi",
+            "Breakfall hacia atrás"
+          ],
+          "description": "Técnica para caer de espaldas de forma segura, redondeando la espalda, metiendo la barbilla y repartiendo el impacto con los brazos sobre el tapiz. Se usa al ser proyectado o desequilibrado hacia atrás. Su objetivo es proteger la cabeza y la columna y poder seguir combatiendo tras la caída.",
+          "key_points": [
+            "Barbilla al pecho durante toda la caída.",
+            "Espalda redondeada para rodar en lugar de caer plano.",
+            "Brazos extendidos a unos 45 grados golpeando el tapiz con las palmas.",
+            "Progresar desde sentado y en cuclillas antes de caer desde de pie."
+          ],
+          "common_errors": [
+            "Echar la cabeza atrás y golpear el suelo con la nuca.",
+            "Apoyar las manos detrás para frenar la caída, arriesgando muñecas y codos.",
+            "Caer con la espalda rígida y plana."
+          ],
+          "safety": [
+            "Aprender bajo supervisión y con progresión de altura; nunca proteger la caída apoyando la mano detrás.",
+            "Practicar sobre tapiz adecuado y con espacio libre alrededor."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Back breakfall",
+          "aliases": [
+            "Ushiro-ukemi",
+            "Backward breakfall"
+          ],
+          "description": "A technique for falling backward safely by rounding the back, tucking the chin and spreading the impact with the arms on the mat. It is used when thrown or off-balanced backward. The goal is to protect the head and spine and be able to keep fighting after the fall.",
+          "key_points": [
+            "Chin tucked to the chest throughout the fall.",
+            "Rounded back so you roll rather than land flat.",
+            "Arms out at roughly 45 degrees slapping the mat with the palms.",
+            "Progress from sitting and squatting before falling from standing."
+          ],
+          "common_errors": [
+            "Throwing the head back and hitting the mat with the back of the head.",
+            "Posting the hands behind to stop the fall, risking wrists and elbows.",
+            "Landing with a stiff, flat back."
+          ],
+          "safety": [
+            "Learn under supervision with a gradual height progression; never break the fall by posting a hand behind.",
+            "Practice on proper mats with clear space around you."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Queda para trás",
+          "aliases": [
+            "Ushiro-ukemi",
+            "Rolamento de queda para trás"
+          ],
+          "description": "Técnica para cair de costas com segurança, arredondando as costas, encostando o queixo no peito e distribuindo o impacto com os braços no tatame. É usada ao ser projetado ou desequilibrado para trás. O objetivo é proteger a cabeça e a coluna e poder continuar lutando após a queda.",
+          "key_points": [
+            "Queixo no peito durante toda a queda.",
+            "Costas arredondadas para rolar em vez de cair reto.",
+            "Braços estendidos a cerca de 45 graus batendo no tatame com as palmas.",
+            "Progredir de sentado e de cócoras antes de cair a partir de em pé."
+          ],
+          "common_errors": [
+            "Jogar a cabeça para trás e bater a nuca no chão.",
+            "Apoiar as mãos atrás para frear a queda, arriscando punhos e cotovelos.",
+            "Cair com as costas rígidas e retas."
+          ],
+          "safety": [
+            "Aprender com supervisão e progressão de altura; nunca amortecer a queda apoiando a mão atrás.",
+            "Praticar em tatame adequado e com espaço livre ao redor."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T006",
+      "canonical_slug": "side-breakfall",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": "yoko-ukemi",
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T006",
+      "seed_title_es": "Caída lateral",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Caída lateral",
+          "aliases": [
+            "Yoko-ukemi",
+            "Breakfall lateral"
+          ],
+          "description": "Técnica para caer de lado de forma segura, metiendo la barbilla, girando sobre el costado y golpeando el tapiz con el brazo del lado de la caída. Se usa al ser proyectado o barrido hacia un lado, la situación más habitual en los derribos. Su objetivo es repartir el impacto y proteger cabeza, hombro y costillas.",
+          "key_points": [
+            "Barbilla al pecho y cabeza separada del suelo.",
+            "Golpear con todo el brazo y la palma, a unos 45 grados del cuerpo.",
+            "Piernas separadas y sin cruzarse para no golpear tobillo contra tobillo.",
+            "Progresar desde tumbado, sentado y en cuclillas antes de caer desde de pie."
+          ],
+          "common_errors": [
+            "Estirar la mano para frenar la caída y cargar el codo o el hombro.",
+            "Golpear el suelo con el brazo demasiado separado o por encima de la cabeza.",
+            "Dejar que la cabeza rebote contra el tapiz."
+          ],
+          "safety": [
+            "Aprender bajo supervisión y con progresión de altura; no frenar la caída con la mano extendida.",
+            "Practicar sobre tapiz adecuado y con espacio libre alrededor."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Side breakfall",
+          "aliases": [
+            "Yoko-ukemi",
+            "Sideways breakfall"
+          ],
+          "description": "A technique for falling sideways safely by tucking the chin, rolling onto the side and slapping the mat with the arm on the falling side. It is used when thrown or swept to one side, the most common situation in takedowns. The goal is to spread the impact and protect the head, shoulder and ribs.",
+          "key_points": [
+            "Chin tucked and head kept off the mat.",
+            "Slap with the whole arm and palm, about 45 degrees from the body.",
+            "Legs apart and uncrossed so the ankles do not knock together.",
+            "Progress from lying, sitting and squatting before falling from standing."
+          ],
+          "common_errors": [
+            "Reaching out a hand to stop the fall and loading the elbow or shoulder.",
+            "Slapping with the arm too far out or above the head.",
+            "Letting the head bounce off the mat."
+          ],
+          "safety": [
+            "Learn under supervision with a gradual height progression; do not break the fall with an outstretched hand.",
+            "Practice on proper mats with clear space around you."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Queda lateral",
+          "aliases": [
+            "Yoko-ukemi",
+            "Rolamento de queda lateral"
+          ],
+          "description": "Técnica para cair de lado com segurança, encostando o queixo no peito, girando sobre a lateral e batendo no tatame com o braço do lado da queda. É usada ao ser projetado ou raspado para um lado, a situação mais comum nas quedas. O objetivo é distribuir o impacto e proteger cabeça, ombro e costelas.",
+          "key_points": [
+            "Queixo no peito e cabeça afastada do chão.",
+            "Bater com o braço inteiro e a palma, a cerca de 45 graus do corpo.",
+            "Pernas afastadas e sem cruzar para não bater um tornozelo no outro.",
+            "Progredir de deitado, sentado e de cócoras antes de cair a partir de em pé."
+          ],
+          "common_errors": [
+            "Esticar a mão para frear a queda e sobrecarregar cotovelo ou ombro.",
+            "Bater no chão com o braço muito afastado ou acima da cabeça.",
+            "Deixar a cabeça quicar no tatame."
+          ],
+          "safety": [
+            "Aprender com supervisão e progressão de altura; não amortecer a queda com a mão esticada.",
+            "Praticar em tatame adequado e com espaço livre ao redor."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T007",
+      "canonical_slug": "hip-mobility",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "solo",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T007",
+      "seed_title_es": "Movilidad de cadera",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Movilidad de cadera",
+          "aliases": [
+            "Trabajo de cadera",
+            "Hip mobility"
+          ],
+          "description": "Conjunto de ejercicios y movimientos para ganar rango y control de la cadera: rotaciones, giros sobre la espalda, cambios de ángulo y desplazamientos en el suelo. Se usa como calentamiento y como base para el juego de guardia, los escapes y las transiciones. Su objetivo es que la cadera pueda moverse con libertad y precisión bajo presión.",
+          "key_points": [
+            "Combinar rotación interna y externa de la cadera de forma progresiva.",
+            "Practicar giros sobre la espalda y sobre los hombros para orientar la cadera hacia el rival.",
+            "Coordinar la cadera con los pies como puntos de empuje.",
+            "Calentar antes de buscar rangos amplios."
+          ],
+          "common_errors": [
+            "Forzar rangos de movimiento en frío.",
+            "Mover solo las piernas sin que la cadera cambie de ángulo.",
+            "Contener la respiración durante los ejercicios."
+          ],
+          "safety": [
+            "Trabajar dentro del rango cómodo y detenerse ante dolor articular."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Hip mobility",
+          "aliases": [
+            "Hip movement drills",
+            "Hip work"
+          ],
+          "description": "A set of drills and movements to gain range and control of the hips: rotations, spins on the back, angle changes and movement along the mat. It is used as a warm-up and as a foundation for guard play, escapes and transitions. The goal is for the hips to move freely and precisely under pressure.",
+          "key_points": [
+            "Combine internal and external hip rotation progressively.",
+            "Practice spinning on the back and shoulders to point the hips at the opponent.",
+            "Coordinate the hips with the feet as push points.",
+            "Warm up before working through large ranges."
+          ],
+          "common_errors": [
+            "Forcing ranges of motion while cold.",
+            "Moving only the legs without changing the hip angle.",
+            "Holding the breath during the drills."
+          ],
+          "safety": [
+            "Work within a comfortable range and stop if you feel joint pain."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Mobilidade de quadril",
+          "aliases": [
+            "Movimentação de quadril",
+            "Hip mobility"
+          ],
+          "description": "Conjunto de exercícios e movimentos para ganhar amplitude e controle do quadril: rotações, giros sobre as costas, mudanças de ângulo e deslocamentos no chão. É usado como aquecimento e como base para o jogo de guarda, as fugas e as transições. O objetivo é que o quadril se mova com liberdade e precisão sob pressão.",
+          "key_points": [
+            "Combinar rotação interna e externa do quadril de forma progressiva.",
+            "Praticar giros sobre as costas e os ombros para apontar o quadril para o oponente.",
+            "Coordenar o quadril com os pés como pontos de apoio.",
+            "Aquecer antes de buscar amplitudes maiores."
+          ],
+          "common_errors": [
+            "Forçar amplitude de movimento a frio.",
+            "Mover só as pernas sem mudar o ângulo do quadril.",
+            "Prender a respiração durante os exercícios."
+          ],
+          "safety": [
+            "Trabalhar dentro da amplitude confortável e parar diante de dor articular."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T008",
+      "canonical_slug": "distance-management",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "concept",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": null,
+      "final_position": null,
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": "T008",
+      "seed_title_es": "Control de distancia",
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Control de distancia",
+          "aliases": [
+            "Gestión de distancia",
+            "Distancia"
+          ],
+          "description": "Concepto de manejar el espacio con el rival para estar fuera de su alcance cuando conviene y entrar solo cuando se tiene ventaja. Se aplica de pie, al buscar agarres o derribos, y también en el juego de guardia y pasaje. Su objetivo es decidir cuándo se produce el contacto en lugar de reaccionar a él.",
+          "key_points": [
+            "Reconocer las distancias lejana, de agarre y de contacto.",
+            "Usar desplazamientos cortos y ángulos para entrar y salir.",
+            "Romper la distancia solo con una entrada preparada o un agarre dominante.",
+            "Usar las manos y los pies como marcos para sostener la distancia elegida."
+          ],
+          "common_errors": [
+            "Quedarse a media distancia sin intención, al alcance del rival.",
+            "Entrar en línea recta y de forma predecible.",
+            "Cruzar los pies al desplazarse y perder la base."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Distance management",
+          "aliases": [
+            "Range control",
+            "Distance"
+          ],
+          "description": "The concept of managing the space between you and the opponent to stay out of range when it suits you and close in only when you have an advantage. It applies standing, when hunting grips or takedowns, and also in guard play and passing. The goal is to decide when contact happens instead of reacting to it.",
+          "key_points": [
+            "Recognize long, grip and contact range.",
+            "Use short steps and angles to enter and exit.",
+            "Close the distance only with a set-up entry or a dominant grip.",
+            "Use hands and feet as frames to hold the chosen distance."
+          ],
+          "common_errors": [
+            "Lingering at mid-range with no intent, within the opponent's reach.",
+            "Entering in a straight, predictable line.",
+            "Crossing the feet when moving and losing base."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Controle de distância",
+          "aliases": [
+            "Gestão de distância",
+            "Distância"
+          ],
+          "description": "Conceito de administrar o espaço em relação ao oponente para ficar fora do alcance quando convém e entrar só quando se tem vantagem. Aplica-se em pé, ao buscar pegadas ou quedas, e também no jogo de guarda e de passagem de guarda. O objetivo é decidir quando acontece o contato em vez de reagir a ele.",
+          "key_points": [
+            "Reconhecer as distâncias longa, de pegada e de contato.",
+            "Usar deslocamentos curtos e ângulos para entrar e sair.",
+            "Encurtar a distância só com uma entrada preparada ou uma pegada dominante.",
+            "Usar mãos e pés como enquadramento para manter a distância escolhida."
+          ],
+          "common_errors": [
+            "Ficar na meia distância sem intenção, ao alcance do oponente.",
+            "Entrar em linha reta e de forma previsível.",
+            "Cruzar os pés ao se deslocar e perder a base."
+          ],
+          "safety": [],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T061",
+      "canonical_slug": "sprawl",
+      "discipline": "bjj",
+      "family": "fundamental",
+      "kind": "movement",
+      "game_phase": "standing",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-standing",
+        "role": "neutral"
+      },
+      "final_position": {
+        "position": "pos-front-headlock",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Sprawl",
+          "aliases": [
+            "Defensa de derribo con caderas atrás"
+          ],
+          "description": "Defensa contra los derribos a las piernas que consiste en lanzar las piernas hacia atrás y dejar caer la cadera sobre la cabeza y los hombros del rival. Se usa de pie cuando el rival entra a por un doble o una pierna. Su objetivo es anular la entrada y terminar arriba, con frecuencia en control frontal de cabeza.",
+          "key_points": [
+            "Lanzar las piernas atrás y separadas, con la cadera pesada hacia el suelo.",
+            "Usar las manos para frenar los hombros o la cabeza del rival y buscar los underhooks.",
+            "Recuperar la postura y pasar a control frontal de cabeza o girar hacia la espalda.",
+            "Reaccionar pronto: cuanto más tarde, más difícil sacar las piernas."
+          ],
+          "common_errors": [
+            "Sacar las piernas pero dejar la cadera alta, sin presión.",
+            "Quedarse de rodillas en el sitio en lugar de proyectar las piernas atrás.",
+            "Apoyar la cara o la barbilla sobre la espalda del rival sin controlar sus brazos."
+          ],
+          "safety": [
+            "No dejar caer todo el peso de golpe sobre el cuello del compañero en entrenamiento; controlar la presión."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Sprawl",
+          "aliases": [
+            "Takedown defense sprawl"
+          ],
+          "description": "A defense against leg takedowns in which you shoot the legs back and drop the hips onto the opponent's head and shoulders. It is used standing when the opponent shoots for a double or single leg. The goal is to stuff the entry and end up on top, often in a front headlock.",
+          "key_points": [
+            "Shoot the legs back and wide, with heavy hips toward the mat.",
+            "Use the hands to stop the opponent's shoulders or head and look for underhooks.",
+            "Recover posture and move to a front headlock or circle to the back.",
+            "React early: the later you sprawl, the harder it is to free the legs."
+          ],
+          "common_errors": [
+            "Kicking the legs back but leaving the hips high, with no pressure.",
+            "Dropping to the knees in place instead of shooting the legs back.",
+            "Resting the face or chin on the opponent's back without controlling the arms."
+          ],
+          "safety": [
+            "Do not crash your full weight onto a training partner's neck; control the pressure."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Sprawl",
+          "aliases": [
+            "Defesa de queda com quadril para trás"
+          ],
+          "description": "Defesa contra quedas nas pernas que consiste em lançar as pernas para trás e deixar o quadril cair sobre a cabeça e os ombros do oponente. É usada em pé quando o oponente entra para uma baiana ou single leg. O objetivo é anular a entrada e terminar por cima, muitas vezes no controle frontal da cabeça.",
+          "key_points": [
+            "Lançar as pernas para trás e afastadas, com o quadril pesado em direção ao chão.",
+            "Usar as mãos para frear os ombros ou a cabeça do oponente e buscar os underhooks.",
+            "Recuperar a postura e passar para o controle frontal da cabeça ou girar para as costas.",
+            "Reagir cedo: quanto mais tarde, mais difícil tirar as pernas."
+          ],
+          "common_errors": [
+            "Lançar as pernas mas deixar o quadril alto, sem pressão.",
+            "Cair de joelhos no lugar em vez de projetar as pernas para trás.",
+            "Apoiar o rosto ou o queixo nas costas do oponente sem controlar os braços."
+          ],
+          "safety": [
+            "Não despejar todo o peso de uma vez sobre o pescoço do parceiro no treino; controlar a pressão."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}

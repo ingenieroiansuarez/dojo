@@ -1,0 +1,61 @@
+{
+  "id": "A003",
+  "slug": "judo-contexto-historico",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "El judo y su contexto histórico",
+    "en": "Judo and Its Historical Context",
+    "pt": "O judô e seu contexto histórico"
+  },
+  "summary": {
+    "es": "Jigoro Kano, la fundación del Kodokan en 1882, los principios seiryoku-zenyo y jita-kyoei y el vínculo del judo con el origen del BJJ.",
+    "en": "Jigoro Kano, the founding of the Kodokan in 1882, the principles of seiryoku-zenyo and jita-kyoei, and judo's link to the origins of BJJ.",
+    "pt": "Jigoro Kano, a fundação do Kodokan em 1882, os princípios seiryoku-zenyo e jita-kyoei e o vínculo do judô com a origem do BJJ."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-tsukuba-kano",
+      "supports": "Kano nace en 1860; funda el Kodokan en 1882; 23 años director de la Escuela Normal Superior; primer miembro asiático del COI; fines educativos; seiryoku-zenyo y jita-kyoei",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-ijf-history",
+      "supports": "Judo creado en mayo de 1882; Fukuda Hachinosuke como maestro de jujutsu; IJF fundada en 1951; judo olímpico desde 1964",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Maeda ingresa en el Kodokan en 1897 y enseña en Brasil",
+      "evidence": "documented"
+    }
+  ],
+  "related_techniques": [
+    "T081",
+    "T082"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Las 'lecturas prácticas' de seiryoku-zenyo y jita-kyoei aplicadas al BJJ son interpretación pedagógica no citada: validar con instructor.",
+    "src-ijf-history fue leído hoy (mayo de 1882, Fukuda, 1951, 1964); actualizar su verificación en sources.json, que aún dice 'no se extrajeron datos'.",
+    "Confirmar la denominación de la Escuela Normal Superior de Tokio como antecedente de la Universidad de Tsukuba según la propia universidad."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

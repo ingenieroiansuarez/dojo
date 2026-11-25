@@ -1,0 +1,69 @@
+{
+  "id": "A008",
+  "slug": "expansion-internacional-bjj",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "La expansión internacional del BJJ",
+    "en": "The International Expansion of BJJ",
+    "pt": "A expansão internacional do BJJ"
+  },
+  "summary": {
+    "es": "De los viajes de Maeda al primer evento de la UFC en 1993 y la organización de la competición bajo la IBJJF, con atención al origen de cada dato.",
+    "en": "From Maeda's travels to the first UFC event in 1993 and the organization of competition under the IBJJF, with attention to where each fact comes from.",
+    "pt": "Das viagens de Maeda ao primeiro evento do UFC em 1993 e à organização das competições sob a IBJJF, com atenção à origem de cada dado."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ndl-conde-koma",
+      "supports": "Maeda recorrió EE. UU., Europa y América Latina y llegó a Brasil en 1914",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-ufc-ufc1-2019",
+      "supports": "Primer evento UFC el 12-nov-1993 en Denver; torneo de ocho en una noche; Royce Gracie gana tres combates por sumisión y la final ante Gordeau con mataleón",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-wiki-carlos-gracie-jr",
+      "supports": "Fundación de la IBJJF en 1994 por Carlos Gracie Jr. según fuentes secundarias",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Reglamento IBJJF v6.2 de junio de 2024",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Cambios vigentes desde 2027-01-01, incluida la división Master 8 (66+)",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "IBJJF 1994: varias fuentes secundarias (blogs, Facebook de la IBJJF no accesible) atribuyen a 1994 la fundación de la CBJJ (confederación brasileña) y no de la IBJJF; confirmar con documentación de la IBJJF. No se pudo leer ninguna página institucional de la IBJJF sobre su historia (ibjjf.com/about da 404).",
+    "src-ufc-ufc1-2019 es fuente propuesta (sources.proposed.history.json) y procede de la propia UFC: usar solo para fecha y resultados.",
+    "No se da la fecha del primer Mundial (1996 según fuentes divulgativas) por falta de fuente fiable registrada.",
+    "La afirmación de que el BJJ se desarrolló 'sobre todo dentro de Brasil' durante el siglo XX es una generalización no citada."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

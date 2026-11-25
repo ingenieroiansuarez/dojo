@@ -46,16 +46,16 @@ D03-16,E02-03,Perfil común Gi/No-Gi y métricas por modalidad,PENDING,
 D03-17,E02-02,"Rúbricas configurables de ejecución, comprensión y aplicación",PENDING,
 D03-18,E02-02,Indicadores de graduación privados del maestro,PENDING,
 D04-01,E03-01,Enciclopedia universal de artes marciales empezando por BJJ,PENDING,
-D04-02,E08-02,Más de 1000 técnicas y variantes por fases,PENDING,
-D04-03,E03-01,"ES, EN, PT extensibles",PENDING,
+D04-02,E08-02,Más de 1000 técnicas y variantes por fases,PARTIAL,"packages/knowledge-content/data/catalog: 390 entradas candidatas; sin texto ni revisión"
+D04-03,E03-01,"ES, EN, PT extensibles",PARTIAL,"packages/knowledge-content: ES/EN/PT en fichas y artículos; traducciones sin revisión lingüística"
 D04-04,E03-01,Comunidad propone contenido para revisión,PENDING,
-D04-05,E03-01,"Validación por expertos, instructores y editores",PENDING,
+D04-05,E03-01,"Validación por expertos, instructores y editores",PARTIAL,"validateContent() exige revisor humano, fecha y decisión para publicar; sin revisiones aún"
 D04-06,E03-01,"Videos propios, externos autorizados y versiones de maestros",PENDING,
-D04-07,E03-01,"Borradores escritos, ilustraciones y audiovisual IA revisados",PENDING,
+D04-07,E03-01,"Borradores escritos, ilustraciones y audiovisual IA revisados",PARTIAL,"todo el contenido ai_draft=true; validador rechaza IA como revisor"
 D04-08,E03-03,Prototipo 3D en primera demo,PENDING,
 D04-09,E03-02,"Grafo interactivo, rutas y editor de secuencias",PENDING,
 D04-10,E03-02,"Repertorio personal con cadenas, objetivos y notas",PENDING,
-D04-11,E03-01,Interpretaciones múltiples atribuidas y con fuentes,PENDING,
+D04-11,E03-01,Interpretaciones múltiples atribuidas y con fuentes,PARTIAL,"artículos de historia distinguen documented/oral_tradition con fuentes; pendiente revisión"
 D04-12,E08-03,"Sensei texto, voz, imagen y audiovisual por fases",PENDING,
 D04-13,E03-04,Datos y diario seleccionados mediante permisos explícitos,PENDING,
 D04-14,E03-04,Sensei para todos los roles con funciones diferenciadas,PENDING,
@@ -145,7 +145,7 @@ D08-11,E04-03,Matrix u otro E2EE establecido con prueba móvil,PENDING,
 D08-12,E03-03,"GLB/glTF, personajes reutilizables y animaciones validadas",PENDING,
 D08-13,E05-03,"Adaptadores por país, Wompi sandbox candidato, factura simulada demo",PENDING,
 D08-14,E06-04,Máximo USD 30/mes desarrollo y demo,PENDING,
-D08-15,E03-01,50–100 técnicas y 20–40 artículos con revisión pendiente explícita,PENDING,
+D08-15,E03-01,50–100 técnicas y 20–40 artículos con revisión pendiente explícita,PARTIAL,"packages/knowledge-content: 87 técnicas + 25 artículos en draft; node --test 14/14; pendiente revisión humana"
 D08-16,E03-02,"Offline selectivo, caché y sincronización",PENDING,
 D08-17,E00-05,"CI obligatorio: unit, integración, contratos, E2E, seguridad, IA, blockchain",PENDING,
 D08-18,E00-01,"ADRs, datos, OpenAPI, estados, simuladores, pruebas, wireframes, backlog",PARTIAL,"PR foundation/e00: ADR-013, OpenAPI 0.2.0 con rutas nest, migración SQL ejecutable"

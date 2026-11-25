@@ -1,0 +1,64 @@
+{
+  "id": "A005",
+  "slug": "desarrollo-bjj-brasil",
+  "discipline": "bjj",
+  "category": "history",
+  "title": {
+    "es": "El desarrollo del BJJ en Brasil",
+    "en": "The Development of BJJ in Brazil",
+    "pt": "O desenvolvimento do BJJ no Brasil"
+  },
+  "summary": {
+    "es": "De Belém a Río de Janeiro: Maeda, Carlos Gracie y sus maestros, y cómo contrastar la narrativa familiar con la prensa de la época.",
+    "en": "From Belém to Rio de Janeiro: Maeda, Carlos Gracie and his teachers, and how to weigh family narrative against period newspapers.",
+    "pt": "De Belém ao Rio de Janeiro: Maeda, Carlos Gracie e seus mestres, e como confrontar a narrativa familiar com a imprensa da época."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Maeda en Belém a fines de 1915 con escuela en el Teatro Moderno; Carlos Gracie (n. 1902) aprendió con Maeda y Jacyntho Ferro no más de tres años; regreso de los Gracie a Río entre 1919 y 1920; otros personajes en torno a Maeda (Ferro, Soishiro Satake)",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Contraste explícito entre entrevistas/relatos familiares y prensa de época",
+      "evidence": "oral_tradition"
+    },
+    {
+      "source_id": "src-ndl-conde-koma",
+      "supports": "Llegada de Maeda a Belém en 1915",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2012-thesis",
+      "supports": "Estudio doctoral del periodo 1905-1993 (alcance según el título)",
+      "evidence": "documented"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Regreso de los Gracie a Río (1919-1920) y mención de Soishiro Satake leídos hoy en el PDF de Cairus 2011; no figuran en las notas de sources.json: confirmar página y que Satake estuvo en Brasil.",
+    "No se mencionan Luiz França ni Oswaldo Fadda: solo se hallaron fuentes divulgativas contradictorias (blogs de academias, redes sociales) y Cairus 2011 no los cita. Si se quiere incluir ese linaje, registrar antes una fuente fiable.",
+    "La descripción del contenido de la tesis de Cairus 2012 se basa en su título; la fuente solo se verificó por listado.",
+    "No se dan fechas de apertura de academias en Río por falta de fuente verificada."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

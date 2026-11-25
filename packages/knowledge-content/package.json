@@ -1,0 +1,21 @@
+{
+  "name": "@mas/knowledge-content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MAS Knowledge V1: técnicas, grafo, artículos y fuentes (ES/EN/PT), en estado borrador pendiente de revisión humana.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./data/*": "./data/*"
+  },
+  "files": ["src", "data", "schema", "docs"],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "lint": "node scripts/validate.mjs",
+    "typecheck": "node --check src/index.mjs && node --check src/load.mjs && node --check src/validate.mjs",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
