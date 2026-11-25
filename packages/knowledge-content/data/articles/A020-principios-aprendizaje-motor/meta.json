@@ -25,9 +25,7 @@
       "evidence": "scientific"
     }
   ],
-  "related_techniques": [
-    "T003"
-  ],
+  "related_techniques": ["T003"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -38,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "La distinción rendimiento/aprendizaje se presenta como conocimiento general del campo sin cita específica.",

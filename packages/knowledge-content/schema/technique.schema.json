@@ -3,46 +3,166 @@
   "$id": "https://mas.local/schemas/knowledge/technique.schema.json",
   "title": "Technique + TechniqueVersion (09_KNOWLEDGE_ENGINE/ontology.md)",
   "type": "object",
-  "required": ["id","canonical_slug","discipline","family","kind","game_phase","gi_modes","initial_position","final_position","difficulty","rules","source_refs","media","rollout_phase","status","ai_draft","visibility","license","review","version","created_at","versions"],
+  "required": [
+    "id",
+    "canonical_slug",
+    "discipline",
+    "family",
+    "kind",
+    "game_phase",
+    "gi_modes",
+    "initial_position",
+    "final_position",
+    "difficulty",
+    "rules",
+    "source_refs",
+    "media",
+    "rollout_phase",
+    "status",
+    "ai_draft",
+    "visibility",
+    "license",
+    "review",
+    "version",
+    "created_at",
+    "versions"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^T[0-9]{3}$"},
-    "canonical_slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "discipline": {"const": "bjj"},
-    "family": {"enum": ["fundamental","takedown","guard","guard_pass","sweep","pin","escape","submission","transition"]},
-    "kind": {"enum": ["technique","position","movement","concept"]},
-    "game_phase": {"enum": ["solo","standing","guard_bottom","guard_top","pin_top","pin_bottom","back","transition","submission"]},
-    "gi_modes": {"type": "array", "minItems": 1, "items": {"enum": ["gi","nogi"]}, "uniqueItems": true},
-    "initial_position": {"$ref": "#/$defs/positionRef"},
-    "final_position": {"$ref": "#/$defs/positionRef"},
-    "position_ref": {"type": ["string","null"]},
-    "japanese_name": {"type": ["string","null"]},
-    "difficulty": {"type": "integer", "minimum": 1, "maximum": 5},
-    "suggested_min_belt": {"enum": ["white","blue","purple","brown","black"]},
-    "rules": {"type": "array", "items": {"type": "object", "required": ["ruleset","type","summary","source_id"]}},
-    "source_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/sourceRef"}},
-    "media": {"type": "object", "required": ["candidate_3d","assets"]},
-    "seed_ref": {"type": ["string","null"]},
-    "seed_title_es": {"type": ["string","null"]},
-    "rollout_phase": {"const": "V1"},
-    "status": {"$ref": "#/$defs/status"},
-    "ai_draft": {"type": "boolean"},
-    "visibility": {"enum": ["editorial_only","demo_with_notice","public"]},
-    "license": {"type": "string"},
-    "review": {"$ref": "#/$defs/review"},
-    "review_flags": {"type": "array", "items": {"type": "string"}},
-    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
-    "created_at": {"type": "string", "format": "date"},
+    "id": { "type": "string", "pattern": "^T[0-9]{3}$" },
+    "canonical_slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "discipline": { "const": "bjj" },
+    "family": {
+      "enum": [
+        "fundamental",
+        "takedown",
+        "guard",
+        "guard_pass",
+        "sweep",
+        "pin",
+        "escape",
+        "submission",
+        "transition"
+      ]
+    },
+    "kind": { "enum": ["technique", "position", "movement", "concept"] },
+    "game_phase": {
+      "enum": [
+        "solo",
+        "standing",
+        "guard_bottom",
+        "guard_top",
+        "pin_top",
+        "pin_bottom",
+        "back",
+        "transition",
+        "submission"
+      ]
+    },
+    "gi_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["gi", "nogi"] },
+      "uniqueItems": true
+    },
+    "initial_position": { "$ref": "#/$defs/positionRef" },
+    "final_position": { "$ref": "#/$defs/positionRef" },
+    "position_ref": { "type": ["string", "null"] },
+    "japanese_name": { "type": ["string", "null"] },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "suggested_min_belt": { "enum": ["white", "blue", "purple", "brown", "black"] },
+    "rules": {
+      "type": "array",
+      "items": { "type": "object", "required": ["ruleset", "type", "summary", "source_id"] }
+    },
+    "source_refs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceRef" } },
+    "media": { "type": "object", "required": ["candidate_3d", "assets"] },
+    "seed_ref": { "type": ["string", "null"] },
+    "seed_title_es": { "type": ["string", "null"] },
+    "rollout_phase": { "const": "V1" },
+    "status": { "$ref": "#/$defs/status" },
+    "ai_draft": { "type": "boolean" },
+    "visibility": { "enum": ["editorial_only", "demo_with_notice", "public"] },
+    "license": { "type": "string" },
+    "review": { "$ref": "#/$defs/review" },
+    "review_flags": { "type": "array", "items": { "type": "string" } },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "created_at": { "type": "string", "format": "date" },
     "versions": {
       "type": "object",
-      "required": ["es","en","pt"],
-      "additionalProperties": {"$ref": "#/$defs/languageVersion"}
+      "required": ["es", "en", "pt"],
+      "additionalProperties": { "$ref": "#/$defs/languageVersion" }
     }
   },
   "$defs": {
-    "positionRef": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["position","role"], "properties": {"position": {"type": "string", "pattern": "^pos-"}, "role": {"enum": ["top","bottom","neutral"]}}}]},
-    "sourceRef": {"type": "object", "required": ["source_id","supports","evidence"], "properties": {"source_id": {"type": "string", "pattern": "^src-"}, "supports": {"type": "string"}, "evidence": {"enum": ["documented","oral_tradition","rule","scientific","general_practice"]}, "locator": {"type": "string"}}},
-    "status": {"enum": ["draft","submitted","expert_review","editorial_review","changes_requested","published","archived"]},
-    "review": {"type": "object", "required": ["reviewer","reviewed_at","decision","required"], "properties": {"reviewer": {"type": ["string","null"]}, "reviewed_at": {"type": ["string","null"]}, "decision": {"enum": [null,"approved","changes_requested","rejected"]}, "required": {"type": "array"}}},
-    "languageVersion": {"type": "object", "required": ["title","aliases","description","key_points","common_errors","safety","status","reviewer","reviewed_at","translation_of"], "properties": {"title": {"type": "string", "minLength": 2}, "description": {"type": "string", "minLength": 40}, "key_points": {"type": "array", "minItems": 2}, "common_errors": {"type": "array", "minItems": 1}, "safety": {"type": "array"}, "status": {"$ref": "#/$defs/status"}, "translation_of": {"enum": [null,"es","en","pt"]}}}
+    "positionRef": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["position", "role"],
+          "properties": {
+            "position": { "type": "string", "pattern": "^pos-" },
+            "role": { "enum": ["top", "bottom", "neutral"] }
+          }
+        }
+      ]
+    },
+    "sourceRef": {
+      "type": "object",
+      "required": ["source_id", "supports", "evidence"],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^src-" },
+        "supports": { "type": "string" },
+        "evidence": {
+          "enum": ["documented", "oral_tradition", "rule", "scientific", "general_practice"]
+        },
+        "locator": { "type": "string" }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "submitted",
+        "expert_review",
+        "editorial_review",
+        "changes_requested",
+        "published",
+        "archived"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "required": ["reviewer", "reviewed_at", "decision", "required"],
+      "properties": {
+        "reviewer": { "type": ["string", "null"] },
+        "reviewed_at": { "type": ["string", "null"] },
+        "decision": { "enum": [null, "approved", "changes_requested", "rejected"] },
+        "required": { "type": "array" }
+      }
+    },
+    "languageVersion": {
+      "type": "object",
+      "required": [
+        "title",
+        "aliases",
+        "description",
+        "key_points",
+        "common_errors",
+        "safety",
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "translation_of"
+      ],
+      "properties": {
+        "title": { "type": "string", "minLength": 2 },
+        "description": { "type": "string", "minLength": 40 },
+        "key_points": { "type": "array", "minItems": 2 },
+        "common_errors": { "type": "array", "minItems": 1 },
+        "safety": { "type": "array" },
+        "status": { "$ref": "#/$defs/status" },
+        "translation_of": { "enum": [null, "es", "en", "pt"] }
+      }
+    }
   }
 }

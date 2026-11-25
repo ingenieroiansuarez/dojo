@@ -9,10 +9,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -61,12 +58,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -76,11 +68,7 @@
       "versions": {
         "es": {
           "title": "Doble pierna",
-          "aliases": [
-            "Double leg",
-            "Morote-gari",
-            "Baiana"
-          ],
+          "aliases": ["Double leg", "Morote-gari", "Baiana"],
           "description": "Derribo en el que se baja el nivel, se penetra con una rodilla hacia el rival y se controlan ambas piernas a la altura de muslos o rodillas para llevarlo al suelo. Se usa de pie, especialmente cuando el rival adelanta la cadera o su postura es alta. Su objetivo es terminar arriba y pasar a control lateral u otra posición dominante.",
           "key_points": [
             "Bajar el nivel con las piernas, no inclinando la espalda.",
@@ -104,10 +92,7 @@
         },
         "en": {
           "title": "Double leg takedown",
-          "aliases": [
-            "Double leg",
-            "Morote-gari"
-          ],
+          "aliases": ["Double leg", "Morote-gari"],
           "description": "A takedown in which you change levels, penetrate with one knee toward the opponent and control both legs at thigh or knee height to bring them down. It is used standing, especially when the opponent's hips are forward or the stance is upright. The goal is to finish on top and move to side control or another dominant position.",
           "key_points": [
             "Change levels with the legs, not by bending the back.",
@@ -131,11 +116,7 @@
         },
         "pt": {
           "title": "Baiana",
-          "aliases": [
-            "Double leg",
-            "Morote-gari",
-            "Queda de duas pernas"
-          ],
+          "aliases": ["Double leg", "Morote-gari", "Queda de duas pernas"],
           "description": "Queda em que se baixa o nível, se penetra com um joelho em direção ao oponente e se controlam as duas pernas na altura das coxas ou dos joelhos para levá-lo ao chão. É usada em pé, especialmente quando o oponente avança o quadril ou tem postura alta. O objetivo é terminar por cima e passar para o cem quilos ou outra posição dominante.",
           "key_points": [
             "Baixar o nível com as pernas, não curvando as costas.",
@@ -166,10 +147,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -219,12 +197,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -234,10 +207,7 @@
       "versions": {
         "es": {
           "title": "Una pierna",
-          "aliases": [
-            "Single leg",
-            "Single leg takedown"
-          ],
+          "aliases": ["Single leg", "Single leg takedown"],
           "description": "Derribo en el que se controla una sola pierna del rival, normalmente a la altura de la rodilla o el muslo, y se termina desequilibrándolo sobre la pierna de apoyo. Se usa de pie cuando el rival adelanta una pierna o tras un amago. Su objetivo es llevarlo al suelo y terminar arriba en una posición dominante.",
           "key_points": [
             "Bajar el nivel y pegar el pecho a la pierna atrapada.",
@@ -261,10 +231,7 @@
         },
         "en": {
           "title": "Single leg takedown",
-          "aliases": [
-            "Single leg",
-            "Single"
-          ],
+          "aliases": ["Single leg", "Single"],
           "description": "A takedown in which you control just one of the opponent's legs, usually at knee or thigh height, and finish by off-balancing them over the standing leg. It is used standing when the opponent leads with one leg or after a feint. The goal is to take them down and finish on top in a dominant position.",
           "key_points": [
             "Change levels and keep the chest tight to the trapped leg.",
@@ -288,10 +255,7 @@
         },
         "pt": {
           "title": "Single leg",
-          "aliases": [
-            "Queda de uma perna",
-            "Single leg takedown"
-          ],
+          "aliases": ["Queda de uma perna", "Single leg takedown"],
           "description": "Queda em que se controla apenas uma perna do oponente, normalmente na altura do joelho ou da coxa, e se finaliza desequilibrando-o sobre a perna de apoio. É usada em pé quando o oponente avança uma perna ou após uma finta. O objetivo é levá-lo ao chão e terminar por cima em uma posição dominante.",
           "key_points": [
             "Baixar o nível e colar o peito na perna presa.",
@@ -322,10 +286,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -361,12 +322,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -376,10 +332,7 @@
       "versions": {
         "es": {
           "title": "Arm drag",
-          "aliases": [
-            "Arrastre de brazo",
-            "Arrastre"
-          ],
+          "aliases": ["Arrastre de brazo", "Arrastre"],
           "description": "Técnica en la que se tira del brazo del rival a través de su propio cuerpo, controlando muñeca y tríceps, para despejar el camino hacia su espalda. Desde de pie se usa para crear un ángulo y llegar a su costado o espalda sin necesidad de derribarlo de frente. Su objetivo es tomar la espalda y avanzar hacia el control de espalda.",
           "key_points": [
             "Controlar la muñeca y sujetar el brazo por encima del codo, cerca del tríceps.",
@@ -402,9 +355,7 @@
         },
         "en": {
           "title": "Arm drag",
-          "aliases": [
-            "Arm drag to the back"
-          ],
+          "aliases": ["Arm drag to the back"],
           "description": "A technique in which you pull the opponent's arm across their own body, controlling the wrist and triceps, to clear a path to their back. From standing it is used to create an angle and get to the side or back without having to take them down head-on. The goal is to take the back and move toward back control.",
           "key_points": [
             "Control the wrist and grip the arm above the elbow, near the triceps.",
@@ -427,10 +378,7 @@
         },
         "pt": {
           "title": "Arm drag",
-          "aliases": [
-            "Arrastão de braço",
-            "Arrastão"
-          ],
+          "aliases": ["Arrastão de braço", "Arrastão"],
           "description": "Técnica em que se puxa o braço do oponente através do próprio corpo dele, controlando punho e tríceps, para abrir caminho até as costas. Em pé é usada para criar um ângulo e chegar à lateral ou às costas sem precisar derrubá-lo de frente. O objetivo é pegar as costas e avançar para a pegada nas costas.",
           "key_points": [
             "Controlar o punho e segurar o braço acima do cotovelo, perto do tríceps.",
@@ -460,9 +408,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -517,12 +463,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -532,10 +473,7 @@
       "versions": {
         "es": {
           "title": "Osoto-gari",
-          "aliases": [
-            "Gran siega exterior",
-            "Osoto"
-          ],
+          "aliases": ["Gran siega exterior", "Osoto"],
           "description": "Proyección de origen judoka en la que se desequilibra al rival hacia atrás sobre uno de sus talones y se siega su pierna de apoyo desde fuera con la propia pierna. Se usa con agarres de solapa y manga cuando el rival tiene el peso en la pierna adelantada o retrocede. Su objetivo es proyectarlo de espaldas y terminar arriba en control lateral.",
           "key_points": [
             "Romper el equilibrio hacia atrás y en diagonal antes de segar.",
@@ -559,10 +497,7 @@
         },
         "en": {
           "title": "Osoto-gari",
-          "aliases": [
-            "Major outer reap",
-            "Osoto"
-          ],
+          "aliases": ["Major outer reap", "Osoto"],
           "description": "A judo-based throw in which you off-balance the opponent backward over one heel and reap their supporting leg from the outside with your own leg. It is used with lapel and sleeve grips when the opponent's weight is on the lead leg or they step back. The goal is to throw them onto their back and finish on top in side control.",
           "key_points": [
             "Break the balance backward and diagonally before reaping.",
@@ -586,10 +521,7 @@
         },
         "pt": {
           "title": "Osoto-gari",
-          "aliases": [
-            "Grande ceifada externa",
-            "Osoto"
-          ],
+          "aliases": ["Grande ceifada externa", "Osoto"],
           "description": "Projeção de origem no judô em que se desequilibra o oponente para trás sobre um dos calcanhares e se ceifa a perna de apoio dele por fora com a própria perna. É usada com pegadas de gola e manga quando o oponente tem o peso na perna da frente ou recua. O objetivo é projetá-lo de costas e terminar por cima no cem quilos.",
           "key_points": [
             "Quebrar o equilíbrio para trás e na diagonal antes de ceifar.",
@@ -620,9 +552,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -671,12 +601,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -686,10 +611,7 @@
       "versions": {
         "es": {
           "title": "O-goshi",
-          "aliases": [
-            "Gran cadera",
-            "Proyección de cadera"
-          ],
+          "aliases": ["Gran cadera", "Proyección de cadera"],
           "description": "Proyección de cadera de origen judoka en la que se rodea la cintura o la espalda del rival, se coloca la cadera por delante de la suya y se le hace rodar sobre ella. Se usa con el rival cerca y con el peso hacia delante, a menudo tras controlar un brazo y la espalda. Su objetivo es proyectarlo de lado y terminar arriba en kesa-gatame.",
           "key_points": [
             "Desequilibrar al rival hacia delante, sobre las puntas de sus pies.",
@@ -713,10 +635,7 @@
         },
         "en": {
           "title": "O-goshi",
-          "aliases": [
-            "Major hip throw",
-            "Hip throw"
-          ],
+          "aliases": ["Major hip throw", "Hip throw"],
           "description": "A judo-based hip throw in which you wrap the opponent's waist or back, place your hips in front of theirs and roll them over your hip. It is used when the opponent is close with their weight forward, often after controlling an arm and the back. The goal is to throw them onto their side and finish on top in kesa-gatame.",
           "key_points": [
             "Off-balance the opponent forward, onto their toes.",
@@ -740,10 +659,7 @@
         },
         "pt": {
           "title": "O-goshi",
-          "aliases": [
-            "Grande quadril",
-            "Projeção de quadril"
-          ],
+          "aliases": ["Grande quadril", "Projeção de quadril"],
           "description": "Projeção de quadril de origem no judô em que se envolve a cintura ou as costas do oponente, se coloca o quadril à frente do dele e se faz o oponente rolar sobre ele. É usada com o oponente perto e com o peso para a frente, muitas vezes após controlar um braço e as costas. O objetivo é projetá-lo de lado e terminar por cima no kesa-gatame.",
           "key_points": [
             "Desequilibrar o oponente para a frente, sobre a ponta dos pés.",
@@ -774,10 +690,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -820,12 +733,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -835,11 +743,7 @@
       "versions": {
         "es": {
           "title": "Tirón a guardia",
-          "aliases": [
-            "Puxada para guarda",
-            "Guard pull",
-            "Sentarse a guardia"
-          ],
+          "aliases": ["Puxada para guarda", "Guard pull", "Sentarse a guardia"],
           "description": "Acción de llevar el combate al suelo desde de pie sentándose y colocando al rival en la propia guardia, normalmente tras asegurar agarres. Se usa cuando se prefiere el juego de guardia al de derribos. Su objetivo es llegar a una guardia abierta con agarres y pies ya activos, sin conceder un pase inmediato.",
           "key_points": [
             "Asegurar al menos un buen agarre antes de sentarse.",
@@ -863,10 +767,7 @@
         },
         "en": {
           "title": "Guard pull",
-          "aliases": [
-            "Pulling guard",
-            "Sitting to guard"
-          ],
+          "aliases": ["Pulling guard", "Sitting to guard"],
           "description": "The act of taking the match to the ground from standing by sitting down and bringing the opponent into your guard, usually after securing grips. It is used when you prefer guard play to takedowns. The goal is to land in an open guard with grips and feet already active, without giving up an immediate guard pass.",
           "key_points": [
             "Secure at least one good grip before sitting.",
@@ -890,10 +791,7 @@
         },
         "pt": {
           "title": "Puxada para a guarda",
-          "aliases": [
-            "Puxar para a guarda",
-            "Guard pull"
-          ],
+          "aliases": ["Puxar para a guarda", "Guard pull"],
           "description": "Ação de levar a luta para o chão a partir de em pé sentando e colocando o oponente na própria guarda, normalmente após garantir pegadas. É usada quando se prefere o jogo de guarda ao jogo de quedas. O objetivo é chegar a uma guarda aberta com pegadas e pés já ativos, sem conceder uma passagem de guarda imediata.",
           "key_points": [
             "Garantir pelo menos uma boa pegada antes de sentar.",
@@ -924,10 +822,7 @@
       "family": "takedown",
       "kind": "technique",
       "game_phase": "standing",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-standing",
         "role": "neutral"
@@ -976,12 +871,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -991,10 +881,7 @@
       "versions": {
         "es": {
           "title": "Toma de tobillo",
-          "aliases": [
-            "Ankle pick",
-            "Kibisu-gaeshi"
-          ],
+          "aliases": ["Ankle pick", "Kibisu-gaeshi"],
           "description": "Derribo en el que se desequilibra al rival hacia delante o hacia un lado, normalmente tirando de la cabeza o el cuello del gi, y se recoge su tobillo adelantado para que caiga. Se usa de pie cuando el rival carga el peso en la pierna delantera o reacciona levantando la cabeza. Su objetivo es llevarlo al suelo y terminar arriba en control lateral.",
           "key_points": [
             "Crear el desequilibrio con la mano de arriba antes de ir al tobillo.",
@@ -1017,10 +904,7 @@
         },
         "en": {
           "title": "Ankle pick",
-          "aliases": [
-            "Ankle pick takedown",
-            "Kibisu-gaeshi"
-          ],
+          "aliases": ["Ankle pick takedown", "Kibisu-gaeshi"],
           "description": "A takedown in which you off-balance the opponent forward or to the side, usually by pulling the head or the gi collar, and scoop their lead ankle so they fall. It is used standing when the opponent loads weight onto the lead leg or reacts by lifting the head. The goal is to take them down and finish on top in side control.",
           "key_points": [
             "Create the off-balance with the top hand before reaching for the ankle.",
@@ -1043,10 +927,7 @@
         },
         "pt": {
           "title": "Ankle pick",
-          "aliases": [
-            "Pegada de tornozelo",
-            "Kibisu-gaeshi"
-          ],
+          "aliases": ["Pegada de tornozelo", "Kibisu-gaeshi"],
           "description": "Queda em que se desequilibra o oponente para a frente ou para o lado, normalmente puxando a cabeça ou a gola do kimono, e se recolhe o tornozelo da frente para que ele caia. É usada em pé quando o oponente carrega o peso na perna da frente ou reage levantando a cabeça. O objetivo é levá-lo ao chão e terminar por cima no cem quilos.",
           "key_points": [
             "Criar o desequilíbrio com a mão de cima antes de ir ao tornozelo.",

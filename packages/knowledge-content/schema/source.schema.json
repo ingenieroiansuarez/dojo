@@ -3,14 +3,35 @@
   "$id": "https://mas.local/schemas/knowledge/source.schema.json",
   "title": "Source registry entry",
   "type": "object",
-  "required": ["id","kind","tier","title","authors","year","publisher","url","language","verification","license_note"],
+  "required": [
+    "id",
+    "kind",
+    "tier",
+    "title",
+    "authors",
+    "year",
+    "publisher",
+    "url",
+    "language",
+    "verification",
+    "license_note"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^src-[a-z0-9-]+$"},
-    "kind": {"enum": ["rulebook","web","paper","thesis","book"]},
-    "tier": {"enum": ["primary_rule","primary_institutional","peer_reviewed","academic_history","book","encyclopedic_secondary"]},
-    "url": {"type": "string", "pattern": "^https://"},
-    "doi": {"type": "string"},
-    "isbn": {"type": "string"},
-    "verification": {"type": "object", "required": ["method","verified_at","notes"]}
+    "id": { "type": "string", "pattern": "^src-[a-z0-9-]+$" },
+    "kind": { "enum": ["rulebook", "web", "paper", "thesis", "book"] },
+    "tier": {
+      "enum": [
+        "primary_rule",
+        "primary_institutional",
+        "peer_reviewed",
+        "academic_history",
+        "book",
+        "encyclopedic_secondary"
+      ]
+    },
+    "url": { "type": "string", "pattern": "^https://" },
+    "doi": { "type": "string" },
+    "isbn": { "type": "string" },
+    "verification": { "type": "object", "required": ["method", "verified_at", "notes"] }
   }
 }

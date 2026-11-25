@@ -36,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Revisión lingüística necesaria de variantes regionales (p. ej. 'cien kilos', 'gamba', 'rodar', 'pegada nas costas').",

@@ -9,9 +9,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -60,12 +58,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -75,10 +68,7 @@
       "versions": {
         "es": {
           "title": "Raspado tijera",
-          "aliases": [
-            "Scissor sweep",
-            "Tesoura"
-          ],
+          "aliases": ["Scissor sweep", "Tesoura"],
           "description": "Raspado clásico desde la guardia cerrada, con agarres de manga y cuello, en el que una espinilla cruza el abdomen del rival y la otra pierna barre la suya a ras de suelo. Se usa cuando el rival tiene el peso hacia delante o una rodilla adelantada. El objetivo es derribarlo de lado y terminar montado.",
           "key_points": [
             "Abre la guardia y gira la cadera a un lado para colocar la espinilla en el abdomen del rival.",
@@ -101,9 +91,7 @@
         },
         "en": {
           "title": "Scissor sweep",
-          "aliases": [
-            "Tesoura"
-          ],
+          "aliases": ["Tesoura"],
           "description": "A classic closed guard sweep with sleeve and collar grips where one shin crosses the opponent's belly and the other leg chops their leg at mat level. It is used when the opponent's weight is forward or one knee is advanced. The goal is to tip them sideways and finish in mount.",
           "key_points": [
             "Open the guard and angle your hips to place your shin across the opponent's belly.",
@@ -126,10 +114,7 @@
         },
         "pt": {
           "title": "Raspagem de tesoura",
-          "aliases": [
-            "Tesoura",
-            "Scissor sweep"
-          ],
+          "aliases": ["Tesoura", "Scissor sweep"],
           "description": "Raspagem clássica da guarda fechada, com pegadas de manga e gola, em que uma canela cruza o abdômen do oponente e a outra perna ceifa a dele rente ao chão. É usada quando o oponente está com o peso à frente ou com um joelho adiantado. O objetivo é derrubá-lo de lado e terminar na montada.",
           "key_points": [
             "Abra a guarda e gire o quadril para um lado para colocar a canela no abdômen do oponente.",
@@ -159,10 +144,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-butterfly-guard",
         "role": "bottom"
@@ -211,12 +193,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -227,10 +204,7 @@
       "versions": {
         "es": {
           "title": "Raspado mariposa",
-          "aliases": [
-            "Butterfly sweep",
-            "Raspado con gancho"
-          ],
+          "aliases": ["Butterfly sweep", "Raspado con gancho"],
           "description": "Raspado desde la guardia mariposa, sentado, en el que un gancho bajo el muslo del rival lo eleva mientras se le controla el tren superior y se cae de lado. Se usa cuando el rival tiene el peso sobre ti o adelanta la postura. El objetivo es girarlo sobre el lado bloqueado y terminar arriba en la montada.",
           "key_points": [
             "Siéntate erguido con un underhook o control de cinturón y la cabeza pegada al rival.",
@@ -253,9 +227,7 @@
         },
         "en": {
           "title": "Butterfly sweep",
-          "aliases": [
-            "Hook sweep"
-          ],
+          "aliases": ["Hook sweep"],
           "description": "A seated butterfly guard sweep where a hook under the opponent's thigh lifts them while their upper body is controlled and you fall to the side. It is used when the opponent leans their weight on you or comes forward. The goal is to roll them over the blocked side and finish on top in mount.",
           "key_points": [
             "Sit up tall with an underhook or belt grip and your head tight to the opponent.",
@@ -278,10 +250,7 @@
         },
         "pt": {
           "title": "Raspagem de borboleta",
-          "aliases": [
-            "Raspagem com gancho",
-            "Butterfly sweep"
-          ],
+          "aliases": ["Raspagem com gancho", "Butterfly sweep"],
           "description": "Raspagem a partir da guarda borboleta, sentado, em que um gancho sob a coxa do oponente o eleva enquanto se controla o tronco e se cai de lado. É usada quando o oponente coloca o peso sobre você ou avança a postura. O objetivo é girá-lo sobre o lado bloqueado e terminar por cima na montada.",
           "key_points": [
             "Sente-se ereto com underhook ou pegada na faixa e a cabeça colada ao oponente.",
@@ -311,9 +280,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -362,12 +329,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -377,10 +339,7 @@
       "versions": {
         "es": {
           "title": "Raspado péndulo",
-          "aliases": [
-            "Pendulum sweep",
-            "Flower sweep"
-          ],
+          "aliases": ["Pendulum sweep", "Flower sweep"],
           "description": "Raspado desde la guardia cerrada en el que se controla un brazo del rival y se pasa el brazo propio bajo su pierna, usando el balanceo de la pierna libre como péndulo para desequilibrarlo. Se usa cuando el rival mantiene postura pero deja una pierna accesible. El objetivo es girarlo sobre el brazo controlado y terminar montado.",
           "key_points": [
             "Controla firmemente la manga o el brazo del lado hacia el que lo vas a girar.",
@@ -403,9 +362,7 @@
         },
         "en": {
           "title": "Pendulum sweep",
-          "aliases": [
-            "Flower sweep"
-          ],
+          "aliases": ["Flower sweep"],
           "description": "A closed guard sweep where one of the opponent's arms is controlled and your arm reaches under their leg, using the swing of your free leg like a pendulum to off-balance them. It is used when the opponent keeps posture but leaves a leg reachable. The goal is to roll them over the controlled arm and finish in mount.",
           "key_points": [
             "Firmly control the sleeve or arm on the side you will roll them toward.",
@@ -428,10 +385,7 @@
         },
         "pt": {
           "title": "Raspagem de pêndulo",
-          "aliases": [
-            "Pêndulo",
-            "Flower sweep"
-          ],
+          "aliases": ["Pêndulo", "Flower sweep"],
           "description": "Raspagem da guarda fechada em que se controla um braço do oponente e se passa o próprio braço por baixo da perna dele, usando o balanço da perna livre como um pêndulo para desequilibrá-lo. É usada quando o oponente mantém a postura mas deixa uma perna acessível. O objetivo é girá-lo sobre o braço controlado e terminar na montada.",
           "key_points": [
             "Controle firmemente a manga ou o braço do lado para o qual vai girá-lo.",
@@ -461,10 +415,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -513,12 +464,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -528,10 +474,7 @@
       "versions": {
         "es": {
           "title": "Raspado hip bump",
-          "aliases": [
-            "Hip bump",
-            "Raspado de cadera"
-          ],
+          "aliases": ["Hip bump", "Raspado de cadera"],
           "description": "Raspado desde la guardia cerrada en el que se sienta hacia el rival, se apoya una mano y se empuja con la cadera hacia arriba y hacia delante para volcarlo. Se usa cuando el rival se endereza o se sienta sobre sus talones. El objetivo es derribarlo de lado y terminar montado; combina bien con la kimura y la guillotina.",
           "key_points": [
             "Aprovecha el momento en que el rival se endereza para sentarte hacia él.",
@@ -554,10 +497,7 @@
         },
         "en": {
           "title": "Hip bump sweep",
-          "aliases": [
-            "Hip bump",
-            "Sit-up sweep"
-          ],
+          "aliases": ["Hip bump", "Sit-up sweep"],
           "description": "A closed guard sweep where you sit up into the opponent, post one hand and drive your hips up and forward to tip them over. It is used when the opponent postures up or sits back on their heels. The goal is to topple them sideways and finish in mount; it chains well with kimura and guillotine.",
           "key_points": [
             "Use the moment the opponent postures up to sit up into them.",
@@ -580,10 +520,7 @@
         },
         "pt": {
           "title": "Raspagem hip bump",
-          "aliases": [
-            "Hip bump",
-            "Raspagem de quadril"
-          ],
+          "aliases": ["Hip bump", "Raspagem de quadril"],
           "description": "Raspagem da guarda fechada em que se senta em direção ao oponente, apoia-se uma mão e empurra-se com o quadril para cima e para frente para derrubá-lo. É usada quando o oponente se endireita ou senta sobre os calcanhares. O objetivo é derrubá-lo de lado e terminar na montada; combina bem com a kimura e a guilhotina.",
           "key_points": [
             "Aproveite o momento em que o oponente se endireita para sentar em direção a ele.",
@@ -613,10 +550,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-x-guard",
         "role": "bottom"
@@ -665,12 +599,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -680,10 +609,7 @@
       "versions": {
         "es": {
           "title": "Raspado de guardia X",
-          "aliases": [
-            "X-guard sweep",
-            "Raspado técnico desde X"
-          ],
+          "aliases": ["X-guard sweep", "Raspado técnico desde X"],
           "description": "Raspado desde la guardia X, con el cuerpo bajo el rival y los ganchos cruzados en una de sus piernas, que lo desequilibra extendiendo los ganchos hacia direcciones opuestas. Se usa cuando el rival está de pie con el peso sobre la pierna enganchada. El objetivo es derribarlo, levantarse con control de pierna y estabilizar arriba en control lateral.",
           "key_points": [
             "Abraza la pierna enganchada y mantén tu cadera debajo de su centro de gravedad.",
@@ -706,9 +632,7 @@
         },
         "en": {
           "title": "X-guard sweep",
-          "aliases": [
-            "Technical stand-up from X"
-          ],
+          "aliases": ["Technical stand-up from X"],
           "description": "A sweep from X-guard, with your body under the opponent and your hooks crossed on one of their legs, that off-balances them by extending the hooks in opposite directions. It is used when the opponent is standing with weight on the hooked leg. The goal is to knock them down, come up with leg control and stabilize on top in side control.",
           "key_points": [
             "Hug the hooked leg and keep your hips under their center of gravity.",
@@ -731,10 +655,7 @@
         },
         "pt": {
           "title": "Raspagem da guarda X",
-          "aliases": [
-            "X-guard sweep",
-            "Raspagem técnica da X"
-          ],
+          "aliases": ["X-guard sweep", "Raspagem técnica da X"],
           "description": "Raspagem a partir da guarda X, com o corpo sob o oponente e os ganchos cruzados em uma das pernas dele, que o desequilibra estendendo os ganchos em direções opostas. É usada quando o oponente está em pé com o peso na perna enganchada. O objetivo é derrubá-lo, levantar com controle da perna e estabilizar por cima nos cem quilos.",
           "key_points": [
             "Abrace a perna enganchada e mantenha o quadril sob o centro de gravidade dele.",
@@ -764,10 +685,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-half-guard",
         "role": "bottom"
@@ -816,12 +734,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -832,10 +745,7 @@
       "versions": {
         "es": {
           "title": "Raspado de media guardia",
-          "aliases": [
-            "Raspado con underhook desde media guardia",
-            "Half guard underhook sweep"
-          ],
+          "aliases": ["Raspado con underhook desde media guardia", "Half guard underhook sweep"],
           "description": "Raspado desde la media guardia inferior en el que se gana el underhook, se pone de lado y se lleva la cabeza bajo el rival para salir hacia su espalda o volcarlo. Se usa cuando el rival no logra aplanarte ni controlar el brazo de abajo. El objetivo es pasar a la posición superior y estabilizar en control lateral.",
           "key_points": [
             "Ponte de lado, nunca de espalda plana, con el underhook profundo.",
@@ -858,10 +768,7 @@
         },
         "en": {
           "title": "Half guard underhook sweep",
-          "aliases": [
-            "Half guard sweep",
-            "Old school sweep (variant)"
-          ],
+          "aliases": ["Half guard sweep", "Old school sweep (variant)"],
           "description": "A bottom half guard sweep where you win the underhook, come up on your side and get your head under the opponent to come out the back or tip them over. It is used when the opponent fails to flatten you or control your bottom arm. The goal is to reach the top position and stabilize in side control.",
           "key_points": [
             "Stay on your side, never flat on your back, with a deep underhook.",
@@ -884,10 +791,7 @@
         },
         "pt": {
           "title": "Raspagem de meia-guarda",
-          "aliases": [
-            "Raspagem com underhook da meia",
-            "Half guard sweep"
-          ],
+          "aliases": ["Raspagem com underhook da meia", "Half guard sweep"],
           "description": "Raspagem a partir da meia-guarda por baixo em que se ganha o underhook, fica-se de lado e leva-se a cabeça para baixo do oponente para sair pelas costas ou derrubá-lo. É usada quando o oponente não consegue achatar você nem controlar o braço de baixo. O objetivo é chegar à posição de cima e estabilizar nos cem quilos.",
           "key_points": [
             "Fique de lado, nunca de costas retas, com o underhook profundo.",
@@ -917,10 +821,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -969,12 +870,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -984,10 +880,7 @@
       "versions": {
         "es": {
           "title": "Raspado trípode",
-          "aliases": [
-            "Tripod sweep",
-            "Raspado de tobillo"
-          ],
+          "aliases": ["Tripod sweep", "Raspado de tobillo"],
           "description": "Raspado de guardia abierta contra un rival de pie en el que se controla un tobillo, un pie empuja la cadera o el muslo de esa pierna y el otro engancha detrás de su otro tobillo. Se usa cuando el rival está de pie frente a ti con el peso repartido. El objetivo es derribarlo hacia atrás, levantarse y llegar al control lateral.",
           "key_points": [
             "Controla el tobillo o el pantalón del lado del pie que empuja.",
@@ -1010,9 +903,7 @@
         },
         "en": {
           "title": "Tripod sweep",
-          "aliases": [
-            "Ankle pick sweep from open guard"
-          ],
+          "aliases": ["Ankle pick sweep from open guard"],
           "description": "An open guard sweep against a standing opponent where you control one ankle, one foot pushes the hip or thigh of that leg, and the other foot hooks behind their other ankle. It is used when the opponent stands in front of you with balanced weight. The goal is to knock them backward, come up and reach side control.",
           "key_points": [
             "Control the ankle or pants on the side of the pushing foot.",
@@ -1035,10 +926,7 @@
         },
         "pt": {
           "title": "Raspagem tripé",
-          "aliases": [
-            "Tripod sweep",
-            "Raspagem de tornozelo"
-          ],
+          "aliases": ["Tripod sweep", "Raspagem de tornozelo"],
           "description": "Raspagem de guarda aberta contra um oponente em pé em que se controla um tornozelo, um pé empurra o quadril ou a coxa dessa perna e o outro engancha atrás do outro tornozelo dele. É usada quando o oponente está em pé à sua frente com o peso distribuído. O objetivo é derrubá-lo para trás, levantar e chegar aos cem quilos.",
           "key_points": [
             "Controle o tornozelo ou a calça do lado do pé que empurra.",
@@ -1068,10 +956,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -1120,12 +1005,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -1135,10 +1015,7 @@
       "versions": {
         "es": {
           "title": "Raspado hoz",
-          "aliases": [
-            "Sickle sweep",
-            "Raspado de gancho al tobillo"
-          ],
+          "aliases": ["Sickle sweep", "Raspado de gancho al tobillo"],
           "description": "Raspado de guardia abierta, emparentado con el trípode, en el que se controla un tobillo del rival de pie y la otra pierna barre por detrás de su otra rodilla o tobillo como una hoz. Se usa cuando el rival se aleja del pie de empuje o como continuación del trípode. El objetivo es derribarlo, levantarse y llegar al control lateral.",
           "key_points": [
             "Mantén abrazado o agarrado el tobillo cercano para que no pueda dar un paso.",
@@ -1161,9 +1038,7 @@
         },
         "en": {
           "title": "Sickle sweep",
-          "aliases": [
-            "Ankle hook sweep"
-          ],
+          "aliases": ["Ankle hook sweep"],
           "description": "An open guard sweep, related to the tripod, where you control one ankle of the standing opponent and your other leg reaps behind their other knee or ankle like a sickle. It is used when the opponent steps away from the pushing foot or as a follow-up to the tripod. The goal is to knock them down, come up and reach side control.",
           "key_points": [
             "Keep the near ankle hugged or gripped so they cannot step.",
@@ -1186,10 +1061,7 @@
         },
         "pt": {
           "title": "Raspagem foice",
-          "aliases": [
-            "Sickle sweep",
-            "Raspagem de gancho no tornozelo"
-          ],
+          "aliases": ["Sickle sweep", "Raspagem de gancho no tornozelo"],
           "description": "Raspagem de guarda aberta, aparentada com a tripé, em que se controla um tornozelo do oponente em pé e a outra perna ceifa por trás do outro joelho ou tornozelo dele como uma foice. É usada quando o oponente se afasta do pé que empurra ou como continuação da tripé. O objetivo é derrubá-lo, levantar e chegar aos cem quilos.",
           "key_points": [
             "Mantenha o tornozelo próximo abraçado ou segurado para que ele não dê o passo.",
@@ -1219,9 +1091,7 @@
       "family": "sweep",
       "kind": "technique",
       "game_phase": "guard_bottom",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-spider-guard",
         "role": "bottom"
@@ -1270,12 +1140,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1286,10 +1151,7 @@
       "versions": {
         "es": {
           "title": "Raspado de guardia araña",
-          "aliases": [
-            "Spider guard sweep",
-            "Raspado desde araña"
-          ],
+          "aliases": ["Spider guard sweep", "Raspado desde araña"],
           "description": "Raspado desde la guardia araña, con agarres de manga y pies en los bíceps, en el que se combina el empuje de un pie con el tirón de la manga contraria y un barrido o gancho en la pierna del rival. Se usa en gi cuando el rival intenta acercarse o se inclina hacia un lado. El objetivo es desequilibrarlo, girarlo y terminar arriba en la montada.",
           "key_points": [
             "Mantén las mangas bien agarradas y las piernas activas sobre los bíceps.",
@@ -1313,9 +1175,7 @@
         },
         "en": {
           "title": "Spider guard sweep",
-          "aliases": [
-            "Sweep from spider"
-          ],
+          "aliases": ["Sweep from spider"],
           "description": "A sweep from spider guard, with sleeve grips and feet on the biceps, that combines one foot's push with a pull on the opposite sleeve and a reap or hook on the opponent's leg. It is used in the gi when the opponent tries to close the distance or leans to one side. The goal is to off-balance them, roll them over and finish on top in mount.",
           "key_points": [
             "Keep strong sleeve grips and active legs on the biceps.",
@@ -1339,10 +1199,7 @@
         },
         "pt": {
           "title": "Raspagem da guarda aranha",
-          "aliases": [
-            "Spider guard sweep",
-            "Raspagem da aranha"
-          ],
+          "aliases": ["Spider guard sweep", "Raspagem da aranha"],
           "description": "Raspagem a partir da guarda aranha, com pegadas de manga e pés nos bíceps, que combina o empurrão de um pé com a puxada da manga oposta e uma ceifada ou gancho na perna do oponente. É usada com kimono quando o oponente tenta se aproximar ou se inclina para um lado. O objetivo é desequilibrá-lo, girá-lo e terminar por cima na montada.",
           "key_points": [
             "Mantenha as mangas bem seguras e as pernas ativas sobre os bíceps.",

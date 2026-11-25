@@ -35,11 +35,7 @@
       "evidence": "documented"
     }
   ],
-  "related_techniques": [
-    "T009",
-    "T039",
-    "T050"
-  ],
+  "related_techniques": ["T009", "T039", "T050"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -50,12 +46,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Confirmar con un instructor la descripción general del BJJ y de la señal de rendición (tap).",

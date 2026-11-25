@@ -25,9 +25,7 @@
       "evidence": "oral_tradition"
     }
   ],
-  "related_techniques": [
-    "T013"
-  ],
+  "related_techniques": ["T013"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -38,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "NO CONFIRMADO: año y lugar de nacimiento (1965, Río de Janeiro), segundo apellido 'Goded', año de graduación a negro (1986).",

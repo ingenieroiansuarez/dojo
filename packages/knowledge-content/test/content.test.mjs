@@ -54,7 +54,12 @@ test('publicar sin revisor humano es rechazado', () => {
 test('una IA no puede figurar como revisor', () => {
   const c = clone();
   Object.assign(c.techniques[0], { status: 'published', visibility: 'public' });
-  c.techniques[0].review = { reviewer: 'Claude', reviewed_at: '2026-11-25', decision: 'approved', required: [] };
+  c.techniques[0].review = {
+    reviewer: 'Claude',
+    reviewed_at: '2026-11-25',
+    decision: 'approved',
+    required: [],
+  };
   assert.ok(has(errorsOf(c), 'IA no puede figurar como revisor'));
 });
 
@@ -66,25 +71,49 @@ test('un borrador no puede ser público', () => {
 
 test('citar una fuente no registrada es rechazado', () => {
   const c = clone();
-  c.articles[0].body.es = c.articles[0].body.es.replace('## Fuentes', 'Dato inventado [src-inventada].\n\n## Fuentes');
+  c.articles[0].body.es = c.articles[0].body.es.replace(
+    '## Fuentes',
+    'Dato inventado [src-inventada].\n\n## Fuentes',
+  );
   assert.ok(has(errorsOf(c), 'fuente no registrada src-inventada'));
   const c2 = clone();
-  c2.techniques[0].source_refs.push({ source_id: 'src-no-existe', supports: 'x', evidence: 'documented' });
+  c2.techniques[0].source_refs.push({
+    source_id: 'src-no-existe',
+    supports: 'x',
+    evidence: 'documented',
+  });
   assert.ok(has(errorsOf(c2), 'fuente desconocida src-no-existe'));
 });
 
 test('el grafo rechaza extremos inexistentes y ciclos de variantes', () => {
   const c = clone();
-  c.edges.push({ from: 'T001', to: 'T999', relation: 'related', context: 'x', source: 's', version: '0.1.0', status: 'draft' });
+  c.edges.push({
+    from: 'T001',
+    to: 'T999',
+    relation: 'related',
+    context: 'x',
+    source: 's',
+    version: '0.1.0',
+    status: 'draft',
+  });
   assert.ok(has(errorsOf(c), 'extremo inexistente'));
   const c2 = clone();
-  c2.edges.push({ from: 'T050', to: 'T069', relation: 'variant_of', context: 'ciclo', source: 's', version: '0.1.0', status: 'draft' });
+  c2.edges.push({
+    from: 'T050',
+    to: 'T069',
+    relation: 'variant_of',
+    context: 'ciclo',
+    source: 's',
+    version: '0.1.0',
+    status: 'draft',
+  });
   assert.ok(has(errorsOf(c2), 'ciclo en relaciones variant_of'));
 });
 
 test('las aristas usan solo los tipos de la ontología y no todo es prerrequisito', () => {
   const rels = new Set(content.edges.map((e) => e.relation));
-  for (const r of ['variant_of', 'prerequisite', 'transitions_to', 'counters', 'related']) assert.ok(rels.has(r), r);
+  for (const r of ['variant_of', 'prerequisite', 'transitions_to', 'counters', 'related'])
+    assert.ok(rels.has(r), r);
   const prereq = content.edges.filter((e) => e.relation === 'prerequisite').length;
   assert.ok(prereq < content.edges.length / 2);
 });
@@ -93,18 +122,27 @@ test('contenido revisado por un humano sí entra al corpus RAG', () => {
   const c = clone();
   const t = c.techniques[0];
   Object.assign(t, { status: 'published', visibility: 'demo_with_notice' });
-  t.review = { reviewer: 'Instructor de prueba', reviewed_at: '2026-12-01', decision: 'approved', required: [] };
+  t.review = {
+    reviewer: 'Instructor de prueba',
+    reviewed_at: '2026-12-01',
+    decision: 'approved',
+    required: [],
+  };
   t.versions.es.status = 'published';
   t.versions.es.reviewer = 'Instructor de prueba';
   t.versions.es.reviewed_at = '2026-12-01';
-  assert.deepEqual(errorsOf(c).filter((e) => e.includes(t.id)), []);
+  assert.deepEqual(
+    errorsOf(c).filter((e) => e.includes(t.id)),
+    [],
+  );
   const docs = ragEligible(c);
   assert.deepEqual(docs, [{ type: 'technique', id: t.id, lang: 'es', version: t.version }]);
 });
 
 test('las sumisiones llevan avisos de seguridad en los tres idiomas', () => {
   for (const t of content.techniques.filter((x) => x.family === 'submission')) {
-    for (const lang of ['es', 'en', 'pt']) assert.ok(t.versions[lang].safety.length > 0, `${t.id} ${lang}`);
+    for (const lang of ['es', 'en', 'pt'])
+      assert.ok(t.versions[lang].safety.length > 0, `${t.id} ${lang}`);
   }
 });
 
@@ -125,7 +163,10 @@ test('cada idioma de un artículo necesita aprobación humana propia antes de en
   const a = c.articles[0];
   Object.assign(a, { status: 'published', visibility: 'demo_with_notice' });
   a.review = {
-    reviewer: 'Editora de prueba', reviewed_at: '2026-12-01', decision: 'approved', required: [],
+    reviewer: 'Editora de prueba',
+    reviewed_at: '2026-12-01',
+    decision: 'approved',
+    required: [],
     languages: {
       es: { reviewer: 'Editora de prueba', reviewed_at: '2026-12-01', decision: 'approved' },
       en: { reviewer: 'Claude', reviewed_at: null, decision: 'rejected' },

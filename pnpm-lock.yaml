@@ -168,6 +168,8 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/knowledge-content: {}
+
 packages:
 
   2g@1.0.1:

@@ -35,11 +35,7 @@
       "evidence": "scientific"
     }
   ],
-  "related_techniques": [
-    "T054",
-    "T057",
-    "T076"
-  ],
+  "related_techniques": ["T054", "T057", "T076"],
   "audience": "guardians",
   "rollout_phase": "V1",
   "status": "draft",
@@ -50,12 +46,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "La palabra 'también' en la frase sobre la llave recta de tobillo asume que ya era ilegal en categorías infantiles (<16): confirmar en la tabla de técnicas ilegales v6.2.",

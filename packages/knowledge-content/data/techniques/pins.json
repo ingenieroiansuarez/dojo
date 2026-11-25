@@ -9,10 +9,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -63,12 +60,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -78,10 +70,7 @@
       "versions": {
         "es": {
           "title": "Montada",
-          "aliases": [
-            "Mount",
-            "Tate-shiho-gatame (equivalente en judo)"
-          ],
+          "aliases": ["Mount", "Tate-shiho-gatame (equivalente en judo)"],
           "description": "Control en el que se está sentado sobre el torso del rival, de espalda en el suelo, con las rodillas a sus costados. La estructura se basa en una base amplia (rodillas y pies o ganchos), la cadera pesada y el control de cabeza y brazos. Los objetivos son mantener, desgastar y crear aperturas; desde aquí amenazan las estrangulaciones de cuello, el armlock, el triángulo de brazo y la toma de espalda cuando el rival gira.",
           "key_points": [
             "Mantén la cadera pesada y baja, con las rodillas cerca de sus axilas cuando sea posible.",
@@ -104,10 +93,7 @@
         },
         "en": {
           "title": "Mount",
-          "aliases": [
-            "Full mount",
-            "Tate-shiho-gatame (judo equivalent)"
-          ],
+          "aliases": ["Full mount", "Tate-shiho-gatame (judo equivalent)"],
           "description": "A control where you sit on the torso of an opponent who is flat on their back, with your knees on either side of them. The structure relies on a wide base (knees and feet or grapevines), heavy hips and control of the head and arms. The aims are to hold, wear the opponent down and create openings; threats from here include collar and neck chokes, the armbar, the arm triangle and the back take when the opponent turns.",
           "key_points": [
             "Keep your hips heavy and low, with your knees high toward their armpits when possible.",
@@ -130,10 +116,7 @@
         },
         "pt": {
           "title": "Montada",
-          "aliases": [
-            "Mount",
-            "Tate-shiho-gatame (equivalente no judô)"
-          ],
+          "aliases": ["Mount", "Tate-shiho-gatame (equivalente no judô)"],
           "description": "Controle em que se está sentado sobre o tronco do oponente, de costas no chão, com os joelhos ao lado dele. A estrutura se baseia em uma base ampla (joelhos e pés ou ganchos), quadril pesado e controle de cabeça e braços. Os objetivos são manter, desgastar e criar aberturas; daqui ameaçam os estrangulamentos de gola e pescoço, o armlock, o triângulo de braço e a pegada nas costas quando o oponente gira.",
           "key_points": [
             "Mantenha o quadril pesado e baixo, com os joelhos próximos das axilas dele quando possível.",
@@ -163,10 +146,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -209,12 +189,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -224,11 +199,7 @@
       "versions": {
         "es": {
           "title": "Control lateral",
-          "aliases": [
-            "Side control",
-            "Cien kilos",
-            "Yoko-shiho-gatame (equivalente en judo)"
-          ],
+          "aliases": ["Side control", "Cien kilos", "Yoko-shiho-gatame (equivalente en judo)"],
           "description": "Control perpendicular al rival, pecho contra pecho, con el cuerpo cruzado sobre su torso y las caderas bajas. La estructura combina el control de la cabeza (crossface) y de la cadera cercana para impedir que el rival gire o meta la rodilla. Los objetivos son estabilizar tras un pase, desgastar y avanzar; desde aquí amenazan la montada, la rodilla al abdomen, el norte-sur, la kimura y el americana.",
           "key_points": [
             "Bloquea la cadera cercana con el codo o la rodilla para impedir que meta la rodilla.",
@@ -250,11 +221,7 @@
         },
         "en": {
           "title": "Side control",
-          "aliases": [
-            "Side mount",
-            "Cross side",
-            "Yoko-shiho-gatame (judo equivalent)"
-          ],
+          "aliases": ["Side mount", "Cross side", "Yoko-shiho-gatame (judo equivalent)"],
           "description": "A control perpendicular to the opponent, chest to chest, with your body across their torso and your hips low. The structure combines head control (crossface) and near-hip control so the opponent cannot turn in or insert a knee. The aims are to stabilize after a pass, wear down and advance; threats from here include mount, knee on belly, north-south, kimura and americana.",
           "key_points": [
             "Block the near hip with your elbow or knee so they cannot insert a knee.",
@@ -309,10 +276,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-north-south",
         "role": "top"
@@ -355,12 +319,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -370,10 +329,7 @@
       "versions": {
         "es": {
           "title": "Control norte-sur",
-          "aliases": [
-            "North-south",
-            "Kami-shiho-gatame (equivalente en judo)"
-          ],
+          "aliases": ["North-south", "Kami-shiho-gatame (equivalente en judo)"],
           "description": "Control en el que se está alineado con el rival en sentido opuesto, pecho sobre su pecho y cabeza hacia sus caderas. La estructura se apoya en el peso del pecho, el control de los brazos o el cinturón y la movilidad de las piernas para seguir sus giros. Los objetivos son inmovilizar y transitar; desde aquí amenazan la estrangulación norte-sur, la kimura y el regreso al control lateral o la montada.",
           "key_points": [
             "Coloca el pecho sobre el esternón del rival y mantén la cadera baja.",
@@ -395,10 +351,7 @@
         },
         "en": {
           "title": "North-south",
-          "aliases": [
-            "North-south control",
-            "Kami-shiho-gatame (judo equivalent)"
-          ],
+          "aliases": ["North-south control", "Kami-shiho-gatame (judo equivalent)"],
           "description": "A control where you are aligned with the opponent head to head in the opposite direction, chest on their chest and your head toward their hips. The structure relies on chest weight, control of the arms or belt and leg mobility to follow their turns. The aims are to immobilize and transition; threats from here include the north-south choke, the kimura and a return to side control or mount.",
           "key_points": [
             "Place your chest on the opponent's sternum and keep your hips low.",
@@ -420,10 +373,7 @@
         },
         "pt": {
           "title": "Norte-sul",
-          "aliases": [
-            "North-south",
-            "Kami-shiho-gatame (equivalente no judô)"
-          ],
+          "aliases": ["North-south", "Kami-shiho-gatame (equivalente no judô)"],
           "description": "Controle em que se está alinhado com o oponente em sentido oposto, peito sobre o peito dele e cabeça em direção ao quadril dele. A estrutura se apoia no peso do peito, no controle dos braços ou da faixa e na mobilidade das pernas para acompanhar os giros. Os objetivos são imobilizar e transitar; daqui ameaçam o estrangulamento norte-sul, a kimura e o retorno aos cem quilos ou à montada.",
           "key_points": [
             "Coloque o peito sobre o esterno do oponente e mantenha o quadril baixo.",
@@ -452,10 +402,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -501,12 +448,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -517,11 +459,7 @@
       "versions": {
         "es": {
           "title": "Control de espalda",
-          "aliases": [
-            "Back control",
-            "Back mount",
-            "Espalda con ganchos"
-          ],
+          "aliases": ["Back control", "Back mount", "Espalda con ganchos"],
           "description": "Control desde detrás del rival, con el pecho pegado a su espalda, los ganchos (talones) dentro de sus muslos y un control cruzado del tronco (cinturón de seguridad o seatbelt). La estructura busca que el rival no pueda girar hacia ti ni apoyar la espalda en el suelo. Los objetivos son mantener y atacar; desde aquí amenazan el mata león, las estrangulaciones con solapa y el armlock, y se pasa a la montada si el rival gira.",
           "key_points": [
             "Usa el seatbelt con el brazo de arriba sobre el hombro y el otro bajo la axila.",
@@ -544,10 +482,7 @@
         },
         "en": {
           "title": "Back control",
-          "aliases": [
-            "Back mount",
-            "Back with hooks"
-          ],
+          "aliases": ["Back mount", "Back with hooks"],
           "description": "A control from behind the opponent, chest glued to their back, hooks (heels) inside their thighs and a cross-body grip on the torso (seatbelt). The structure aims to stop the opponent from turning into you or getting their back to the mat. The aims are to hold and attack; threats from here include the rear-naked choke, lapel chokes and the armbar, with a switch to mount if the opponent turns.",
           "key_points": [
             "Use the seatbelt with the top arm over the shoulder and the other under the armpit.",
@@ -570,10 +505,7 @@
         },
         "pt": {
           "title": "Pegada nas costas",
-          "aliases": [
-            "Back control",
-            "Costas com ganchos"
-          ],
+          "aliases": ["Back control", "Costas com ganchos"],
           "description": "Controle por trás do oponente, com o peito colado às costas dele, os ganchos (calcanhares) dentro das coxas e uma pegada cruzada no tronco (cinto de segurança ou seatbelt). A estrutura busca que o oponente não consiga girar para você nem encostar as costas no chão. Os objetivos são manter e atacar; daqui ameaçam o mata-leão, os estrangulamentos com a lapela e o armlock, e passa-se à montada se o oponente girar.",
           "key_points": [
             "Use o seatbelt com o braço de cima sobre o ombro e o outro por baixo da axila.",
@@ -603,10 +535,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-knee-on-belly",
         "role": "top"
@@ -652,12 +581,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -667,11 +591,7 @@
       "versions": {
         "es": {
           "title": "Rodilla al abdomen",
-          "aliases": [
-            "Knee on belly",
-            "Joelho na barriga",
-            "Knee ride"
-          ],
+          "aliases": ["Knee on belly", "Joelho na barriga", "Knee ride"],
           "description": "Control dinámico en el que una rodilla se apoya sobre el abdomen o el pecho del rival y la otra pierna queda extendida y abierta como base. La estructura depende de transferir el peso a la rodilla mientras las manos controlan cuello y cadera o manga. Los objetivos son presionar, provocar reacciones y transitar; desde aquí amenazan la montada, el armlock lejano, las estrangulaciones de cuello y la toma de espalda.",
           "key_points": [
             "Pon la rodilla en diagonal sobre el abdomen y el pie de atrás lejos para tener base.",
@@ -694,10 +614,7 @@
         },
         "en": {
           "title": "Knee on belly",
-          "aliases": [
-            "Knee ride",
-            "Knee on stomach"
-          ],
+          "aliases": ["Knee ride", "Knee on stomach"],
           "description": "A dynamic control where one knee rests on the opponent's belly or chest and the other leg is extended and wide as a base. The structure depends on transferring weight onto the knee while the hands control the collar and hip or sleeve. The aims are to pressure, force reactions and transition; threats from here include mount, the far-side armbar, collar chokes and the back take.",
           "key_points": [
             "Place the knee diagonally across the belly and the back foot far out for base.",
@@ -720,10 +637,7 @@
         },
         "pt": {
           "title": "Joelho na barriga",
-          "aliases": [
-            "Knee on belly",
-            "Knee ride"
-          ],
+          "aliases": ["Knee on belly", "Knee ride"],
           "description": "Controle dinâmico em que um joelho se apoia sobre o abdômen ou o peito do oponente e a outra perna fica estendida e aberta como base. A estrutura depende de transferir o peso para o joelho enquanto as mãos controlam a gola e o quadril ou a manga. Os objetivos são pressionar, provocar reações e transitar; daqui ameaçam a montada, o armlock do lado distante, os estrangulamentos de gola e a pegada nas costas.",
           "key_points": [
             "Coloque o joelho em diagonal sobre o abdômen e o pé de trás longe para ter base.",
@@ -753,10 +667,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -794,12 +705,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -809,10 +715,7 @@
       "versions": {
         "es": {
           "title": "Control de tortuga",
-          "aliases": [
-            "Turtle control",
-            "Control de cuatro apoyos"
-          ],
+          "aliases": ["Turtle control", "Control de cuatro apoyos"],
           "description": "Control sobre un rival en posición de tortuga (rodillas y codos en el suelo, protegiéndose), desde el costado o desde detrás. La estructura usa el peso del pecho sobre su espalda, el control de la cadera o el cinturón y el bloqueo de un brazo para que no se levante ni gire a guardia. Los objetivos son impedir la recuperación y avanzar; desde aquí amenazan la toma de espalda, la estrangulación de reloj, el giro a control lateral y ataques al brazo.",
           "key_points": [
             "Mantén el peso sobre su espalda o sus hombros, no sobre tus rodillas.",
@@ -834,10 +737,7 @@
         },
         "en": {
           "title": "Turtle control",
-          "aliases": [
-            "Turtle top",
-            "Riding the turtle"
-          ],
+          "aliases": ["Turtle top", "Riding the turtle"],
           "description": "A control over an opponent in turtle (knees and elbows on the mat, protecting themselves), from the side or from behind. The structure uses chest weight on their back, hip or belt control and blocking one arm so they cannot stand up or roll to guard. The aims are to prevent recovery and advance; threats from here include the back take, the clock choke, turning them into side control and arm attacks.",
           "key_points": [
             "Keep your weight on their back or shoulders, not on your knees.",
@@ -859,10 +759,7 @@
         },
         "pt": {
           "title": "Controle da tartaruga",
-          "aliases": [
-            "Turtle control",
-            "Controle do quatro apoios"
-          ],
+          "aliases": ["Turtle control", "Controle do quatro apoios"],
           "description": "Controle sobre um oponente na posição de tartaruga (joelhos e cotovelos no chão, protegendo-se), pelo lado ou por trás. A estrutura usa o peso do peito sobre as costas dele, o controle do quadril ou da faixa e o bloqueio de um braço para que ele não levante nem gire para a guarda. Os objetivos são impedir a recuperação e avançar; daqui ameaçam a pegada nas costas, o estrangulamento relógio, a virada para os cem quilos e ataques ao braço.",
           "key_points": [
             "Mantenha o peso sobre as costas ou os ombros dele, não sobre os seus joelhos.",
@@ -891,10 +788,7 @@
       "family": "pin",
       "kind": "position",
       "game_phase": "pin_top",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-kesa-gatame",
         "role": "top"
@@ -937,12 +831,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -953,10 +842,7 @@
       "versions": {
         "es": {
           "title": "Kesa-gatame",
-          "aliases": [
-            "Control de bufanda",
-            "Scarf hold"
-          ],
+          "aliases": ["Control de bufanda", "Scarf hold"],
           "description": "Control lateral de origen judoka en el que se está sentado junto al rival, de cara a su cabeza, rodeando su cuello con un brazo y atrapando su brazo cercano bajo la axila. La estructura se basa en una base de piernas abiertas (una adelante y otra atrás) y el peso de la cadera y la espalda sobre su pecho. Los objetivos son inmovilizar y atacar; desde aquí amenazan las llaves de brazo sobre el brazo atrapado y la transición a montada o control lateral.",
           "key_points": [
             "Atrapa su brazo cercano firmemente bajo tu axila; sin ese control la posición se pierde.",
@@ -978,9 +864,7 @@
         },
         "en": {
           "title": "Kesa-gatame",
-          "aliases": [
-            "Scarf hold"
-          ],
+          "aliases": ["Scarf hold"],
           "description": "A side control of judo origin where you sit next to the opponent facing their head, wrapping their neck with one arm and trapping their near arm under your armpit. The structure relies on a wide split-leg base (one leg forward, one back) and the weight of your hips and back on their chest. The aims are to immobilize and attack; threats from here include arm locks on the trapped arm and transitions to mount or side control.",
           "key_points": [
             "Trap their near arm firmly under your armpit; without that control the position is lost.",
@@ -1002,10 +886,7 @@
         },
         "pt": {
           "title": "Kesa-gatame",
-          "aliases": [
-            "Controle de cachecol",
-            "Scarf hold"
-          ],
+          "aliases": ["Controle de cachecol", "Scarf hold"],
           "description": "Controle lateral de origem no judô em que se está sentado ao lado do oponente, de frente para a cabeça dele, envolvendo o pescoço com um braço e prendendo o braço próximo sob a axila. A estrutura se baseia em uma base de pernas abertas (uma à frente e outra atrás) e no peso do quadril e das costas sobre o peito dele. Os objetivos são imobilizar e atacar; daqui ameaçam as chaves de braço sobre o braço preso e a transição para a montada ou os cem quilos.",
           "key_points": [
             "Prenda firmemente o braço próximo dele sob a sua axila; sem esse controle a posição se perde.",

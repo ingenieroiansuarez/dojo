@@ -9,10 +9,7 @@
       "family": "transition",
       "kind": "technique",
       "game_phase": "transition",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-turtle",
         "role": "top"
@@ -61,12 +58,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -76,10 +68,7 @@
       "versions": {
         "es": {
           "title": "Toma de espalda desde tortuga",
-          "aliases": [
-            "Back take from turtle",
-            "Entrada de ganchos desde tortuga"
-          ],
+          "aliases": ["Back take from turtle", "Entrada de ganchos desde tortuga"],
           "description": "Transición desde encima de un rival en tortuga en la que se asegura el control del tronco (seatbelt) y se introducen los ganchos, a menudo rodando o llevándolo de lado. Se usa cuando el rival se protege en cuatro apoyos tras un escape o un derribo. El objetivo es pasar al control de espalda con ganchos y pecho pegado a su espalda.",
           "key_points": [
             "Asegura primero el seatbelt; los ganchos vienen después del control del tronco.",
@@ -102,9 +91,7 @@
         },
         "en": {
           "title": "Back take from turtle",
-          "aliases": [
-            "Hooks in from turtle"
-          ],
+          "aliases": ["Hooks in from turtle"],
           "description": "A transition from on top of a turtled opponent where you secure torso control (seatbelt) and insert your hooks, often by rolling or pulling them onto their side. It is used when the opponent protects themselves on all fours after an escape or takedown. The goal is to reach back control with hooks and chest glued to their back.",
           "key_points": [
             "Secure the seatbelt first; hooks come after torso control.",
@@ -127,10 +114,7 @@
         },
         "pt": {
           "title": "Pegada nas costas a partir da tartaruga",
-          "aliases": [
-            "Back take from turtle",
-            "Colocar os ganchos na tartaruga"
-          ],
+          "aliases": ["Back take from turtle", "Colocar os ganchos na tartaruga"],
           "description": "Transição por cima de um oponente na tartaruga em que se garante o controle do tronco (seatbelt) e se colocam os ganchos, muitas vezes rolando ou levando-o de lado. É usada quando o oponente se protege em quatro apoios após uma fuga ou uma queda. O objetivo é chegar à pegada nas costas com ganchos e o peito colado às costas dele.",
           "key_points": [
             "Garanta primeiro o seatbelt; os ganchos vêm depois do controle do tronco.",
@@ -160,10 +144,7 @@
       "family": "transition",
       "kind": "technique",
       "game_phase": "transition",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-de-la-riva",
         "role": "bottom"
@@ -204,12 +185,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -220,10 +196,7 @@
       "versions": {
         "es": {
           "title": "Berimbolo",
-          "aliases": [
-            "Bolo",
-            "Berimbolo desde De La Riva"
-          ],
+          "aliases": ["Bolo", "Berimbolo desde De La Riva"],
           "description": "Transición desde la guardia De La Riva en la que se invierte el cuerpo bajo el rival, girando sobre los hombros mientras se mantiene el control de su pierna y su cadera, para salir por detrás de él. Se usa cuando el rival se sienta, cae o se defiende con el peso atrás tras un desequilibrio. El objetivo es llegar a su espalda y asegurar el control de espalda.",
           "key_points": [
             "Mantén el gancho De La Riva y el control de cinturón o pantalón durante toda la inversión.",
@@ -245,10 +218,7 @@
         },
         "en": {
           "title": "Berimbolo",
-          "aliases": [
-            "Bolo",
-            "Berimbolo from De La Riva"
-          ],
+          "aliases": ["Bolo", "Berimbolo from De La Riva"],
           "description": "A transition from De La Riva guard where you invert under the opponent, rolling over your shoulders while keeping control of their leg and hips, to come out behind them. It is used when the opponent sits down, falls or defends with their weight back after an off-balance. The goal is to reach their back and secure back control.",
           "key_points": [
             "Keep the De La Riva hook and the belt or pants grip throughout the inversion.",
@@ -270,10 +240,7 @@
         },
         "pt": {
           "title": "Berimbolo",
-          "aliases": [
-            "Bolo",
-            "Berimbolo da De La Riva"
-          ],
+          "aliases": ["Bolo", "Berimbolo da De La Riva"],
           "description": "Transição a partir da guarda De La Riva em que se inverte o corpo sob o oponente, girando sobre os ombros enquanto se mantém o controle da perna e do quadril dele, para sair por trás. É usada quando o oponente senta, cai ou se defende com o peso para trás após um desequilíbrio. O objetivo é chegar às costas dele e garantir a pegada nas costas.",
           "key_points": [
             "Mantenha o gancho De La Riva e a pegada na faixa ou na calça durante toda a inversão.",
@@ -302,10 +269,7 @@
       "family": "transition",
       "kind": "technique",
       "game_phase": "transition",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -354,12 +318,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -369,10 +328,7 @@
       "versions": {
         "es": {
           "title": "Transición de control lateral a montada",
-          "aliases": [
-            "Side control to mount",
-            "Paso a la montada"
-          ],
+          "aliases": ["Side control to mount", "Paso a la montada"],
           "description": "Transición desde el control lateral superior en la que se pasa una pierna por encima del abdomen o las caderas del rival para sentarse en montada sin perder la presión. Se usa cuando el rival tiene los brazos o las rodillas ocupados, por ejemplo al defenderse de otro ataque. El objetivo es llegar a la montada estable.",
           "key_points": [
             "Controla la cabeza y el brazo cercano o bloquea la cadera antes de pasar la pierna.",
@@ -395,9 +351,7 @@
         },
         "en": {
           "title": "Side control to mount transition",
-          "aliases": [
-            "Mounting from side control"
-          ],
+          "aliases": ["Mounting from side control"],
           "description": "A transition from top side control where you bring one leg over the opponent's belly or hips to sit in mount without losing pressure. It is used when the opponent's arms or knees are busy, for example defending another attack. The goal is to reach a stable mount.",
           "key_points": [
             "Control the head and near arm or block the hip before bringing the leg over.",
@@ -420,10 +374,7 @@
         },
         "pt": {
           "title": "Transição dos cem quilos para a montada",
-          "aliases": [
-            "Side control to mount",
-            "Subir para a montada"
-          ],
+          "aliases": ["Side control to mount", "Subir para a montada"],
           "description": "Transição a partir dos cem quilos por cima em que se passa uma perna por cima do abdômen ou do quadril do oponente para sentar na montada sem perder a pressão. É usada quando os braços ou joelhos do oponente estão ocupados, por exemplo ao se defender de outro ataque. O objetivo é chegar a uma montada estável.",
           "key_points": [
             "Controle a cabeça e o braço próximo ou bloqueie o quadril antes de passar a perna.",

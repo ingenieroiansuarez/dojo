@@ -46,12 +46,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Año de salida de Japón: la NDL dice 1907; otras fuentes divulgativas dan años distintos. El texto no afirma cuál es correcto: el revisor debe contrastar.",

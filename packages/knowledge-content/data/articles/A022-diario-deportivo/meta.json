@@ -31,12 +31,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "La sección de privacidad refleja la decisión D04-13 (datos y diario mediante permisos explícitos): producto/privacidad debe confirmar la redacción 'privado por defecto' y si el consentimiento es revocable antes de publicar.",

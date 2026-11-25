@@ -25,10 +25,7 @@
       "evidence": "scientific"
     }
   ],
-  "related_techniques": [
-    "T003",
-    "T048"
-  ],
+  "related_techniques": ["T003", "T048"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -39,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "La progresión en cuatro pasos y los ejemplos de restricciones son propuesta general sin fuente: validar con un instructor.",

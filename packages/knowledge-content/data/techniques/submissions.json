@@ -9,10 +9,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "position_ref": null,
@@ -52,12 +49,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -67,11 +59,7 @@
       "versions": {
         "es": {
           "title": "Armbar",
-          "aliases": [
-            "Chave de braço",
-            "Juji-gatame",
-            "Palanca de brazo"
-          ],
+          "aliases": ["Chave de braço", "Juji-gatame", "Palanca de brazo"],
           "description": "Luxación de codo en la que el brazo del rival queda extendido entre las piernas y se hiperextiende usando la cadera como punto de apoyo. Puede aplicarse desde varias posiciones, como la guardia, la montada o el control de espalda. Es una de las sumisiones de base del BJJ.",
           "key_points": [
             "El pulgar del rival apunta hacia arriba para alinear el codo.",
@@ -94,11 +82,7 @@
         },
         "en": {
           "title": "Armbar",
-          "aliases": [
-            "Arm bar",
-            "Juji-gatame",
-            "Cross armlock"
-          ],
+          "aliases": ["Arm bar", "Juji-gatame", "Cross armlock"],
           "description": "An elbow lock where the opponent's arm is trapped straight between the legs and hyperextended using the hips as a fulcrum. It can be applied from many positions, such as guard, mount or back control. It is one of the core submissions in BJJ.",
           "key_points": [
             "The opponent's thumb points up to align the elbow.",
@@ -121,11 +105,7 @@
         },
         "pt": {
           "title": "Armbar",
-          "aliases": [
-            "Chave de braço",
-            "Juji-gatame",
-            "Arm lock"
-          ],
+          "aliases": ["Chave de braço", "Juji-gatame", "Arm lock"],
           "description": "Chave de cotovelo em que o braço do oponente fica estendido entre as pernas e é hiperestendido usando o quadril como ponto de apoio. Pode ser aplicada de várias posições, como a guarda, a montada ou a pegada nas costas. É uma das finalizações de base do BJJ.",
           "key_points": [
             "O polegar do oponente aponta para cima para alinhar o cotovelo.",
@@ -155,10 +135,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -201,12 +178,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -216,9 +188,7 @@
       "versions": {
         "es": {
           "title": "Armbar desde guardia cerrada",
-          "aliases": [
-            "Chave de braço da guarda"
-          ],
+          "aliases": ["Chave de braço da guarda"],
           "description": "Variante del armbar en la que quien está abajo en guardia cerrada controla un brazo, gira la cadera y sube las piernas para aislar el codo. Se usa cuando el rival deja un brazo adelantado o empuja el pecho. El objetivo es pasar de la guardia a la luxación sin perder el control del brazo.",
           "key_points": [
             "Asegurar el brazo cruzando el agarre antes de abrir la guardia.",
@@ -241,9 +211,7 @@
         },
         "en": {
           "title": "Armbar from closed guard",
-          "aliases": [
-            "Closed guard armbar"
-          ],
+          "aliases": ["Closed guard armbar"],
           "description": "An armbar variant where the bottom player in closed guard controls an arm, angles the hips and lifts the legs to isolate the elbow. It is used when the opponent leaves an arm forward or pushes on the chest. The goal is to go from guard to the lock without losing control of the arm.",
           "key_points": [
             "Secure the arm with a cross grip before opening the guard.",
@@ -266,9 +234,7 @@
         },
         "pt": {
           "title": "Armbar da guarda fechada",
-          "aliases": [
-            "Chave de braço da guarda"
-          ],
+          "aliases": ["Chave de braço da guarda"],
           "description": "Variante do armbar em que quem está por baixo na guarda fechada controla um braço, gira o quadril e sobe as pernas para isolar o cotovelo. É usada quando o oponente deixa um braço à frente ou empurra o peito. O objetivo é passar da guarda para a chave sem perder o controle do braço.",
           "key_points": [
             "Prender o braço com pegada cruzada antes de abrir a guarda.",
@@ -298,10 +264,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -344,12 +307,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -359,9 +317,7 @@
       "versions": {
         "es": {
           "title": "Armbar desde la montada",
-          "aliases": [
-            "Chave de braço da montada"
-          ],
+          "aliases": ["Chave de braço da montada"],
           "description": "Variante del armbar en la que quien está en la montada aísla un brazo, sube hacia la cabeza del rival y gira por encima para sentarse junto a su hombro y extender el codo. Suele aparecer cuando el rival empuja con los brazos para escapar. Conviene priorizar el control: si falla, puede perderse la posición dominante.",
           "key_points": [
             "Aislar el brazo y llevarlo al pecho antes de girar.",
@@ -384,9 +340,7 @@
         },
         "en": {
           "title": "Armbar from mount",
-          "aliases": [
-            "Mounted armbar"
-          ],
+          "aliases": ["Mounted armbar"],
           "description": "An armbar variant where the player in mount isolates an arm, climbs toward the opponent's head and swings over to sit beside the shoulder and extend the elbow. It often appears when the opponent pushes with the arms to escape. Control comes first: a failed attempt can cost the dominant position.",
           "key_points": [
             "Isolate the arm and bring it to the chest before swinging.",
@@ -409,9 +363,7 @@
         },
         "pt": {
           "title": "Armbar da montada",
-          "aliases": [
-            "Chave de braço da montada"
-          ],
+          "aliases": ["Chave de braço da montada"],
           "description": "Variante do armbar em que quem está na montada isola um braço, sobe em direção à cabeça do oponente e gira por cima para sentar junto ao ombro e estender o cotovelo. Costuma surgir quando o oponente empurra com os braços para escapar. O controle vem primeiro: uma tentativa falha pode custar a posição dominante.",
           "key_points": [
             "Isolar o braço e levá-lo ao peito antes de girar.",
@@ -441,10 +393,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": null,
       "final_position": null,
       "position_ref": null,
@@ -484,12 +433,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -499,11 +443,7 @@
       "versions": {
         "es": {
           "title": "Kimura",
-          "aliases": [
-            "Ude-garami",
-            "Double wristlock",
-            "Chave kimura"
-          ],
+          "aliases": ["Ude-garami", "Double wristlock", "Chave kimura"],
           "description": "Llave de hombro con agarre en forma de figura cuatro: una mano sujeta la muñeca del rival y el otro brazo pasa por detrás de su brazo para agarrar la propia muñeca. Al llevar la mano del rival hacia su espalda se rota el hombro. Puede aplicarse desde guardia, control lateral, media guardia o tortuga, y también sirve como control para barridas y tomas de espalda.",
           "key_points": [
             "Agarre de figura cuatro firme con la muñeca del rival controlada.",
@@ -526,11 +466,7 @@
         },
         "en": {
           "title": "Kimura",
-          "aliases": [
-            "Ude-garami",
-            "Double wristlock",
-            "Figure-four shoulder lock"
-          ],
+          "aliases": ["Ude-garami", "Double wristlock", "Figure-four shoulder lock"],
           "description": "A shoulder lock using a figure-four grip: one hand holds the opponent's wrist while the other arm goes behind their arm to grab your own wrist. Bringing the opponent's hand toward their back rotates the shoulder. It can be applied from guard, side control, half guard or turtle, and also works as a control for sweeps and back takes.",
           "key_points": [
             "Tight figure-four grip with the opponent's wrist controlled.",
@@ -553,11 +489,7 @@
         },
         "pt": {
           "title": "Kimura",
-          "aliases": [
-            "Ude-garami",
-            "Chave kimura",
-            "Double wristlock"
-          ],
+          "aliases": ["Ude-garami", "Chave kimura", "Double wristlock"],
           "description": "Chave de ombro com pegada em figura quatro: uma mão segura o punho do oponente e o outro braço passa por trás do braço dele para pegar o próprio punho. Ao levar a mão do oponente em direção às costas, o ombro é rotacionado. Pode ser aplicada da guarda, do cem quilos, da meia-guarda ou da tartaruga, e também serve como controle para raspagens e pegadas nas costas.",
           "key_points": [
             "Pegada em figura quatro firme com o punho do oponente controlado.",
@@ -587,10 +519,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -633,12 +562,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -648,9 +572,7 @@
       "versions": {
         "es": {
           "title": "Kimura desde guardia cerrada",
-          "aliases": [
-            "Kimura da guarda"
-          ],
+          "aliases": ["Kimura da guarda"],
           "description": "Variante de la kimura en la que quien está abajo en guardia cerrada atrapa la muñeca del rival cuando apoya la mano en el tatami, se incorpora para cerrar la figura cuatro y vuelve a la espalda girando la cadera. Si el rival defiende, la misma posición abre opciones de barrida o de guillotina.",
           "key_points": [
             "Atrapar la muñeca cuando el rival apoya la mano en el suelo.",
@@ -673,9 +595,7 @@
         },
         "en": {
           "title": "Kimura from closed guard",
-          "aliases": [
-            "Closed guard kimura"
-          ],
+          "aliases": ["Closed guard kimura"],
           "description": "A kimura variant where the bottom player in closed guard traps the opponent's wrist when it posts on the mat, sits up to lock the figure-four and falls back while angling the hips. If the opponent defends, the same position opens sweep or guillotine options.",
           "key_points": [
             "Trap the wrist when the opponent posts a hand on the mat.",
@@ -698,9 +618,7 @@
         },
         "pt": {
           "title": "Kimura da guarda fechada",
-          "aliases": [
-            "Kimura da guarda"
-          ],
+          "aliases": ["Kimura da guarda"],
           "description": "Variante da kimura em que quem está por baixo na guarda fechada prende o punho do oponente quando ele apoia a mão no tatame, senta para fechar a figura quatro e volta para trás girando o quadril. Se o oponente defende, a mesma posição abre opções de raspagem ou de guilhotina.",
           "key_points": [
             "Prender o punho quando o oponente apoia a mão no chão.",
@@ -730,10 +648,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -776,12 +691,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -791,9 +701,7 @@
       "versions": {
         "es": {
           "title": "Kimura desde control lateral",
-          "aliases": [
-            "Kimura do cem quilos"
-          ],
+          "aliases": ["Kimura do cem quilos"],
           "description": "Variante de la kimura aplicada desde el control lateral, normalmente sobre el brazo lejano del rival cuando lo separa del cuerpo para empujar o hacer un marco. Quien está arriba mantiene la presión de pecho mientras cierra la figura cuatro y rota el hombro. Permite atacar sin abandonar la posición dominante.",
           "key_points": [
             "Mantener el peso sobre el pecho del rival mientras se busca el brazo.",
@@ -816,9 +724,7 @@
         },
         "en": {
           "title": "Kimura from side control",
-          "aliases": [
-            "Side control kimura"
-          ],
+          "aliases": ["Side control kimura"],
           "description": "A kimura variant applied from side control, usually on the opponent's far arm when it leaves the body to push or frame. The top player keeps chest pressure while locking the figure-four and rotating the shoulder. It allows attacking without giving up the dominant position.",
           "key_points": [
             "Keep weight on the opponent's chest while hunting the arm.",
@@ -841,9 +747,7 @@
         },
         "pt": {
           "title": "Kimura do cem quilos",
-          "aliases": [
-            "Kimura do controle lateral"
-          ],
+          "aliases": ["Kimura do controle lateral"],
           "description": "Variante da kimura aplicada do cem quilos, normalmente no braço distante do oponente quando ele o afasta do corpo para empurrar ou fazer um enquadramento. Quem está por cima mantém a pressão de peito enquanto fecha a figura quatro e rotaciona o ombro. Permite atacar sem abandonar a posição dominante.",
           "key_points": [
             "Manter o peso sobre o peito do oponente enquanto busca o braço.",
@@ -873,10 +777,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -919,12 +820,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -934,11 +830,7 @@
       "versions": {
         "es": {
           "title": "Americana",
-          "aliases": [
-            "Ude-garami",
-            "Keylock",
-            "Chave de braço americana"
-          ],
+          "aliases": ["Ude-garami", "Keylock", "Chave de braço americana"],
           "description": "Llave de hombro desde la montada en la que el brazo del rival queda doblado en forma de L contra el tatami, con la palma hacia arriba. Con un agarre de figura cuatro se desliza la muñeca hacia la cadera del rival mientras se eleva su codo, rotando el hombro. Es una de las primeras sumisiones que se enseñan por su control sencillo.",
           "key_points": [
             "Clavar la muñeca del rival al tatami con el codo doblado en L.",
@@ -961,11 +853,7 @@
         },
         "en": {
           "title": "Americana",
-          "aliases": [
-            "Ude-garami",
-            "Keylock",
-            "Paintbrush"
-          ],
+          "aliases": ["Ude-garami", "Keylock", "Paintbrush"],
           "description": "A shoulder lock from mount where the opponent's arm is bent in an L shape against the mat, palm up. With a figure-four grip, the wrist slides toward the opponent's hip while the elbow lifts, rotating the shoulder. It is one of the first submissions taught because the control is simple.",
           "key_points": [
             "Pin the opponent's wrist to the mat with the elbow bent in an L.",
@@ -988,11 +876,7 @@
         },
         "pt": {
           "title": "Americana",
-          "aliases": [
-            "Ude-garami",
-            "Keylock",
-            "Chave americana"
-          ],
+          "aliases": ["Ude-garami", "Keylock", "Chave americana"],
           "description": "Chave de ombro da montada em que o braço do oponente fica dobrado em forma de L contra o tatame, com a palma para cima. Com uma pegada em figura quatro, desliza-se o punho em direção ao quadril do oponente enquanto se eleva o cotovelo, rotacionando o ombro. É uma das primeiras finalizações ensinadas por seu controle simples.",
           "key_points": [
             "Prender o punho do oponente no tatame com o cotovelo dobrado em L.",
@@ -1022,10 +906,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -1080,12 +961,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1097,11 +973,7 @@
       "versions": {
         "es": {
           "title": "Triángulo",
-          "aliases": [
-            "Sankaku-jime",
-            "Triangle choke",
-            "Triângulo"
-          ],
+          "aliases": ["Sankaku-jime", "Triangle choke", "Triângulo"],
           "description": "Estrangulación con las piernas desde la guardia cerrada en la que se atrapan la cabeza y un brazo del rival dentro de un triángulo formado por los muslos. La presión sobre los lados del cuello llega al cerrar las piernas y ajustar el ángulo. Suele aparecer cuando el rival tiene un brazo dentro y otro fuera de la guardia.",
           "key_points": [
             "Un brazo del rival dentro y otro fuera de las piernas.",
@@ -1125,10 +997,7 @@
         },
         "en": {
           "title": "Triangle choke",
-          "aliases": [
-            "Sankaku-jime",
-            "Triangle"
-          ],
+          "aliases": ["Sankaku-jime", "Triangle"],
           "description": "A leg choke from closed guard where the opponent's head and one arm are trapped inside a triangle formed by the thighs. Pressure on the sides of the neck comes from closing the legs and adjusting the angle. It often appears when the opponent has one arm inside and one outside the guard.",
           "key_points": [
             "One of the opponent's arms inside the legs and one outside.",
@@ -1152,10 +1021,7 @@
         },
         "pt": {
           "title": "Triângulo",
-          "aliases": [
-            "Sankaku-jime",
-            "Triangle choke"
-          ],
+          "aliases": ["Sankaku-jime", "Triangle choke"],
           "description": "Estrangulamento com as pernas a partir da guarda fechada em que a cabeça e um braço do oponente ficam presos dentro de um triângulo formado pelas coxas. A pressão nas laterais do pescoço vem ao fechar as pernas e ajustar o ângulo. Costuma surgir quando o oponente tem um braço dentro e outro fora da guarda.",
           "key_points": [
             "Um braço do oponente dentro e outro fora das pernas.",
@@ -1186,10 +1052,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -1244,12 +1107,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1261,10 +1119,7 @@
       "versions": {
         "es": {
           "title": "Triángulo desde la montada",
-          "aliases": [
-            "Triângulo da montada",
-            "Mounted triangle"
-          ],
+          "aliases": ["Triângulo da montada", "Mounted triangle"],
           "description": "Variante del triángulo en la que quien está en la montada sube hacia la cabeza del rival, aísla un brazo y pasa una pierna por detrás del cuello para cerrar el triángulo desde arriba. Suele aparecer cuando el rival empuja con un brazo o lo deja expuesto. Desde ahí se puede terminar arriba o caer de lado para ajustar el ángulo.",
           "key_points": [
             "Montada alta, con las rodillas cerca de las axilas del rival.",
@@ -1288,9 +1143,7 @@
         },
         "en": {
           "title": "Triangle from mount",
-          "aliases": [
-            "Mounted triangle"
-          ],
+          "aliases": ["Mounted triangle"],
           "description": "A triangle variant where the player in mount climbs toward the opponent's head, isolates an arm and slides a leg behind the neck to lock the triangle from on top. It often appears when the opponent pushes with an arm or leaves it exposed. From there it can be finished on top or by falling to the side to adjust the angle.",
           "key_points": [
             "High mount, with the knees near the opponent's armpits.",
@@ -1314,9 +1167,7 @@
         },
         "pt": {
           "title": "Triângulo da montada",
-          "aliases": [
-            "Mounted triangle"
-          ],
+          "aliases": ["Mounted triangle"],
           "description": "Variante do triângulo em que quem está na montada sobe em direção à cabeça do oponente, isola um braço e passa uma perna por trás do pescoço para fechar o triângulo por cima. Costuma surgir quando o oponente empurra com um braço ou o deixa exposto. Dali pode-se finalizar por cima ou cair de lado para ajustar o ângulo.",
           "key_points": [
             "Montada alta, com os joelhos perto das axilas do oponente.",
@@ -1347,10 +1198,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -1405,12 +1253,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1421,10 +1264,7 @@
       "versions": {
         "es": {
           "title": "Omoplata",
-          "aliases": [
-            "Sankaku-garami",
-            "Omoplata"
-          ],
+          "aliases": ["Sankaku-garami", "Omoplata"],
           "description": "Llave de hombro que se aplica con las piernas desde la guardia: se atrapa el brazo del rival con una pierna sobre su hombro, se gira hacia afuera y se rota el hombro inclinando el torso hacia adelante. Además de sumisión, funciona como control para barridas y transiciones. Exige mover bien la cadera y controlar la postura del rival.",
           "key_points": [
             "Girar la cadera hacia afuera para pasar la pierna sobre el hombro.",
@@ -1448,9 +1288,7 @@
         },
         "en": {
           "title": "Omoplata",
-          "aliases": [
-            "Sankaku-garami"
-          ],
+          "aliases": ["Sankaku-garami"],
           "description": "A shoulder lock applied with the legs from guard: the opponent's arm is trapped by a leg over their shoulder, the bottom player turns out and rotates the shoulder by leaning the torso forward. Besides being a submission, it works as a control for sweeps and transitions. It requires good hip movement and control of the opponent's posture.",
           "key_points": [
             "Turn the hips out to bring the leg over the shoulder.",
@@ -1474,9 +1312,7 @@
         },
         "pt": {
           "title": "Omoplata",
-          "aliases": [
-            "Sankaku-garami"
-          ],
+          "aliases": ["Sankaku-garami"],
           "description": "Chave de ombro aplicada com as pernas a partir da guarda: o braço do oponente é preso por uma perna sobre o ombro dele, gira-se para fora e rotaciona-se o ombro inclinando o tronco para a frente. Além de finalização, funciona como controle para raspagens e transições. Exige boa movimentação de quadril e controle da postura do oponente.",
           "key_points": [
             "Girar o quadril para fora para passar a perna sobre o ombro.",
@@ -1507,10 +1343,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -1553,12 +1386,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -1568,11 +1396,7 @@
       "versions": {
         "es": {
           "title": "Mataleón",
-          "aliases": [
-            "Rear naked choke",
-            "Hadaka-jime",
-            "Mata-leão"
-          ],
+          "aliases": ["Rear naked choke", "Hadaka-jime", "Mata-leão"],
           "description": "Estrangulación desde el control de espalda en la que un brazo rodea el cuello del rival con el codo bajo su barbilla y la mano se apoya en el bíceps del otro brazo, cuya mano va detrás de la cabeza. Se usa una vez asegurados los ganchos o el cinturón de seguridad. No requiere kimono.",
           "key_points": [
             "El codo del brazo que estrangula queda alineado bajo la barbilla del rival.",
@@ -1595,11 +1419,7 @@
         },
         "en": {
           "title": "Rear naked choke",
-          "aliases": [
-            "RNC",
-            "Hadaka-jime",
-            "Mata-leão"
-          ],
+          "aliases": ["RNC", "Hadaka-jime", "Mata-leão"],
           "description": "A choke from back control where one arm wraps the opponent's neck with the elbow under the chin and the hand rests on the biceps of the other arm, whose hand goes behind the head. It is used once the hooks or seatbelt grip are secure. It does not require a gi.",
           "key_points": [
             "The choking arm's elbow lines up under the opponent's chin.",
@@ -1622,10 +1442,7 @@
         },
         "pt": {
           "title": "Mata-leão",
-          "aliases": [
-            "Rear naked choke",
-            "Hadaka-jime"
-          ],
+          "aliases": ["Rear naked choke", "Hadaka-jime"],
           "description": "Estrangulamento a partir da pegada nas costas em que um braço envolve o pescoço do oponente com o cotovelo sob o queixo e a mão apoiada no bíceps do outro braço, cuja mão vai atrás da cabeça. É usado depois de garantir os ganchos ou a pegada de cinto de segurança. Não exige kimono.",
           "key_points": [
             "O cotovelo do braço que estrangula fica alinhado sob o queixo do oponente.",
@@ -1655,9 +1472,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-back-control",
         "role": "top"
@@ -1700,12 +1515,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -1715,11 +1525,7 @@
       "versions": {
         "es": {
           "title": "Estrangulación de arco y flecha",
-          "aliases": [
-            "Bow and arrow choke",
-            "Okuri-eri-jime",
-            "Arco e flecha"
-          ],
+          "aliases": ["Bow and arrow choke", "Okuri-eri-jime", "Arco e flecha"],
           "description": "Estrangulación con kimono desde el control de espalda: una mano agarra profundo la solapa del rival cruzando el cuello y la otra controla su pantalón o rodilla. Quien ataca gira de lado y estira el cuerpo como un arco, tensando la solapa contra el cuello. Es una de las finalizaciones más eficaces desde la espalda con kimono.",
           "key_points": [
             "Agarre profundo en la solapa, con los nudillos cerca del cuello.",
@@ -1742,9 +1548,7 @@
         },
         "en": {
           "title": "Bow and arrow choke",
-          "aliases": [
-            "Okuri-eri-jime"
-          ],
+          "aliases": ["Okuri-eri-jime"],
           "description": "A gi choke from back control: one hand takes a deep grip on the opponent's collar across the neck and the other controls their pants or knee. The attacker turns to the side and stretches the body like a bow, tightening the collar against the neck. It is one of the most effective back finishes in the gi.",
           "key_points": [
             "Deep collar grip, with the knuckles close to the neck.",
@@ -1767,10 +1571,7 @@
         },
         "pt": {
           "title": "Estrangulamento arco e flecha",
-          "aliases": [
-            "Bow and arrow choke",
-            "Okuri-eri-jime"
-          ],
+          "aliases": ["Bow and arrow choke", "Okuri-eri-jime"],
           "description": "Estrangulamento com kimono a partir da pegada nas costas: uma mão pega fundo na gola do oponente cruzando o pescoço e a outra controla a calça ou o joelho dele. Quem ataca gira de lado e estica o corpo como um arco, tensionando a gola contra o pescoço. É uma das finalizações mais eficazes das costas com kimono.",
           "key_points": [
             "Pegada funda na gola, com os nós dos dedos perto do pescoço.",
@@ -1800,10 +1601,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -1853,12 +1651,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -1870,10 +1663,7 @@
       "versions": {
         "es": {
           "title": "Guillotina",
-          "aliases": [
-            "Guillotine choke",
-            "Guilhotina"
-          ],
+          "aliases": ["Guillotine choke", "Guilhotina"],
           "description": "Estrangulación frontal en la que un brazo rodea el cuello del rival desde el control frontal de cabeza, con el antebrazo bajo la barbilla, y la otra mano refuerza el agarre. Suele aparecer cuando el rival baja la cabeza al intentar un derribo o al pasar la guardia. Se puede terminar de pie, desde la guardia o en el suelo.",
           "key_points": [
             "Antebrazo profundo bajo la barbilla, con la muñeca del lado de la garganta.",
@@ -1897,9 +1687,7 @@
         },
         "en": {
           "title": "Guillotine choke",
-          "aliases": [
-            "Guillotine"
-          ],
+          "aliases": ["Guillotine"],
           "description": "A front choke where one arm wraps the opponent's neck from the front headlock, with the forearm under the chin, and the other hand reinforces the grip. It often appears when the opponent drops the head during a takedown attempt or a guard pass. It can be finished standing, from guard or on the ground.",
           "key_points": [
             "Deep forearm under the chin, with the wrist on the throat side.",
@@ -1923,9 +1711,7 @@
         },
         "pt": {
           "title": "Guilhotina",
-          "aliases": [
-            "Guillotine choke"
-          ],
+          "aliases": ["Guillotine choke"],
           "description": "Estrangulamento frontal em que um braço envolve o pescoço do oponente a partir do controle frontal da cabeça, com o antebraço sob o queixo, e a outra mão reforça a pegada. Costuma surgir quando o oponente baixa a cabeça ao tentar uma queda ou passar a guarda. Pode ser finalizado em pé, da guarda ou no chão.",
           "key_points": [
             "Antebraço fundo sob o queixo, com o punho do lado da garganta.",
@@ -1956,9 +1742,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-closed-guard",
         "role": "bottom"
@@ -2001,12 +1785,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
@@ -2016,11 +1795,7 @@
       "versions": {
         "es": {
           "title": "Estrangulación cruzada de solapa",
-          "aliases": [
-            "Cross collar choke",
-            "Nami-juji-jime",
-            "Estrangulamento cruzado"
-          ],
+          "aliases": ["Cross collar choke", "Nami-juji-jime", "Estrangulamento cruzado"],
           "description": "Estrangulación con kimono desde la guardia cerrada en la que ambas manos agarran profundo las solapas del rival, con los brazos cruzados. Al atraer al rival y abrir los codos, los antebrazos presionan los lados del cuello. Es una de las primeras estrangulaciones que se enseñan y combina bien con barridas y ataques de brazo.",
           "key_points": [
             "Primer agarre muy profundo, con los dedos dentro de la solapa cerca de la nuca.",
@@ -2043,10 +1818,7 @@
         },
         "en": {
           "title": "Cross collar choke",
-          "aliases": [
-            "Nami-juji-jime",
-            "Cross choke"
-          ],
+          "aliases": ["Nami-juji-jime", "Cross choke"],
           "description": "A gi choke from closed guard where both hands grip deep into the opponent's collar with the arms crossed. By pulling the opponent in and flaring the elbows, the forearms press on the sides of the neck. It is one of the first chokes taught and combines well with sweeps and arm attacks.",
           "key_points": [
             "First grip very deep, with the fingers inside the collar near the back of the neck.",
@@ -2069,10 +1841,7 @@
         },
         "pt": {
           "title": "Estrangulamento cruzado de gola",
-          "aliases": [
-            "Cross collar choke",
-            "Nami-juji-jime"
-          ],
+          "aliases": ["Cross collar choke", "Nami-juji-jime"],
           "description": "Estrangulamento com kimono a partir da guarda fechada em que as duas mãos pegam fundo na gola do oponente, com os braços cruzados. Ao trazer o oponente para perto e abrir os cotovelos, os antebraços pressionam as laterais do pescoço. É um dos primeiros estrangulamentos ensinados e combina bem com raspagens e ataques de braço.",
           "key_points": [
             "Primeira pegada bem funda, com os dedos dentro da gola perto da nuca.",
@@ -2102,10 +1871,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-side-control",
         "role": "top"
@@ -2160,12 +1926,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -2178,11 +1939,7 @@
       "versions": {
         "es": {
           "title": "Triángulo de brazo (kata-gatame)",
-          "aliases": [
-            "Arm triangle",
-            "Kata-gatame",
-            "Head and arm choke"
-          ],
+          "aliases": ["Arm triangle", "Kata-gatame", "Head and arm choke"],
           "description": "Estrangulación desde el control lateral en la que la cabeza del rival y uno de sus brazos quedan rodeados por el brazo del atacante, que cierra las manos. Al bajar al lado contrario al brazo atrapado y presionar con el hombro, el propio brazo del rival comprime su cuello. También se puede montar desde la montada.",
           "key_points": [
             "El brazo del rival queda junto a su cuello, empujado por el hombro del atacante.",
@@ -2206,10 +1963,7 @@
         },
         "en": {
           "title": "Arm triangle (kata-gatame)",
-          "aliases": [
-            "Kata-gatame",
-            "Head and arm choke"
-          ],
+          "aliases": ["Kata-gatame", "Head and arm choke"],
           "description": "A choke from side control where the opponent's head and one arm are encircled by the attacker's arm, which locks the hands. By dropping to the side opposite the trapped arm and driving with the shoulder, the opponent's own arm compresses their neck. It can also be set up from mount.",
           "key_points": [
             "The opponent's arm ends up against their neck, pushed by the attacker's shoulder.",
@@ -2233,11 +1987,7 @@
         },
         "pt": {
           "title": "Katagatame (triângulo de braço)",
-          "aliases": [
-            "Arm triangle",
-            "Kata-gatame",
-            "Mata-leão de frente"
-          ],
+          "aliases": ["Arm triangle", "Kata-gatame", "Mata-leão de frente"],
           "description": "Estrangulamento a partir do cem quilos em que a cabeça do oponente e um de seus braços ficam envolvidos pelo braço do atacante, que fecha as mãos. Ao descer para o lado oposto ao braço preso e pressionar com o ombro, o próprio braço do oponente comprime o pescoço dele. Também pode ser montado da montada.",
           "key_points": [
             "O braço do oponente fica junto ao pescoço dele, empurrado pelo ombro do atacante.",
@@ -2268,10 +2018,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -2337,12 +2084,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -2356,11 +2098,7 @@
       "versions": {
         "es": {
           "title": "Llave recta de tobillo",
-          "aliases": [
-            "Straight ankle lock",
-            "Ashi-hishigi",
-            "Chave de pé reta"
-          ],
+          "aliases": ["Straight ankle lock", "Ashi-hishigi", "Chave de pé reta"],
           "description": "Llave de pierna desde un enredo de piernas en la que el pie del rival queda bajo la axila y el antebrazo se coloca bajo el tendón de Aquiles. Al arquear la espalda y sostener el pie, se presiona el tobillo y el empeine. Es la llave de pierna más básica y suele ser la primera que se enseña en ese juego.",
           "key_points": [
             "El pie del rival bien sujeto bajo la axila, con el antebrazo bajo el tendón de Aquiles.",
@@ -2384,11 +2122,7 @@
         },
         "en": {
           "title": "Straight ankle lock",
-          "aliases": [
-            "Straight footlock",
-            "Ashi-hishigi",
-            "Achilles lock"
-          ],
+          "aliases": ["Straight footlock", "Ashi-hishigi", "Achilles lock"],
           "description": "A leg lock from a leg entanglement where the opponent's foot is held under the armpit and the forearm sits under the Achilles tendon. By arching the back while holding the foot, pressure goes onto the ankle and instep. It is the most basic leg lock and usually the first one taught in that game.",
           "key_points": [
             "The opponent's foot held tight under the armpit, with the forearm under the Achilles tendon.",
@@ -2412,11 +2146,7 @@
         },
         "pt": {
           "title": "Chave reta de pé",
-          "aliases": [
-            "Straight ankle lock",
-            "Ashi-hishigi",
-            "Chave de tornozelo"
-          ],
+          "aliases": ["Straight ankle lock", "Ashi-hishigi", "Chave de tornozelo"],
           "description": "Chave de perna a partir de um enrosco de pernas em que o pé do oponente fica sob a axila e o antebraço se posiciona sob o tendão de Aquiles. Ao arquear as costas segurando o pé, pressiona-se o tornozelo e o peito do pé. É a chave de perna mais básica e costuma ser a primeira ensinada nesse jogo.",
           "key_points": [
             "O pé do oponente bem preso sob a axila, com o antebraço sob o tendão de Aquiles.",
@@ -2447,10 +2177,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-mount",
         "role": "top"
@@ -2505,12 +2232,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -2522,11 +2244,7 @@
       "versions": {
         "es": {
           "title": "Ezequiel",
-          "aliases": [
-            "Ezekiel choke",
-            "Sode-guruma-jime",
-            "Estrangulación de manga"
-          ],
+          "aliases": ["Ezekiel choke", "Sode-guruma-jime", "Estrangulación de manga"],
           "description": "Estrangulación desde la montada en la que un brazo pasa por detrás de la cabeza del rival y la mano agarra la manga del propio brazo contrario, cuyo antebrazo se coloca sobre la garganta. Al cerrar, los antebrazos actúan como una tijera sobre el cuello. Con kimono se usa la manga; sin kimono se agarra la muñeca o el antebrazo.",
           "key_points": [
             "Pasar un brazo por detrás de la cabeza del rival y agarrar la manga propia.",
@@ -2550,10 +2268,7 @@
         },
         "en": {
           "title": "Ezekiel choke",
-          "aliases": [
-            "Sode-guruma-jime",
-            "Sleeve choke"
-          ],
+          "aliases": ["Sode-guruma-jime", "Sleeve choke"],
           "description": "A choke from mount where one arm goes behind the opponent's head and the hand grabs the sleeve of your other arm, whose forearm is placed across the throat. When closed, the forearms act like scissors on the neck. In the gi the sleeve is used; in no-gi the wrist or forearm is gripped.",
           "key_points": [
             "Slide one arm behind the opponent's head and grab your own sleeve.",
@@ -2577,11 +2292,7 @@
         },
         "pt": {
           "title": "Ezequiel",
-          "aliases": [
-            "Ezekiel choke",
-            "Sode-guruma-jime",
-            "Estrangulamento de manga"
-          ],
+          "aliases": ["Ezekiel choke", "Sode-guruma-jime", "Estrangulamento de manga"],
           "description": "Estrangulamento a partir da montada em que um braço passa por trás da cabeça do oponente e a mão pega a manga do próprio braço oposto, cujo antebraço se posiciona sobre a garganta. Ao fechar, os antebraços funcionam como uma tesoura no pescoço. Com kimono usa-se a manga; sem kimono pega-se o punho ou o antebraço.",
           "key_points": [
             "Passar um braço por trás da cabeça do oponente e pegar a própria manga.",
@@ -2612,10 +2323,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-leg-entanglement",
         "role": "bottom"
@@ -2665,12 +2373,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -2681,11 +2384,7 @@
       "versions": {
         "es": {
           "title": "Knee bar (palanca de rodilla)",
-          "aliases": [
-            "Kneebar",
-            "Chave de joelho",
-            "Palanca de rodilla"
-          ],
+          "aliases": ["Kneebar", "Chave de joelho", "Palanca de rodilla"],
           "description": "Llave de pierna desde un enredo de piernas en la que la pierna del rival queda extendida entre las piernas del atacante, con la rótula apuntando hacia él y la cadera como punto de apoyo sobre la rodilla. Funciona de forma similar a un armbar aplicado a la pierna. Por su riesgo para la articulación se reserva a practicantes avanzados.",
           "key_points": [
             "La cadera se coloca justo por encima de la rodilla del rival.",
@@ -2709,10 +2408,7 @@
         },
         "en": {
           "title": "Knee bar",
-          "aliases": [
-            "Kneebar",
-            "Chave de joelho"
-          ],
+          "aliases": ["Kneebar", "Chave de joelho"],
           "description": "A leg lock from a leg entanglement where the opponent's leg is extended between the attacker's legs, with the kneecap pointing toward the attacker and the hips as a fulcrum just above the knee. It works much like an armbar applied to the leg. Because of the risk to the joint it is reserved for advanced practitioners.",
           "key_points": [
             "Place the hips just above the opponent's knee.",
@@ -2736,10 +2432,7 @@
         },
         "pt": {
           "title": "Chave de joelho",
-          "aliases": [
-            "Knee bar",
-            "Kneebar"
-          ],
+          "aliases": ["Knee bar", "Kneebar"],
           "description": "Chave de perna a partir de um enrosco de pernas em que a perna do oponente fica estendida entre as pernas do atacante, com a patela apontada para ele e o quadril como ponto de apoio logo acima do joelho. Funciona de forma parecida com um armbar aplicado na perna. Pelo risco para a articulação, é reservada a praticantes avançados.",
           "key_points": [
             "Posicionar o quadril logo acima do joelho do oponente.",
@@ -2770,9 +2463,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi"
-      ],
+      "gi_modes": ["gi"],
       "initial_position": {
         "position": "pos-open-guard",
         "role": "bottom"
@@ -2810,12 +2501,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -2826,10 +2512,7 @@
       "versions": {
         "es": {
           "title": "Loop choke",
-          "aliases": [
-            "Estrangulación en lazo",
-            "Estrangulamento loop"
-          ],
+          "aliases": ["Estrangulación en lazo", "Estrangulamento loop"],
           "description": "Estrangulación con kimono que suele atacarse desde la guardia abierta o sentada cuando el rival baja la cabeza al intentar pasar. Una mano agarra profundo la solapa y el brazo pasa por detrás del cuello; al girar el cuerpo hacia el lado contrario se cierra un lazo con la solapa alrededor del cuello. Es un buen castigo a una postura con la cabeza baja.",
           "key_points": [
             "Agarre de solapa profundo y con el codo hacia dentro.",
@@ -2852,9 +2535,7 @@
         },
         "en": {
           "title": "Loop choke",
-          "aliases": [
-            "Gi loop choke"
-          ],
+          "aliases": ["Gi loop choke"],
           "description": "A gi choke usually attacked from open or seated guard when the opponent drops the head while trying to pass. One hand grips deep on the collar and the other arm goes behind the neck; turning the body to the opposite side closes a loop of collar around the neck. It is a good punishment for a head-down posture.",
           "key_points": [
             "Deep collar grip with the elbow pointing in.",
@@ -2877,10 +2558,7 @@
         },
         "pt": {
           "title": "Loop choke",
-          "aliases": [
-            "Estrangulamento loop",
-            "Estrangulamento em laço"
-          ],
+          "aliases": ["Estrangulamento loop", "Estrangulamento em laço"],
           "description": "Estrangulamento com kimono geralmente atacado da guarda aberta ou sentada quando o oponente baixa a cabeça ao tentar passar. Uma mão pega fundo na gola e o braço passa por trás do pescoço; ao girar o corpo para o lado oposto, fecha-se um laço com a gola em volta do pescoço. É uma boa punição para uma postura de cabeça baixa.",
           "key_points": [
             "Pegada funda na gola, com o cotovelo para dentro.",
@@ -2910,10 +2588,7 @@
       "family": "submission",
       "kind": "technique",
       "game_phase": "submission",
-      "gi_modes": [
-        "gi",
-        "nogi"
-      ],
+      "gi_modes": ["gi", "nogi"],
       "initial_position": {
         "position": "pos-front-headlock",
         "role": "top"
@@ -2951,12 +2626,7 @@
         "reviewer": null,
         "reviewed_at": null,
         "decision": null,
-        "required": [
-          "license",
-          "expert",
-          "editorial",
-          "language"
-        ]
+        "required": ["license", "expert", "editorial", "language"]
       },
       "review_flags": [
         "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
@@ -2967,11 +2637,7 @@
       "versions": {
         "es": {
           "title": "D'Arce",
-          "aliases": [
-            "D'Arce choke",
-            "Brabo choke",
-            "Estrangulación D'Arce"
-          ],
+          "aliases": ["D'Arce choke", "Brabo choke", "Estrangulación D'Arce"],
           "description": "Estrangulación de cabeza y brazo desde el control frontal de cabeza en la que el brazo del atacante pasa por debajo de la axila del rival, por delante de su cuello, y se cierra con agarre de figura cuatro. Al caer de lado y estirar el cuerpo, el hombro del rival y el antebrazo del atacante comprimen el cuello. Suele aparecer contra derribos fallidos, tortuga o media guardia.",
           "key_points": [
             "Pasar el brazo profundo bajo la axila y por delante del cuello del rival.",
@@ -2994,10 +2660,7 @@
         },
         "en": {
           "title": "D'Arce choke",
-          "aliases": [
-            "Brabo choke",
-            "D'Arce"
-          ],
+          "aliases": ["Brabo choke", "D'Arce"],
           "description": "A head-and-arm choke from the front headlock where the attacker's arm threads under the opponent's armpit and in front of the neck, then locks in a figure-four grip. By falling to the side and stretching the body, the opponent's shoulder and the attacker's forearm compress the neck. It often appears against failed takedowns, turtle or half guard.",
           "key_points": [
             "Thread the arm deep under the armpit and in front of the opponent's neck.",
@@ -3020,11 +2683,7 @@
         },
         "pt": {
           "title": "D'Arce",
-          "aliases": [
-            "D'Arce choke",
-            "Brabo choke",
-            "Estrangulamento D'Arce"
-          ],
+          "aliases": ["D'Arce choke", "Brabo choke", "Estrangulamento D'Arce"],
           "description": "Estrangulamento de cabeça e braço a partir do controle frontal da cabeça em que o braço do atacante passa por baixo da axila do oponente, à frente do pescoço, e fecha em figura quatro. Ao cair de lado e esticar o corpo, o ombro do oponente e o antebraço do atacante comprimem o pescoço. Costuma surgir contra quedas falhas, tartaruga ou meia-guarda.",
           "key_points": [
             "Passar o braço fundo sob a axila e à frente do pescoço do oponente.",

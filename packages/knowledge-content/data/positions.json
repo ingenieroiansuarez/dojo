@@ -8,9 +8,7 @@
         "en": "Standing",
         "pt": "Em pé"
       },
-      "roles": [
-        "neutral"
-      ],
+      "roles": ["neutral"],
       "status": "draft",
       "ai_draft": true
     },
@@ -21,10 +19,7 @@
         "en": "Closed guard",
         "pt": "Guarda fechada"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -35,10 +30,7 @@
         "en": "Open guard",
         "pt": "Guarda aberta"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -49,10 +41,7 @@
         "en": "Half guard",
         "pt": "Meia-guarda"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -63,10 +52,7 @@
         "en": "Butterfly guard",
         "pt": "Guarda borboleta"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -77,10 +63,7 @@
         "en": "De La Riva guard",
         "pt": "Guarda De La Riva"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -91,10 +74,7 @@
         "en": "Reverse De La Riva guard",
         "pt": "Guarda De La Riva invertida"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -105,10 +85,7 @@
         "en": "X-guard",
         "pt": "Guarda X"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -119,10 +96,7 @@
         "en": "Single leg X",
         "pt": "Single leg X"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -133,10 +107,7 @@
         "en": "Spider guard",
         "pt": "Guarda aranha"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -147,10 +118,7 @@
         "en": "Lasso guard",
         "pt": "Guarda laço"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -161,10 +129,7 @@
         "en": "Collar-and-sleeve guard",
         "pt": "Guarda gola e manga"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -175,10 +140,7 @@
         "en": "Z-guard",
         "pt": "Guarda Z"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -189,10 +151,7 @@
         "en": "K-guard",
         "pt": "Guarda K"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -203,10 +162,7 @@
         "en": "50/50",
         "pt": "50/50"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -217,10 +173,7 @@
         "en": "Seated guard",
         "pt": "Guarda sentada"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -231,10 +184,7 @@
         "en": "Turtle",
         "pt": "Tartaruga"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -245,10 +195,7 @@
         "en": "Mount",
         "pt": "Montada"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -259,10 +206,7 @@
         "en": "Side control",
         "pt": "Cem quilos (controle lateral)"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -273,10 +217,7 @@
         "en": "North-south",
         "pt": "Norte-sul"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -287,10 +228,7 @@
         "en": "Back control",
         "pt": "Pegada nas costas"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -301,10 +239,7 @@
         "en": "Knee on belly",
         "pt": "Joelho na barriga"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -315,10 +250,7 @@
         "en": "Scarf hold (kesa-gatame)",
         "pt": "Kesa-gatame"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -329,10 +261,7 @@
         "en": "Front headlock",
         "pt": "Controle frontal da cabeça"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     },
@@ -343,10 +272,7 @@
         "en": "Leg entanglement",
         "pt": "Enrosco de pernas"
       },
-      "roles": [
-        "top",
-        "bottom"
-      ],
+      "roles": ["top", "bottom"],
       "status": "draft",
       "ai_draft": true
     }

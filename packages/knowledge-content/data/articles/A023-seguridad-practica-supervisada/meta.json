@@ -55,12 +55,7 @@
       "evidence": "scientific"
     }
   ],
-  "related_techniques": [
-    "T005",
-    "T006",
-    "T055",
-    "T076"
-  ],
+  "related_techniques": ["T005", "T006", "T055", "T076"],
   "audience": "all",
   "rollout_phase": "V1",
   "status": "draft",
@@ -71,12 +66,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Revisión por profesional sanitario recomendada para la sección 'Cuándo consultar a un profesional' (lista de síntomas de alarma).",

@@ -36,12 +36,7 @@
     "reviewer": null,
     "reviewed_at": null,
     "decision": null,
-    "required": [
-      "license",
-      "expert",
-      "editorial",
-      "language"
-    ]
+    "required": ["license", "expert", "editorial", "language"]
   },
   "review_flags": [
     "Método derivado de 09_KNOWLEDGE_ENGINE/ontology.md (consentimiento, derechos de voz/imagen, entrevistas, fechas, transcripciones revisadas, retiro) y de D04-17; validar que coincide con la política final de producto y privacidad (15_SECURITY_PRIVACY).",
