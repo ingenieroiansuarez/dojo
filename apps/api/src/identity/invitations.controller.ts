@@ -129,11 +129,14 @@ export class InvitationsController {
     requestId: string | undefined,
   ): Promise<{ created: boolean; body: AffiliationRequestResult }> {
     await presentSecret(c, token, INVALID);
+    // FOR UPDATE serializes concurrent redeems of one token, so the existing-affiliation check
+    // below always sees a request committed by a parallel call (idempotent 200, never a false 404).
     const inv = (
       await c.query<{ tenant_id: string; academy_id: string; academy_name: string }>(
         `SELECT i.tenant_id, i.academy_id, a.name AS academy_name
            FROM academy_invitation i JOIN academy a ON a.id = i.academy_id
-          WHERE i.token_hash = app.secret_hash() AND i.revoked_at IS NULL AND i.expires_at > now()`,
+          WHERE i.token_hash = app.secret_hash() AND i.revoked_at IS NULL AND i.expires_at > now()
+            FOR UPDATE OF i`,
       )
     ).rows[0];
     if (!inv) throw new ProblemException(HttpStatus.NOT_FOUND, INVALID);

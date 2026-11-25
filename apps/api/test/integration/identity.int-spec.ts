@@ -156,6 +156,23 @@ describe('E01-01 invitations, affiliation requests and guardian links', () => {
       expect(ownerB.rowCount).toBe(0);
     });
 
+    it('concurrent redeems of a single-use token by the same identity: one 201, one 200', async () => {
+      const token = (await invite('demo-owner', TENANT_A, ACADEMY_A, { max_uses: 1 })).body.token;
+      const results = await Promise.all([
+        redeem('demo-other', { token }),
+        redeem('demo-other', { token }),
+      ]);
+      expect(results.map((r) => r.status).sort()).toEqual([200, 201]);
+      expect(results[0]!.body.affiliation_id).toBe(results[1]!.body.affiliation_id);
+      const uses = await asOwner((c) =>
+        c.query('SELECT uses FROM academy_invitation WHERE token_hash = $1', [sha(token)]),
+      );
+      expect(uses.rows[0].uses).toBe(1);
+      await asOwner((c) =>
+        c.query('DELETE FROM affiliation WHERE id = $1', [results[0]!.body.affiliation_id]),
+      );
+    });
+
     it('the request enters the normal approval flow of the inviting tenant', async () => {
       const token = (await invite('demo-owner', TENANT_A, ACADEMY_A)).body.token;
       const req = await redeem('demo-other', { token }).expect(201);
@@ -309,11 +326,39 @@ describe('E01-01 invitations, affiliation requests and guardian links', () => {
         .set('Authorization', `Bearer ${minorToken}`)
         .send({ code })
         .expect(403);
-      expect(r.body.title).toBe('A minor cannot be their own guardian');
+      expect(r.body.title).toBe('A minor cannot be a guardian');
       const link = await asOwner((c) =>
         c.query('SELECT status FROM guardian_link WHERE code_hash = $1', [sha(code)]),
       );
       expect(link.rows[0].status).toBe('pending');
+    });
+
+    it('a minor cannot become guardian of another minor, through the API or directly in SQL', async () => {
+      const { code } = (await createLink('demo-owner', TENANT_A, MINOR_A).expect(201)).body;
+      const minorToken = (await app.get(TokenService).issueDemoToken(MINOR_ACCOUNT)).token;
+      const r = await http()
+        .post('/v1/guardian-links/claim')
+        .set('Authorization', `Bearer ${minorToken}`)
+        .send({ code })
+        .expect(403);
+      expect(r.body.title).toBe('A minor cannot be a guardian');
+      // RLS refuses the same claim even if the API check were bypassed.
+      await expect(
+        asRuntime({ accountId: MINOR_ACCOUNT }, async (c) => {
+          await c.query(`SELECT set_config('app.secret_hash', $1, true)`, [sha(code)]);
+          await c.query(
+            `UPDATE guardian_link SET guardian_account_id = $1, status = 'verified', verified_at = now()
+              WHERE code_hash = $2`,
+            [MINOR_ACCOUNT, sha(code)],
+          );
+        }),
+      ).rejects.toThrow(/row-level security/);
+      const link = await asOwner((c) =>
+        c.query('SELECT status, guardian_account_id FROM guardian_link WHERE code_hash = $1', [
+          sha(code),
+        ]),
+      );
+      expect(link.rows[0]).toEqual({ status: 'pending', guardian_account_id: null });
     });
   });
 

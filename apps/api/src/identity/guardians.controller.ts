@@ -107,18 +107,19 @@ export class GuardiansController {
           id: string;
           tenant_id: string;
           minor_identity_id: string;
-          is_self: boolean;
+          claimant_is_minor: boolean;
         }>(
+          // Guardians are adults: any account that owns a minor identity (this one or another) is refused.
           `SELECT g.id, g.tenant_id, g.minor_identity_id,
                   EXISTS (SELECT 1 FROM martial_identity mi
-                           WHERE mi.id = g.minor_identity_id AND mi.account_id = app.current_account()) AS is_self
+                           WHERE mi.account_id = app.current_account() AND mi.is_minor) AS claimant_is_minor
              FROM guardian_link g
             WHERE g.code_hash = app.secret_hash() AND g.status = 'pending' AND g.expires_at > now()`,
         )
       ).rows[0];
       if (!link) throw new ProblemException(HttpStatus.NOT_FOUND, INVALID);
-      if (link.is_self)
-        throw new ProblemException(HttpStatus.FORBIDDEN, 'A minor cannot be their own guardian');
+      if (link.claimant_is_minor)
+        throw new ProblemException(HttpStatus.FORBIDDEN, 'A minor cannot be a guardian');
       const updated = await c.query(
         `UPDATE guardian_link SET guardian_account_id = app.current_account(), status = 'verified', verified_at = now()
           WHERE id = $1 AND code_hash = app.secret_hash() AND status = 'pending'`,

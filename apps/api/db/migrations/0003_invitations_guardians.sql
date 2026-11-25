@@ -102,7 +102,9 @@ CREATE POLICY by_secret_read ON guardian_link FOR SELECT TO mas_runtime
   USING (code_hash = app.secret_hash() AND app.current_tenant() IS NULL);
 CREATE POLICY by_secret_claim ON guardian_link FOR UPDATE TO mas_runtime
   USING (code_hash = app.secret_hash() AND status = 'pending' AND app.current_tenant() IS NULL)
-  WITH CHECK (guardian_account_id = app.current_account() AND status = 'verified');
+  WITH CHECK (guardian_account_id = app.current_account() AND status = 'verified'
+              AND NOT EXISTS (SELECT 1 FROM martial_identity mi
+                               WHERE mi.account_id = app.current_account() AND mi.is_minor));
 CREATE POLICY guardian_own ON guardian_link TO mas_runtime
   USING (guardian_account_id = app.current_account() AND app.current_tenant() IS NULL)
   WITH CHECK (guardian_account_id = app.current_account() AND status = 'revoked');

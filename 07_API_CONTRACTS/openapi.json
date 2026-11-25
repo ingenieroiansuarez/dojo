@@ -2702,7 +2702,7 @@
             }
           },
           "403": {
-            "description": "A minor cannot be their own guardian",
+            "description": "A minor cannot be a guardian (of themselves or of another minor)",
             "content": {
               "application/problem+json": {
                 "schema": {

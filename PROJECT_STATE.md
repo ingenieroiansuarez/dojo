@@ -162,6 +162,7 @@ Hecho:
 
 Comandos y resultados (local):
 - `pnpm test:integration` → 68/68 (3 corridas seguidas, sin reseed entre ellas). Identity suite 14/14.
+- Revisión Codex en PR #8 (2 hallazgos, corregidos): (1) una cuenta con identidad menor podía reclamar el código de otro menor; ahora la API responde 403 y la política `by_secret_claim` lo impide en RLS; (2) dos canjes concurrentes de un token de un uso podían dar 404 falso; ahora la invitación se bloquea con `FOR UPDATE`. Las 2 pruebas nuevas fallan sin el arreglo y pasan con él. Total: 70/70 (DB nueva, sin `.env`).
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
 
 Pendiente en E01-01: consentimientos versionados (pending → granted → revoked/expired), revocación de vínculo por staff, QR de invitación, elección de academia principal, onboarding por rol (D07-07) y UI web/móvil de estos flujos.
