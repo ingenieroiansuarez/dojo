@@ -1,0 +1,67 @@
+{
+  "id": "A015",
+  "slug": "graduacion-infantil-reglas",
+  "discipline": "bjj",
+  "category": "rules",
+  "title": {
+    "es": "Graduación infantil y reglas para menores",
+    "en": "Kids Ranks and Rules for Minors",
+    "pt": "Graduação infantil e regras para menores"
+  },
+  "summary": {
+    "es": "Guía para familias sobre los cinturones infantiles IBJJF, la transición al sistema adulto a los 16 años y las restricciones técnicas en categorías infantiles.",
+    "en": "A guide for families on IBJJF kids belts, the transition to the adult system at 16 and technique restrictions in kids divisions.",
+    "pt": "Guia para famílias sobre as faixas infantis IBJJF, a transição para o sistema adulto aos 16 anos e as restrições técnicas nas categorias infantis."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-graduation-2026",
+      "supports": "Cinturones infantiles 4-15 años (gris, amarillo, naranja, verde con variantes), edades mínimas y transición a los 16",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Tabla de técnicas ilegales por edad y cinturón; slam ilegal en todas las categorías; luxación de muñeca y varias llaves de pierna solo para adultos de determinados cinturones",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Llave recta de tobillo ilegal para juveniles (16-17) desde 2027-01-01",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-demorest-2016",
+      "supports": "Informe clínico AAP sobre técnicas, lesiones y actividades de mayor riesgo en artes marciales juveniles",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [
+    "T054",
+    "T057",
+    "T076"
+  ],
+  "audience": "guardians",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "La palabra 'también' en la frase sobre la llave recta de tobillo asume que ya era ilegal en categorías infantiles (<16): confirmar en la tabla de técnicas ilegales v6.2.",
+    "El artículo no detalla qué estrangulaciones están restringidas para niños: el revisor puede añadirlo leyendo la tabla original.",
+    "Las preguntas sugeridas a la academia son práctica general sin fuente; revisión de un instructor de grupos infantiles recomendada."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

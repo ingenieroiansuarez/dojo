@@ -1,0 +1,53 @@
+{
+  "id": "A025",
+  "slug": "archivo-legado-academia",
+  "discipline": "bjj",
+  "category": "methodology",
+  "title": {
+    "es": "Archivo del legado de una academia",
+    "en": "Archiving an Academy's Legacy",
+    "pt": "Arquivo do legado de uma academia"
+  },
+  "summary": {
+    "es": "Método genérico para documentar el legado de un maestro con consentimiento, derechos de voz e imagen, entrevistas fechadas, transcripciones revisadas y posibilidad de retiro.",
+    "en": "A generic method for documenting a master's legacy with consent, voice and image rights, dated interviews, reviewed transcripts and the option to withdraw.",
+    "pt": "Método genérico para documentar o legado de um mestre com consentimento, direitos de voz e imagem, entrevistas datadas, transcrições revisadas e possibilidade de retirada."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Ejemplo de contraste entre relatos familiares y prensa de época",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-ibjjf-graduation-2026",
+      "supports": "Los ascensos los firma un profesor negro afiliado (ejemplo de registro formal frente a testimonio)",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "instructors",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Método derivado de 09_KNOWLEDGE_ENGINE/ontology.md (consentimiento, derechos de voz/imagen, entrevistas, fechas, transcripciones revisadas, retiro) y de D04-17; validar que coincide con la política final de producto y privacidad (15_SECURITY_PRIVACY).",
+    "Las referencias a consentimiento de menores, representantes de personas fallecidas y derechos de imagen son orientación general, no asesoría legal: revisión legal por jurisdicción.",
+    "No contiene datos de ninguna academia real; confirmar que se mantiene así en las traducciones."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

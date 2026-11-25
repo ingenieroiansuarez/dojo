@@ -1,0 +1,55 @@
+{
+  "id": "A020",
+  "slug": "principios-aprendizaje-motor",
+  "discipline": "bjj",
+  "category": "methodology",
+  "title": {
+    "es": "Principios de aprendizaje motor",
+    "en": "Principles of Motor Learning",
+    "pt": "Princípios de aprendizagem motora"
+  },
+  "summary": {
+    "es": "El marco del punto de desafío y su ampliación aplicados al diseño de la práctica en BJJ según el nivel del alumno.",
+    "en": "The challenge point framework and its extension applied to designing BJJ practice according to the student's level.",
+    "pt": "O modelo do ponto de desafio e sua ampliação aplicados ao planejamento da prática no jiu-jitsu conforme o nível do aluno."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-guadagnoli-lee-2004",
+      "supports": "El efecto de las condiciones de práctica depende del nivel del aprendiz y de la dificultad de la tarea",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-hodges-lohse-2022",
+      "supports": "Marco ampliado con dimensiones de dificultad funcional, motivación y especificidad",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [
+    "T003"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "La distinción rendimiento/aprendizaje se presenta como conocimiento general del campo sin cita específica.",
+    "Las aplicaciones al tatami son práctica general: el instructor debe validarlas.",
+    "No se consultaron páginas concretas de los artículos; la descripción se basa en las notas de verificación."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "A012",
+  "slug": "equipamiento-gi",
+  "discipline": "bjj",
+  "category": "equipment",
+  "title": {
+    "es": "Equipamiento Gi",
+    "en": "Gi Equipment",
+    "pt": "Equipamento de kimono"
+  },
+  "summary": {
+    "es": "Partes del gi y requisitos de uniforme del IBJJF Rules Book v6.2: colores, tejido, medidas, cinturón, parches y protecciones; el protector bucal como opción.",
+    "en": "Parts of the gi and IBJJF Rules Book v6.2 uniform requirements: colors, fabric, measurements, belt, patches and protective gear; the mouthguard as an option.",
+    "pt": "Partes do kimono e requisitos de uniforme do IBJJF Rules Book v6.2: cores, tecido, medidas, faixa, patches e proteções; o protetor bucal como opção."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Requisitos del gi: colores, tejido pearl weave, medidas de manga, pantalón y solapa, cinturón, parches, ropa interior y protecciones prohibidas (art. 8.1 y 8.3)",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-hunker-2023",
+      "supports": "Uso de protector bucal: 63% en cinturones blancos frente a 15% en negros (muestra pequeña)",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Requisitos del gi leídos del PDF IBJJF v6.2 mediante una consulta automática (Firecrawl, 2026-11-25): confirmar cada medida y número de artículo contra el original.",
+    "El reglamento consultado no mencionó expresamente el protector bucal; confirmar si hay requisitos sobre él antes de publicar.",
+    "Consejos de talla y encogimiento son práctica general sin fuente."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

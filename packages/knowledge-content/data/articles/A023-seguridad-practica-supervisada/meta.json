@@ -1,0 +1,88 @@
+{
+  "id": "A023",
+  "slug": "seguridad-practica-supervisada",
+  "discipline": "bjj",
+  "category": "sports_science",
+  "title": {
+    "es": "Seguridad y práctica supervisada",
+    "en": "Safety and Supervised Practice",
+    "pt": "Segurança e prática supervisionada"
+  },
+  "summary": {
+    "es": "Qué dice la investigación sobre lesiones, conmociones y estrangulaciones en BJJ, hábitos que protegen y cuándo consultar a un profesional de salud.",
+    "en": "What research says about injuries, concussions and chokes in BJJ, protective habits and when to see a health professional.",
+    "pt": "O que a pesquisa diz sobre lesões, concussões e estrangulamentos no jiu-jitsu, hábitos que protegem e quando procurar um profissional de saúde."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-scoggin-2014",
+      "supports": "Primer estudio publicado sobre lesiones en competición de BJJ",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-hinz-2021",
+      "supports": "Encuesta transversal de 1140 atletas sobre patrones de lesión, factores de riesgo y vuelta al deporte",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-santos-2024-review",
+      "supports": "7 estudios, 2847 practicantes; rodilla, tórax/costillas y hombro; más en entrenamiento, hombres >30 y principiantes",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-hunker-2023",
+      "supports": "85,3% de las lesiones en práctica y no en competición (muestra pequeña)",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-spano-2019",
+      "supports": "778 practicantes; conmoción de por vida autorreportada 25,2%; 30,3% volvió el mismo día",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-stellpflug-2020",
+      "supports": "Definición de estrangulación deportiva: compresión vascular del cuello con reducción de perfusión cerebral",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-stellpflug-2022",
+      "supports": "Se puede entrenar con seguridad, pero pueden ocurrir disecciones arteriales e ictus",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-demorest-2016",
+      "supports": "Informe clínico AAP sobre técnicas, lesiones y actividades de mayor riesgo en artes marciales juveniles",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [
+    "T005",
+    "T006",
+    "T055",
+    "T076"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Revisión por profesional sanitario recomendada para la sección 'Cuándo consultar a un profesional' (lista de síntomas de alarma).",
+    "Confirmar en Spano 2019 que el 30,3% se refiere a quienes sufrieron conmoción y no al total de la muestra.",
+    "Hunker 2023: muestra de 56 personas; el texto lo califica de 'estudio pequeño'."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "A001",
+  "slug": "introduccion-al-bjj",
+  "discipline": "bjj",
+  "category": "culture",
+  "title": {
+    "es": "Introducción al jiu-jitsu brasileño",
+    "en": "Introduction to Brazilian Jiu-Jitsu",
+    "pt": "Introdução ao jiu-jitsu brasileiro"
+  },
+  "summary": {
+    "es": "Qué es el BJJ, su lógica de control antes que sumisión, las modalidades gi y no-gi y su relación histórica con el judo Kodokan.",
+    "en": "What BJJ is, its logic of control before submission, the gi and no-gi formats and its historical link to Kodokan judo.",
+    "pt": "O que é o BJJ, sua lógica de controle antes da finalização, as modalidades gi e no-gi e sua relação histórica com o judô Kodokan."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Puntuación IBJJF v6.2: raspado 2, pase 3, montada y espalda 4; estabilización de 3 s (art. 3.1)",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Cambios no-gi vigentes desde 2027-01-01 (color de camiseta y pantalón corto)",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-tsukuba-kano",
+      "supports": "Kano funda el Kodokan en 1882",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-cairus-2011",
+      "supports": "Maeda entra en el Kodokan en 1897, enseña en Belém desde 1915 y Carlos Gracie es su alumno",
+      "evidence": "documented"
+    }
+  ],
+  "related_techniques": [
+    "T009",
+    "T039",
+    "T050"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Confirmar con un instructor la descripción general del BJJ y de la señal de rendición (tap).",
+    "Verificar que el énfasis 'posición antes que sumisión' se presente como idea pedagógica general, no como regla.",
+    "Cifras de puntuación extraídas automáticamente del PDF IBJJF v6.2: contrastar con el original."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

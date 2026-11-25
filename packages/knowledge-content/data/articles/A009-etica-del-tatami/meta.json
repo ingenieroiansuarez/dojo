@@ -1,0 +1,64 @@
+{
+  "id": "A009",
+  "slug": "etica-del-tatami",
+  "discipline": "bjj",
+  "category": "philosophy",
+  "title": {
+    "es": "Ética del tatami",
+    "en": "Mat Ethics",
+    "pt": "Ética do tatame"
+  },
+  "summary": {
+    "es": "Respeto, cuidado del compañero, consentimiento en la intensidad y soltar al tap, relacionados con el principio jita-kyoei de Kano.",
+    "en": "Respect, care for your partner, consent on intensity and releasing at the tap, linked to Kano's jita-kyoei principle.",
+    "pt": "Respeito, cuidado com o parceiro, consentimento na intensidade e soltar no tap, relacionados ao princípio jita-kyoei de Kano."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-tsukuba-kano",
+      "supports": "Principio jita-kyoei: prosperidad mutua para uno mismo y para los demás",
+      "evidence": "documented"
+    },
+    {
+      "source_id": "src-stellpflug-2022",
+      "supports": "Las estrangulaciones pueden entrenarse con seguridad, pero existen casos de lesiones graves (disección arterial, ictus)",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-hunker-2023",
+      "supports": "85,3 % de 156 lesiones ocurrió en práctica y no en competición (N=56, muestra pequeña)",
+      "evidence": "scientific"
+    },
+    {
+      "source_id": "src-santos-2024-review",
+      "supports": "Lesiones más frecuentes en entrenamiento y en principiantes",
+      "evidence": "scientific"
+    }
+  ],
+  "related_techniques": [],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "La aplicación de jita-kyoei al BJJ es interpretación pedagógica no citada: validar con instructor.",
+    "Hunker 2023 tiene muestra pequeña (N=56); el texto lo indica como 'estudio pequeño'.",
+    "Revisar que la mención de lesiones graves por estrangulación no resulte alarmista ni se lea como consejo médico.",
+    "Las normas de 'consentimiento en la intensidad' son práctica general, no regla federativa."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

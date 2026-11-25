@@ -1,0 +1,56 @@
+{
+  "id": "A013",
+  "slug": "equipamiento-no-gi",
+  "discipline": "bjj",
+  "category": "equipment",
+  "title": {
+    "es": "Equipamiento No-Gi",
+    "en": "No-Gi Equipment",
+    "pt": "Equipamento de No-Gi"
+  },
+  "summary": {
+    "es": "Prendas habituales del No-Gi (rash guard, short, licras) y reglas de uniforme IBJJF que entran en vigor el 1 de enero de 2027.",
+    "en": "Usual No-Gi garments (rash guard, shorts, spats) and IBJJF uniform rules taking effect on January 1, 2027.",
+    "pt": "Peças usuais do No-Gi (rash guard, bermuda, legging) e regras de uniforme IBJJF que entram em vigor em 1º de janeiro de 2027."
+  },
+  "source_refs": [
+    {
+      "source_id": "src-ibjjf-rule-changes-2027",
+      "supports": "Reglas de color de camiseta y longitud del short en No-Gi; licras y shorts de compresión permitidos bajo el short en No-Gi masculino (regla 8.1.16, desde 2027-01-01)",
+      "evidence": "rule"
+    },
+    {
+      "source_id": "src-ibjjf-rules-2024",
+      "supports": "Heel hook y llaves que tuercen la rodilla solo legales para adultos marrón/negro en No-Gi (v6.2)",
+      "evidence": "rule"
+    }
+  ],
+  "related_techniques": [
+    "T055",
+    "T076"
+  ],
+  "audience": "all",
+  "rollout_phase": "V1",
+  "status": "draft",
+  "ai_draft": true,
+  "visibility": "editorial_only",
+  "license": "LicenseRef-MAS-Original-Draft",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "decision": null,
+    "required": [
+      "license",
+      "expert",
+      "editorial",
+      "language"
+    ]
+  },
+  "review_flags": [
+    "Detalles de No-Gi (10% del color del cinturón, >50% blanco/negro, 15 cm sobre la rodilla, mitad del muslo en infantiles) leídos de la página oficial de cambios 2027 vía WebFetch el 2026-11-25; no constan en las notas de sources.json: el integrador debería ampliar verification.notes de src-ibjjf-rule-changes-2027.",
+    "La página no aclara la regla de compresión para No-Gi femenino; no se afirma nada al respecto.",
+    "Descripción de prendas y lavado es práctica general sin fuente."
+  ],
+  "version": "0.1.0",
+  "created_at": "2026-11-25"
+}

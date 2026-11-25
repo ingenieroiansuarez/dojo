@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "positions": [
+    {
+      "id": "pos-standing",
+      "name": {
+        "es": "De pie",
+        "en": "Standing",
+        "pt": "Em pé"
+      },
+      "roles": [
+        "neutral"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-closed-guard",
+      "name": {
+        "es": "Guardia cerrada",
+        "en": "Closed guard",
+        "pt": "Guarda fechada"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-open-guard",
+      "name": {
+        "es": "Guardia abierta",
+        "en": "Open guard",
+        "pt": "Guarda aberta"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-half-guard",
+      "name": {
+        "es": "Media guardia",
+        "en": "Half guard",
+        "pt": "Meia-guarda"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-butterfly-guard",
+      "name": {
+        "es": "Guardia mariposa",
+        "en": "Butterfly guard",
+        "pt": "Guarda borboleta"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-de-la-riva",
+      "name": {
+        "es": "Guardia De La Riva",
+        "en": "De La Riva guard",
+        "pt": "Guarda De La Riva"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-reverse-de-la-riva",
+      "name": {
+        "es": "Guardia De La Riva invertida",
+        "en": "Reverse De La Riva guard",
+        "pt": "Guarda De La Riva invertida"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-x-guard",
+      "name": {
+        "es": "Guardia X",
+        "en": "X-guard",
+        "pt": "Guarda X"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-single-leg-x",
+      "name": {
+        "es": "Single Leg X",
+        "en": "Single leg X",
+        "pt": "Single leg X"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-spider-guard",
+      "name": {
+        "es": "Guardia araña",
+        "en": "Spider guard",
+        "pt": "Guarda aranha"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-lasso-guard",
+      "name": {
+        "es": "Guardia lazo",
+        "en": "Lasso guard",
+        "pt": "Guarda laço"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-collar-sleeve",
+      "name": {
+        "es": "Guardia collar y manga",
+        "en": "Collar-and-sleeve guard",
+        "pt": "Guarda gola e manga"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-z-guard",
+      "name": {
+        "es": "Guardia Z",
+        "en": "Z-guard",
+        "pt": "Guarda Z"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-k-guard",
+      "name": {
+        "es": "Guardia K",
+        "en": "K-guard",
+        "pt": "Guarda K"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-fifty-fifty",
+      "name": {
+        "es": "50/50",
+        "en": "50/50",
+        "pt": "50/50"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-seated-guard",
+      "name": {
+        "es": "Guardia sentada",
+        "en": "Seated guard",
+        "pt": "Guarda sentada"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-turtle",
+      "name": {
+        "es": "Tortuga",
+        "en": "Turtle",
+        "pt": "Tartaruga"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-mount",
+      "name": {
+        "es": "Montada",
+        "en": "Mount",
+        "pt": "Montada"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-side-control",
+      "name": {
+        "es": "Control lateral",
+        "en": "Side control",
+        "pt": "Cem quilos (controle lateral)"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-north-south",
+      "name": {
+        "es": "Norte-sur",
+        "en": "North-south",
+        "pt": "Norte-sul"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-back-control",
+      "name": {
+        "es": "Control de espalda",
+        "en": "Back control",
+        "pt": "Pegada nas costas"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-knee-on-belly",
+      "name": {
+        "es": "Rodilla en el abdomen",
+        "en": "Knee on belly",
+        "pt": "Joelho na barriga"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-kesa-gatame",
+      "name": {
+        "es": "Kesa-gatame",
+        "en": "Scarf hold (kesa-gatame)",
+        "pt": "Kesa-gatame"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-front-headlock",
+      "name": {
+        "es": "Control frontal de cabeza",
+        "en": "Front headlock",
+        "pt": "Controle frontal da cabeça"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    },
+    {
+      "id": "pos-leg-entanglement",
+      "name": {
+        "es": "Enredo de piernas",
+        "en": "Leg entanglement",
+        "pt": "Enrosco de pernas"
+      },
+      "roles": [
+        "top",
+        "bottom"
+      ],
+      "status": "draft",
+      "ai_draft": true
+    }
+  ]
+}

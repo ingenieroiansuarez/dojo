@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0.0",
+  "family_file": "transitions",
+  "techniques": [
+    {
+      "id": "T085",
+      "canonical_slug": "back-take-from-turtle",
+      "discipline": "bjj",
+      "family": "transition",
+      "kind": "technique",
+      "game_phase": "transition",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-turtle",
+        "role": "top"
+      },
+      "final_position": {
+        "position": "pos-back-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 2,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 4,
+          "summary": "back_control",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Toma de espalda desde tortuga",
+          "aliases": [
+            "Back take from turtle",
+            "Entrada de ganchos desde tortuga"
+          ],
+          "description": "Transición desde encima de un rival en tortuga en la que se asegura el control del tronco (seatbelt) y se introducen los ganchos, a menudo rodando o llevándolo de lado. Se usa cuando el rival se protege en cuatro apoyos tras un escape o un derribo. El objetivo es pasar al control de espalda con ganchos y pecho pegado a su espalda.",
+          "key_points": [
+            "Asegura primero el seatbelt; los ganchos vienen después del control del tronco.",
+            "Introduce el primer gancho del lado del brazo de abajo del seatbelt.",
+            "Si no entran ambos ganchos, rueda o tira de él hacia un lado para meter el segundo.",
+            "Según IBJJF, el control de espalda con ganchos estabilizado suma 4 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Meter los ganchos sin control superior y ser despedido al rodar.",
+            "Rodar hacia el lado equivocado y quedar debajo sin control.",
+            "Cruzar los pies tras asegurar la posición."
+          ],
+          "safety": [
+            "Al rodar con el compañero, evita caer con el peso sobre su cuello o su cabeza."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Back take from turtle",
+          "aliases": [
+            "Hooks in from turtle"
+          ],
+          "description": "A transition from on top of a turtled opponent where you secure torso control (seatbelt) and insert your hooks, often by rolling or pulling them onto their side. It is used when the opponent protects themselves on all fours after an escape or takedown. The goal is to reach back control with hooks and chest glued to their back.",
+          "key_points": [
+            "Secure the seatbelt first; hooks come after torso control.",
+            "Insert the first hook on the side of the seatbelt's bottom arm.",
+            "If both hooks do not go in, roll or pull them to one side to insert the second.",
+            "Under IBJJF rules, stabilized back control with hooks scores 4 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Inserting hooks without upper-body control and being shaken off during the roll.",
+            "Rolling to the wrong side and ending up underneath without control.",
+            "Crossing your feet after securing the position."
+          ],
+          "safety": [
+            "When rolling with your partner, avoid landing with your weight on their neck or head."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Pegada nas costas a partir da tartaruga",
+          "aliases": [
+            "Back take from turtle",
+            "Colocar os ganchos na tartaruga"
+          ],
+          "description": "Transição por cima de um oponente na tartaruga em que se garante o controle do tronco (seatbelt) e se colocam os ganchos, muitas vezes rolando ou levando-o de lado. É usada quando o oponente se protege em quatro apoios após uma fuga ou uma queda. O objetivo é chegar à pegada nas costas com ganchos e o peito colado às costas dele.",
+          "key_points": [
+            "Garanta primeiro o seatbelt; os ganchos vêm depois do controle do tronco.",
+            "Coloque o primeiro gancho do lado do braço de baixo do seatbelt.",
+            "Se os dois ganchos não entrarem, role ou puxe-o para um lado para colocar o segundo.",
+            "Segundo a IBJJF, a pegada nas costas com ganchos estabilizada vale 4 pontos; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Colocar os ganchos sem controle por cima e ser arremessado ao rolar.",
+            "Rolar para o lado errado e ficar por baixo sem controle.",
+            "Cruzar os pés depois de garantir a posição."
+          ],
+          "safety": [
+            "Ao rolar com o parceiro, evite cair com o peso sobre o pescoço ou a cabeça dele."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T086",
+      "canonical_slug": "berimbolo",
+      "discipline": "bjj",
+      "family": "transition",
+      "kind": "technique",
+      "game_phase": "transition",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-de-la-riva",
+        "role": "bottom"
+      },
+      "final_position": {
+        "position": "pos-back-control",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 4,
+      "suggested_min_belt": "purple",
+      "rules": [],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor.",
+        "Berimbolo (inversión): validar si conviene una advertencia específica para categorías infantiles; no hay regla restrictiva registrada en el registro."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Berimbolo",
+          "aliases": [
+            "Bolo",
+            "Berimbolo desde De La Riva"
+          ],
+          "description": "Transición desde la guardia De La Riva en la que se invierte el cuerpo bajo el rival, girando sobre los hombros mientras se mantiene el control de su pierna y su cadera, para salir por detrás de él. Se usa cuando el rival se sienta, cae o se defiende con el peso atrás tras un desequilibrio. El objetivo es llegar a su espalda y asegurar el control de espalda.",
+          "key_points": [
+            "Mantén el gancho De La Riva y el control de cinturón o pantalón durante toda la inversión.",
+            "Gira sobre los hombros con la cadera hacia arriba, nunca apoyando el peso en la cabeza o el cuello.",
+            "Al salir por detrás, conecta el pecho y busca el seatbelt antes de meter los ganchos."
+          ],
+          "common_errors": [
+            "Invertir sin haber desequilibrado al rival primero.",
+            "Soltar el control de la pierna a mitad del giro.",
+            "Girar con el cuello doblado y el peso sobre la cabeza."
+          ],
+          "safety": [
+            "La inversión carga la columna cervical: apréndela de forma progresiva, con supervisión y sin forzar el cuello."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Berimbolo",
+          "aliases": [
+            "Bolo",
+            "Berimbolo from De La Riva"
+          ],
+          "description": "A transition from De La Riva guard where you invert under the opponent, rolling over your shoulders while keeping control of their leg and hips, to come out behind them. It is used when the opponent sits down, falls or defends with their weight back after an off-balance. The goal is to reach their back and secure back control.",
+          "key_points": [
+            "Keep the De La Riva hook and the belt or pants grip throughout the inversion.",
+            "Roll over your shoulders with hips up, never bearing weight on your head or neck.",
+            "As you come out behind, connect your chest and look for the seatbelt before inserting hooks."
+          ],
+          "common_errors": [
+            "Inverting without first off-balancing the opponent.",
+            "Releasing leg control halfway through the roll.",
+            "Rolling with a bent neck and weight on your head."
+          ],
+          "safety": [
+            "The inversion loads the cervical spine: learn it progressively, under supervision and without forcing the neck."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Berimbolo",
+          "aliases": [
+            "Bolo",
+            "Berimbolo da De La Riva"
+          ],
+          "description": "Transição a partir da guarda De La Riva em que se inverte o corpo sob o oponente, girando sobre os ombros enquanto se mantém o controle da perna e do quadril dele, para sair por trás. É usada quando o oponente senta, cai ou se defende com o peso para trás após um desequilíbrio. O objetivo é chegar às costas dele e garantir a pegada nas costas.",
+          "key_points": [
+            "Mantenha o gancho De La Riva e a pegada na faixa ou na calça durante toda a inversão.",
+            "Gire sobre os ombros com o quadril para cima, nunca apoiando o peso na cabeça ou no pescoço.",
+            "Ao sair por trás, conecte o peito e busque o seatbelt antes de colocar os ganchos."
+          ],
+          "common_errors": [
+            "Inverter sem ter desequilibrado o oponente antes.",
+            "Soltar o controle da perna no meio do giro.",
+            "Girar com o pescoço dobrado e o peso sobre a cabeça."
+          ],
+          "safety": [
+            "A inversão sobrecarrega a coluna cervical: aprenda de forma progressiva, com supervisão e sem forçar o pescoço."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    },
+    {
+      "id": "T087",
+      "canonical_slug": "side-control-to-mount",
+      "discipline": "bjj",
+      "family": "transition",
+      "kind": "technique",
+      "game_phase": "transition",
+      "gi_modes": [
+        "gi",
+        "nogi"
+      ],
+      "initial_position": {
+        "position": "pos-side-control",
+        "role": "top"
+      },
+      "final_position": {
+        "position": "pos-mount",
+        "role": "top"
+      },
+      "position_ref": null,
+      "japanese_name": null,
+      "difficulty": 1,
+      "suggested_min_belt": "white",
+      "rules": [
+        {
+          "ruleset": "ibjjf-rules-2024",
+          "type": "points",
+          "value": 4,
+          "summary": "mount",
+          "source_id": "src-ibjjf-rules-2024"
+        }
+      ],
+      "source_refs": [
+        {
+          "source_id": "src-book-gracie-theory",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        },
+        {
+          "source_id": "src-book-jj-university",
+          "supports": "obra de referencia general de BJJ; capítulo/página por confirmar",
+          "evidence": "general_practice"
+        }
+      ],
+      "media": {
+        "candidate_3d": false,
+        "assets": []
+      },
+      "seed_ref": null,
+      "seed_title_es": null,
+      "rollout_phase": "V1",
+      "status": "draft",
+      "ai_draft": true,
+      "visibility": "editorial_only",
+      "license": "LicenseRef-MAS-Original-Draft",
+      "review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "required": [
+          "license",
+          "expert",
+          "editorial",
+          "language"
+        ]
+      },
+      "review_flags": [
+        "Dificultad y cinturón sugerido son propuestas editoriales: validar con instructor."
+      ],
+      "version": "0.1.0",
+      "created_at": "2026-11-25",
+      "versions": {
+        "es": {
+          "title": "Transición de control lateral a montada",
+          "aliases": [
+            "Side control to mount",
+            "Paso a la montada"
+          ],
+          "description": "Transición desde el control lateral superior en la que se pasa una pierna por encima del abdomen o las caderas del rival para sentarse en montada sin perder la presión. Se usa cuando el rival tiene los brazos o las rodillas ocupados, por ejemplo al defenderse de otro ataque. El objetivo es llegar a la montada estable.",
+          "key_points": [
+            "Controla la cabeza y el brazo cercano o bloquea la cadera antes de pasar la pierna.",
+            "Pasa la rodilla pegada al abdomen del rival, por debajo de su rodilla si la levanta.",
+            "Al llegar, amplía la base de inmediato para frenar el puente.",
+            "Según IBJJF, llegar a la montada y estabilizarla suma 4 puntos; otras reglas pueden diferir."
+          ],
+          "common_errors": [
+            "Levantar el pecho y la cadera al pasar la pierna, dejando espacio para la rodilla del rival.",
+            "Pasar por encima de una rodilla levantada y quedar en media guardia.",
+            "Llegar a la montada sin base y ser volteado al instante."
+          ],
+          "safety": [
+            "Mantén la presión de forma controlada durante el paso; no caigas de golpe sobre el compañero."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": null
+        },
+        "en": {
+          "title": "Side control to mount transition",
+          "aliases": [
+            "Mounting from side control"
+          ],
+          "description": "A transition from top side control where you bring one leg over the opponent's belly or hips to sit in mount without losing pressure. It is used when the opponent's arms or knees are busy, for example defending another attack. The goal is to reach a stable mount.",
+          "key_points": [
+            "Control the head and near arm or block the hip before bringing the leg over.",
+            "Slide the knee tight across the opponent's belly, under their knee if they raise it.",
+            "On arrival, widen your base immediately to stop the bridge.",
+            "Under IBJJF rules, reaching and stabilizing mount scores 4 points; other rulesets may differ."
+          ],
+          "common_errors": [
+            "Lifting chest and hips while stepping over, leaving space for the opponent's knee.",
+            "Stepping over a raised knee and ending up in half guard.",
+            "Reaching mount without base and being rolled immediately."
+          ],
+          "safety": [
+            "Keep pressure controlled during the transition; do not drop onto your partner."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        },
+        "pt": {
+          "title": "Transição dos cem quilos para a montada",
+          "aliases": [
+            "Side control to mount",
+            "Subir para a montada"
+          ],
+          "description": "Transição a partir dos cem quilos por cima em que se passa uma perna por cima do abdômen ou do quadril do oponente para sentar na montada sem perder a pressão. É usada quando os braços ou joelhos do oponente estão ocupados, por exemplo ao se defender de outro ataque. O objetivo é chegar a uma montada estável.",
+          "key_points": [
+            "Controle a cabeça e o braço próximo ou bloqueie o quadril antes de passar a perna.",
+            "Passe o joelho colado ao abdômen do oponente, por baixo do joelho dele se ele o levantar.",
+            "Ao chegar, amplie a base imediatamente para frear a ponte.",
+            "Segundo a IBJJF, chegar à montada e estabilizá-la vale 4 pontos; outras regras podem diferir."
+          ],
+          "common_errors": [
+            "Levantar o peito e o quadril ao passar a perna, deixando espaço para o joelho do oponente.",
+            "Passar por cima de um joelho levantado e ficar na meia-guarda.",
+            "Chegar à montada sem base e ser virado na hora."
+          ],
+          "safety": [
+            "Mantenha a pressão de forma controlada durante a transição; não caia de uma vez sobre o parceiro."
+          ],
+          "status": "draft",
+          "reviewer": null,
+          "reviewed_at": null,
+          "translation_of": "es"
+        }
+      }
+    }
+  ]
+}
