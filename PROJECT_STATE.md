@@ -138,3 +138,31 @@ Evidencia:
 - CI del PR #7, run [45563171122](https://github.com/ingenieroiansuarez/dojo/actions/runs/45563171122): lint · typecheck · build · unit · RLS integration, secret scan (gitleaks) y solidity (forge) en verde; GitGuardian verde. Foundry y gitleaks ejecutados por primera vez.
 
 Gate Foundation: **aprobado** con las deudas ya listadas (auth real ADR-010, storage solo FS, Redis diferido). E00-05 → DONE. Siguiente: E01-01 (rama `foundation/e01-01`).
+
+## Sesión 2026-11-25 · E01-01 parte 1 (rama `foundation/e01-01`)
+PR #7 mergeada: gate Foundation cerrado. Rama actualizada con `main`; E01-01 parte 1 en revisión (PR).
+
+Hecho:
+- Migración `0003_invitations_guardians.sql`:
+  - `academy_invitation` (hash del token, usos, expiración ≤30 días, revocación);
+  - `guardian_link` (pending → verified → revoked, trigger de transición, el acudiente no cambia tras verificar);
+  - `app.secret_hash()` y `app.may_act_for(identity)` sin SECURITY DEFINER.
+- Políticas:
+  - una afiliación nueva solo puede ser `requested` y hecha por la propia identidad adulta o su acudiente verificado (política RESTRICTIVE); el staff ya no puede adjuntar identidades globales ajenas a su tenant;
+  - lectura de invitaciones y códigos solo presentando el secreto;
+  - el acudiente verificado ve al menor y sus afiliaciones;
+  - auditoría fuera de tenant ligada al secreto o al vínculo.
+- Endpoints:
+  - `POST /v1/academies/{id}/invitations`;
+  - `POST /v1/invitations/redeem` (idempotente, 404 uniforme);
+  - `GET /v1/me/affiliations`;
+  - `POST /v1/guardian-links`, `/claim` y `/{id}/revoke`.
+- OpenAPI 0.4.0. Seed con vínculo verificado acudiente demo → menor demo A.
+- Se ajustaron 3 pruebas RLS de V0 que asumían que el runtime no podía insertar afiliaciones.
+
+Comandos y resultados (local):
+- `pnpm test:integration` → 68/68 (3 corridas seguidas, sin reseed entre ellas). Identity suite 14/14.
+- Revisión Codex en PR #8 (2 hallazgos, corregidos): (1) una cuenta con identidad menor podía reclamar el código de otro menor; ahora la API responde 403 y la política `by_secret_claim` lo impide en RLS; (2) dos canjes concurrentes de un token de un uso podían dar 404 falso; ahora la invitación se bloquea con `FOR UPDATE`. Las 2 pruebas nuevas fallan sin el arreglo y pasan con él. Total: 70/70 (DB nueva, sin `.env`).
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test` → OK.
+
+Pendiente en E01-01: consentimientos versionados (pending → granted → revoked/expired), revocación de vínculo por staff, QR de invitación, elección de academia principal, onboarding por rol (D07-07) y UI web/móvil de estos flujos.

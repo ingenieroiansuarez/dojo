@@ -26,4 +26,38 @@ export class MeController {
     });
     return { items };
   }
+
+  /**
+   * Lifelong passport view (D02-01, D02-08): the caller's affiliations in every academy, plus those
+   * of minors they are the verified guardian of. Runs without tenant context; RLS limits the rows.
+   */
+  @Get('affiliations')
+  async affiliations(@Actor() actor: { accountId: string }): Promise<{ items: MyAffiliation[] }> {
+    const items = await this.db.withContext({ accountId: actor.accountId }, async (c) => {
+      const { rows } = await c.query<MyAffiliation>(
+        `SELECT af.id AS affiliation_id, af.academy_id, a.name AS academy_name, af.identity_id,
+                mi.display_name AS identity_display_name, (mi.account_id IS DISTINCT FROM $1) AS managed,
+                af.status, af.is_primary
+           FROM affiliation af
+           JOIN academy a ON a.id = af.academy_id
+           JOIN martial_identity mi ON mi.id = af.identity_id
+          ORDER BY managed, a.name, af.created_at`,
+        [actor.accountId],
+      );
+      return rows;
+    });
+    return { items };
+  }
+}
+
+export interface MyAffiliation {
+  affiliation_id: string;
+  academy_id: string;
+  academy_name: string;
+  identity_id: string;
+  identity_display_name: string;
+  /** True for a minor managed by the caller as verified guardian. */
+  managed: boolean;
+  status: string;
+  is_primary: boolean;
 }
