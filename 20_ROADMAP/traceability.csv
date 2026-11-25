@@ -20,7 +20,7 @@ D02-04,E01-05,Pasaporte público adulto completo configurable,PENDING,
 D02-05,E01-02,"Validación histórica por maestros, documentos y testimonios con niveles de confianza",PENDING,
 D02-06,E01-05,Revocación con revisión y doble autorización,PENDING,
 D02-07,E01-02,"Linaje colaborativo, explorable, con fuentes y validación",PENDING,
-D02-08,E01-01,Múltiples academias simultáneas y una principal,PARTIAL,"PR #8: alumno de B solicita A por invitación; GET /v1/me/affiliations lista todas; elección de principal pendiente"
+D02-08,E01-01,Múltiples academias simultáneas y una principal,PARTIAL,"PR #8: alumno de B solicita A por invitación; GET /v1/me/affiliations lista todas. Rama foundation/e01-01-primary: POST /v1/me/affiliations/{id}/primary, solo el titular o el acudiente verificado elige, solo entre afiliaciones aprobadas, la anterior se limpia en la misma transacción, el staff no puede cambiarla (trigger) y salir de la academia la quita; apps/api/test/integration/primary.int-spec.ts. Falta la UI"
 D02-09,E01-01,Credenciales de menores bajo control del acudiente sin perfil público,PARTIAL,"PR #8 + rama foundation/e01-01-consents: identidad del menor visible solo a acudientes verificados y a staff de un tenant con consentimiento vigente del acudiente (RLS); un menor no puede ser acudiente; credenciales en E01-03"
 D02-10,E01-05,"PDF, QR, credencial digital y diseño personalizable",PENDING,
 D02-11,E01-04,Plataforma patrocina transacciones inicialmente; costos configurables,PENDING,

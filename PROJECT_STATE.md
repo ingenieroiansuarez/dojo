@@ -218,3 +218,17 @@ Deuda: cuando el staff revoca el vínculo, no se emite `consent.revoked` para lo
   - Tras el arreglo, la base actualizada y una base nueva pasan 80/80.
   - Deuda: el CI solo prueba migraciones sobre una base vacía; falta un paso de actualización desde `main` con datos.
 
+
+## Sesión 2026-11-25 · E01-01 parte 3: academia principal (rama `foundation/e01-01-primary`)
+Hecho (migración `0006_primary_academy.sql`, D02-08):
+- `POST /v1/me/affiliations/{id}/primary`: el titular, o el acudiente verificado de un menor, elige una academia principal entre sus afiliaciones aprobadas. La anterior se limpia en la misma transacción, repetir no cambia nada y queda auditado (`affiliation.primary_set`). `GET /v1/me/affiliations` ahora incluye `tenant_id`.
+- Reparto de campos por trigger: el staff (contexto de tenant) decide el estado pero nunca la marca de principal; el lado del sujeto (sin tenant) solo cambia la marca. Si la afiliación deja de estar aprobada, pierde la marca.
+- La política restrictiva de aprobación de menores (0004) ahora aplica solo en contexto de tenant, para que el acudiente pueda mover la marca aunque el consentimiento de otra academia haya terminado.
+- OpenAPI 0.7.0.
+
+Evidencia:
+- `primary.int-spec.ts` (4 pruebas). En DB nueva y sin `.env`, migrando y sembrando dos veces: `pnpm test:integration` → 84/84, dos corridas seguidas.
+- Ruta de actualización: base migrada y sembrada con `main`, luego 0006 y seed → 84/84.
+- `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` y `pnpm mas:test` → OK.
+
+Pendiente en E01-01: QR de la invitación (D01-04, va en su propio PR con la UI), onboarding por rol (D07-07) y la UI de estos flujos.
