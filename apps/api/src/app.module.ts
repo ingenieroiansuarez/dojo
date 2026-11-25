@@ -31,6 +31,7 @@ import { HealthController } from './health/health.controller';
 import { ConsentsController } from './identity/consents.controller';
 import { GuardiansController } from './identity/guardians.controller';
 import { InvitationsController } from './identity/invitations.controller';
+import { GuardianPanelController } from './me/guardian-panel.controller';
 import { MeController } from './me/me.controller';
 import { AuditService } from './platform/audit.service';
 import { IdempotencyService } from './platform/idempotency.service';
@@ -52,6 +53,7 @@ export class AppModule implements NestModule {
         HealthController,
         DemoAuthController,
         MeController,
+        GuardianPanelController,
         StudentsController,
         AcademiesController,
         BranchesController,
