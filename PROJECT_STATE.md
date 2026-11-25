@@ -1,5 +1,5 @@
 # Estado del proyecto
-- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation: E00-01 a E00-04 mergeadas (PR #1, #4, #5) sin CI ejecutado; E00-05 (gate) en revisión. Gate Foundation NO aprobado: falta CI verde.
+- Entrevistas 8/8, 154 decisiones aprobadas. V0 Foundation: E00-01 a E00-04 mergeadas (PR #1, #4, #5) sin CI ejecutado; E00-05 (gate) cerrado con CI verde (PR #7, run 45563171122). V1 desbloqueado.
 - Simulador Python y prototipo HTML siguen siendo de alcance limitado. No hay APK, testnet real ni deployment.
 - Estado de tareas: ver `20_ROADMAP/backlog.csv`; evidencia por decisión en `20_ROADMAP/traceability.csv`.
 - Bloqueos (no bloquean foundation local): permiso MAS y activos oficiales; hardware objetivo Android; proveedor auth y passkeys (ADR-010); spikes Matrix E2EE y GLB; benchmark modelos y redes; sandbox y claves; costos cloud dentro de USD 30; revisor experto de contenido técnico.
@@ -102,7 +102,7 @@ Estado del gate (ACCEPTANCE_CRITERIA.md: "No avanzar si fallan"):
 | Criterio | Estado | Evidencia |
 |---|---|---|
 | pnpm install reproducible | Cumple (local) | `pnpm install --frozen-lockfile` sin cambios |
-| CI | **No cumple** | Los 3 jobs no arrancan: GitHub Actions bloqueado por facturación desde PR #1 |
+| CI | Cumple (ver sesión siguiente) | Antes: los 3 jobs no arrancaban por facturación de Actions |
 | Dos tenants | Cumple | seed con 2 tenants demo; pruebas de escape A→B en API y RLS |
 | Backend real + RLS no-owner | Cumple | RLS FORCE en las 12 tablas (verificado de forma global por `gate.int-spec.ts`); runtime sin owner, superuser ni BYPASSRLS |
 | Auth y role denial | Cumple para demo | 401, 403 y 400 en problem+json; el login demo no es auth de producción (ADR-010 bloqueado) |
@@ -128,8 +128,19 @@ No verificado: ejecución en GitHub Actions (facturación); Foundry; Redis en co
 
 Para aprobar el gate: resolver la facturación de Actions y obtener CI verde en `main`. Hasta entonces no se avanza a V1 (E01-01, E02-01, E03-01 y E04-01 dependen de E00-05).
 
-## Sesión 2026-11-25 · E01-01 parte 1 (rama `foundation/e01-01`, sin PR)
-PR #6 (E00-05) mergeada. El gate Foundation sigue abierto: tras el pago de Actions se relanzó la CI de main (06:24 UTC) y GitHub siguió rechazando los jobs por facturación/límite de gasto. E01-01 avanza en rama, con la PR pendiente hasta que la CI corra.
+## Sesión 2026-11-25 · cierre del gate foundation (rama `fix/ci-turbo-env`, PR #7)
+PR #6 (E00-05) mergeada. Facturación de Actions resuelta por Ian; primer run real de CI en `main` (45559986425): secret scan y Solidity verdes; job principal verde hasta la integración, donde `outbox.int-spec.ts` falló 8 veces con `DATABASE_WORKER_URL is required`.
+
+Causa: Turbo en modo estricto solo pasa al task las variables listadas en `turbo.json`; `test:integration` no listaba `DATABASE_WORKER_URL`. Localmente el `.env` de la raíz lo ocultaba. Corrección: añadir `DATABASE_WORKER_URL` y `STORAGE_SIGNING_SECRET` al task.
+
+Evidencia:
+- Local, DB nueva, sin `.env` y variables solo por entorno (como CI): migrar ×2, seed ×1, `pnpm test:integration` → 5/5 suites, 54/54.
+- CI del PR #7, run [45563171122](https://github.com/ingenieroiansuarez/dojo/actions/runs/45563171122): lint · typecheck · build · unit · RLS integration, secret scan (gitleaks) y solidity (forge) en verde; GitGuardian verde. Foundry y gitleaks ejecutados por primera vez.
+
+Gate Foundation: **aprobado** con las deudas ya listadas (auth real ADR-010, storage solo FS, Redis diferido). E00-05 → DONE. Siguiente: E01-01 (rama `foundation/e01-01`).
+
+## Sesión 2026-11-25 · E01-01 parte 1 (rama `foundation/e01-01`)
+PR #7 mergeada: gate Foundation cerrado. Rama actualizada con `main`; E01-01 parte 1 en revisión (PR).
 
 Hecho:
 - Migración `0003_invitations_guardians.sql`:

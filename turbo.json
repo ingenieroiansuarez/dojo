@@ -19,7 +19,14 @@
     },
     "test:integration": {
       "cache": false,
-      "env": ["DATABASE_URL", "DATABASE_MIGRATION_URL", "AUTH_DEMO_SECRET", "MAS_ENV"]
+      "env": [
+        "DATABASE_URL",
+        "DATABASE_MIGRATION_URL",
+        "DATABASE_WORKER_URL",
+        "STORAGE_SIGNING_SECRET",
+        "AUTH_DEMO_SECRET",
+        "MAS_ENV"
+      ]
     }
   }
 }
