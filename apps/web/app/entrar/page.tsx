@@ -8,6 +8,7 @@ const PERSONAS = [
   'demo-owner',
   'demo-instructor',
   'demo-other',
+  'demo-master',
   'demo-student',
   'demo-student-b',
   'demo-guardian',

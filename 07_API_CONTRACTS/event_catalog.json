@@ -27,6 +27,14 @@
       ]
     },
     {
+      "type": "promotion.approved",
+      "version": 1,
+      "payload_required": [
+        "promotion_id",
+        "student_id"
+      ]
+    },
+    {
       "type": "credential.signed",
       "version": 1,
       "payload_required": [

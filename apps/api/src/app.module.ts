@@ -7,6 +7,13 @@ import {
   MyEvaluationsController,
 } from './evaluations/evaluations.controller';
 import { RubricsController } from './evaluations/rubrics.controller';
+import {
+  GoalsController,
+  PromotionsController,
+  RankSchemesController,
+  StudentProgressController,
+} from './progress/graduation.controller';
+import { MyProgressController } from './progress/my-progress.controller';
 import { DisciplinesController } from './disciplines/disciplines.controller';
 import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
@@ -56,6 +63,11 @@ export class AppModule implements NestModule {
         RubricsController,
         EvaluationsController,
         MyEvaluationsController,
+        RankSchemesController,
+        PromotionsController,
+        GoalsController,
+        StudentProgressController,
+        MyProgressController,
         CheckInController,
       ],
       providers: [
