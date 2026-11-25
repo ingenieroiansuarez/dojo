@@ -2,10 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "required": [
+    "type",
     "title",
     "status"
   ],
   "properties": {
+    "type": {
+      "type": "string"
+    },
     "title": {
       "type": "string"
     },
@@ -13,6 +17,9 @@
       "type": "integer"
     },
     "detail": {
+      "type": "string"
+    },
+    "instance": {
       "type": "string"
     }
   }

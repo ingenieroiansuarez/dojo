@@ -1,0 +1,35 @@
+{
+  "name": "mas-platform",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12 <23",
+    "pnpm": "10.34.9"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:up": "docker compose up -d --wait postgres redis",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @mas/api db:migrate",
+    "db:seed": "pnpm --filter @mas/api db:seed",
+    "mas:dev": "pnpm db:up && pnpm db:migrate && pnpm db:seed && pnpm dev",
+    "mas:test": "python -m unittest discover -s 18_TESTING -v",
+    "mas:simulator": "python 16_SIMULATORS/demo_server.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

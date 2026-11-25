@@ -1,2 +1,0 @@
-import { View, Text } from 'react-native';
-export default function Home(){return <View style={{flex:1,backgroundColor:'#111820',padding:32,justifyContent:'center'}}><Text style={{color:'#C6A568',fontSize:36,fontWeight:'bold'}}>MAS.</Text><Text style={{color:'#F2F4F7',fontSize:18}}>Concepto no oficial · Scaffold</Text><Text style={{color:'#B3C0CF'}}>Foundation pendiente. Sin datos reales.</Text></View>}

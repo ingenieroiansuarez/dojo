@@ -1,0 +1,13 @@
+# Uses gitleaks default rules. Allowlisted values are throwaway local/CI placeholders only.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local-only and CI-only placeholder credentials"
+regexes = [
+  '''local_only_password''',
+  '''local_only_app_password''',
+  '''ci_only_app_password''',
+  '''ci-only-demo-secret-not-used-anywhere-else-000''',
+  '''replace-with-random-local-secret-at-least-32-chars''',
+]
