@@ -406,5 +406,36 @@ describe('E02-01 curricula (universal and academy) and class planning', () => {
         ]);
       }),
     ).rejects.toThrow(/published curriculum of its academy/);
+    // Same tenant, another academy: the trigger holds for every role, the owner included.
+    await expect(
+      asOwner(async (c) => {
+        await c.query('BEGIN');
+        try {
+          const a2 = await c.query<{ id: string }>(
+            `INSERT INTO academy (tenant_id, name) VALUES ($1, 'Segunda academia') RETURNING id`,
+            [TENANT_A],
+          );
+          const cur = await c.query<{ id: string }>(
+            `INSERT INTO curriculum (tenant_id, academy_id, title, created_by)
+             VALUES ($1, $2, 'Otra academia', $3) RETURNING id`,
+            [TENANT_A, a2.rows[0]!.id, instructor],
+          );
+          const u = await c.query<{ id: string }>(
+            `INSERT INTO curriculum_unit (curriculum_id, position, title) VALUES ($1, 1, 'x') RETURNING id`,
+            [cur.rows[0]!.id],
+          );
+          await c.query(
+            `UPDATE curriculum SET status = 'published', published_at = now() WHERE id = $1`,
+            [cur.rows[0]!.id],
+          );
+          await c.query('UPDATE class_session SET curriculum_unit_id = $2 WHERE id = $1', [
+            sessionId,
+            u.rows[0]!.id,
+          ]);
+        } finally {
+          await c.query('ROLLBACK');
+        }
+      }),
+    ).rejects.toThrow(/published curriculum of its academy/);
   });
 });

@@ -139,7 +139,7 @@ export default async function ClassDetail({
       ) : (
         <p>{t(lang, 'plan.none')}</p>
       )}
-      {canCorrect && units.length > 0 ? (
+      {canCorrect && (units.length > 0 || plan) ? (
         <form action={planSession} className="mas-form">
           <input type="hidden" name="tenant_id" value={tenantId} />
           <input type="hidden" name="session_id" value={id} />

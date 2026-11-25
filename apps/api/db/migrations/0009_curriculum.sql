@@ -104,7 +104,7 @@ END $$;
 CREATE TRIGGER curriculum_transition BEFORE UPDATE ON curriculum
   FOR EACH ROW EXECUTE FUNCTION app.curriculum_transition();
 
--- A class session may be planned on a unit of a published curriculum of its own tenant.
+-- A class session may be planned on a unit of a published curriculum of its own academy.
 ALTER TABLE class_session ADD COLUMN curriculum_unit_id uuid;
 ALTER TABLE class_session ADD CONSTRAINT class_session_curriculum_unit_fk
   FOREIGN KEY (tenant_id, curriculum_unit_id) REFERENCES curriculum_unit (tenant_id, id);
@@ -115,7 +115,7 @@ BEGIN
      AND (TG_OP = 'INSERT' OR NEW.curriculum_unit_id IS DISTINCT FROM OLD.curriculum_unit_id)
      AND NOT EXISTS (SELECT 1 FROM curriculum_unit u JOIN curriculum c ON c.id = u.curriculum_id
                       WHERE u.id = NEW.curriculum_unit_id AND c.tenant_id = NEW.tenant_id
-                        AND c.status = 'published') THEN
+                        AND c.academy_id = NEW.academy_id AND c.status = 'published') THEN
     RAISE EXCEPTION 'a class is planned on a unit of a published curriculum of its academy'
       USING ERRCODE = 'check_violation';
   END IF;
