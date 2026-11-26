@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.17.0",
+    "version": "0.18.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections."
   },
   "servers": [
@@ -9777,6 +9777,53 @@
           }
         ]
       }
+    },
+    "/v1/me/guardian": {
+      "get": {
+        "operationId": "getGuardianPanel",
+        "x-implementation": "nest",
+        "summary": "getGuardianPanel",
+        "description": "Subject side (no tenant): one summary per minor the caller is the verified guardian of (academies with consent state, current ranks, classes, goals, competition results and shared journal entries). Empty for anyone else. Read-only.",
+        "responses": {
+          "200": {
+            "description": "Minors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minors"
+                  ],
+                  "properties": {
+                    "minors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GuardianMinor"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -12625,6 +12672,172 @@
             ],
             "maxLength": 500,
             "pattern": "^https://"
+          }
+        }
+      },
+      "GuardianMinor": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "D03-14 (limited) and US12: what a verified guardian sees about one minor. Only what the guardian could already read one by one; read-only, never public.",
+        "required": [
+          "identity_id",
+          "display_name",
+          "classes_30d",
+          "last_class_on",
+          "open_goals",
+          "achieved_goals",
+          "competitions",
+          "verified_competitions",
+          "shared_entries",
+          "academies",
+          "ranks"
+        ],
+        "properties": {
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "classes_30d": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Confirmed attendance in the last 30 local days."
+          },
+          "last_class_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "open_goals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "achieved_goals": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "competitions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified_competitions": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Verified by an academy at their current version."
+          },
+          "shared_entries": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Journal entries currently shared with at least one academy."
+          },
+          "academies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "affiliation_id",
+                "academy_name",
+                "status",
+                "is_primary",
+                "consent"
+              ],
+              "properties": {
+                "affiliation_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "academy_name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "is_primary": {
+                  "type": "boolean"
+                },
+                "consent": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "consent_id",
+                    "status",
+                    "expires_at",
+                    "effective"
+                  ],
+                  "description": "Latest participation consent with this academy; the academy's access depends on effective.",
+                  "properties": {
+                    "consent_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid",
+                      "description": "The latest consent, to revoke it with POST /v1/consents/{id}/revoke."
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "granted",
+                        "revoked",
+                        "expired",
+                        "none"
+                      ]
+                    },
+                    "expires_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "effective": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "ranks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "discipline_code",
+                "scheme_code",
+                "level_code",
+                "stripes",
+                "since"
+              ],
+              "properties": {
+                "discipline_code": {
+                  "type": "string"
+                },
+                "scheme_code": {
+                  "type": "string"
+                },
+                "level_code": {
+                  "type": "string"
+                },
+                "stripes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "since": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              }
+            }
           }
         }
       }

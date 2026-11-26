@@ -55,6 +55,7 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
       return (
         <p>
           {t(lang, 'start.guardian', { minors: step.minors.join(', ') })}{' '}
+          <a href="/acudiente">{t(lang, 'guard.panel')}</a> ·{' '}
           <a href="/asistencia">{t(lang, 'start.attendance')}</a> ·{' '}
           <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a> ·{' '}
           <a href="/progreso">{t(lang, 'prog.mine')}</a> ·{' '}

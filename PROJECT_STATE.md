@@ -569,3 +569,25 @@ Evidencia:
 Deuda:
 - Integraciones con plataformas de torneos (sin proveedor aprobado).
 - Sin catálogo de eventos ni de categorías: el evento y la categoría son texto libre.
+
+## Sesión 2026-11-25 · E02-04 parte 2: panel del acudiente (rama `claude/project-thread-h5wcmi`)
+Cierra E02-04 ("evidencia y panel limitado"). D03-14 queda PARTIAL: falta la comunicación supervisada, que necesita el módulo de mensajería.
+
+Decisiones de diseño (dentro de lo aprobado; D03-14 y US12 "vínculo confirmado, perfil menor no público, no DM adulto-menor"):
+- Un solo resumen por menor, del lado del sujeto y sin tenant: el acudiente ve solo lo que ya podía leer uno por uno (afiliaciones, consentimientos, grado, asistencia, objetivos y el diario del menor). RLS decide qué menores aparecen; para cualquier otra persona la lista está vacía.
+- El panel no copia datos ni crea vistas nuevas para las academias: es de solo lectura, salvo retirar o volver a dar el consentimiento, que ya existía en la API y no tenía pantalla.
+- El perfil del menor sigue sin ser público y no hay mensajes directos; el panel lo dice.
+
+Hecho:
+- API (OpenAPI 0.18.0): `GET /v1/me/guardian` → `{ minors: GuardianMinor[] }` con academias (estado de la afiliación y último consentimiento: id, estado, vencimiento y si está vigente), grado por disciplina, clases confirmadas en 30 días y la última, objetivos abiertos y logrados, resultados de competencia y verificados, y entradas compartidas.
+- Web: `/acudiente` (enlazado desde `/empezar` para acudientes) con una sección por menor, botones "Retirar consentimiento" (explica qué deja de ver la academia) y "Dar consentimiento con este documento" (muestra el documento vigente), y enlaces al historial, diario, progreso y asistencia. i18n es/en/pt.
+
+Evidencia:
+- `guardian-panel.int-spec.ts` (3 pruebas): sin sesión 401; el acudiente ve solo a su menor con la forma del contrato; alumno adulto, instructor y owner de otra academia ven una lista vacía; objetivos, resultados, compartir y verificar se reflejan en los contadores; retirar el consentimiento lo muestra como retirado y no vigente, y volver a darlo lo restablece.
+- `guardian.test.mjs` (web): qué acción de consentimiento se ofrece según el estado.
+- `pnpm test:integration` → 126/126 (19 suites). `lint`, `typecheck`, `test`, `build` y `format:check` → OK.
+- Recorrido en Chromium (local, sin commitear): el acudiente entra desde `/empezar`, ve al menor con consentimiento vigente, lo retira y la página lo muestra retirado con el documento para darlo de nuevo; al darlo, la base guarda un consentimiento nuevo vigente.
+
+Deuda:
+- Comunicación supervisada acudiente–academia (D03-14), con el módulo de mensajería.
+- El panel enlaza a las páginas generales (diario, progreso, asistencia), que muestran a todas las personas que el acudiente acompaña; solo el historial filtra por menor.
