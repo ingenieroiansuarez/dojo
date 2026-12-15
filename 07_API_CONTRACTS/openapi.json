@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.20.0",
-    "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections. E01-02 adds prior martial history: self-declared claims with evidence, shared per academy and attested by teaching staff (testimony, verification, certification) with computed trust levels. E01-02 part 2 adds collaborative lineage: opt-in adult profiles, teacher-student statements confirmed by both people, with sources, no cycles, explorable by anyone signed in."
+    "version": "0.21.0",
+    "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections. E01-02 adds prior martial history: self-declared claims with evidence, shared per academy and attested by teaching staff (testimony, verification, certification) with computed trust levels. E01-02 part 2 adds collaborative lineage: opt-in adult profiles, teacher-student statements confirmed by both people, with sources, no cycles, explorable by anyone signed in. E01-03 adds verifiable credentials: a master issuer signs an approved graduation as a W3C VC 2.0 with a Data Integrity eddsa-jcs-2022 proof; the holder lists and exports theirs; the issuer key history is public for independent verification."
   },
   "servers": [
     {
@@ -12237,6 +12237,252 @@
           }
         ]
       }
+    },
+    "/v1/promotions/{id}/credential": {
+      "post": {
+        "operationId": "issuePromotionCredential",
+        "x-implementation": "nest",
+        "summary": "issuePromotionCredential",
+        "description": "A master issuer of the tenant signs the approved promotion as a verifiable credential. One per promotion: calling again returns the same credential with 200. Never for one's own promotion.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TenantContext"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Promotion not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Promotion not approved",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Issuing is off or the signing key is not the published active key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/credentials": {
+      "get": {
+        "operationId": "listMyCredentials",
+        "x-implementation": "nest",
+        "summary": "listMyCredentials",
+        "description": "Credentials of the caller and of the minors they are the verified guardian of, newest first.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "maxItems": 200,
+                      "items": {
+                        "$ref": "#/components/schemas/Credential"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/credentials/{id}/export": {
+      "get": {
+        "operationId": "exportMyCredential",
+        "x-implementation": "nest",
+        "summary": "exportMyCredential",
+        "description": "Downloads the signed credential with the issuer key history and verification instructions. A minor's credential is exported by their verified guardian, not by the minor.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bundle (attachment)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialBundle"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Credential not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/credential-issuer/keys": {
+      "get": {
+        "operationId": "getIssuerKeys",
+        "x-implementation": "nest",
+        "summary": "getIssuerKeys",
+        "description": "Public key history of the credential issuer. No session needed.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Keys",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuerKeys"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
     }
   },
   "components": {
@@ -13937,7 +14183,8 @@
           "proposed_at",
           "decided_at",
           "reject_reason",
-          "version"
+          "version",
+          "credential_id"
         ],
         "properties": {
           "promotion_id": {
@@ -14024,6 +14271,14 @@
           "version": {
             "type": "integer",
             "minimum": 1
+          },
+          "credential_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Verifiable credential issued for this promotion (E01-03), if any."
           }
         }
       },
@@ -15886,6 +16141,193 @@
             "description": "Confirmed statements only, up to `up` levels of teachers and `down` levels of students."
           }
         }
+      },
+      "IssuerKey": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verificationMethod",
+          "publicKeyMultibase",
+          "activeFrom",
+          "retiredAt",
+          "environment"
+        ],
+        "properties": {
+          "verificationMethod": {
+            "type": "string",
+            "description": "did:key verification method id."
+          },
+          "publicKeyMultibase": {
+            "type": "string",
+            "pattern": "^z6Mk[1-9A-HJ-NP-Za-km-z]{44,45}$",
+            "description": "Ed25519 Multikey."
+          },
+          "activeFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retiredAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Proofs created at or after this instant are not trusted."
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "local",
+              "test",
+              "demo"
+            ],
+            "description": "Every V1 key is a demo key: its credentials have no official standing."
+          }
+        }
+      },
+      "IssuerKeys": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issuer",
+          "keys"
+        ],
+        "properties": {
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "DID of the active key, if any."
+          },
+          "keys": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/IssuerKey"
+            },
+            "description": "Full history, newest first, so credentials signed by retired keys still verify."
+          }
+        }
+      },
+      "VerifiableCredential": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "W3C VC Data Model 2.0 document as signed (ADR-016). Credential subject is a per-credential pseudonym (urn:uuid) with rank facts and the academy name only.",
+        "required": [
+          "@context",
+          "id",
+          "type",
+          "issuer",
+          "validFrom",
+          "credentialSubject",
+          "proof"
+        ]
+      },
+      "Credential": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "credential_id",
+          "promotion_id",
+          "discipline_code",
+          "scheme_code",
+          "level_code",
+          "stripes",
+          "academy_name",
+          "issued_at",
+          "verification_method",
+          "digest",
+          "document"
+        ],
+        "properties": {
+          "credential_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "promotion_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "scheme_code": {
+            "type": "string"
+          },
+          "level_code": {
+            "type": "string"
+          },
+          "stripes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "academy_name": {
+            "type": "string"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "verification_method": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the JCS canonical signed document (anchoring input, E01-04)."
+          },
+          "document": {
+            "$ref": "#/components/schemas/VerifiableCredential"
+          }
+        },
+        "description": "An issued credential. Immutable; a new graduation gets a new credential."
+      },
+      "CredentialBundle": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "format",
+          "credential",
+          "issuerKeys",
+          "instructions"
+        ],
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "mas-credential-bundle/1"
+            ]
+          },
+          "credential": {
+            "$ref": "#/components/schemas/VerifiableCredential"
+          },
+          "issuerKeys": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/IssuerKey"
+            }
+          },
+          "instructions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "es",
+              "en"
+            ],
+            "properties": {
+              "es": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "description": "D02-14 export: everything an offline verifier needs. Compare issuerKeys with GET /v1/credential-issuer/keys."
       }
     },
     "parameters": {

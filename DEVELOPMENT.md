@@ -6,9 +6,10 @@ Requisitos: Node 22 (>=22.12), Corepack, Docker, Python 3.10+. En Windows usar W
 corepack enable                 # activa pnpm 10.34.9 (packageManager)
 pnpm install --frozen-lockfile
 cp .env.example .env            # y genera AUTH_DEMO_SECRET: openssl rand -base64 48
+pnpm --filter @mas/vc build && pnpm --filter @mas/vc keygen >> .env   # llave demo del emisor de credenciales (E01-03)
 pnpm db:up                      # Postgres+pgvector y Redis en 127.0.0.1
 pnpm db:migrate                 # idempotente; crea el rol runtime no-owner de DATABASE_URL
-pnpm db:seed                    # datos ficticios; solo MAS_ENV local|test|demo
+pnpm db:seed                    # datos ficticios; solo MAS_ENV local|test|demo; publica la llave del emisor
 pnpm dev                        # api :3001, web :3000, expo
 ```
 

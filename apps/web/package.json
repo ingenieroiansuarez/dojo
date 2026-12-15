@@ -13,6 +13,7 @@
     "@mas/contracts": "workspace:*",
     "@mas/design": "workspace:*",
     "@mas/knowledge-content": "workspace:*",
+    "@mas/vc": "workspace:*",
     "next": "15.5.29",
     "qrcode": "1.5.4",
     "react": "19.3.0",

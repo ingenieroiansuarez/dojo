@@ -6,6 +6,7 @@
  * rebuilt; accounts and organizations are upserted, never deleted, because the append-only
  * audit log references them. Audit history of the demo is kept on purpose.
  */
+import { signerFromSecretMultibase } from '@mas/vc';
 import { Client } from 'pg';
 import data from '../src/demo/demo-data.json';
 
@@ -81,6 +82,8 @@ async function main(): Promise<void> {
     // Graduations and goals (E02-02): decided promotions are history; the demo reset is the one
     // sanctioned delete, for demo tenants only and inside this transaction.
     await db.query("SELECT set_config('app.demo_reset', 'on', true)");
+    // Credentials (E01-03) are history too and point at the promotions: same sanctioned delete.
+    await db.query('DELETE FROM credential WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM rank_record WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM goal WHERE tenant_id = ANY($1)', [demoTenants]);
@@ -718,6 +721,7 @@ async function main(): Promise<void> {
         [o.id, `${o.id.slice(0, 2)}${a.sessionIdSuffix}`, recorder.accountId, p.identity.id],
       );
     }
+    await registerIssuerKey(db, env);
     await db.query('COMMIT');
     console.log(
       `seeded ${data.organizations.length} demo tenants, ${data.personas.length} personas`,
@@ -728,6 +732,39 @@ async function main(): Promise<void> {
   } finally {
     await db.end();
   }
+}
+
+/**
+ * Publishes the public half of ISSUER_SIGNING_KEY as the active issuer key (E01-03, ADR-016).
+ * A different key than the active one is a rotation: the old key is retired (kept, so the
+ * credentials it signed still verify) and the new one becomes active. A retired key never returns.
+ */
+async function registerIssuerKey(db: Client, env: string): Promise<void> {
+  const secret = process.env.ISSUER_SIGNING_KEY?.trim();
+  if (!secret) {
+    console.log('ISSUER_SIGNING_KEY not set: credential issuing stays off');
+    return;
+  }
+  const signer = await signerFromSecretMultibase(secret);
+  const known = (
+    await db.query<{ retired_at: Date | null }>(
+      'SELECT retired_at FROM credential_issuer_key WHERE verification_method = $1',
+      [signer.verificationMethod],
+    )
+  ).rows[0];
+  if (known?.retired_at)
+    throw new Error(
+      'ISSUER_SIGNING_KEY was retired; generate a new one (pnpm --filter @mas/vc keygen)',
+    );
+  if (known) return;
+  await db.query('UPDATE credential_issuer_key SET retired_at = now() WHERE retired_at IS NULL');
+  await db.query(
+    `INSERT INTO credential_issuer_key (verification_method, issuer_did, public_key_multibase,
+                                        environment)
+     VALUES ($1, $2, $3, $4)`,
+    [signer.verificationMethod, signer.did, signer.publicKeyMultibase, env],
+  );
+  console.log(`issuer key published: ${signer.did}`);
 }
 
 main().catch((err: unknown) => {

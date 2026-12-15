@@ -1,3 +1,4 @@
+import { seedFromSecretMultibase } from '@mas/vc';
 export type MasEnv = 'local' | 'test' | 'demo';
 const ALLOWED_ENVS: readonly MasEnv[] = ['local', 'test', 'demo'];
 
@@ -20,6 +21,12 @@ export interface AppConfig {
    * Links stay available. Uploads are type-checked but not virus-scanned yet.
    */
   historyEvidence: boolean;
+  /**
+   * Ed25519 secret key (Multikey secretKeyMultibase, z3u2...) that signs verifiable credentials
+   * (E01-03, ADR-016). Empty: issuing is off (503) while verification and holder reads still work.
+   * Demo/test only; production needs KMS/HSM (08_BLOCKCHAIN/design.md).
+   */
+  issuerSigningKey: string | null;
 }
 
 function secretFrom(name: string, value: string | undefined): Uint8Array {
@@ -28,6 +35,17 @@ function secretFrom(name: string, value: string | undefined): Uint8Array {
     throw new Error(`${name} must be a random value of at least 32 characters`);
   }
   return new TextEncoder().encode(v);
+}
+
+function issuerKeyFrom(value: string | undefined): string | null {
+  const v = (value ?? '').trim();
+  if (v === '') return null;
+  try {
+    seedFromSecretMultibase(v);
+  } catch {
+    throw new Error('ISSUER_SIGNING_KEY must be an Ed25519 secretKeyMultibase (z3u2...)');
+  }
+  return v;
 }
 
 /** Fails fast on unsafe configuration. V0/V1 have no production environment (ACCEPTANCE_CRITERIA). */
@@ -52,6 +70,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     storageSigningSecret: secretFrom('STORAGE_SIGNING_SECRET', source.STORAGE_SIGNING_SECRET),
     journalMedia: (source.JOURNAL_MEDIA ?? 'on') !== 'off',
     historyEvidence: (source.HISTORY_EVIDENCE ?? 'on') !== 'off',
+    issuerSigningKey: issuerKeyFrom(source.ISSUER_SIGNING_KEY),
   };
 }
 

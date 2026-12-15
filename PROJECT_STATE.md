@@ -653,3 +653,31 @@ Deuda:
 - Si una identidad pasa a menor después de publicar su perfil, el perfil no se oculta solo.
 - En el explorador cada persona aparece una vez, en el nivel más cercano.
 - Sin pantalla móvil todavía.
+
+## Sesión 2026-12-15 · E01-03: credenciales verificables (rama `claude/project-thread-uxpjk2`)
+Cierra E01-03. E01-04 (anclaje en testnet) pasa a READY. Formato elegido por Ian en tarjeta de decisión: ADR-016 (W3C VC 2.0 + Data Integrity `eddsa-jcs-2022`).
+
+Decisiones de diseño (dentro de `08_BLOCKCHAIN/design.md`, D02-14, D08-07 y D08-08):
+- Una credencial solo existe para una graduación aprobada y la emite explícitamente un maestro emisor del tenant (nunca el alumno, nunca automática). Es inmutable: una por graduación, un segundo clic devuelve la misma.
+- El titular aparece con un seudónimo aleatorio por credencial; el documento firmado solo lleva el grado, la fecha y el nombre de la academia. La base rechaza cualquier otro campo (lista permitida en el trigger).
+- Emisor `did:key` Ed25519 con llave en `ISSUER_SIGNING_KEY` (vacía: emitir queda apagado con 503). El seed publica la mitad pública; una llave nueva retira la anterior, que se conserva para seguir verificando lo que firmó. CI genera una llave efímera por corrida.
+- El verificador responde VERIFIED, INVALID o UNKNOWN: alterar la firma es INVALID aunque falte la lista de llaves; sin lista, con llave desconocida o con `credentialStatus` sin servicio, es UNKNOWN.
+- Exportar (D02-14): paquete con la credencial, el historial de llaves e instrucciones. La credencial de un menor la exporta su acudiente verificado.
+
+Hecho:
+- `packages/vc` (nuevo, sin dependencias de terceros, WebCrypto): JCS (RFC 8785), base58btc, Multikey/did:key, `createProof`/`verifyProof` eddsa-jcs-2022, `verifyCredential`, CLI `mas-vc-verify` y `keygen`.
+- Migración `0018_credentials.sql`: `credential_issuer_key` (solo se retira, una activa) y `credential` (append-only, trigger que compara el documento con la graduación, RLS por staff, maestro emisor y titular/acudiente, consentimiento de menores, auditoría `credential.*`).
+- API (OpenAPI 0.21.0): `POST /v1/promotions/{id}/credential`, `GET /v1/me/credentials`, `GET /v1/me/credentials/{id}/export`, `GET /v1/credential-issuer/keys` (público). `Promotion.credential_id`. Evento `credential.signed` para el anclaje.
+- Web: botón "Emitir credencial verificable" en la ficha del alumno; `/credenciales` (lista y descarga); `/verificar` público que verifica en el navegador contra las llaves publicadas (las del paquete se ignoran y se avisa si difieren). i18n es/en/pt.
+
+Evidencia:
+- `packages/vc`: 17 pruebas, incluidos los vectores del apéndice B de vc-di-eddsa (hashes byte a byte y la prueba oficial verifica; la llave secreta del ejemplo no se versiona), manipulación, ventanas de llave, rotación y el CLI.
+- `credentials.int-spec.ts` (5): solo el maestro emisor del tenant emite; idempotencia; documento sin identidad ni nombre; verificación con las llaves públicas y manipulación INVALID; auditoría y outbox; lista y export del titular, nadie más; acudiente exporta la del menor; 503 sin llave; trigger (append-only, lista permitida, documento distinto a la graduación, emitir la propia, llave retirada) y llaves solo retirables.
+- `credentials.test.mjs` (web, 3); `config.spec.ts` (llave inválida falla al arrancar).
+- `pnpm test:integration` → 146/146. `format:check`, `lint`, `typecheck`, `test` y `build` → OK.
+- Recorrido en Chromium (local): el maestro emite; el alumno descarga; `/verificar` sin sesión → "Verificada"; con el grado cambiado a negro → "No válida". `mas-vc-verify` con `--keys-url` → VERIFIED.
+
+Deuda:
+- MFA del maestro emisor (pendiente de ADR-010) y KMS/HSM para producción.
+- Contexto JSON-LD propio publicado (hoy los términos caen en el `@vocab` de VC 2.0).
+- Estado/revocación (E01-05), anclaje (E01-04), PDF/QR (E01-05) y pantalla móvil.

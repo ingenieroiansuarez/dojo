@@ -642,6 +642,52 @@ const es = {
   'lin.hidden': 'perfil oculto',
   'lin.notFound': 'Este perfil no existe o no es visible.',
   'lin.back': 'Volver a mi linaje',
+  'cred.title': 'Credenciales verificables',
+  'cred.intro':
+    'Cada grado aprobado por un maestro emisor puede convertirse en una credencial firmada que cualquiera puede verificar, también sin MAS. Descárgala y guárdala: es tuya.',
+  'cred.demoNote':
+    'Estas credenciales son de demostración: no tienen validez oficial, aún no están ancladas en blockchain y no tienen registro de revocación. No llevan tu nombre: el titular aparece con un identificador aleatorio.',
+  'cred.empty':
+    'Aún no tienes credenciales. Aparecen cuando un maestro emisor firma un grado aprobado.',
+  'cred.issuedOn': 'Emitida el {date}',
+  'cred.download': 'Descargar credencial (JSON firmado con instrucciones)',
+  'cred.technical': 'Detalles técnicos',
+  'cred.format': 'Formato',
+  'cred.key': 'Llave del emisor',
+  'cred.digest': 'Huella (SHA-256)',
+  'cred.verifyLink': 'Verificar una credencial',
+  'cred.issue': 'Emitir credencial verificable',
+  'cred.issued': 'credencial emitida',
+  'verify.title': 'Verificar credencial',
+  'verify.intro':
+    'Pega o elige el archivo de una credencial MAS. La revisión ocurre en tu navegador: el archivo no se envía a ningún servidor.',
+  'verify.keysDown':
+    'No pudimos obtener la lista de llaves del emisor. Una firma alterada se detecta igual, pero ninguna credencial podrá quedar como verificada.',
+  'verify.file': 'Archivo de la credencial',
+  'verify.paste': 'O pega aquí el JSON',
+  'verify.check': 'Verificar',
+  'verify.offline':
+    'También puedes verificarla sin esta página con cualquier verificador de Data Integrity eddsa-jcs-2022, o con la herramienta mas-vc-verify del repositorio.',
+  'verify.error.empty': 'Pega o elige una credencial primero.',
+  'verify.error.too_big': 'El archivo es demasiado grande para ser una credencial (máximo 64 KB).',
+  'verify.error.not_json': 'No es un JSON válido. Revisa que copiaste el archivo completo.',
+  'verify.status.VERIFIED': 'Verificada',
+  'verify.status.INVALID': 'No válida',
+  'verify.status.UNKNOWN': 'No se puede confirmar',
+  'verify.explain.VERIFIED':
+    'La firma es correcta, no fue modificada y la llave que la firmó estaba publicada por el emisor en esa fecha.',
+  'verify.explain.INVALID':
+    'La credencial fue modificada, está mal formada o no estaba vigente. No confíes en ella.',
+  'verify.explain.UNKNOWN':
+    'No encontramos nada alterado, pero falta algo para confirmarla: la llave del emisor no está publicada o no pudimos consultarla.',
+  'verify.demoIssuer': 'Emisor de demostración: sin validez oficial.',
+  'verify.foreignKeys':
+    'El archivo trae llaves que el emisor no publica. Se ignoraron: solo cuentan las llaves publicadas.',
+  'verify.check.signature': 'Firma',
+  'verify.check.issuerKey': 'Llave del emisor',
+  'verify.check.validity': 'Vigencia',
+  'verify.check.status': 'Estado (revocación)',
+  'verify.check.anchor': 'Anclaje en blockchain',
 } as const;
 
 export type MessageKey = keyof typeof es;
@@ -1271,6 +1317,52 @@ const en: Catalog = {
   'lin.hidden': 'hidden profile',
   'lin.notFound': 'This profile does not exist or is not visible.',
   'lin.back': 'Back to my lineage',
+  'cred.title': 'Verifiable credentials',
+  'cred.intro':
+    'Each rank approved by a master issuer can become a signed credential anyone can verify, even without MAS. Download it and keep it: it is yours.',
+  'cred.demoNote':
+    'These are demo credentials: no official standing, not anchored on a blockchain yet and no revocation registry yet. They do not carry your name: the holder appears as a random identifier.',
+  'cred.empty':
+    'You have no credentials yet. They appear when a master issuer signs an approved rank.',
+  'cred.issuedOn': 'Issued on {date}',
+  'cred.download': 'Download credential (signed JSON with instructions)',
+  'cred.technical': 'Technical details',
+  'cred.format': 'Format',
+  'cred.key': 'Issuer key',
+  'cred.digest': 'Fingerprint (SHA-256)',
+  'cred.verifyLink': 'Verify a credential',
+  'cred.issue': 'Issue verifiable credential',
+  'cred.issued': 'credential issued',
+  'verify.title': 'Verify credential',
+  'verify.intro':
+    'Paste or choose a MAS credential file. The check runs in your browser: the file is not sent to any server.',
+  'verify.keysDown':
+    'We could not get the issuer key list. A tampered signature is still detected, but no credential can come out as verified.',
+  'verify.file': 'Credential file',
+  'verify.paste': 'Or paste the JSON here',
+  'verify.check': 'Verify',
+  'verify.offline':
+    'You can also verify it without this page with any Data Integrity eddsa-jcs-2022 verifier, or with the mas-vc-verify tool in the repository.',
+  'verify.error.empty': 'Paste or choose a credential first.',
+  'verify.error.too_big': 'The file is too big to be a credential (64 KB at most).',
+  'verify.error.not_json': 'This is not valid JSON. Check that you copied the whole file.',
+  'verify.status.VERIFIED': 'Verified',
+  'verify.status.INVALID': 'Not valid',
+  'verify.status.UNKNOWN': 'Cannot be confirmed',
+  'verify.explain.VERIFIED':
+    'The signature is correct, nothing was changed and the key that signed it was published by the issuer at that date.',
+  'verify.explain.INVALID':
+    'The credential was changed, is malformed or was not valid at that time. Do not trust it.',
+  'verify.explain.UNKNOWN':
+    'We found nothing changed, but something is missing to confirm it: the issuer key is not published or we could not look it up.',
+  'verify.demoIssuer': 'Demo issuer: no official standing.',
+  'verify.foreignKeys':
+    'The file carries keys the issuer does not publish. They were ignored: only published keys count.',
+  'verify.check.signature': 'Signature',
+  'verify.check.issuerKey': 'Issuer key',
+  'verify.check.validity': 'Validity',
+  'verify.check.status': 'Status (revocation)',
+  'verify.check.anchor': 'Blockchain anchor',
 };
 
 const pt: Catalog = {
@@ -1901,6 +1993,52 @@ const pt: Catalog = {
   'lin.hidden': 'perfil oculto',
   'lin.notFound': 'Este perfil não existe ou não está visível.',
   'lin.back': 'Voltar à minha linhagem',
+  'cred.title': 'Credenciais verificáveis',
+  'cred.intro':
+    'Cada graduação aprovada por um mestre emissor pode virar uma credencial assinada que qualquer pessoa pode verificar, inclusive sem o MAS. Baixe e guarde: ela é sua.',
+  'cred.demoNote':
+    'Estas credenciais são de demonstração: não têm validade oficial, ainda não estão ancoradas em blockchain e não têm registro de revogação. Não levam seu nome: o titular aparece com um identificador aleatório.',
+  'cred.empty':
+    'Você ainda não tem credenciais. Elas aparecem quando um mestre emissor assina uma graduação aprovada.',
+  'cred.issuedOn': 'Emitida em {date}',
+  'cred.download': 'Baixar credencial (JSON assinado com instruções)',
+  'cred.technical': 'Detalhes técnicos',
+  'cred.format': 'Formato',
+  'cred.key': 'Chave do emissor',
+  'cred.digest': 'Impressão (SHA-256)',
+  'cred.verifyLink': 'Verificar uma credencial',
+  'cred.issue': 'Emitir credencial verificável',
+  'cred.issued': 'credencial emitida',
+  'verify.title': 'Verificar credencial',
+  'verify.intro':
+    'Cole ou escolha o arquivo de uma credencial MAS. A verificação acontece no seu navegador: o arquivo não é enviado a nenhum servidor.',
+  'verify.keysDown':
+    'Não conseguimos obter a lista de chaves do emissor. Uma assinatura alterada ainda é detectada, mas nenhuma credencial poderá sair como verificada.',
+  'verify.file': 'Arquivo da credencial',
+  'verify.paste': 'Ou cole o JSON aqui',
+  'verify.check': 'Verificar',
+  'verify.offline':
+    'Você também pode verificá-la sem esta página com qualquer verificador Data Integrity eddsa-jcs-2022, ou com a ferramenta mas-vc-verify do repositório.',
+  'verify.error.empty': 'Cole ou escolha uma credencial primeiro.',
+  'verify.error.too_big': 'O arquivo é grande demais para ser uma credencial (máximo 64 KB).',
+  'verify.error.not_json': 'Não é um JSON válido. Confira se você copiou o arquivo inteiro.',
+  'verify.status.VERIFIED': 'Verificada',
+  'verify.status.INVALID': 'Inválida',
+  'verify.status.UNKNOWN': 'Não é possível confirmar',
+  'verify.explain.VERIFIED':
+    'A assinatura está correta, nada foi alterado e a chave que a assinou estava publicada pelo emissor nessa data.',
+  'verify.explain.INVALID':
+    'A credencial foi alterada, está malformada ou não estava vigente. Não confie nela.',
+  'verify.explain.UNKNOWN':
+    'Não encontramos nada alterado, mas falta algo para confirmá-la: a chave do emissor não está publicada ou não conseguimos consultá-la.',
+  'verify.demoIssuer': 'Emissor de demonstração: sem validade oficial.',
+  'verify.foreignKeys':
+    'O arquivo traz chaves que o emissor não publica. Foram ignoradas: só contam as chaves publicadas.',
+  'verify.check.signature': 'Assinatura',
+  'verify.check.issuerKey': 'Chave do emissor',
+  'verify.check.validity': 'Vigência',
+  'verify.check.status': 'Estado (revogação)',
+  'verify.check.anchor': 'Ancoragem em blockchain',
 };
 
 export const CATALOGS: Record<Locale, Catalog> = { es, en, pt };

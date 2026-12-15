@@ -1,0 +1,27 @@
+{
+  "name": "@mas/vc",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "W3C Verifiable Credentials 2.0 with Data Integrity eddsa-jcs-2022: signer and independent verifier, no runtime dependencies (ADR-016).",
+  "main": "dist/index.js",
+  "types": "src/index.ts",
+  "bin": {
+    "mas-vc-verify": "bin/verify.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.js",
+    "keygen": "node bin/keygen.js"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

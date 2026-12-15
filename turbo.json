@@ -28,6 +28,7 @@
         "STORAGE_DIR",
         "JOURNAL_MEDIA",
         "HISTORY_EVIDENCE",
+        "ISSUER_SIGNING_KEY",
         "AUTH_DEMO_SECRET",
         "MAS_ENV"
       ]

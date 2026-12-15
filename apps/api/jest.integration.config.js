@@ -10,6 +10,6 @@ module.exports = {
       { tsconfig: 'tsconfig.jest.json', diagnostics: { ignoreCodes: [151001] } },
     ],
   },
-  transformIgnorePatterns: ['/node_modules/(?!\\.pnpm/jose@|jose/)'],
+  transformIgnorePatterns: ['/node_modules/(?!\\.pnpm/jose@|jose/)', '/packages/[^/]+/dist/'],
   testTimeout: 20000,
 };

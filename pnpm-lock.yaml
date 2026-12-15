@@ -39,6 +39,9 @@ importers:
       '@mas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@mas/vc':
+        specifier: workspace:*
+        version: link:../../packages/vc
       '@nestjs/common':
         specifier: 11.2.11
         version: 11.2.11(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -149,6 +152,9 @@ importers:
       '@mas/knowledge-content':
         specifier: workspace:*
         version: link:../../packages/knowledge-content
+      '@mas/vc':
+        specifier: workspace:*
+        version: link:../../packages/vc
       next:
         specifier: 15.5.29
         version: 15.5.29(@types/node@22.20.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -195,6 +201,12 @@ importers:
         version: 5.9.3
 
   packages/knowledge-content: {}
+
+  packages/vc:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
 
 packages:
 
