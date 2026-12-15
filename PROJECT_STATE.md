@@ -621,5 +621,35 @@ Pregunta abierta para Ian: ¿un grado previo certificado debe contar como grado 
 
 Deuda:
 - Antivirus para documentos (igual que los medios del diario); los PDF conservan sus metadatos.
-- Linaje colaborativo y explorable (D02-07): parte 2.
+- Linaje colaborativo y explorable (D02-07): hecho en la parte 2 (abajo).
+- Sin pantalla móvil todavía.
+
+## Sesión 2026-12-15 · E01-02 parte 2: linaje colaborativo (rama `claude/project-thread-uxpjk2`)
+Cierra E01-02 (D02-07). E01-03 (VC signer) pasa a READY.
+
+Decisiones de diseño (dentro de lo aprobado: D02-07 "colaborativo, explorable, con fuentes y validación" y domain.md "no asume relaciones no confirmadas, evita ciclos, testimonios no equivalen a ascensos"):
+- Participar es opcional: un adulto publica un perfil de linaje con el nombre que quiere mostrar y si es visible. Los menores nunca tienen perfil (sin perfil público), así que nunca aparecen.
+- Una relación es "maestro → alumno" en una disciplina: entrenó con (periodo) o recibió un grado de (cinturón y fecha opcional). La propone cualquiera de los dos y queda confirmada solo cuando el otro confirma. Nadie más confirma: ni academias, ni terceros, ni votos. Cualquiera de los dos puede retirarla después.
+- Lo pendiente, rechazado o retirado solo lo ven sus dos personas. Lo confirmado entre perfiles visibles lo ve cualquiera con sesión, y se explora hacia arriba (maestros, hasta 6 niveles) y hacia abajo (alumnos, hasta 3).
+- Fuentes: enlaces https (nunca descargados) o citas (libro, acta, archivo), añadidas por cualquiera de los dos, máximo 10, con quién las añadió. Confianza calculada: sin confirmar, confirmada, confirmada con fuentes.
+- Sin ciclos: confirmar falla si el alumno ya es, por relaciones confirmadas, maestro del maestro. Para que el trigger vea todo el grafo sin SECURITY DEFINER, un perfil no se puede ocultar mientras tenga relaciones confirmadas y solo se confirman relaciones entre perfiles visibles. Un lock por disciplina serializa las confirmaciones.
+- Una relación no se edita: se retira y se propone otra. Nada escribe `rank_record` ni `promotion`.
+- Por ahora los nodos son solo personas con identidad en la plataforma. Maestros históricos sin cuenta (por ejemplo, fundadores) quedan como deuda.
+
+Hecho:
+- Migración `0017_lineage.sql`: `lineage_profile`, `lineage_edge`, `lineage_source` (inmutable), triggers de forma, transiciones y ciclo; RLS por extremo y lectura de lo confirmado; auditoría `lineage.*`.
+- API (OpenAPI 0.20.0): `GET /v1/me/lineage`, `PUT /v1/me/lineage/profile`, `POST /v1/me/lineage/edges`, `POST .../edges/{id}/confirm|reject|withdraw`, `POST/DELETE .../edges/{id}/sources[/{sourceId}]`, `GET /v1/lineage/profiles?q=`, `GET /v1/lineage/{identityId}`. Esquemas `LineageProfile`, `LineagePerson`, `LineageEdge`, `LineageSource`, `MyLineage`, `LineageGraph`.
+- Seed: perfiles del maestro, instructor, alumno, exalumno y alumno B; tres relaciones confirmadas (dos con fuentes) y una pendiente para el maestro.
+- Web: `/linaje` (perfil, por responder, mis relaciones con fuentes, buscar y proponer) y `/linaje/[id]` (maestros y alumnos por nivel). Enlace desde `/empezar`. i18n es/en/pt.
+
+Evidencia:
+- `lineage.int-spec.ts` (6 pruebas): perfil opcional y solo adultos (acudiente de menor 422, sin identidad 403); búsqueda con comodines literales; perfil oculto fuera de búsqueda y grafo; propuesta privada hasta confirmar; quien propone no confirma ni rechaza; reintento idempotente y conflicto; rechazar y retirar; no se oculta con relaciones confirmadas; ciclo rechazado; catálogo de grados y fechas; fuentes solo de los dos extremos y borrables solo por quien las añadió; RLS directa por SQL (lectura de pendientes, proponer a nombre de otro, confirmar el otro lado, editar, contexto de tenant); `rank_record` sin cambios.
+- `lineage.test.mjs` (web, 5).
+- `pnpm test:integration` → 139/139 (21 suites). `format:check`, `lint`, `typecheck`, `test` y `build` → OK.
+- Recorrido en Chromium (local, sin commitear): el maestro confirma la propuesta pendiente; el alumno busca al maestro y propone "recibió azul"; el maestro confirma; el alumno B explora el linaje del maestro y ve sus cuatro alumnos con fuentes.
+
+Deuda:
+- Maestros históricos sin cuenta en la plataforma (nodos externos con fuentes) y un pasaporte público completo (D02-04).
+- Si una identidad pasa a menor después de publicar su perfil, el perfil no se oculta solo.
+- En el explorador cada persona aparece una vez, en el nivel más cercano.
 - Sin pantalla móvil todavía.

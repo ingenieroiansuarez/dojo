@@ -70,6 +70,14 @@ async function main(): Promise<void> {
     // Prior history (E01-02) also belongs to the subject; evidence, shares and attestations go
     // with each claim. Demo claims carry links only, so no stored files are left behind.
     await db.query('DELETE FROM history_claim WHERE identity_id = ANY($1)', [demoIdentities]);
+    // Lineage (E01-02 part 2) is global and opt-in: statements touching a demo identity go first
+    // (sources with them), then the demo profiles.
+    await db.query(
+      `DELETE FROM lineage_edge
+        WHERE teacher_identity_id = ANY($1) OR student_identity_id = ANY($1)`,
+      [demoIdentities],
+    );
+    await db.query('DELETE FROM lineage_profile WHERE identity_id = ANY($1)', [demoIdentities]);
     // Graduations and goals (E02-02): decided promotions are history; the demo reset is the one
     // sanctioned delete, for demo tenants only and inside this transaction.
     await db.query("SELECT set_config('app.demo_reset', 'on', true)");
@@ -602,6 +610,102 @@ async function main(): Promise<void> {
         );
       }
     }
+    type LineageSeed = {
+      id: string;
+      teacher: string;
+      student: string;
+      relation: 'trained_under' | 'promoted_by';
+      started_on?: string;
+      ended_on?: string;
+      scheme_code?: string;
+      level_code?: string;
+      promoted_on?: string;
+      proposedBy: string;
+      confirmed: boolean;
+      sources: {
+        id: string;
+        by: string;
+        kind: 'link' | 'citation';
+        url?: string;
+        citation?: string;
+        label?: string;
+      }[];
+    };
+    const who = (key: string) => {
+      const p = (data.personas as Persona[]).find((x) => x.key === key);
+      if (!p?.identity) throw new Error(`Unknown lineage persona ${key}`);
+      return { accountId: p.accountId, identityId: p.identity.id, name: p.name };
+    };
+    // Lineage checks run as the person acting (may_act_for), so the seed sets each one in turn.
+    const actAs = (accountId: string) =>
+      db.query(
+        `SELECT set_config('app.account_id', $1, true), set_config('app.tenant_id', '', true)`,
+        [accountId],
+      );
+    for (const key of data.lineage.profiles) {
+      const p = who(key);
+      await db.query(
+        `INSERT INTO lineage_profile (identity_id, display_name, created_by, updated_by)
+         VALUES ($1, $2, $3, $3)`,
+        [p.identityId, p.name, p.accountId],
+      );
+    }
+    for (const e of data.lineage.edges as LineageSeed[]) {
+      // Synthetic lineage: three confirmed statements (two with sources) and one waiting.
+      const teacher = who(e.teacher);
+      const student = who(e.student);
+      const proposer = who(e.proposedBy);
+      await actAs(proposer.accountId);
+      await db.query(
+        `INSERT INTO lineage_edge (id, discipline_code, teacher_identity_id, student_identity_id,
+                                   relation, started_on, ended_on, scheme_code, level_code,
+                                   promoted_on, proposed_by_identity, proposed_by)
+         VALUES ($1, 'bjj', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [
+          e.id,
+          teacher.identityId,
+          student.identityId,
+          e.relation,
+          e.started_on ?? null,
+          e.ended_on ?? null,
+          e.scheme_code ?? null,
+          e.level_code ?? null,
+          e.promoted_on ?? null,
+          proposer.identityId,
+          proposer.accountId,
+        ],
+      );
+      if (e.confirmed) {
+        const other = proposer.identityId === teacher.identityId ? student : teacher;
+        await actAs(other.accountId);
+        await db.query(
+          `UPDATE lineage_edge SET status = 'confirmed', version = version + 1,
+                  teacher_confirmed_at = coalesce(teacher_confirmed_at, now()),
+                  student_confirmed_at = coalesce(student_confirmed_at, now())
+            WHERE id = $1`,
+          [e.id],
+        );
+      }
+      for (const s of e.sources) {
+        const by = who(s.by);
+        await db.query(
+          `INSERT INTO lineage_source (id, edge_id, added_by_identity, added_by, kind, url,
+                                       citation, label)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+          [
+            s.id,
+            e.id,
+            by.identityId,
+            by.accountId,
+            s.kind,
+            s.url ?? null,
+            s.citation ?? null,
+            s.label ?? null,
+          ],
+        );
+      }
+    }
+    await db.query(`SELECT set_config('app.account_id', '', true)`);
     for (const a of data.seedAttendance) {
       const p = (data.personas as Persona[]).find((x) => x.key === a.persona);
       const recorder = (data.personas as Persona[]).find((x) => x.key === a.recordedBy);

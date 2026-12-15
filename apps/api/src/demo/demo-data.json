@@ -383,5 +383,69 @@
         "notes": "Sin certificado guardado"
       }
     ]
+  },
+  "lineage": {
+    "_note": "Synthetic lineage (E01-02 part 2). People, dates and sources are invented.",
+    "profiles": ["demo-master", "demo-instructor", "demo-student", "demo-alumni", "demo-student-b"],
+    "edges": [
+      {
+        "id": "4c000000-0000-4000-8000-000000000001",
+        "teacher": "demo-master",
+        "student": "demo-instructor",
+        "relation": "promoted_by",
+        "scheme_code": "bjj_adult",
+        "level_code": "black",
+        "promoted_on": "2016-11-20",
+        "proposedBy": "demo-instructor",
+        "confirmed": true,
+        "sources": [
+          {
+            "id": "4c100000-0000-4000-8000-000000000001",
+            "by": "demo-master",
+            "kind": "citation",
+            "citation": "Acta ficticia de graduación, archivo de la academia ficticia, 2016"
+          }
+        ]
+      },
+      {
+        "id": "4c000000-0000-4000-8000-000000000002",
+        "teacher": "demo-instructor",
+        "student": "demo-student",
+        "relation": "trained_under",
+        "started_on": "2023-01-15",
+        "proposedBy": "demo-student",
+        "confirmed": true,
+        "sources": [
+          {
+            "id": "4c100000-0000-4000-8000-000000000002",
+            "by": "demo-student",
+            "kind": "link",
+            "url": "https://example.org/academia-ficticia/equipo",
+            "label": "Equipo de la academia"
+          }
+        ]
+      },
+      {
+        "id": "4c000000-0000-4000-8000-000000000003",
+        "teacher": "demo-master",
+        "student": "demo-alumni",
+        "relation": "trained_under",
+        "started_on": "2012-03-01",
+        "ended_on": "2020-06-30",
+        "proposedBy": "demo-master",
+        "confirmed": true,
+        "sources": []
+      },
+      {
+        "id": "4c000000-0000-4000-8000-000000000004",
+        "teacher": "demo-master",
+        "student": "demo-student-b",
+        "relation": "trained_under",
+        "started_on": "2024-05-01",
+        "proposedBy": "demo-student-b",
+        "confirmed": false,
+        "sources": []
+      }
+    ]
   }
 }
