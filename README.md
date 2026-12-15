@@ -13,3 +13,6 @@ Fuente de verdad para Claude Code. Producto provisional MAS, propietario del mot
 - Simulador Python y pruebas de contrato/reglas seleccionadas; scaffold TypeScript, Docker y CI inicial. Integraciones reales, auth, RLS desplegado y blockchain testnet siguen pendientes.
 
 No se han obtenido permisos de MAS, marca oficial, datos ni claves de proveedores. Demo privada con datos ficticios exclusivamente. Presupuesto máximo USD 30/mes; sin compras ni despliegues automáticos sin aprobación.
+
+## Licencia
+Propietario, todos los derechos reservados. Ver [LICENSE](LICENSE). Que el repositorio sea público no concede ningún permiso de uso, copia ni redistribución.

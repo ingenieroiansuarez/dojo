@@ -1,6 +1,7 @@
 {
   "name": "@mas/mobile",
   "private": true,
+  "license": "UNLICENSED",
   "main": "expo-router/entry",
   "scripts": {
     "dev": "expo start",
