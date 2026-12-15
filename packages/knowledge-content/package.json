@@ -2,6 +2,7 @@
   "name": "@mas/knowledge-content",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "MAS Knowledge V1: técnicas, grafo, artículos y fuentes (ES/EN/PT), en estado borrador pendiente de revisión humana.",
   "type": "module",
   "exports": {
