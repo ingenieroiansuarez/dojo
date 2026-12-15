@@ -27,6 +27,7 @@
         "STORAGE_SIGNING_SECRET",
         "STORAGE_DIR",
         "JOURNAL_MEDIA",
+        "HISTORY_EVIDENCE",
         "AUTH_DEMO_SECRET",
         "MAS_ENV"
       ]

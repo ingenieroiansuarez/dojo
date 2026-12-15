@@ -48,7 +48,8 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
           <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a> ·{' '}
           <a href="/progreso">{t(lang, 'prog.mine')}</a> ·{' '}
           <a href="/diario">{t(lang, 'jour.title')}</a> ·{' '}
-          <a href="/historial">{t(lang, 'hist.title')}</a>
+          <a href="/historial">{t(lang, 'hist.title')}</a> ·{' '}
+          <a href="/historial-previo">{t(lang, 'prior.title')}</a>
         </p>
       );
     case 'guardian':
@@ -60,7 +61,8 @@ function StepView({ lang, step }: { lang: Locale; step: Step }) {
           <a href="/mis-evaluaciones">{t(lang, 'start.myEvaluations')}</a> ·{' '}
           <a href="/progreso">{t(lang, 'prog.mine')}</a> ·{' '}
           <a href="/diario">{t(lang, 'jour.title')}</a> ·{' '}
-          <a href="/historial">{t(lang, 'hist.title')}</a>
+          <a href="/historial">{t(lang, 'hist.title')}</a> ·{' '}
+          <a href="/historial-previo">{t(lang, 'prior.title')}</a>
         </p>
       );
     case 'claim':

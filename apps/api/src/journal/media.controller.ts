@@ -74,7 +74,7 @@ const EXT: Record<string, string> = {
 };
 
 /** Reads the raw request body, refusing anything over `limit` bytes. */
-async function readBody(req: Request, limit: number): Promise<Buffer> {
+export async function readBody(req: Request, limit: number): Promise<Buffer> {
   if (!Number.isInteger(limit) || limit <= 0) throw tooLarge(0);
   const declared = Number(req.headers['content-length']);
   if (Number.isFinite(declared) && declared > limit) throw tooLarge(limit);

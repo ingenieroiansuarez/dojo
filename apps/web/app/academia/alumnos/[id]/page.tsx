@@ -13,10 +13,12 @@ import {
 } from '../../../../lib/progress';
 import { sessionToken } from '../../../../lib/session';
 import { DecisionForms } from '../components';
-import { closeGoal, createGoal, proposePromotion, validateSparring } from '../actions';
+import { attestClaim, closeGoal, createGoal, proposePromotion, validateSparring } from '../actions';
 import { CompetitionView } from '../../../diario/competition';
 import { MediaList } from '../../../diario/media';
 import type { JournalEntry } from '../../../../lib/journal';
+import { attestationsOffered, type HistoryClaim } from '../../../../lib/prior-history';
+import { ClaimView } from '../../../historial-previo/claim-view';
 import { positionCatalog } from '../../../../lib/techniques';
 
 export const dynamic = 'force-dynamic';
@@ -45,8 +47,9 @@ export default async function StudentDetail({
   let schemes: RankScheme[];
   let roles: string[];
   let journal: JournalEntry[];
+  let prior: HistoryClaim[];
   try {
-    [p, approved, schemes, roles, journal] = await Promise.all([
+    [p, approved, schemes, roles, journal, prior] = await Promise.all([
       api<StudentProgress>(`/v1/students/${id}/progress`, { token, tenantId }),
       api<{ items: Evaluation[] }>(`/v1/evaluations?affiliation_id=${id}`, {
         token,
@@ -59,6 +62,10 @@ export default async function StudentDetail({
       api<{ items: JournalEntry[] }>(`/v1/students/${id}/journal`, { token, tenantId }).then(
         (r) => r.items,
       ),
+      api<{ items: HistoryClaim[] }>(`/v1/students/${id}/history-claims`, {
+        token,
+        tenantId,
+      }).then((r) => r.items),
     ]);
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) redirect('/entrar?next=/academia/alumnos');
@@ -261,6 +268,31 @@ export default async function StudentDetail({
                   </button>
                 </form>
               ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-label={t(lang, 'prior.sharedTitle')}>
+        <h2>{t(lang, 'prior.sharedTitle')}</h2>
+        <p>{t(lang, 'prior.sharedNote')}</p>
+        {prior.length === 0 ? <p>{t(lang, 'prior.noneShared')}</p> : null}
+        <ul>
+          {prior.map((c) => (
+            <li key={c.claim_id}>
+              <ClaimView lang={lang} claim={c} tenantId={tenantId} />
+              {attestationsOffered(roles, c).map((kind) => (
+                <form key={kind} action={attestClaim} className="mas-inline">
+                  <input type="hidden" name="tenant_id" value={tenantId} />
+                  <input type="hidden" name="affiliation_id" value={id} />
+                  <input type="hidden" name="claim_id" value={c.claim_id} />
+                  <input type="hidden" name="version" value={c.version} />
+                  <input type="hidden" name="kind" value={kind} />
+                  <label>
+                    {t(lang, 'prior.note')} <input name="note" maxLength={500} />
+                  </label>
+                  <button type="submit">{t(lang, k(`prior.do.${kind}`))}</button>
+                </form>
+              ))}
             </li>
           ))}
         </ul>

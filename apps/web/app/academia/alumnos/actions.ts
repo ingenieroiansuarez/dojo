@@ -138,3 +138,26 @@ export async function validateSparring(form: FormData): Promise<void> {
     }),
   );
 }
+
+/** E01-02 (D02-05): testimony, verification or certification of a shared prior-history claim. */
+export async function attestClaim(form: FormData): Promise<void> {
+  const t = await token();
+  const { tenantId, affiliationId } = ids(form);
+  const claimId = field(form, 'claim_id');
+  const kind = field(form, 'kind');
+  if (!UUID.test(claimId) || !['testimony', 'verification', 'certification'].includes(kind))
+    redirect(`${studentPath(tenantId, affiliationId)}&r=error:Invalid%20body`);
+  const note = field(form, 'note').trim();
+  await write(studentPath(tenantId, affiliationId), () =>
+    api(`/v1/history-claims/${claimId}/attestations`, {
+      method: 'POST',
+      token: t,
+      tenantId,
+      body: {
+        kind,
+        expected_version: Number(field(form, 'version')),
+        ...(note ? { note: note.slice(0, 500) } : {}),
+      },
+    }),
+  );
+}
