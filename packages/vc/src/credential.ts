@@ -12,6 +12,23 @@ import { verifyProof, type DataIntegrityProof, type JsonObject } from './eddsa-j
 export const VC_V2_CONTEXT = 'https://www.w3.org/ns/credentials/v2';
 const XSD_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 
+/**
+ * Parses an XML Schema dateTime into epoch milliseconds, or null when it is not a real instant
+ * (e.g. month 99). Date() alone would turn those into NaN, and every comparison with NaN is false,
+ * which would silently skip a window check.
+ */
+function instant(value: unknown): number | null {
+  if (typeof value !== 'string' || !XSD_DATETIME.test(value)) return null;
+  const [, y, mo, d, h, mi, se] = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/
+    .exec(value)!
+    .map(Number);
+  const daysInMonth = new Date(Date.UTC(y!, mo!, 0)).getUTCDate();
+  if (mo! < 1 || mo! > 12 || d! < 1 || d! > daysInMonth || h! > 23 || mi! > 59 || se! > 59)
+    return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+
 export interface IssuerKey {
   verificationMethod: string;
   publicKeyMultibase: string;
@@ -65,13 +82,9 @@ function shapeProblems(doc: JsonObject): string[] {
   const type = doc.type;
   if (!Array.isArray(type) || !type.includes('VerifiableCredential')) problems.push('type_invalid');
   if (!issuerId(doc.issuer)) problems.push('issuer_missing');
-  if (typeof doc.validFrom !== 'string' || !XSD_DATETIME.test(doc.validFrom)) {
-    problems.push('valid_from_invalid');
-  }
-  if (doc.validUntil !== undefined) {
-    if (typeof doc.validUntil !== 'string' || !XSD_DATETIME.test(doc.validUntil)) {
-      problems.push('valid_until_invalid');
-    }
+  if (instant(doc.validFrom) === null) problems.push('valid_from_invalid');
+  if (doc.validUntil !== undefined && instant(doc.validUntil) === null) {
+    problems.push('valid_until_invalid');
   }
   const subject = doc.credentialSubject;
   if (!isObject(subject) && !(Array.isArray(subject) && subject.length > 0)) {
@@ -121,9 +134,8 @@ export async function verifyCredential(
   }
   const vm = proof.verificationMethod;
   if (!vm.startsWith(`${issuer}#`)) return invalid('verification_method_not_issuer');
-  if (typeof proof.created !== 'string' || !XSD_DATETIME.test(proof.created)) {
-    return invalid('proof_created_invalid');
-  }
+  const created = instant(proof.created);
+  if (created === null) return invalid('proof_created_invalid');
 
   // Signature first: tampering is reported as INVALID even when the key list is unavailable.
   const trusted = options.trustedKeys?.find((k) => k.verificationMethod === vm);
@@ -142,14 +154,13 @@ export async function verifyCredential(
   result.checks.signature = 'ok';
   result.proof = check.proof;
 
-  const now = options.now ?? new Date();
-  const validFrom = new Date(credential.validFrom as string);
-  const created = new Date(proof.created);
+  const now = (options.now ?? new Date()).getTime();
+  const validFrom = instant(credential.validFrom)!;
   if (now < validFrom) {
     result.checks.validity = 'not_yet_valid';
     return invalid('not_yet_valid');
   }
-  if (typeof credential.validUntil === 'string' && now > new Date(credential.validUntil)) {
+  if (credential.validUntil !== undefined && now > instant(credential.validUntil)!) {
     result.checks.validity = 'expired';
     return invalid('expired');
   }
@@ -158,12 +169,17 @@ export async function verifyCredential(
   if (!options.trustedKeys) {
     result.checks.issuerKey = 'unavailable';
     result.reasons.push('issuer_keys_unavailable');
-  } else if (!trusted) {
+  } else if (
+    !trusted ||
+    instant(trusted.activeFrom) === null ||
+    (trusted.retiredAt != null && instant(trusted.retiredAt) === null)
+  ) {
+    // A key entry with unreadable dates cannot vouch for anything.
     result.checks.issuerKey = 'unknown';
     result.reasons.push('issuer_key_unknown');
   } else if (
-    created < new Date(trusted.activeFrom) ||
-    (trusted.retiredAt && created >= new Date(trusted.retiredAt))
+    created < instant(trusted.activeFrom)! ||
+    (trusted.retiredAt != null && created >= instant(trusted.retiredAt)!)
   ) {
     result.checks.issuerKey = 'retired';
     return invalid('issuer_key_not_active_at_issuance');

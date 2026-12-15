@@ -16202,11 +16202,10 @@
           },
           "keys": {
             "type": "array",
-            "maxItems": 100,
             "items": {
               "$ref": "#/components/schemas/IssuerKey"
             },
-            "description": "Full history, newest first, so credentials signed by retired keys still verify."
+            "description": "Full history, newest first, never truncated, so credentials signed by retired keys still verify."
           }
         }
       },
@@ -16305,7 +16304,6 @@
           },
           "issuerKeys": {
             "type": "array",
-            "maxItems": 100,
             "items": {
               "$ref": "#/components/schemas/IssuerKey"
             }

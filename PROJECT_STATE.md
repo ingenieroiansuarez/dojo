@@ -671,7 +671,7 @@ Hecho:
 - Web: botón "Emitir credencial verificable" en la ficha del alumno; `/credenciales` (lista y descarga); `/verificar` público que verifica en el navegador contra las llaves publicadas (las del paquete se ignoran y se avisa si difieren). i18n es/en/pt.
 
 Evidencia:
-- `packages/vc`: 17 pruebas, incluidos los vectores del apéndice B de vc-di-eddsa (hashes byte a byte y la prueba oficial verifica; la llave secreta del ejemplo no se versiona), manipulación, ventanas de llave, rotación y el CLI.
+- `packages/vc`: 18 pruebas, incluidos los vectores del apéndice B de vc-di-eddsa (hashes byte a byte y la prueba oficial verifica; la llave secreta del ejemplo no se versiona), manipulación, ventanas de llave, rotación y el CLI.
 - `credentials.int-spec.ts` (5): solo el maestro emisor del tenant emite; idempotencia; documento sin identidad ni nombre; verificación con las llaves públicas y manipulación INVALID; auditoría y outbox; lista y export del titular, nadie más; acudiente exporta la del menor; 503 sin llave; trigger (append-only, lista permitida, documento distinto a la graduación, emitir la propia, llave retirada) y llaves solo retirables.
 - `credentials.test.mjs` (web, 3); `config.spec.ts` (llave inválida falla al arrancar).
 - `pnpm test:integration` → 146/146. `format:check`, `lint`, `typecheck`, `test` y `build` → OK.

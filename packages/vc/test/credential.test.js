@@ -116,3 +116,31 @@ test('malformed documents are INVALID with a reason', async () => {
     assert.ok(r.reasons.includes(reason), `${reason}: ${r.reasons}`);
   }
 });
+
+test('timestamps that are not real instants never skip a window check', async () => {
+  // A signed proof created on "month 99" with a retired key must not come out VERIFIED.
+  const bogus = await issue({}, '2026-99-99T00:00:00Z');
+  const retired = { ...bogus.key, retiredAt: '2026-06-01T00:00:00Z' };
+  const r = await vc.verifyCredential(bogus.signed, { trustedKeys: [retired], now });
+  assert.equal(r.status, 'INVALID');
+
+  const badUntil = await issue({ validUntil: '2026-02-30T00:00:00Z' });
+  const u = await vc.verifyCredential(badUntil.signed, { trustedKeys: [badUntil.key], now });
+  assert.deepEqual([u.status, u.reasons], ['INVALID', ['valid_until_invalid']]);
+
+  const good = await issue();
+  for (const key of [
+    { ...good.key, activeFrom: '2026-13-01T00:00:00Z' },
+    { ...good.key, retiredAt: 'not a date' },
+  ]) {
+    const k = await vc.verifyCredential(good.signed, { trustedKeys: [key], now });
+    assert.deepEqual([k.status, k.reasons], ['UNKNOWN', ['issuer_key_unknown']]);
+  }
+  // Leap day is a real instant.
+  const leap = await issue({}, '2024-02-29T12:00:00Z');
+  const l = await vc.verifyCredential(leap.signed, {
+    trustedKeys: [{ ...leap.key, activeFrom: '2024-01-01T00:00:00Z' }],
+    now,
+  });
+  assert.equal(l.status, 'VERIFIED');
+});

@@ -114,6 +114,10 @@ async function loadCredentials(
   }));
 }
 
+/**
+ * The whole key history, never truncated: every credential ever signed must find its key here, in
+ * the public list and in each export. Rotations are rare (one row each), so the list stays small.
+ */
 export async function loadIssuerKeys(c: PoolClient): Promise<IssuerKeysView> {
   const { rows } = await c.query<{
     verification_method: string;
@@ -125,7 +129,7 @@ export async function loadIssuerKeys(c: PoolClient): Promise<IssuerKeysView> {
   }>(
     `SELECT verification_method, issuer_did, public_key_multibase, environment, active_from,
             retired_at
-       FROM credential_issuer_key ORDER BY active_from DESC LIMIT 100`,
+       FROM credential_issuer_key ORDER BY active_from DESC`,
   );
   const active = rows.find((r) => r.retired_at === null);
   return {
