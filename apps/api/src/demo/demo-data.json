@@ -336,5 +336,52 @@
         ]
       }
     ]
+  },
+  "history": {
+    "_note": "Synthetic prior history (E01-02). Academies, masters and links are invented.",
+    "claims": [
+      {
+        "id": "4b000000-0000-4000-8000-000000000001",
+        "persona": "demo-student",
+        "kind": "training",
+        "started_on": "2017-02-01",
+        "ended_on": "2019-11-30",
+        "academy_label": "Club ficticio de lucha del norte",
+        "master_label": "Profesor ficticio Ramírez",
+        "country_code": "CO",
+        "link": "https://example.org/club-ficticio/alumnos-2019",
+        "shareWith": "org-demo-a",
+        "attestations": [["demo-instructor", "verification"]]
+      },
+      {
+        "id": "4b000000-0000-4000-8000-000000000002",
+        "persona": "demo-student",
+        "kind": "rank",
+        "rank": {
+          "scheme_code": "bjj_adult",
+          "level_code": "white",
+          "stripes": 3
+        },
+        "awarded_on": "2019-08-10",
+        "academy_label": "Club ficticio de lucha del norte",
+        "master_label": "Profesor ficticio Ramírez",
+        "country_code": "CO",
+        "shareWith": "org-demo-a",
+        "attestations": [["demo-owner", "testimony"]]
+      },
+      {
+        "id": "4b000000-0000-4000-8000-000000000003",
+        "persona": "demo-student",
+        "kind": "rank",
+        "rank": {
+          "scheme_code": "bjj_adult",
+          "level_code": "white",
+          "stripes": 1
+        },
+        "awarded_on": "2018-03-03",
+        "academy_label": "Club ficticio de lucha del norte",
+        "notes": "Sin certificado guardado"
+      }
+    ]
   }
 }

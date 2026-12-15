@@ -67,6 +67,9 @@ async function main(): Promise<void> {
     // identities only; rounds, shares and validations go with each entry. First: entries
     // may point at goals deleted below.
     await db.query('DELETE FROM journal_entry WHERE identity_id = ANY($1)', [demoIdentities]);
+    // Prior history (E01-02) also belongs to the subject; evidence, shares and attestations go
+    // with each claim. Demo claims carry links only, so no stored files are left behind.
+    await db.query('DELETE FROM history_claim WHERE identity_id = ANY($1)', [demoIdentities]);
     // Graduations and goals (E02-02): decided promotions are history; the demo reset is the one
     // sanctioned delete, for demo tenants only and inside this transaction.
     await db.query("SELECT set_config('app.demo_reset', 'on', true)");
@@ -519,6 +522,80 @@ async function main(): Promise<void> {
           `INSERT INTO journal_validation (entry_id, tenant_id, entry_version, identity_id, validated_by)
            VALUES ($1, $2, 1, $3, $4)`,
           [e.id, o.id, p.identity.id, v.accountId],
+        );
+        await db.query(
+          `SELECT set_config('app.account_id', '', true), set_config('app.tenant_id', '', true)`,
+        );
+      }
+    }
+    type HistorySeed = {
+      id: string;
+      persona: string;
+      kind: 'rank' | 'training';
+      rank?: { scheme_code: string; level_code: string; stripes: number };
+      awarded_on?: string;
+      started_on?: string;
+      ended_on?: string;
+      academy_label?: string;
+      master_label?: string;
+      country_code?: string;
+      notes?: string;
+      link?: string;
+      shareWith?: string;
+      attestations?: [string, string][];
+    };
+    for (const h of data.history.claims as HistorySeed[]) {
+      // Synthetic prior history: one verified period, one corroborated rank and one only declared.
+      const p = (data.personas as Persona[]).find((x) => x.key === h.persona);
+      if (!p?.identity) throw new Error(`Unknown history persona ${h.persona}`);
+      await db.query(
+        `INSERT INTO history_claim (id, identity_id, kind, discipline_code, scheme_code, level_code,
+                                    stripes, awarded_on, started_on, ended_on, academy_label,
+                                    master_label, country_code, notes, created_by, updated_by)
+         VALUES ($1, $2, $3, 'bjj', $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $14)`,
+        [
+          h.id,
+          p.identity.id,
+          h.kind,
+          h.rank?.scheme_code ?? null,
+          h.rank?.level_code ?? null,
+          h.rank?.stripes ?? null,
+          h.awarded_on ?? null,
+          h.started_on ?? null,
+          h.ended_on ?? null,
+          h.academy_label ?? null,
+          h.master_label ?? null,
+          h.country_code ?? null,
+          h.notes ?? null,
+          p.accountId,
+        ],
+      );
+      if (h.link)
+        await db.query(
+          `INSERT INTO history_evidence (id, claim_id, identity_id, kind, url, created_by)
+           VALUES (gen_random_uuid(), $1, $2, 'link', $3, $4)`,
+          [h.id, p.identity.id, h.link, p.accountId],
+        );
+      if (!h.shareWith) continue;
+      const o = org(h.shareWith);
+      await db.query(
+        `INSERT INTO history_share (claim_id, identity_id, tenant_id, affiliation_id, shared_by)
+         SELECT $1, $2, $3, af.id, $4 FROM affiliation af
+          WHERE af.tenant_id = $3 AND af.identity_id = $2`,
+        [h.id, p.identity.id, o.id, p.accountId],
+      );
+      for (const [key, kind] of h.attestations ?? []) {
+        const a = (data.personas as Persona[]).find((x) => x.key === key);
+        if (!a) throw new Error(`Unknown attester ${key}`);
+        await db.query(
+          `SELECT set_config('app.account_id', $1, true), set_config('app.tenant_id', $2, true)`,
+          [a.accountId, o.id],
+        );
+        await db.query(
+          `INSERT INTO history_attestation (claim_id, tenant_id, claim_version, kind, identity_id,
+                                            attested_by)
+           VALUES ($1, $2, 1, $3, $4, $5)`,
+          [h.id, o.id, kind, p.identity.id, a.accountId],
         );
         await db.query(
           `SELECT set_config('app.account_id', '', true), set_config('app.tenant_id', '', true)`,

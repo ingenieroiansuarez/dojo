@@ -591,3 +591,35 @@ Evidencia:
 Deuda:
 - Comunicación supervisada acudiente–academia (D03-14), con el módulo de mensajería.
 - El panel enlaza a las páginas generales (diario, progreso, asistencia), que muestran a todas las personas que el acudiente acompaña; solo el historial filtra por menor.
+
+## Sesión 2026-12-15 · E01-02 parte 1: historial previo con niveles de confianza (rama `claude/project-thread-uxpjk2`)
+E01-02 era la única tarea READY del backlog. Pasa a IN_PROGRESS: esta parte cubre D01-07 y D02-05; el linaje colaborativo (D02-07) va en la parte 2.
+
+Decisiones de diseño (dentro de lo aprobado: máquina "Revisión histórica" self_declared → corroborated → verified → certified con guardas "evidencia; instructor; solo emisor competente certifica; sin promoción por votos", y domain.md "testimonios no equivalen a ascensos oficiales"):
+- Un registro (claim) es del sujeto, sin tenant, como el diario: un grado previo (cinturón, franjas, fecha) o un periodo de entrenamiento (academia, desde-hasta), con academia, maestro y país escritos por la persona y nunca enlazados a cuentas. Lo escribe el titular o el acudiente verificado de un menor.
+- Privado por defecto; se comparte por afiliación y se revoca (menores: con consentimiento vigente).
+- Evidencia: enlaces https (nunca descargados) y documentos (foto o PDF del certificado, 5 MB, hasta 10 por registro y 50 MB por persona, por el presupuesto). Fotos sin EXIF/XMP; PDF con cabecera real y sin JavaScript, acciones de lanzamiento, archivos incrustados, rich media ni XFA (también con nombres escapados `#xx`). Los PDF se descargan como adjunto, nunca se abren en línea.
+- Atestaciones del equipo docente de una academia con la que se compartió, sobre la versión vigente: testimonio (owner, instructor, master_issuer), verificación (instructor o master_issuer, exige evidencia) y certificación (master_issuer, solo grados ya verificados por esa misma academia). Nadie atesta su propia historia ni la de un menor que representa.
+- El nivel de confianza se calcula, no se guarda: certificado > verificado > corroborado (un testimonio o cualquier evidencia) > autodeclarado. Cualquier número de testimonios se queda en corroborado. Editar el registro o quitar evidencia sube la versión y las atestaciones anteriores dejan de contar (se muestran como de una versión anterior).
+- El staff calcula el nivel solo con las atestaciones de su academia, para no revelar en qué otras academias está la persona.
+- Nada de esto escribe `rank_record` ni `promotion`: un grado previo, aun certificado, es historia y no cambia el grado vigente.
+- "Emisor competente" = rol master_issuer en la academia. Comparar el grado del propio maestro con el certificado espera a IssuerAuthority/linaje.
+
+Hecho:
+- Migración `0016_history_claims.sql`: `history_claim`, `history_evidence`, `history_share`, `history_attestation` (inmutable); triggers de fechas y catálogo de grados, dueño tomado del registro, cuota, bloqueo de borrar evidencia atestada en la versión vigente, reglas de cada atestación; RLS sujeto/staff compartido y rol por tipo de atestación; auditoría `history.*` sin notas.
+- API (OpenAPI 0.19.0): `GET/POST /v1/me/history-claims`, `PUT/DELETE /v1/me/history-claims/{id}`, compartir y dejar de compartir, `POST .../evidence` (enlace), `PUT/GET/DELETE .../evidence/{evidenceId}` (documento binario), `GET /v1/students/{id}/history-claims`, `POST /v1/history-claims/{id}/attestations`, `GET /v1/history-claims/{id}/evidence/{evidenceId}`. Esquemas `HistoryClaim`, `HistoryEvidence`, `HistoryAttestation`, `HistoryClaimList`. Flag `HISTORY_EVIDENCE` (on por defecto) solo para documentos.
+- Seed: tres registros sintéticos del alumno demo (un periodo verificado, un grado con testimonio y uno solo declarado), con enlaces ficticios.
+- Web: `/historial-previo` (registrar, evidencia, compartir, borrar, insignia de nivel), proxy `/evidencia/[claim]/[evidence]` y sección "Historial previo compartido" en la ficha del alumno con los botones que el rol permite. Enlaces desde `/empezar`. i18n es/en/pt.
+
+Evidencia:
+- `history-claims.int-spec.ts` (7 pruebas): privado por defecto; compartir y revocar; otra academia 404; testimonios suben solo a corroborado; verificar sin evidencia 422; owner no verifica ni certifica, instructor no certifica, maestro certifica solo tras verificar; certificar no cambia `rank_record`; editar y quitar evidencia vuelven obsoletas las atestaciones; nadie atesta lo suyo; los periodos no se certifican; validaciones de catálogo, fechas, país, enlaces y campos extra; documentos (EXIF quitado, PDF con JavaScript escapado o no, HTML como PDF, SVG, tipo cambiado, >5 MB) y acceso del staff solo mientras está compartido; borrar el registro borra los archivos; flag apagado; menores con acudiente; RLS directa por SQL.
+- `history-evidence.spec.ts` (unidad, 4) y `prior-history.test.mjs` (web, 4).
+- `pnpm test:integration` → 133/133 (20 suites). `format:check`, `lint`, `typecheck`, `test` y `build` → OK.
+- Recorrido en Chromium (local, sin commitear): el alumno registra un azul previo, agrega enlace y PDF y lo comparte; el maestro emisor lo ve en la ficha, lo verifica y lo certifica; el PDF se descarga como adjunto; el alumno lo ve "Certificado".
+
+Pregunta abierta para Ian: ¿un grado previo certificado debe contar como grado vigente (por ejemplo, para que la academia no proponga uno menor)? Hoy no cuenta.
+
+Deuda:
+- Antivirus para documentos (igual que los medios del diario); los PDF conservan sus metadatos.
+- Linaje colaborativo y explorable (D02-07): parte 2.
+- Sin pantalla móvil todavía.

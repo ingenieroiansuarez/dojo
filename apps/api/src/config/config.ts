@@ -14,6 +14,12 @@ export interface AppConfig {
    * JOURNAL_MEDIA=off turns the routes off. Uploads are type-checked but not virus-scanned yet.
    */
   journalMedia: boolean;
+  /**
+   * Feature flag for prior-history documents (E01-02: photos and PDFs of certificates). On by
+   * default in local/test/demo; HISTORY_EVIDENCE=off turns the upload and download routes off.
+   * Links stay available. Uploads are type-checked but not virus-scanned yet.
+   */
+  historyEvidence: boolean;
 }
 
 function secretFrom(name: string, value: string | undefined): Uint8Array {
@@ -45,6 +51,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
     storageDir: source.STORAGE_DIR ?? '.data/storage',
     storageSigningSecret: secretFrom('STORAGE_SIGNING_SECRET', source.STORAGE_SIGNING_SECRET),
     journalMedia: (source.JOURNAL_MEDIA ?? 'on') !== 'off',
+    historyEvidence: (source.HISTORY_EVIDENCE ?? 'on') !== 'off',
   };
 }
 

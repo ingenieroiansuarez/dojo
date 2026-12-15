@@ -17,6 +17,10 @@ import { MyProgressController } from './progress/my-progress.controller';
 import { MyJournalController, StaffJournalController } from './journal/journal.controller';
 import { MyHistoryController } from './journal/history.controller';
 import { MyJournalMediaController, StaffJournalMediaController } from './journal/media.controller';
+import {
+  MyHistoryClaimsController,
+  StaffHistoryClaimsController,
+} from './history/history-claims.controller';
 import { DisciplinesController } from './disciplines/disciplines.controller';
 import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
@@ -78,6 +82,8 @@ export class AppModule implements NestModule {
         MyHistoryController,
         MyJournalMediaController,
         StaffJournalMediaController,
+        MyHistoryClaimsController,
+        StaffHistoryClaimsController,
         CheckInController,
       ],
       providers: [
