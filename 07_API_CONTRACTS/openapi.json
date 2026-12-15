@@ -15857,8 +15857,8 @@
             "items": {
               "$ref": "#/components/schemas/LineageEdge"
             },
-            "maxItems": 200,
-            "description": "Every statement the identity is an end of, in any state."
+            "maxItems": 1050,
+            "description": "Every live (pending or confirmed) statement the identity is an end of, up to 1000, then the 50 most recent rejected or withdrawn ones."
           }
         }
       },

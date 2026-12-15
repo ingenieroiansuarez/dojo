@@ -36,6 +36,9 @@ export const SOURCE_KINDS = ['link', 'citation'] as const;
 export const LINEAGE_TRUST = ['unconfirmed', 'confirmed', 'sourced'] as const;
 
 const DISCIPLINE = /^[a-z][a-z0-9_]{1,31}$/;
+/** /v1/me/lineage: all live statements up to this ceiling, and the latest closed ones. */
+const LIVE_LIMIT = 1000;
+const CLOSED_LIMIT = 50;
 const CODE = /^[a-z][a-z0-9_]{1,31}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** Same shape as the database check: an https page, never fetched by the platform. */
@@ -232,9 +235,24 @@ export class MyLineageController {
       return {
         identity_id: id,
         profile: await loadProfile(c, id),
-        edges: await loadEdges(c, 'WHERE $1 IN (e.teacher_identity_id, e.student_identity_id)', [
-          id,
-        ]),
+        // Every live statement (each one can still be answered or withdrawn), then the most
+        // recent closed ones. A person has far fewer than 1000 live statements in practice.
+        edges: [
+          ...(await loadEdges(
+            c,
+            `WHERE $1 IN (e.teacher_identity_id, e.student_identity_id)
+               AND e.status IN ('pending', 'confirmed')`,
+            [id],
+            LIVE_LIMIT,
+          )),
+          ...(await loadEdges(
+            c,
+            `WHERE $1 IN (e.teacher_identity_id, e.student_identity_id)
+               AND e.status IN ('rejected', 'withdrawn')`,
+            [id],
+            CLOSED_LIMIT,
+          )),
+        ],
       };
     });
   }

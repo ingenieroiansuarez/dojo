@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import request from 'supertest';
 import data from '../../src/demo/demo-data.json';
-import { asOwner, asRuntime, createTestApp, persona } from './helpers';
+import { Client } from 'pg';
+import { asOwner, asRuntime, createTestApp, persona, runtimeUrl } from './helpers';
 
 const openapi = JSON.parse(
   readFileSync(join(__dirname, '../../../../07_API_CONTRACTS/openapi.json'), 'utf8'),
@@ -390,5 +391,87 @@ describe('E01-02 collaborative lineage (D02-07)', () => {
         ),
       ).then((r) => r.rows.length),
     ).resolves.toBe(0);
+  });
+
+  it('serializes hiding a profile with confirming one of its statements', async () => {
+    /** An open runtime transaction acting as one persona; committed or rolled back by the test. */
+    const open = async (p: Person) => {
+      const c = new Client({ connectionString: runtimeUrl() });
+      await c.connect();
+      await c.query('BEGIN');
+      await c.query("SELECT set_config('app.account_id', $1, true)", [persona(p).accountId]);
+      return c;
+    };
+    const hide = (c: Client) =>
+      c.query(
+        `UPDATE lineage_profile SET visible = false, updated_by = $2, updated_at = now(),
+                version = version + 1 WHERE identity_id = $1`,
+        [idOf('demo-student-b'), persona('demo-student-b').accountId],
+      );
+    const confirm = (c: Client, id: string) =>
+      c.query(
+        `UPDATE lineage_edge SET status = 'confirmed', teacher_confirmed_at = now(),
+                version = version + 1 WHERE id = $1`,
+        [id],
+      );
+    const settled = async (q: Promise<unknown>) => {
+      const won = await Promise.race([
+        q.then(
+          () => 'done',
+          () => 'done',
+        ),
+        new Promise((r) => setTimeout(() => r('waiting'), 300)),
+      ]);
+      return won;
+    };
+
+    // Hide first: the confirmation waits, then sees the hidden profile and fails.
+    let edge = (await propose('demo-student-b', 'demo-master', 'student').expect(201)).body;
+    let hider = await open('demo-student-b');
+    let confirmer = await open('demo-master');
+    try {
+      await hide(hider);
+      const pending = confirm(confirmer, edge.edge_id);
+      pending.catch(() => undefined);
+      expect(await settled(pending)).toBe('waiting');
+      await hider.query('COMMIT');
+      await expect(pending).rejects.toThrow(/visible lineage profile/);
+      await confirmer.query('ROLLBACK');
+    } finally {
+      await hider.end();
+      await confirmer.end();
+    }
+    await profile('demo-student-b', { visible: true }).expect(200);
+
+    // Confirm first: the hide waits, then sees the confirmed statement and fails.
+    edge = (await http().get('/v1/me/lineage').set(auth('demo-student-b')).expect(200)).body.edges
+      .filter((e: { status: string }) => e.status === 'pending')
+      .find(
+        (e: { teacher: { identity_id: string } }) => e.teacher.identity_id === idOf('demo-master'),
+      );
+    hider = await open('demo-student-b');
+    confirmer = await open('demo-master');
+    try {
+      await confirm(confirmer, edge.edge_id);
+      const pending = hide(hider);
+      pending.catch(() => undefined);
+      expect(await settled(pending)).toBe('waiting');
+      await confirmer.query('COMMIT');
+      await expect(pending).rejects.toThrow(/withdraw confirmed lineage/);
+      await hider.query('ROLLBACK');
+    } finally {
+      await hider.end();
+      await confirmer.end();
+    }
+  });
+
+  it('lists every live statement of a person, and only the latest closed ones', async () => {
+    const mine = await http().get('/v1/me/lineage').set(auth('demo-master')).expect(200);
+    const statuses = (mine.body.edges as { status: string }[]).map((e) => e.status);
+    const firstClosed = statuses.findIndex((s) => s === 'rejected' || s === 'withdrawn');
+    expect(firstClosed).toBeGreaterThan(0);
+    expect(statuses.slice(firstClosed).every((s) => s === 'rejected' || s === 'withdrawn')).toBe(
+      true,
+    );
   });
 });

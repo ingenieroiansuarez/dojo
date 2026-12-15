@@ -643,9 +643,9 @@ Hecho:
 - Web: `/linaje` (perfil, por responder, mis relaciones con fuentes, buscar y proponer) y `/linaje/[id]` (maestros y alumnos por nivel). Enlace desde `/empezar`. i18n es/en/pt.
 
 Evidencia:
-- `lineage.int-spec.ts` (6 pruebas): perfil opcional y solo adultos (acudiente de menor 422, sin identidad 403); búsqueda con comodines literales; perfil oculto fuera de búsqueda y grafo; propuesta privada hasta confirmar; quien propone no confirma ni rechaza; reintento idempotente y conflicto; rechazar y retirar; no se oculta con relaciones confirmadas; ciclo rechazado; catálogo de grados y fechas; fuentes solo de los dos extremos y borrables solo por quien las añadió; RLS directa por SQL (lectura de pendientes, proponer a nombre de otro, confirmar el otro lado, editar, contexto de tenant); `rank_record` sin cambios.
+- `lineage.int-spec.ts` (8 pruebas): perfil opcional y solo adultos (acudiente de menor 422, sin identidad 403); búsqueda con comodines literales; perfil oculto fuera de búsqueda y grafo; propuesta privada hasta confirmar; quien propone no confirma ni rechaza; reintento idempotente y conflicto; rechazar y retirar; no se oculta con relaciones confirmadas; ciclo rechazado; catálogo de grados y fechas; fuentes solo de los dos extremos y borrables solo por quien las añadió; RLS directa por SQL (lectura de pendientes, proponer a nombre de otro, confirmar el otro lado, editar, contexto de tenant); `rank_record` sin cambios; ocultar un perfil y confirmar una de sus relaciones a la vez se serializan (lock por persona) y la segunda falla; `/v1/me/lineage` lista todas las relaciones vivas y solo las 50 cerradas más recientes.
 - `lineage.test.mjs` (web, 5).
-- `pnpm test:integration` → 139/139 (21 suites). `format:check`, `lint`, `typecheck`, `test` y `build` → OK.
+- `pnpm test:integration` → 141/141 (21 suites). `format:check`, `lint`, `typecheck`, `test` y `build` → OK.
 - Recorrido en Chromium (local, sin commitear): el maestro confirma la propuesta pendiente; el alumno busca al maestro y propone "recibió azul"; el maestro confirma; el alumno B explora el linaje del maestro y ve sus cuatro alumnos con fuentes.
 
 Deuda:

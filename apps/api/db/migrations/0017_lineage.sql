@@ -18,7 +18,8 @@
 -- * No cycles: confirming an edge fails if the student already is, through confirmed edges of the
 --   same discipline, a teacher of the teacher. The check sees every confirmed edge because a
 --   profile cannot be hidden while it has confirmed edges (withdraw them first) and edges are
---   confirmed only between visible profiles. An advisory lock per discipline serializes it.
+--   confirmed only between visible profiles (hiding and confirming share a lock per person). An
+--   advisory lock per discipline serializes confirmations.
 -- * Nothing here writes rank_record or promotion: a promoted_by edge is a statement two people
 --   confirm, not a rank granted on the platform.
 -- * Policies never read lineage_edge from lineage_profile or the other way round in a cycle:
@@ -98,6 +99,13 @@ CREATE TABLE lineage_source (
 );
 CREATE INDEX lineage_source_edge ON lineage_source (edge_id, created_at);
 
+-- Hiding a profile and confirming one of its edges serialize on this lock (a row lock on the
+-- other person's profile is not available: RLS lets only the holder lock it).
+CREATE FUNCTION app.lineage_lock_profile(identity uuid) RETURNS void LANGUAGE sql AS $$
+  SELECT pg_advisory_xact_lock(hashtextextended('lineage_profile:' || identity::text, 0))
+$$;
+GRANT EXECUTE ON FUNCTION app.lineage_lock_profile(uuid) TO mas_runtime;
+
 -- Profiles: adults only; never hidden while confirmed edges hang from them.
 CREATE FUNCTION app.lineage_profile_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -118,11 +126,15 @@ BEGIN
   IF NEW.version <> OLD.version + 1 THEN
     RAISE EXCEPTION 'lineage profile version must increment' USING ERRCODE = 'check_violation';
   END IF;
-  IF OLD.visible AND NOT NEW.visible AND EXISTS (
-       SELECT 1 FROM lineage_edge e WHERE e.status = 'confirmed'
-          AND NEW.identity_id IN (e.teacher_identity_id, e.student_identity_id)) THEN
-    RAISE EXCEPTION 'withdraw confirmed lineage before hiding the profile'
-      USING ERRCODE = 'check_violation';
+  IF OLD.visible AND NOT NEW.visible THEN
+    -- Same lock a confirmation takes for each end: whichever commits first, the other sees it
+    -- (each query below takes a fresh snapshot, READ COMMITTED).
+    PERFORM app.lineage_lock_profile(NEW.identity_id);
+    IF EXISTS (SELECT 1 FROM lineage_edge e WHERE e.status = 'confirmed'
+                  AND NEW.identity_id IN (e.teacher_identity_id, e.student_identity_id)) THEN
+      RAISE EXCEPTION 'withdraw confirmed lineage before hiding the profile'
+        USING ERRCODE = 'check_violation';
+    END IF;
   END IF;
   RETURN NEW;
 END $$;
@@ -209,6 +221,9 @@ BEGIN
              AND NEW.teacher_confirmed_at IS NOT DISTINCT FROM OLD.teacher_confirmed_at)) THEN
       RAISE EXCEPTION 'only the other person confirms' USING ERRCODE = 'insufficient_privilege';
     END IF;
+    -- Locks both ends (in a fixed order) against a concurrent hide, then checks visibility.
+    PERFORM app.lineage_lock_profile(least(OLD.teacher_identity_id, OLD.student_identity_id));
+    PERFORM app.lineage_lock_profile(greatest(OLD.teacher_identity_id, OLD.student_identity_id));
     IF NOT app.lineage_profiles_visible(OLD.teacher_identity_id, OLD.student_identity_id) THEN
       RAISE EXCEPTION 'both people need a visible lineage profile'
         USING ERRCODE = 'check_violation';
