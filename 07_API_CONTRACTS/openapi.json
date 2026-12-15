@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.19.0",
-    "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections. E01-02 adds prior martial history: self-declared claims with evidence, shared per academy and attested by teaching staff (testimony, verification, certification) with computed trust levels."
+    "version": "0.20.0",
+    "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections. E01-02 adds prior martial history: self-declared claims with evidence, shared per academy and attested by teaching staff (testimony, verification, certification) with computed trust levels. E01-02 part 2 adds collaborative lineage: opt-in adult profiles, teacher-student statements confirmed by both people, with sources, no cycles, explorable by anyone signed in."
   },
   "servers": [
     {
@@ -11211,6 +11211,1032 @@
           }
         ]
       }
+    },
+    "/v1/me/lineage": {
+      "get": {
+        "operationId": "getMyLineage",
+        "x-implementation": "nest",
+        "summary": "getMyLineage",
+        "description": "The caller's lineage profile and every statement they are an end of, in any state.",
+        "parameters": [
+          {
+            "name": "identity_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Identity the caller acts for; defaults to their own."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profile and statements",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyLineage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/me/lineage/profile": {
+      "put": {
+        "operationId": "saveLineageProfile",
+        "x-implementation": "nest",
+        "summary": "saveLineageProfile",
+        "description": "Creates or changes the caller's lineage profile. Adults only. Hiding it needs every confirmed statement withdrawn first.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageProfile"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid, a minor, or confirmed statements still hang from it",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "display_name"
+                ],
+                "properties": {
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "visible": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/lineage/edges": {
+      "post": {
+        "operationId": "proposeLineageEdge",
+        "x-implementation": "nest",
+        "summary": "proposeLineageEdge",
+        "description": "Proposes a teacher-student statement with another visible profile. The proposing end counts as confirmed; the other end confirms or rejects. Retry with the same edge_id returns 200.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Proposed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already there (retry)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No visible lineage profile for the counterpart",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Edge id used differently, or the same statement is already live",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid shape, unknown rank, dates out of range, or a hidden profile",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "edge_id",
+                  "counterpart_identity_id",
+                  "my_side",
+                  "relation"
+                ],
+                "properties": {
+                  "edge_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "counterpart_identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "my_side": {
+                    "type": "string",
+                    "enum": [
+                      "teacher",
+                      "student"
+                    ]
+                  },
+                  "discipline_code": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,31}$",
+                    "default": "bjj"
+                  },
+                  "relation": {
+                    "type": "string",
+                    "enum": [
+                      "trained_under",
+                      "promoted_by"
+                    ]
+                  },
+                  "started_on": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "trained_under only."
+                  },
+                  "ended_on": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "trained_under only."
+                  },
+                  "scheme_code": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,31}$",
+                    "description": "promoted_by: required."
+                  },
+                  "level_code": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,31}$",
+                    "description": "promoted_by: required."
+                  },
+                  "promoted_on": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "promoted_by only."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/lineage/edges/{id}/confirm": {
+      "post": {
+        "operationId": "confirmLineageEdge",
+        "x-implementation": "nest",
+        "summary": "confirmLineageEdge",
+        "description": "The end that has not confirmed yet confirms. Fails if it would make someone, through confirmed statements, their own teacher.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of its two people",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not pending, a hidden profile, or it would close a cycle",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/lineage/edges/{id}/reject": {
+      "post": {
+        "operationId": "rejectLineageEdge",
+        "x-implementation": "nest",
+        "summary": "rejectLineageEdge",
+        "description": "The end that has not confirmed yet rejects a pending statement.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of its two people",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not pending",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/lineage/edges/{id}/withdraw": {
+      "post": {
+        "operationId": "withdrawLineageEdge",
+        "x-implementation": "nest",
+        "summary": "withdrawLineageEdge",
+        "description": "Who proposed withdraws a pending statement; either end withdraws a confirmed one.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of its two people",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Already closed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expected_version"
+                ],
+                "properties": {
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/lineage/edges/{id}/sources": {
+      "post": {
+        "operationId": "addLineageSource",
+        "x-implementation": "nest",
+        "summary": "addLineageSource",
+        "description": "One of the statement's two people backs it with an https link or a citation. At most 10. Retry with the same source_id returns 200.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Already there (retry)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageEdge"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of its two people",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid source, closed statement, or 10 already",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_id",
+                  "kind"
+                ],
+                "properties": {
+                  "source_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "identity_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "link",
+                      "citation"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "pattern": "^https://"
+                  },
+                  "citation": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 300
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/lineage/edges/{id}/sources/{sourceId}": {
+      "delete": {
+        "operationId": "removeLineageSource",
+        "x-implementation": "nest",
+        "summary": "removeLineageSource",
+        "description": "Only whoever added a source removes it.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed"
+          },
+          "404": {
+            "description": "Source not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lineage/profiles": {
+      "get": {
+        "operationId": "searchLineageProfiles",
+        "x-implementation": "nest",
+        "summary": "searchLineageProfiles",
+        "description": "Visible lineage profiles whose name contains q (case-insensitive, wildcards literal). At most 20.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/LineagePerson"
+                      },
+                      "maxItems": 20
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "q must have 2-60 characters",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/lineage/{identityId}": {
+      "get": {
+        "operationId": "getLineageGraph",
+        "x-implementation": "nest",
+        "summary": "getLineageGraph",
+        "description": "Confirmed lineage around a visible profile (or the caller's own): teachers up to `up` levels and students down to `down` levels.",
+        "parameters": [
+          {
+            "name": "identityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "discipline",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{1,31}$",
+              "default": "bjj"
+            },
+            "description": "Discipline."
+          },
+          {
+            "name": "up",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6,
+              "default": 4
+            },
+            "description": "Levels of teachers."
+          },
+          {
+            "name": "down",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "default": 2
+            },
+            "description": "Levels of students."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lineage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineageGraph"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No visible lineage profile",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid query",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed for this identity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -14532,6 +15558,332 @@
               "$ref": "#/components/schemas/HistoryClaim"
             },
             "maxItems": 200
+          }
+        }
+      },
+      "LineagePerson": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identity_id",
+          "display_name"
+        ],
+        "properties": {
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120,
+            "description": "As the person published it. Null only for the two ends of a statement whose other end has since hidden their profile."
+          }
+        }
+      },
+      "LineageProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "D02-07: opt-in lineage profile of an adult. Minors never have one.",
+        "required": [
+          "identity_id",
+          "display_name",
+          "visible",
+          "version",
+          "updated_at"
+        ],
+        "properties": {
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "visible": {
+            "type": "boolean",
+            "description": "Visible profiles can be searched and appear in the lineage. Cannot be hidden while confirmed statements hang from it."
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LineageSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "kind",
+          "url",
+          "citation",
+          "label",
+          "added_by_identity",
+          "created_at"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "link",
+              "citation"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Links: an https page. Never fetched by the platform."
+          },
+          "citation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "added_by_identity": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LineageEdge": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "A teacher-student statement in one discipline. Confirmed only when both people confirm it. Never a rank granted on the platform.",
+        "required": [
+          "edge_id",
+          "discipline_code",
+          "relation",
+          "teacher",
+          "student",
+          "started_on",
+          "ended_on",
+          "rank",
+          "promoted_on",
+          "status",
+          "trust",
+          "proposed_by_identity",
+          "teacher_confirmed",
+          "student_confirmed",
+          "my_side",
+          "sources",
+          "version",
+          "created_at",
+          "closed_at"
+        ],
+        "properties": {
+          "edge_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "trained_under",
+              "promoted_by"
+            ]
+          },
+          "teacher": {
+            "$ref": "#/components/schemas/LineagePerson"
+          },
+          "student": {
+            "$ref": "#/components/schemas/LineagePerson"
+          },
+          "started_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "ended_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "rank": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "scheme_code",
+                  "level_code"
+                ],
+                "properties": {
+                  "scheme_code": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,31}$"
+                  },
+                  "level_code": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,31}$"
+                  }
+                }
+              }
+            ]
+          },
+          "promoted_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed",
+              "rejected",
+              "withdrawn"
+            ]
+          },
+          "trust": {
+            "type": "string",
+            "enum": [
+              "unconfirmed",
+              "confirmed",
+              "sourced"
+            ],
+            "description": "unconfirmed unless both people confirmed; sourced when confirmed and backed by at least one source."
+          },
+          "proposed_by_identity": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "teacher_confirmed": {
+            "type": "boolean"
+          },
+          "student_confirmed": {
+            "type": "boolean"
+          },
+          "my_side": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "teacher",
+              "student",
+              null
+            ],
+            "description": "Which end the caller acts for, if any."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineageSource"
+            },
+            "maxItems": 10
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "MyLineage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "identity_id",
+          "profile",
+          "edges"
+        ],
+        "properties": {
+          "identity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "profile": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/LineageProfile"
+              }
+            ]
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineageEdge"
+            },
+            "maxItems": 1050,
+            "description": "Every live (pending or confirmed) statement the identity is an end of, up to 1000, then the 50 most recent rejected or withdrawn ones."
+          }
+        }
+      },
+      "LineageGraph": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root",
+          "discipline_code",
+          "edges"
+        ],
+        "properties": {
+          "root": {
+            "$ref": "#/components/schemas/LineagePerson"
+          },
+          "discipline_code": {
+            "type": "string"
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LineageEdge"
+            },
+            "maxItems": 500,
+            "description": "Confirmed statements only, up to `up` levels of teachers and `down` levels of students."
           }
         }
       }
