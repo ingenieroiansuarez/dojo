@@ -13,7 +13,14 @@ import {
 } from '../../../../lib/progress';
 import { sessionToken } from '../../../../lib/session';
 import { DecisionForms } from '../components';
-import { attestClaim, closeGoal, createGoal, proposePromotion, validateSparring } from '../actions';
+import {
+  attestClaim,
+  closeGoal,
+  createGoal,
+  issueCredential,
+  proposePromotion,
+  validateSparring,
+} from '../actions';
 import { CompetitionView } from '../../../diario/competition';
 import { MediaList } from '../../../diario/media';
 import type { JournalEntry } from '../../../../lib/journal';
@@ -152,6 +159,14 @@ export default async function StudentDetail({
                   promotion={x}
                   back="student"
                 />
+              ) : null}
+              {x.status === 'approved' && x.credential_id ? <> · {t(lang, 'cred.issued')}</> : null}
+              {x.status === 'approved' && !x.credential_id && isMaster ? (
+                <form action={issueCredential}>
+                  {hidden}
+                  <input type="hidden" name="promotion_id" value={x.promotion_id} />
+                  <button type="submit">{t(lang, 'cred.issue')}</button>
+                </form>
               ) : null}
             </li>
           ))}

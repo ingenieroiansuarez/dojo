@@ -55,6 +55,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm test
+      - name: Ephemeral credential issuer key for this run (E01-03; never stored)
+        run: node packages/vc/bin/keygen.js >> "$GITHUB_ENV"
       - name: Handoff simulator tests (18_TESTING)
         run: python -m unittest discover -s 18_TESTING -v
       - name: Migrate (twice, must be idempotent) and seed synthetic data

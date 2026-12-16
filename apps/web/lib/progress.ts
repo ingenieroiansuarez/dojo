@@ -25,6 +25,8 @@ export interface Promotion extends Rank {
   decided_at: string | null;
   reject_reason: string | null;
   version: number;
+  /** Verifiable credential issued for it (E01-03), if any. */
+  credential_id: string | null;
 }
 
 export interface Goal {

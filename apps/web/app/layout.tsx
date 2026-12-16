@@ -37,6 +37,10 @@ input,select,button{font:inherit;min-height:${TOKENS.touchTargetMin}px}
 .mas-media audio{width:100%}
 .mas-trust{display:inline-block;padding:0 ${TOKENS.spacing[2]}px;border-radius:${TOKENS.radius[3]}px;border:1px solid var(--mas-muted);font-size:0.875em}
 .mas-trust-verified,.mas-trust-certified,.mas-trust-sourced{border-color:var(--mas-accent);font-weight:600}
+.mas-verify{border:2px solid var(--mas-muted);border-radius:${TOKENS.radius[2]}px;padding:${TOKENS.spacing[3]}px;margin:${TOKENS.spacing[3]}px 0}
+.mas-verify-verified{border-color:var(--mas-accent)}
+.mas-verify-invalid{border-style:dashed;border-color:var(--mas-text)}
+.mas-code{width:100%;font-family:monospace}
 .mas-qr{width:min(320px,100%);background:#fff;padding:${TOKENS.spacing[3]}px;border-radius:${TOKENS.radius[2]}px}
 .mas-qr svg{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

@@ -22,6 +22,12 @@ import {
   MyHistoryClaimsController,
   StaffHistoryClaimsController,
 } from './history/history-claims.controller';
+import {
+  CredentialSigner,
+  IssueCredentialController,
+  IssuerKeysController,
+  MyCredentialsController,
+} from './credentials/credentials.controller';
 import { DisciplinesController } from './disciplines/disciplines.controller';
 import { AffiliationsController } from './affiliations/affiliations.controller';
 import { AuthGuard } from './auth/auth.guard';
@@ -87,6 +93,9 @@ export class AppModule implements NestModule {
         StaffHistoryClaimsController,
         MyLineageController,
         LineageController,
+        IssueCredentialController,
+        MyCredentialsController,
+        IssuerKeysController,
         CheckInController,
       ],
       providers: [
@@ -96,6 +105,7 @@ export class AppModule implements NestModule {
         IdempotencyService,
         AuditService,
         OutboxService,
+        CredentialSigner,
         {
           provide: StorageService,
           useFactory: () => new StorageService(config.storageDir, config.storageSigningSecret),

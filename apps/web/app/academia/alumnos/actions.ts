@@ -122,6 +122,18 @@ export async function decidePromotion(form: FormData): Promise<void> {
   );
 }
 
+/** E01-03: a master issuer signs an approved graduation as a verifiable credential (idempotent). */
+export async function issueCredential(form: FormData): Promise<void> {
+  const t = await token();
+  const { tenantId, affiliationId } = ids(form);
+  const promotionId = field(form, 'promotion_id');
+  if (!UUID.test(promotionId))
+    redirect(`${studentPath(tenantId, affiliationId)}&r=error:Invalid%20body`);
+  await write(studentPath(tenantId, affiliationId), () =>
+    api(`/v1/promotions/${promotionId}/credential`, { method: 'POST', token: t, tenantId }),
+  );
+}
+
 /** US05: the academy confirms a sparring entry the student shared, as it is now. */
 export async function validateSparring(form: FormData): Promise<void> {
   const t = await token();

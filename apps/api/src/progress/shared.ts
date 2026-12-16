@@ -27,6 +27,8 @@ export interface Promotion extends Rank {
   decided_at: string | null;
   reject_reason: string | null;
   version: number;
+  /** The verifiable credential issued for it (E01-03), if any. */
+  credential_id: string | null;
 }
 
 export interface Goal {
@@ -63,8 +65,9 @@ export async function loadPromotions(
             a.name AS academy_name, p.discipline_code, p.evaluation_id, p.scheme_code, p.level_code,
             p.stripes, p.status, p.from_scheme_code, p.from_level_code, p.from_stripes,
             p.proposed_by = $${params.length + 1} AS proposed_by_me, p.proposed_at, p.decided_at,
-            p.reject_reason, p.version
+            p.reject_reason, p.version, cr.id AS credential_id
        FROM promotion p
+       LEFT JOIN credential cr ON cr.promotion_id = p.id
        JOIN affiliation af ON af.id = p.affiliation_id
        JOIN academy a ON a.id = af.academy_id
        JOIN martial_identity mi ON mi.id = p.identity_id
