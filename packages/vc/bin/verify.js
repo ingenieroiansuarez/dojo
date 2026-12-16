@@ -78,7 +78,10 @@ async function main(argv) {
     keys = bundle.issuerKeys;
     keysSource = 'bundle';
   }
-  if (registries === undefined && bundle) registries = bundle.anchorRegistries;
+  // Bundle registries are trusted only together with bundle keys (and flagged below). An external
+  // trust source (--keys, --keys-url) without anchorRegistries leaves anchoring unavailable: the
+  // holder could otherwise pair a made-up proof with their own registry and RPC.
+  if (registries === undefined && keysSource === 'bundle') registries = bundle.anchorRegistries;
   const result = await verifyCredential(credential, {
     trustedKeys: keys ?? null,
     anchorProof: bundle?.anchor,
@@ -92,8 +95,8 @@ async function main(argv) {
   console.log(JSON.stringify({ ...result, keysSource: keysSource ?? 'none' }, null, 2));
   if (keysSource === 'bundle' && result.status === 'VERIFIED') {
     console.error(
-      'note: the issuer keys came from the bundle itself. Compare them with the list the issuer ' +
-        'publishes (issuerKeysUrl) before trusting this result.',
+      'note: the issuer keys and anchor registries came from the bundle itself. Compare them ' +
+        'with the list the issuer publishes (issuerKeysUrl) before trusting this result.',
     );
   }
   process.exit({ VERIFIED: 0, INVALID: 1, UNKNOWN: 2 }[result.status]);

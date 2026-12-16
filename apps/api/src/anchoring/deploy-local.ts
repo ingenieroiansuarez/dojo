@@ -45,17 +45,51 @@ export async function deployLocalRegistry(
   throw new Error('registry deployment not mined');
 }
 
-/** Retires the active registry (kept as history) and publishes this one. Owner connection. */
+export type PublishOutcome = 'published' | 'already_active' | 'address_retired';
+
+/**
+ * Publishes a freshly deployed registry and retires the active one (kept as history). Owner
+ * connection. After a local chain reset, Anvil redeploys at the same address (same account,
+ * nonce 0): if that address is the active registry, nothing changes and the worker re-anchors its
+ * vanished roots there; if it is a retired one, the caller deploys again to get a new address.
+ */
 export async function publishLocalRegistry(
   db: ClientBase,
   registry: { network: string; contract: string },
   rpcUrl: string,
   environment: string,
-): Promise<void> {
+): Promise<PublishOutcome> {
+  const known = (
+    await db.query<{ retired_at: Date | null }>(
+      'SELECT retired_at FROM anchor_registry WHERE network = $1 AND contract = $2',
+      [registry.network, registry.contract],
+    )
+  ).rows[0];
+  if (known) return known.retired_at ? 'address_retired' : 'already_active';
   await db.query('UPDATE anchor_registry SET retired_at = now() WHERE retired_at IS NULL');
   await db.query(
     `INSERT INTO anchor_registry (network, contract, kind, rpc_url, environment)
      VALUES ($1, $2, 'local', $3, $4)`,
     [registry.network, registry.contract, rpcUrl, environment],
   );
+  return 'published';
+}
+
+/** Deploys until the address is not a retired registry (at most a few tries), then publishes. */
+export async function deployAndPublishLocal(
+  db: ClientBase,
+  rpcUrl: string,
+  publicRpcUrl: string,
+  environment: string,
+): Promise<{
+  network: string;
+  contract: string;
+  outcome: Exclude<PublishOutcome, 'address_retired'>;
+}> {
+  for (let i = 0; i < 5; i++) {
+    const registry = await deployLocalRegistry(rpcUrl);
+    const outcome = await publishLocalRegistry(db, registry, publicRpcUrl, environment);
+    if (outcome !== 'address_retired') return { ...registry, outcome };
+  }
+  throw new Error('every new deployment landed on a retired registry address');
 }

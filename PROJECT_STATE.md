@@ -702,13 +702,14 @@ Hecho:
 - CI: el job de integración instala Foundry, compila el contrato y corre las pruebas con Anvil (en CI fallan si falta Anvil; localmente se saltan con aviso).
 
 Evidencia:
-- `packages/vc`: 35 pruebas (antes 18), con implementación de referencia independiente en `node:crypto` y RPC simulado.
-- `anchoring.int-spec.ts` (4, Anvil real): lote de 2 credenciales (alumno y menor vía acudiente), confirmaciones, input on-chain mínimo, VERIFIED anclada; nonce alterado, contrato ajeno, RPC caído; rotación de registro (la prueba vieja sigue verificando) y reorg simulado con `evm_snapshot/evm_revert` (INVALID mientras falta la raíz, se reancla con el mismo batch id y vuelve a VERIFIED); guardas de la base y permisos del worker.
+- `packages/vc`: 36 pruebas (antes 18), con implementación de referencia independiente en `node:crypto` y RPC simulado.
+- `anchoring.int-spec.ts` (5, Anvil real): lote de 2 credenciales (alumno y menor vía acudiente), confirmaciones, input on-chain mínimo, VERIFIED anclada; nonce alterado, contrato ajeno, RPC caído; rotación de registro (la prueba vieja sigue verificando) y reorg simulado con `evm_snapshot/evm_revert` (INVALID mientras falta la raíz, se reancla con el mismo batch id y vuelve a VERIFIED); guardas de la base y permisos del worker.
 - `pnpm test:integration` → 151/151. `forge test` → 8/8 (Foundry 1.5.1 y solc 0.8.24 bajados de GitHub). `format:check`, `lint`, `typecheck`, `test`, `build` → OK.
 - Recorrido en Chromium con Anvil, API, worker y web: el maestro emite, el worker ancla, `/credenciales` dice "Anclada", `/verificar` → "Verificada" con "cadena local de simulación" y el hash de la transacción; con el nonce alterado → "No válida" (`anchor_path_invalid`). `mas-vc-verify` → VERIFIED, con RPC caído → UNKNOWN (exit 2).
 - Arreglo de paso: `history.int-spec.ts` comparaba con la fecha UTC y fallaba entre las 19:00 y las 24:00 de Bogotá; ahora usa la zona de la demo.
 
+- Revisión de Codex (3 hallazgos, corregidos): el CLI ya no confía en los registros que trae el paquete cuando las llaves vienen de `--keys`/`--keys-url` (un titular podía emparejar una prueba inventada con su propio RPC); el worker relee el registro activo en cada vuelta (`AnchorRuntime`), así sigue una rotación sin reiniciarse; `anchor:local` tolera redesplegar en la misma dirección tras reiniciar Anvil (si es la activa la conserva, si es una retirada vuelve a desplegar). Prueba nueva con `anvil_reset` y el mismo worker.
+
 Deuda:
 - Base Sepolia real y benchmark (gate de testnet: tx en explorador). Necesita decisión de Ian, billetera de faucet y acceso de red (este entorno bloquea los RPC públicos).
 - Evento `credential.anchored` del catálogo: no se emite aún (el worker no escribe al outbox y no hay consumidor).
-- Un worker ya iniciado no ve una rotación de registro hasta reiniciarse.

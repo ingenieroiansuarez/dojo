@@ -14,11 +14,9 @@ import request from 'supertest';
 import data from '../../src/demo/demo-data.json';
 import { AnchorWorker, DEFAULT_ANCHOR_OPTIONS } from '../../src/anchoring/anchor-worker';
 import { JsonRpcAnchorChain } from '../../src/anchoring/chain';
-import {
-  deployLocalRegistry,
-  publishLocalRegistry,
-  REGISTRY_ARTIFACT,
-} from '../../src/anchoring/deploy-local';
+import { loadAnchoringConfig } from '../../src/anchoring/config';
+import { AnchorRuntime } from '../../src/anchoring/runtime';
+import { deployAndPublishLocal, REGISTRY_ARTIFACT } from '../../src/anchoring/deploy-local';
 import { asOwner, asRuntime, createTestApp, persona, TENANT_A } from './helpers';
 
 /**
@@ -83,11 +81,12 @@ describeChain('E01-04 anchoring credentials in Merkle batches (local Anvil)', ()
       lookupRoot: (reg, batchId) => readAnchoredRoot(reg, rpcUrl, batchId),
     });
   };
+  // A registry left by an earlier local run at the same address stays active and is not ours to
+  // clean up; only registries this suite publishes are removed afterwards.
   const publish = async () => {
-    const deployed = await deployLocalRegistry(rpcUrl);
-    await asOwner((c) => publishLocalRegistry(c, deployed, rpcUrl, 'test'));
-    registries.push(deployed.contract);
-    registry = { ...deployed, kind: 'local', rpcUrl };
+    const deployed = await asOwner((c) => deployAndPublishLocal(c, rpcUrl, rpcUrl, 'test'));
+    if (deployed.outcome === 'published') registries.push(deployed.contract);
+    registry = { network: deployed.network, contract: deployed.contract, kind: 'local', rpcUrl };
   };
 
   beforeAll(async () => {
@@ -347,6 +346,49 @@ describeChain('E01-04 anchoring credentials in Merkle batches (local Anvil)', ()
     expect((await verifyBundle(await exportAs('demo-student', credentials[0]!))).status).toBe(
       'VERIFIED',
     );
+  });
+
+  it('a running worker follows rotations and a chain reset without a restart', async () => {
+    const runtime = new AnchorRuntime(
+      pool,
+      loadAnchoringConfig({
+        CREDENTIAL_ANCHORING: 'local',
+        ANCHOR_RPC_URL: rpcUrl,
+        ANCHOR_BATCH_WAIT_MS: '0',
+        ANCHOR_CONFIRMATIONS: '1',
+      }),
+    );
+    const before = await batchOf(credentials[0]!);
+    // The same runtime instance, before and after a rotation.
+    await runtime.runOnce();
+    await publish();
+    expect((await runtime.runOnce())?.requeued).toBe(1);
+    await runtime.runOnce();
+    expect(await batchOf(credentials[0]!)).toMatchObject({
+      id: before.id,
+      status: 'anchored',
+      contract: registry.contract,
+    });
+
+    // Local chain reset: Anvil forgets everything and redeploys reuse the addresses of the first
+    // deployments (same account, nonce 0, 1, ...). Publishing must neither fail on the primary
+    // key nor revive a retired registry: retired addresses are skipped, the active one is kept.
+    await rpc('anvil_reset', []);
+    const retired = (
+      await asOwner((c) =>
+        c.query('SELECT contract FROM anchor_registry WHERE retired_at IS NOT NULL'),
+      )
+    ).rows.map((r) => r.contract as string);
+    const again = await asOwner((c) => deployAndPublishLocal(c, rpcUrl, rpcUrl, 'test'));
+    expect(retired).not.toContain(again.contract);
+    if (again.outcome === 'published') registries.push(again.contract);
+    registry = { network: again.network, contract: again.contract, kind: 'local', rpcUrl };
+    expect(await readAnchoredRoot(registry, rpcUrl, before.id)).toBeNull();
+    expect((await runtime.runOnce())?.requeued).toBe(1);
+    await runtime.runOnce();
+    await runtime.runOnce();
+    expect(await readAnchoredRoot(registry, rpcUrl, before.id)).toBe(before.root);
+    expect((await batchOf(credentials[0]!)).status).toBe('anchored');
   });
 
   it('the database keeps batches honest and the worker blind to documents', async () => {

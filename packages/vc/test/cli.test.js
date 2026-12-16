@@ -64,3 +64,63 @@ test('the CLI verifies an exported bundle offline and flags tampering', async ()
 
   assert.equal(run().code, 64);
 });
+
+test('the CLI never trusts bundle registries next to pinned keys', async () => {
+  const signer = await vc.signerFromSeed(vc.generateSeed());
+  const credential = await vc.createProof(
+    {
+      '@context': [vc.VC_V2_CONTEXT],
+      type: ['VerifiableCredential'],
+      issuer: { id: signer.did },
+      validFrom: '2026-12-01T00:00:00Z',
+      credentialSubject: { id: 'urn:uuid:3f2c1d4e-5b6a-4789-8abc-def012345678' },
+    },
+    signer,
+    { created: '2026-12-01T00:00:00Z' },
+  );
+  const key = {
+    verificationMethod: signer.verificationMethod,
+    publicKeyMultibase: signer.publicKeyMultibase,
+    activeFrom: '2026-01-01T00:00:00Z',
+  };
+  const digest = await vc.credentialDigest(credential);
+  const nonce = vc.newNonce();
+  const root = await vc.merkleLeaf(nonce, digest);
+  const contract = '0x' + '77'.repeat(20);
+  // A made-up proof plus a registry of the holder's own choosing (unreachable RPC here).
+  const bundle = {
+    format: 'mas-credential-bundle/1',
+    credential,
+    issuerKeys: [key],
+    anchor: {
+      scheme: vc.ANCHOR_SCHEME,
+      batchId: vc.newBatchId(),
+      nonce,
+      digest,
+      path: [],
+      root,
+      chain: {
+        network: 'eip155:31337',
+        kind: 'local',
+        contract,
+        txHash: '0x' + 'ab'.repeat(32),
+        blockNumber: 1,
+      },
+    },
+    anchorRegistries: [
+      { network: 'eip155:31337', kind: 'local', contract, rpcUrl: 'http://127.0.0.1:9' },
+    ],
+    instructions: {},
+  };
+  const dir = mkdtempSync(path.join(tmpdir(), 'mas-vc-'));
+  const file = path.join(dir, 'bundle.json');
+  const keys = path.join(dir, 'keys.json');
+  writeFileSync(file, JSON.stringify(bundle));
+  writeFileSync(keys, JSON.stringify({ keys: [key] }));
+  const pinned = run(file, '--keys', keys);
+  assert.equal(pinned.code, 2);
+  assert.deepEqual(pinned.out.reasons, ['anchor_registries_unavailable']);
+  // With a pinned list that names the registry, the lookup is attempted (and fails: UNKNOWN).
+  writeFileSync(keys, JSON.stringify({ keys: [key], anchorRegistries: bundle.anchorRegistries }));
+  assert.deepEqual(run(file, '--keys', keys).out.reasons, ['anchor_lookup_unavailable']);
+});

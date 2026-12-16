@@ -1,7 +1,6 @@
 import { Pool } from 'pg';
-import { activeRegistry, AnchorWorker } from './anchoring/anchor-worker';
-import { JsonRpcAnchorChain } from './anchoring/chain';
 import { loadAnchoringConfig } from './anchoring/config';
+import { AnchorRuntime } from './anchoring/runtime';
 import { simulatedNotifications } from './outbox/consumers';
 import { DEFAULT_RELAY_OPTIONS, OutboxRelay } from './outbox/outbox-relay';
 
@@ -18,23 +17,7 @@ async function main(): Promise<void> {
   const pool = new Pool({ connectionString: url, max: 2 });
   const log = (line: string) => process.stdout.write(`${line}\n`);
   const relay = new OutboxRelay(pool, [simulatedNotifications(log)], DEFAULT_RELAY_OPTIONS);
-  const anchoring = loadAnchoringConfig();
-  let anchorWorker: AnchorWorker | null = null;
-  const ensureAnchorWorker = async (): Promise<AnchorWorker | null> => {
-    if (anchoring.mode === 'off' || anchorWorker) return anchorWorker;
-    const registry = await activeRegistry(pool);
-    if (!registry || registry.kind !== 'local') return null;
-    const chain = await JsonRpcAnchorChain.local(registry, anchoring.rpcUrl!);
-    anchorWorker = new AnchorWorker(pool, chain, anchoring.options);
-    log(
-      JSON.stringify({
-        ts: new Date().toISOString(),
-        msg: 'anchoring_on',
-        network: registry.network,
-      }),
-    );
-    return anchorWorker;
-  };
+  const anchoring = new AnchorRuntime(pool, loadAnchoringConfig(), log);
 
   let stopping = false;
   const stop = () => {
@@ -59,8 +42,7 @@ async function main(): Promise<void> {
       );
     }
     try {
-      const worker = await ensureAnchorWorker();
-      const counts = worker ? await worker.runOnce() : null;
+      const counts = await anchoring.runOnce();
       if (counts && Object.values(counts).some((n) => n > 0)) {
         log(JSON.stringify({ ts: new Date().toISOString(), msg: 'anchor_batch', ...counts }));
       }

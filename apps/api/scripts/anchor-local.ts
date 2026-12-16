@@ -10,7 +10,7 @@
  * re-anchors earlier batches on the new registry under the same batch ids.
  */
 import { Client } from 'pg';
-import { deployLocalRegistry, publishLocalRegistry } from '../src/anchoring/deploy-local';
+import { deployAndPublishLocal } from '../src/anchoring/deploy-local';
 
 async function main(): Promise<void> {
   const env = process.env.MAS_ENV ?? 'local';
@@ -18,27 +18,27 @@ async function main(): Promise<void> {
   const rpcUrl = process.env.ANCHOR_RPC_URL;
   const dbUrl = process.env.DATABASE_MIGRATION_URL;
   if (!rpcUrl || !dbUrl) throw new Error('ANCHOR_RPC_URL and DATABASE_MIGRATION_URL are required');
-  const registry = await deployLocalRegistry(rpcUrl);
   const db = new Client({ connectionString: dbUrl });
   await db.connect();
   try {
     await db.query('BEGIN');
-    await publishLocalRegistry(
+    const registry = await deployAndPublishLocal(
       db,
-      registry,
+      rpcUrl,
       process.env.ANCHOR_PUBLIC_RPC_URL?.trim() || rpcUrl,
       env,
     );
     await db.query('COMMIT');
+    console.log(
+      `anchor registry ${registry.contract} on ${registry.network} (${registry.outcome}; ` +
+        'local simulation, not a public network)',
+    );
   } catch (err) {
     await db.query('ROLLBACK').catch(() => undefined);
     throw err;
   } finally {
     await db.end();
   }
-  console.log(
-    `anchor registry ${registry.contract} on ${registry.network} (local simulation, not a public network)`,
-  );
 }
 
 main().catch((err: unknown) => {
