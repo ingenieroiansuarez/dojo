@@ -1,4 +1,4 @@
-import type { IssuerKey, JsonObject, VerificationResult } from '@mas/vc';
+import type { AnchorRegistry, IssuerKey, JsonObject, VerificationResult } from '@mas/vc';
 
 /** Shapes of the credential routes (07_API_CONTRACTS/openapi.json: Credential, IssuerKeys). */
 export interface Credential {
@@ -13,17 +13,19 @@ export interface Credential {
   verification_method: string;
   digest: string;
   document: JsonObject;
+  anchor_status: 'not_batched' | 'pending' | 'anchored';
 }
 
 export interface IssuerKeys {
   issuer: string | null;
   keys: IssuerKey[];
+  anchorRegistries: AnchorRegistry[];
 }
 
 export const MAX_INPUT_BYTES = 64 * 1024;
 
 export type ParsedInput =
-  | { ok: true; credential: unknown; bundleKeys: IssuerKey[] | null }
+  | { ok: true; credential: unknown; bundleKeys: IssuerKey[] | null; anchor: unknown }
   | { ok: false; error: 'empty' | 'too_big' | 'not_json' };
 
 /**
@@ -46,14 +48,16 @@ export function parseInput(text: string): ParsedInput {
     value !== null &&
     (value as { format?: unknown }).format === 'mas-credential-bundle/1'
   ) {
-    const b = value as { credential?: unknown; issuerKeys?: unknown };
+    const b = value as { credential?: unknown; issuerKeys?: unknown; anchor?: unknown };
     return {
       ok: true,
       credential: b.credential,
       bundleKeys: Array.isArray(b.issuerKeys) ? (b.issuerKeys as IssuerKey[]) : null,
+      // The proof is checked, never trusted: only the issuer's published registries count.
+      anchor: b.anchor,
     };
   }
-  return { ok: true, credential: value, bundleKeys: null };
+  return { ok: true, credential: value, bundleKeys: null, anchor: undefined };
 }
 
 /** True when the bundle carries a key the issuer does not publish (a warning, not a verdict). */

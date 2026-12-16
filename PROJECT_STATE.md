@@ -681,3 +681,34 @@ Deuda:
 - MFA del maestro emisor (pendiente de ADR-010) y KMS/HSM para producción.
 - Contexto JSON-LD propio publicado (hoy los términos caen en el `@vocab` de VC 2.0).
 - Estado/revocación (E01-05), anclaje (E01-04), PDF/QR (E01-05) y pantalla móvil.
+
+## Sesión 2026-12-16 · E01-04 parte 1: anclaje en lotes Merkle contra cadena local (rama `claude/project-thread-uxpjk2`)
+E01-04 sigue READY: esta parte deja listo todo lo que no necesita red pública. Falta la transacción real en Base Sepolia y el benchmark contra Polygon Amoy, que esperan la decisión de Ian (librería de firma o `cast` desde Actions) y una billetera nueva con fondos de faucet oficial. Nada aquí se presenta como blockchain pública: la cadena es Anvil local y la interfaz lo dice.
+
+Decisiones de diseño (dentro de `08_BLOCKCHAIN/design.md` y D08-07):
+- Hoja = SHA-256(0x00 ‖ nonce aleatorio de 256 bits ‖ digest JCS de la credencial firmada); nodo = SHA-256(0x01 ‖ izq ‖ der); un nodo impar sube sin cambios. Esquema `mas-merkle-sha256/1`.
+- Lotes sin tenant (mezclan academias, más multitud por raíz), orden barajado y batch id aleatorio. En cadena solo selector, batch id y raíz (verificado leyendo el input de la transacción).
+- Registros (`anchor_registry`) con historial como las llaves del emisor: el verificador solo acepta los contratos que el emisor publica; un contrato ajeno con la misma raíz es INVALID. La base rechaza chain ids que no sean Anvil (31337) o testnets conocidas (Base Sepolia, Amoy, Sepolia).
+- Estados del lote: pending → submitted → anchored; transacción caída o revertida, raíz desaparecida (reorg, reinicio de testnet) o registro rotado → vuelve a pending con el mismo batch id, así la prueba del titular sigue valiendo. Antes de enviar se busca el evento por batch id para no anclar dos veces tras una caída.
+- Lecturas por JSON-RPC con `fetch` y sin dependencias (`packages/vc/src/rpc.ts`), así verifican el navegador y el CLI. Envío solo a Anvil con su cuenta de desarrollo desbloqueada: no existe llave privada en ningún lado. Firmar para testnet necesita secp256k1 + keccak: no se escribe a mano (design.md) y una librería requiere aprobación.
+
+Hecho:
+- `packages/vc`: `anchor.ts` (árbol, pruebas, `checkAnchor`, `credentialDigest`), `rpc.ts` (`readAnchoredRoot`, selectores), `verifyCredential` con anclaje (anchored/pending/not_anchored; manipulación o registro ajeno INVALID; cadena o lista caída UNKNOWN), CLI `mas-vc-verify --rpc`.
+- Contrato: 8 pruebas Foundry, incluida una que fija por llamada cruda los selectores y el topic que usan la API y los verificadores.
+- Migración `0019_credential_anchoring.sql`: `anchor_registry`, `anchor_batch` (raíz fija, transiciones válidas en trigger), `credential_anchor` (append-only). RLS: runtime solo lee (la prueba la ve quien puede leer la credencial); `mas_worker` lee solo `id, digest, issued_at` de credenciales.
+- Worker: `CREDENTIAL_ANCHORING=off|local` (por defecto off), lotes por tamaño o espera, confirmaciones, backoff, reconciliación. `pnpm --filter @mas/api anchor:local` despliega y publica el registro en Anvil.
+- API (OpenAPI 0.22.0): el export trae `anchor` y `anchorRegistries`; `GET /v1/credential-issuer/keys` trae `anchorRegistries`; `Credential.anchor_status`.
+- Web: `/credenciales` muestra el estado del anclaje; `/verificar` consulta la raíz desde el navegador (solo sale el batch id) y rotula "cadena local de simulación". i18n es/en/pt.
+- CI: el job de integración instala Foundry, compila el contrato y corre las pruebas con Anvil (en CI fallan si falta Anvil; localmente se saltan con aviso).
+
+Evidencia:
+- `packages/vc`: 35 pruebas (antes 18), con implementación de referencia independiente en `node:crypto` y RPC simulado.
+- `anchoring.int-spec.ts` (4, Anvil real): lote de 2 credenciales (alumno y menor vía acudiente), confirmaciones, input on-chain mínimo, VERIFIED anclada; nonce alterado, contrato ajeno, RPC caído; rotación de registro (la prueba vieja sigue verificando) y reorg simulado con `evm_snapshot/evm_revert` (INVALID mientras falta la raíz, se reancla con el mismo batch id y vuelve a VERIFIED); guardas de la base y permisos del worker.
+- `pnpm test:integration` → 151/151. `forge test` → 8/8 (Foundry 1.5.1 y solc 0.8.24 bajados de GitHub). `format:check`, `lint`, `typecheck`, `test`, `build` → OK.
+- Recorrido en Chromium con Anvil, API, worker y web: el maestro emite, el worker ancla, `/credenciales` dice "Anclada", `/verificar` → "Verificada" con "cadena local de simulación" y el hash de la transacción; con el nonce alterado → "No válida" (`anchor_path_invalid`). `mas-vc-verify` → VERIFIED, con RPC caído → UNKNOWN (exit 2).
+- Arreglo de paso: `history.int-spec.ts` comparaba con la fecha UTC y fallaba entre las 19:00 y las 24:00 de Bogotá; ahora usa la zona de la demo.
+
+Deuda:
+- Base Sepolia real y benchmark (gate de testnet: tx en explorador). Necesita decisión de Ian, billetera de faucet y acceso de red (este entorno bloquea los RPC públicos).
+- Evento `credential.anchored` del catálogo: no se emite aún (el worker no escribe al outbox y no hay consumidor).
+- Un worker ya iniciado no ve una rotación de registro hasta reiniciarse.

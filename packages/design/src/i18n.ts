@@ -646,7 +646,7 @@ const es = {
   'cred.intro':
     'Cada grado aprobado por un maestro emisor puede convertirse en una credencial firmada que cualquiera puede verificar, también sin MAS. Descárgala y guárdala: es tuya.',
   'cred.demoNote':
-    'Estas credenciales son de demostración: no tienen validez oficial, aún no están ancladas en blockchain y no tienen registro de revocación. No llevan tu nombre: el titular aparece con un identificador aleatorio.',
+    'Estas credenciales son de demostración: no tienen validez oficial ni registro de revocación, y por ahora solo se anclan en una cadena local de simulación, no en una blockchain pública. No llevan tu nombre: el titular aparece con un identificador aleatorio.',
   'cred.empty':
     'Aún no tienes credenciales. Aparecen cuando un maestro emisor firma un grado aprobado.',
   'cred.issuedOn': 'Emitida el {date}',
@@ -687,7 +687,23 @@ const es = {
   'verify.check.issuerKey': 'Llave del emisor',
   'verify.check.validity': 'Vigencia',
   'verify.check.status': 'Estado (revocación)',
-  'verify.check.anchor': 'Anclaje en blockchain',
+  'verify.check.anchor': 'Anclaje del lote',
+  'cred.anchor.label': 'Anclaje',
+  'cred.anchor.not_batched':
+    'Aún sin lote: se agrupará con otras credenciales y su raíz se anclará.',
+  'cred.anchor.pending': 'En un lote, esperando confirmación en la cadena.',
+  'cred.anchor.anchored':
+    'Anclada: la raíz de su lote está registrada en la cadena. Descárgala de nuevo para llevar la prueba.',
+  'verify.anchor.not_checked': 'no revisado',
+  'verify.anchor.not_anchored': 'el archivo no trae prueba de anclaje',
+  'verify.anchor.pending': 'en un lote, aún sin confirmar en la cadena',
+  'verify.anchor.anchored': 'la raíz del lote está en el registro del emisor',
+  'verify.anchor.mismatch': 'la prueba no coincide con la cadena',
+  'verify.anchor.unavailable': 'no pudimos consultar la cadena',
+  'verify.anchor.local':
+    'Cadena local de simulación del equipo de demostración: no es una blockchain pública.',
+  'verify.anchor.testnet': 'Red de pruebas {network}: sin valor real y puede reiniciarse.',
+  'verify.anchor.tx': 'Transacción',
 } as const;
 
 export type MessageKey = keyof typeof es;
@@ -1321,7 +1337,7 @@ const en: Catalog = {
   'cred.intro':
     'Each rank approved by a master issuer can become a signed credential anyone can verify, even without MAS. Download it and keep it: it is yours.',
   'cred.demoNote':
-    'These are demo credentials: no official standing, not anchored on a blockchain yet and no revocation registry yet. They do not carry your name: the holder appears as a random identifier.',
+    'These are demo credentials: no official standing and no revocation registry, and for now they are anchored only on a local simulation chain, not a public blockchain. They do not carry your name: the holder appears as a random identifier.',
   'cred.empty':
     'You have no credentials yet. They appear when a master issuer signs an approved rank.',
   'cred.issuedOn': 'Issued on {date}',
@@ -1362,7 +1378,22 @@ const en: Catalog = {
   'verify.check.issuerKey': 'Issuer key',
   'verify.check.validity': 'Validity',
   'verify.check.status': 'Status (revocation)',
-  'verify.check.anchor': 'Blockchain anchor',
+  'verify.check.anchor': 'Batch anchor',
+  'cred.anchor.label': 'Anchor',
+  'cred.anchor.not_batched':
+    'Not batched yet: it will be grouped with other credentials and their root anchored.',
+  'cred.anchor.pending': 'In a batch, waiting for confirmation on the chain.',
+  'cred.anchor.anchored':
+    'Anchored: its batch root is recorded on the chain. Download it again to carry the proof.',
+  'verify.anchor.not_checked': 'not checked',
+  'verify.anchor.not_anchored': 'the file has no anchor proof',
+  'verify.anchor.pending': 'in a batch, not yet confirmed on the chain',
+  'verify.anchor.anchored': 'the batch root is in the issuer registry',
+  'verify.anchor.mismatch': 'the proof does not match the chain',
+  'verify.anchor.unavailable': 'we could not query the chain',
+  'verify.anchor.local': 'Local simulation chain on the demo machine: not a public blockchain.',
+  'verify.anchor.testnet': 'Test network {network}: no real value and it may be reset.',
+  'verify.anchor.tx': 'Transaction',
 };
 
 const pt: Catalog = {
@@ -1997,7 +2028,7 @@ const pt: Catalog = {
   'cred.intro':
     'Cada graduação aprovada por um mestre emissor pode virar uma credencial assinada que qualquer pessoa pode verificar, inclusive sem o MAS. Baixe e guarde: ela é sua.',
   'cred.demoNote':
-    'Estas credenciais são de demonstração: não têm validade oficial, ainda não estão ancoradas em blockchain e não têm registro de revogação. Não levam seu nome: o titular aparece com um identificador aleatório.',
+    'Estas credenciais são de demonstração: não têm validade oficial nem registro de revogação, e por enquanto só são ancoradas em uma cadeia local de simulação, não em uma blockchain pública. Não levam seu nome: o titular aparece com um identificador aleatório.',
   'cred.empty':
     'Você ainda não tem credenciais. Elas aparecem quando um mestre emissor assina uma graduação aprovada.',
   'cred.issuedOn': 'Emitida em {date}',
@@ -2038,7 +2069,23 @@ const pt: Catalog = {
   'verify.check.issuerKey': 'Chave do emissor',
   'verify.check.validity': 'Vigência',
   'verify.check.status': 'Estado (revogação)',
-  'verify.check.anchor': 'Ancoragem em blockchain',
+  'verify.check.anchor': 'Ancoragem do lote',
+  'cred.anchor.label': 'Ancoragem',
+  'cred.anchor.not_batched':
+    'Ainda sem lote: será agrupada com outras credenciais e a raiz será ancorada.',
+  'cred.anchor.pending': 'Em um lote, aguardando confirmação na cadeia.',
+  'cred.anchor.anchored':
+    'Ancorada: a raiz do lote está registrada na cadeia. Baixe de novo para levar a prova.',
+  'verify.anchor.not_checked': 'não verificado',
+  'verify.anchor.not_anchored': 'o arquivo não traz prova de ancoragem',
+  'verify.anchor.pending': 'em um lote, ainda sem confirmação na cadeia',
+  'verify.anchor.anchored': 'a raiz do lote está no registro do emissor',
+  'verify.anchor.mismatch': 'a prova não confere com a cadeia',
+  'verify.anchor.unavailable': 'não conseguimos consultar a cadeia',
+  'verify.anchor.local':
+    'Cadeia local de simulação da máquina de demonstração: não é uma blockchain pública.',
+  'verify.anchor.testnet': 'Rede de testes {network}: sem valor real e pode ser reiniciada.',
+  'verify.anchor.tx': 'Transação',
 };
 
 export const CATALOGS: Record<Locale, Catalog> = { es, en, pt };

@@ -101,6 +101,11 @@ describe('E01-03 verifiable credentials (D08-07, D08-08, D02-14)', () => {
     await asOwner(async (c) => {
       await c.query('BEGIN');
       await c.query("SELECT set_config('app.demo_reset', 'on', true)");
+      await c.query(
+        `DELETE FROM credential_anchor WHERE credential_id IN
+           (SELECT id FROM credential WHERE promotion_id = ANY($1))`,
+        [[...promotions, seededPromotion]],
+      );
       await c.query('DELETE FROM credential WHERE promotion_id = ANY($1)', [
         [...promotions, seededPromotion],
       ]);
@@ -203,7 +208,10 @@ describe('E01-03 verifiable credentials (D08-07, D08-08, D02-14)', () => {
       .set(auth('demo-student'))
       .expect(200);
     expect(exported.headers['content-disposition']).toMatch(/attachment/);
-    expect(Object.keys(exported.body).sort()).toEqual(keysOf('CredentialBundle'));
+    // anchor appears once the worker has put the credential in a batch (E01-04).
+    expect(Object.keys(exported.body).sort()).toEqual(
+      keysOf('CredentialBundle').filter((k) => k !== 'anchor'),
+    );
     expect(exported.body.format).toBe('mas-credential-bundle/1');
     // Offline: the bundle alone is enough, and its keys match the published history.
     expect(exported.body.issuerKeys).toEqual(await publishedKeys());

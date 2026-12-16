@@ -43,6 +43,8 @@ curl -s -XPOST 127.0.0.1:3001/v1/affiliations/3a000000-0000-4000-8000-0000000000
 
 Outbox (ADR-014): `pnpm --filter @mas/api worker` publica eventos pendientes con el rol `mas_worker` (login de `DATABASE_WORKER_URL`); los consumidores de V0 son simulados. Eventos muertos: `pnpm --filter @mas/api outbox:replay <event_id> <quien> "<motivo>"` (queda en `outbox_replay`). Storage local firmado en `STORAGE_DIR` (por defecto `.data/storage`, fuera de git) con `STORAGE_SIGNING_SECRET`.
 
+Anclaje de credenciales (E01-04), simulación local: instalar Foundry (`anvil`, `forge`), luego `anvil &`, `(cd contracts && forge build)`, `pnpm --filter @mas/api anchor:local` (despliega el registro en Anvil con la cuenta de desarrollo desbloqueada y lo publica como registro activo) y `CREDENTIAL_ANCHORING=local pnpm --filter @mas/api worker`. Anvil no guarda nada al apagarse: tras reiniciarlo, repetir `anchor:local` y el worker vuelve a anclar los lotes con el mismo batch id. Las pruebas de integración de anclaje levantan su propio Anvil; sin `anvil` en el PATH se saltan localmente con aviso, y en CI fallan. Base Sepolia todavía no está disponible (falta aprobar la librería de firma y una billetera de faucet).
+
 Personas demo: `apps/api/src/demo/demo-data.json`. Todo es sintético; el login demo no es autenticación de producción (ADR-010).
 
 Estructura: `apps/api` (NestJS), `apps/web` (Next.js), `apps/mobile` (Expo), `packages/contracts` (tipos compartidos), `packages/design` (tokens, temas, i18n ES/EN/PT y modelos de navegación), `contracts/` (Solidity, solo testnet), carpetas `00_`–`21_` = handoff canónico.

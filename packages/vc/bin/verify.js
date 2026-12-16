@@ -2,15 +2,27 @@
 // Independent verifier for MAS credentials (D02-14). Needs only Node 22; no MAS server.
 //
 //   mas-vc-verify <credential-or-bundle.json> [--keys <issuer-keys.json> | --keys-url <url>]
+//                 [--rpc <json-rpc-url>]
+//
+// A bundle may carry an anchor proof (E01-04). It is checked against the registry's root, read
+// over JSON-RPC from --rpc or from the registry's published rpcUrl; no RPC means UNKNOWN.
 //
 // Exit code: 0 VERIFIED, 1 INVALID, 2 UNKNOWN, 64 usage error.
 const { readFileSync } = require('node:fs');
-const { isCredentialBundle, verifyCredential } = require('../dist');
+const { isCredentialBundle, readAnchoredRoot, verifyCredential } = require('../dist');
 
 function usage(message) {
   if (message) console.error(message);
-  console.error('usage: mas-vc-verify <file.json> [--keys <keys.json> | --keys-url <https-url>]');
+  console.error(
+    'usage: mas-vc-verify <file.json> [--keys <keys.json> | --keys-url <https-url>] [--rpc <url>]',
+  );
   process.exit(64);
+}
+
+function registryList(value) {
+  return value && !Array.isArray(value) && Array.isArray(value.anchorRegistries)
+    ? value.anchorRegistries
+    : undefined;
 }
 
 function keyList(value) {
@@ -25,24 +37,34 @@ async function main(argv) {
   if (!file || file.startsWith('--')) usage();
   let keys;
   let keysSource;
+  let registries;
+  let rpc;
   while (args.length > 0) {
     const flag = args.shift();
     const value = args.shift();
     if (!value) usage(`missing value for ${flag}`);
-    if (flag === '--keys') {
-      keys = keyList(JSON.parse(readFileSync(value, 'utf8')));
+    if (flag === '--rpc') {
+      if (!/^https?:\/\//.test(value)) usage('--rpc must be http(s)');
+      rpc = value;
+    } else if (flag === '--keys') {
+      const list = JSON.parse(readFileSync(value, 'utf8'));
+      keys = keyList(list);
+      registries = registryList(list);
       keysSource = value;
     } else if (flag === '--keys-url') {
       if (!/^https?:\/\//.test(value)) usage('--keys-url must be http(s)');
       try {
         const res = await fetch(value, { headers: { accept: 'application/json' } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        keys = keyList(await res.json());
+        const list = await res.json();
+        keys = keyList(list);
+        registries = registryList(list);
         keysSource = value;
       } catch (err) {
         // An unreachable key service makes the answer UNKNOWN, never VERIFIED.
         console.error(`could not fetch issuer keys: ${err.message}`);
         keys = null;
+        registries = null;
         keysSource = value;
       }
     } else {
@@ -50,12 +72,23 @@ async function main(argv) {
     }
   }
   const input = JSON.parse(readFileSync(file, 'utf8'));
-  const credential = isCredentialBundle(input) ? input.credential : input;
-  if (keys === undefined && isCredentialBundle(input)) {
-    keys = input.issuerKeys;
+  const bundle = isCredentialBundle(input) ? input : undefined;
+  const credential = bundle ? bundle.credential : input;
+  if (keys === undefined && bundle) {
+    keys = bundle.issuerKeys;
     keysSource = 'bundle';
   }
-  const result = await verifyCredential(credential, { trustedKeys: keys ?? null });
+  if (registries === undefined && bundle) registries = bundle.anchorRegistries;
+  const result = await verifyCredential(credential, {
+    trustedKeys: keys ?? null,
+    anchorProof: bundle?.anchor,
+    anchorRegistries: registries ?? null,
+    lookupRoot: async (registry, batchId) => {
+      const url = rpc ?? registry.rpcUrl;
+      if (!url) throw new Error('no rpc');
+      return readAnchoredRoot(registry, url, batchId);
+    },
+  });
   console.log(JSON.stringify({ ...result, keysSource: keysSource ?? 'none' }, null, 2));
   if (keysSource === 'bundle' && result.status === 'VERIFIED') {
     console.error(

@@ -2,7 +2,13 @@
 
 import { useState } from 'react';
 import { formatDate, t, type Locale, type MessageKey } from '@mas/design';
-import { verifyCredential, type IssuerKey, type VerificationResult } from '@mas/vc';
+import {
+  readAnchoredRoot,
+  verifyCredential,
+  type AnchorRegistry,
+  type IssuerKey,
+  type VerificationResult,
+} from '@mas/vc';
 import { bundleKeysDiffer, MAX_INPUT_BYTES, parseInput, subjectFacts } from '../../lib/credentials';
 import { rankLabel } from '../../lib/progress';
 
@@ -18,7 +24,15 @@ type Outcome =
       foreignKeys: boolean;
     };
 
-export function Verifier({ lang, keys }: { lang: Locale; keys: IssuerKey[] | null }) {
+export function Verifier({
+  lang,
+  keys,
+  registries,
+}: {
+  lang: Locale;
+  keys: IssuerKey[] | null;
+  registries: AnchorRegistry[] | null;
+}) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>({ kind: 'idle' });
@@ -31,8 +45,16 @@ export function Verifier({ lang, keys }: { lang: Locale; keys: IssuerKey[] | nul
         setOutcome({ kind: 'error', error: parsed.error });
         return;
       }
-      // Only the issuer's published keys are trusted, never the ones a bundle brings along.
-      const result = await verifyCredential(parsed.credential, { trustedKeys: keys });
+      // Only the issuer's published keys and registries are trusted, never a bundle's own.
+      const result = await verifyCredential(parsed.credential, {
+        trustedKeys: keys,
+        anchorProof: parsed.anchor,
+        anchorRegistries: registries,
+        lookupRoot: async (registry, batchId) => {
+          if (!registry.rpcUrl) throw new Error('no public rpc');
+          return readAnchoredRoot(registry, registry.rpcUrl, batchId);
+        },
+      });
       setOutcome({
         kind: 'done',
         result,
@@ -126,9 +148,20 @@ export function Verifier({ lang, keys }: { lang: Locale; keys: IssuerKey[] | nul
                 {t(lang, 'verify.check.status')}: <code>{outcome.result.checks.status}</code>
               </li>
               <li>
-                {t(lang, 'verify.check.anchor')}: <code>{outcome.result.checks.anchor}</code>
+                {t(lang, 'verify.check.anchor')}:{' '}
+                {t(lang, k(`verify.anchor.${outcome.result.checks.anchor}`))}
               </li>
             </ul>
+            {outcome.result.anchor ? (
+              <p>
+                {outcome.result.anchor.kind === 'local'
+                  ? t(lang, 'verify.anchor.local')
+                  : t(lang, 'verify.anchor.testnet', {
+                      network: outcome.result.anchor.network,
+                    })}{' '}
+                {t(lang, 'verify.anchor.tx')}: <code>{outcome.result.anchor.txHash}</code>
+              </p>
+            ) : null}
           </div>
         ) : null}
       </div>

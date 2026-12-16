@@ -30,8 +30,10 @@
         "HISTORY_EVIDENCE",
         "ISSUER_SIGNING_KEY",
         "AUTH_DEMO_SECRET",
-        "MAS_ENV"
-      ]
+        "MAS_ENV",
+        "ANVIL_BIN"
+      ],
+      "passThroughEnv": ["CI"]
     }
   }
 }

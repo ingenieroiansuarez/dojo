@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MAS API — initial contract",
-    "version": "0.21.0",
+    "version": "0.22.0",
     "description": "Demo routes implemented by local simulator; planned routes are not implemented. Production response schemas to be refined before coding. x-implementation=nest marks routes implemented in apps/api (E00-02) with real auth context and RLS. E00-03 adds the first governed write (affiliation decision) with Idempotency-Key, audit and transactional outbox. E01-01 adds academy invitations, affiliation requests (self or verified guardian), verified guardian links and the passport list of own affiliations. E02-01 adds class sessions, rotating QR check-in (codes valid at most 60 s, only while check-in is open), manual check-in with a closed-list reason and versioned attendance corrections. E01-02 adds prior martial history: self-declared claims with evidence, shared per academy and attested by teaching staff (testimony, verification, certification) with computed trust levels. E01-02 part 2 adds collaborative lineage: opt-in adult profiles, teacher-student statements confirmed by both people, with sources, no cycles, explorable by anyone signed in. E01-03 adds verifiable credentials: a master issuer signs an approved graduation as a W3C VC 2.0 with a Data Integrity eddsa-jcs-2022 proof; the holder lists and exports theirs; the issuer key history is public for independent verification."
   },
   "servers": [
@@ -16190,7 +16190,8 @@
         "additionalProperties": false,
         "required": [
           "issuer",
-          "keys"
+          "keys",
+          "anchorRegistries"
         ],
         "properties": {
           "issuer": {
@@ -16206,6 +16207,13 @@
               "$ref": "#/components/schemas/IssuerKey"
             },
             "description": "Full history, newest first, never truncated, so credentials signed by retired keys still verify."
+          },
+          "anchorRegistries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnchorRegistry"
+            },
+            "description": "Full registry history, newest first."
           }
         }
       },
@@ -16237,7 +16245,8 @@
           "issued_at",
           "verification_method",
           "digest",
-          "document"
+          "document",
+          "anchor_status"
         ],
         "properties": {
           "credential_id": {
@@ -16279,6 +16288,15 @@
           },
           "document": {
             "$ref": "#/components/schemas/VerifiableCredential"
+          },
+          "anchor_status": {
+            "type": "string",
+            "enum": [
+              "not_batched",
+              "pending",
+              "anchored"
+            ],
+            "description": "E01-04 anchoring state of the credential's batch."
           }
         },
         "description": "An issued credential. Immutable; a new graduation gets a new credential."
@@ -16290,6 +16308,7 @@
           "format",
           "credential",
           "issuerKeys",
+          "anchorRegistries",
           "instructions"
         ],
         "properties": {
@@ -16306,6 +16325,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/IssuerKey"
+            }
+          },
+          "anchor": {
+            "$ref": "#/components/schemas/AnchorProof"
+          },
+          "anchorRegistries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnchorRegistry"
             }
           },
           "instructions": {
@@ -16325,7 +16353,165 @@
             }
           }
         },
-        "description": "D02-14 export: everything an offline verifier needs. Compare issuerKeys with GET /v1/credential-issuer/keys."
+        "description": "D02-14 export: everything an offline verifier needs. Compare issuerKeys and anchorRegistries with GET /v1/credential-issuer/keys. anchor is absent until the credential is batched."
+      },
+      "AnchorRegistry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "network",
+          "kind",
+          "contract",
+          "rpcUrl",
+          "activeFrom",
+          "retiredAt"
+        ],
+        "properties": {
+          "network": {
+            "type": "string",
+            "pattern": "^eip155:[0-9]+$",
+            "description": "CAIP-2 chain id: eip155:31337 (local Anvil) or a testnet."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "local",
+              "testnet"
+            ],
+            "description": "local is a simulation chain on the demo machine, not a public network. Never mainnet in V1."
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]{40}$"
+          },
+          "rpcUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Public read-only JSON-RPC endpoint a verifier may use."
+          },
+          "activeFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retiredAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "description": "A registry contract the issuer anchors batch roots to (E01-04). Proofs naming any other contract are rejected."
+      },
+      "AnchorProof": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scheme",
+          "batchId",
+          "nonce",
+          "digest",
+          "path",
+          "root",
+          "chain"
+        ],
+        "properties": {
+          "scheme": {
+            "type": "string",
+            "enum": [
+              "mas-merkle-sha256/1"
+            ]
+          },
+          "batchId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Random 256-bit batch id, the key in the registry."
+          },
+          "nonce": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Random 256-bit leaf nonce; keeps the leaf unguessable."
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the JCS canonical signed credential."
+          },
+          "path": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "position",
+                "hash"
+              ],
+              "properties": {
+                "position": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "hash": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "root": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "chain": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "network",
+                  "kind",
+                  "contract",
+                  "txHash",
+                  "blockNumber"
+                ],
+                "properties": {
+                  "network": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "local",
+                      "testnet"
+                    ]
+                  },
+                  "contract": {
+                    "type": "string"
+                  },
+                  "txHash": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-f]{64}$"
+                  },
+                  "blockNumber": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            ],
+            "description": "null while the batch is not confirmed on chain."
+          }
+        },
+        "description": "Merkle proof that the credential is in a batch: leaf = SHA-256(0x00 || nonce || digest), node = SHA-256(0x01 || left || right)."
       }
     },
     "parameters": {

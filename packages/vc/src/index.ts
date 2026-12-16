@@ -33,3 +33,30 @@ export {
   type VerificationStatus,
   type VerifyOptions,
 } from './credential';
+export {
+  ANCHOR_SCHEME,
+  buildMerkleTree,
+  checkAnchor,
+  credentialDigest,
+  merkleLeaf,
+  newBatchId,
+  newNonce,
+  rootFromProof,
+  type AnchorChainRef,
+  type AnchorCheck,
+  type AnchorProof,
+  type MerkleStep,
+} from './anchor';
+export {
+  ANCHOR_SELECTOR,
+  ANCHORED_TOPIC,
+  findRegistry,
+  isAddress,
+  jsonRpc,
+  networkOf,
+  readAnchoredRoot,
+  ROOTS_SELECTOR,
+  RpcError,
+  type AnchorRegistry,
+  type FetchLike,
+} from './rpc';

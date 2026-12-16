@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { formatDate, t } from '@mas/design';
+import { formatDate, t, type MessageKey } from '@mas/design';
 import { api, ApiError } from '../../lib/api';
 import type { Credential } from '../../lib/credentials';
 import { requestLocale } from '../../lib/locale';
@@ -7,6 +7,8 @@ import { rankLabel } from '../../lib/progress';
 import { sessionToken } from '../../lib/session';
 
 export const dynamic = 'force-dynamic';
+
+const k = (key: string) => key as MessageKey;
 
 /**
  * E01-03 (D02-14, D08-07): the holder's verifiable credentials, and their verified guardian's view
@@ -36,6 +38,9 @@ export default async function CredentialsPage() {
             <p>
               <strong>{rankLabel(lang, c)}</strong> · {c.academy_name} ·{' '}
               {t(lang, 'cred.issuedOn', { date: formatDate(new Date(c.issued_at), lang) })}
+            </p>
+            <p>
+              {t(lang, 'cred.anchor.label')}: {t(lang, k(`cred.anchor.${c.anchor_status}`))}
             </p>
             <p>
               <a href={`/credenciales/${c.credential_id}/descargar`} download>

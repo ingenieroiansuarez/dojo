@@ -26,6 +26,7 @@ import {
   toHex,
   VC_V2_CONTEXT,
   type CredentialBundle,
+  type AnchorRegistry,
   type IssuerKey,
   type JsonObject,
   type Signer,
@@ -33,6 +34,11 @@ import {
 import { randomUUID } from 'node:crypto';
 import type { Response } from 'express';
 import type { PoolClient } from 'pg';
+import {
+  loadAnchorProof,
+  loadAnchorRegistries,
+  type AnchorStatus,
+} from '../anchoring/anchor-views';
 import { Actor, Public, Roles } from '../auth/decorators';
 import { ProblemException } from '../common/problem';
 import type { WithRequestId } from '../common/request-id';
@@ -57,11 +63,15 @@ export interface CredentialView {
   verification_method: string;
   digest: string;
   document: JsonObject;
+  /** E01-04: not yet in a batch, batched but not confirmed on chain, or anchored. */
+  anchor_status: AnchorStatus;
 }
 
 export interface IssuerKeysView {
   issuer: string | null;
   keys: IssuerKey[];
+  /** Registry contracts the issuer anchors to, with history (E01-04). */
+  anchorRegistries: AnchorRegistry[];
 }
 
 /** Holds the signer built from ISSUER_SIGNING_KEY; null config means issuing is off. */
@@ -93,8 +103,12 @@ function seconds(d: Date): string {
 const VIEW_SQL = `
   SELECT cr.id AS credential_id, cr.promotion_id, p.discipline_code, p.scheme_code, p.level_code,
          p.stripes, a.name AS academy_name, cr.issued_at, cr.verification_method, cr.digest,
-         cr.document
+         cr.document,
+         CASE WHEN b.id IS NULL THEN 'not_batched'
+              WHEN b.status = 'anchored' THEN 'anchored' ELSE 'pending' END AS anchor_status
     FROM credential cr
+    LEFT JOIN credential_anchor ca ON ca.credential_id = cr.id
+    LEFT JOIN anchor_batch b ON b.id = ca.batch_id
     JOIN promotion p ON p.id = cr.promotion_id
     JOIN affiliation af ON af.id = p.affiliation_id
     JOIN academy a ON a.id = af.academy_id`;
@@ -134,6 +148,7 @@ export async function loadIssuerKeys(c: PoolClient): Promise<IssuerKeysView> {
   const active = rows.find((r) => r.retired_at === null);
   return {
     issuer: active?.issuer_did ?? null,
+    anchorRegistries: await loadAnchorRegistries(c),
     keys: rows.map((r) => ({
       verificationMethod: r.verification_method,
       publicKeyMultibase: r.public_key_multibase,
@@ -326,6 +341,7 @@ export class MyCredentialsController {
           "a minor's credential is exported by their verified guardian",
         );
       const keys = await loadIssuerKeys(c);
+      const anchor = await loadAnchorProof(c, id);
       await this.audit.record(c, {
         tenantId: null,
         actorAccountId: actor.accountId,
@@ -342,6 +358,8 @@ export class MyCredentialsController {
         format: BUNDLE_FORMAT,
         credential: JSON.parse(cr.document) as JsonObject,
         issuerKeys: keys.keys,
+        ...(anchor.proof ? { anchor: anchor.proof } : {}),
+        anchorRegistries: keys.anchorRegistries,
         instructions: {
           es:
             'Credencial verificable W3C VC 2.0 firmada con Data Integrity eddsa-jcs-2022 (Ed25519). ' +
@@ -349,15 +367,20 @@ export class MyCredentialsController {
             'llave de issuerKeys cuyo verificationMethod coincide con proof.verificationMethod; esa ' +
             'llave debe estar activa en proof.created. Compara issuerKeys con la lista que publica el ' +
             'emisor (GET /v1/credential-issuer/keys). Herramienta de referencia: packages/vc ' +
-            '(mas-vc-verify). Emisor de demostración: no tiene validez oficial y aún no está anclada ' +
-            'en blockchain ni tiene registro de estado.',
+            '(mas-vc-verify). Si trae "anchor", recalcula la raíz Merkle desde nonce, digest y path ' +
+            '(SHA-256 con separadores 0x00 hoja y 0x01 nodo) y compárala con roots(batchId) del ' +
+            'contrato de anchorRegistries; kind "local" es una cadena local de simulación, no una ' +
+            'red pública. Emisor de demostración: sin validez oficial y sin registro de estado.',
           en:
             'W3C VC 2.0 credential signed with Data Integrity eddsa-jcs-2022 (Ed25519). To verify ' +
             'without MAS: canonicalize with JCS (RFC 8785) and check the signature with the key in ' +
             'issuerKeys whose verificationMethod matches proof.verificationMethod; that key must be ' +
             'active at proof.created. Compare issuerKeys with the list the issuer publishes ' +
-            '(GET /v1/credential-issuer/keys). Reference tool: packages/vc (mas-vc-verify). Demo ' +
-            'issuer: no official standing, not anchored on a blockchain yet, no status list yet.',
+            '(GET /v1/credential-issuer/keys). Reference tool: packages/vc (mas-vc-verify). If it ' +
+            'has "anchor", recompute the Merkle root from nonce, digest and path (SHA-256 with ' +
+            'domain bytes 0x00 leaf, 0x01 node) and compare it with roots(batchId) on the contract ' +
+            'listed in anchorRegistries; kind "local" is a local simulation chain, not a public ' +
+            'network. Demo issuer: no official standing, no status list yet.',
         },
       };
     });
