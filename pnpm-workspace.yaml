@@ -4,6 +4,11 @@ packages:
 
 # Exact versions only; review lockfile diffs in PRs (ADR-011).
 savePrefix: ''
+# viem's type declarations import ox subpaths; with the API's node10 resolution TypeScript would
+# pick ox's shipped .ts sources and type-check them. Hoisting ox lets apps/api/tsconfig.json map
+# those imports to ox's own .d.ts files (paths). No new package: ox comes with viem.
+publicHoistPattern:
+  - ox
 onlyBuiltDependencies:
   - '@swc/core'
   - esbuild

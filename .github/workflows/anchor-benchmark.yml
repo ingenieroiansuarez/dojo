@@ -1,0 +1,71 @@
+# E01-04: anchoring benchmark on a public testnet (Base Sepolia by default, or Polygon Amoy).
+# Manual only (never on pull requests), synthetic batches only (random leaves, no credential, no
+# person, no database). Needs the repository secret ANCHOR_SIGNER_KEY: the private key of a wallet
+# created only for this, funded from an official faucet. Never a wallet with real funds, never
+# mainnet (the code refuses mainnet chain ids). The JSON report is uploaded as an artifact; each
+# txHash can be checked on the explorer it names.
+name: anchor benchmark (testnet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      rpc_url:
+        description: Public testnet RPC (Base Sepolia https://sepolia.base.org, Amoy https://rpc-amoy.polygon.technology)
+        default: https://sepolia.base.org
+        required: true
+      plan:
+        description: Batch size x number of batches
+        default: 1x30,10x3,100x1
+        required: true
+      confirmations:
+        description: Blocks to wait for finality
+        default: '3'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: anchor-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: testnet
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: stable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @mas/vc build
+      - name: Build the anchor registry contract
+        working-directory: contracts
+        run: forge build
+      - name: Benchmark (synthetic batches)
+        working-directory: apps/api
+        env:
+          MAS_ENV: test
+          ANCHOR_RPC_URL: ${{ inputs.rpc_url }}
+          ANCHOR_SIGNER_KEY: ${{ secrets.ANCHOR_SIGNER_KEY }}
+          ANCHOR_BENCH_PLAN: ${{ inputs.plan }}
+          ANCHOR_CONFIRMATIONS: ${{ inputs.confirmations }}
+          ANCHOR_BENCH_OUT: ${{ runner.temp }}/anchor-benchmark.json
+        run: |
+          if [ -z "$ANCHOR_SIGNER_KEY" ]; then echo "ANCHOR_SIGNER_KEY secret is not set"; exit 1; fi
+          pnpm -s anchor:benchmark > /dev/null
+          { echo '### Anchor benchmark (synthetic, testnet)'; echo '```json';
+            jq '{network, contract, explorer, summary}' "$ANCHOR_BENCH_OUT"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: anchor-benchmark
+          path: ${{ runner.temp }}/anchor-benchmark.json
+          if-no-files-found: warn

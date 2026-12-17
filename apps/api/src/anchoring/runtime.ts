@@ -22,19 +22,25 @@ export class AnchorRuntime {
     if (this.config.mode === 'off') return null;
     const registry = await activeRegistry(this.pool);
     const key = registry ? `${registry.network}|${registry.contract}` : null;
-    if (!registry || registry.kind !== 'local') {
+    // The flag and the active registry must agree: local mode never signs, testnet never uses
+    // Anvil's unlocked account.
+    if (!registry || registry.kind !== this.config.mode) {
       this.worker = null;
       this.registryKey = null;
       return null;
     }
     if (!this.worker || key !== this.registryKey) {
-      const chain = await JsonRpcAnchorChain.local(registry, this.config.rpcUrl!);
+      const chain =
+        this.config.mode === 'testnet'
+          ? await JsonRpcAnchorChain.signed(registry, this.config.rpcUrl!, this.config.signerKey!)
+          : await JsonRpcAnchorChain.local(registry, this.config.rpcUrl!);
       this.worker = new AnchorWorker(this.pool, chain, this.config.options);
       this.registryKey = key;
       this.log(
         JSON.stringify({
           ts: new Date().toISOString(),
           msg: 'anchoring_on',
+          kind: registry.kind,
           network: registry.network,
           contract: registry.contract,
         }),

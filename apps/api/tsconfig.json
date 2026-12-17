@@ -13,7 +13,11 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["node", "jest"]
+    "types": ["node", "jest"],
+    "paths": {
+      "ox": ["../../node_modules/ox/_types/index.d.ts"],
+      "ox/*": ["../../node_modules/ox/_types/*"]
+    }
   },
   "include": ["src/**/*.ts", "scripts/**/*.ts", "test/**/*.ts", "db/**/*.json"]
 }
