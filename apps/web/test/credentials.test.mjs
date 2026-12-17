@@ -16,16 +16,19 @@ test('parseInput reads a bare credential or a bundle, keeping the bundle keys ap
     ok: true,
     credential: { type: ['VerifiableCredential'] },
     bundleKeys: null,
+    anchor: undefined,
   });
   const bundle = {
     format: 'mas-credential-bundle/1',
     credential: { id: 'urn:uuid:1' },
     issuerKeys: [key('a', 'b')],
+    anchor: { scheme: 'mas-merkle-sha256/1' },
   };
   assert.deepEqual(parseInput(JSON.stringify(bundle)), {
     ok: true,
     credential: { id: 'urn:uuid:1' },
     bundleKeys: [key('a', 'b')],
+    anchor: { scheme: 'mas-merkle-sha256/1' },
   });
 });
 

@@ -40,7 +40,8 @@ describe('E02-03 history and metrics by modality (Gi/No-Gi)', () => {
   const auth = (p: string) => ({ Authorization: `Bearer ${tokens[p]}` });
   const staff = (p: string, tenant = TENANT_A) => ({ ...auth(p), 'X-Tenant-Id': tenant });
   const key = () => `hist-test-${Date.now()}-${++seq}`;
-  const today = new Date().toISOString().slice(0, 10);
+  // Timeline dates are local to the demo region (history.controller.ts), not UTC.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
 
   const metrics = async (p: string, query: Record<string, string | number> = {}) =>
     (await http().get('/v1/me/metrics').query(query).set(auth(p)).expect(200)).body as Metrics;

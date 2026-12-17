@@ -1,8 +1,13 @@
 import { Pool } from 'pg';
+import { loadAnchoringConfig } from './anchoring/config';
+import { AnchorRuntime } from './anchoring/runtime';
 import { simulatedNotifications } from './outbox/consumers';
 import { DEFAULT_RELAY_OPTIONS, OutboxRelay } from './outbox/outbox-relay';
 
-/** Outbox relay process. Runs as the mas_worker login (DATABASE_WORKER_URL), never as owner. */
+/**
+ * Worker process: outbox relay and, behind CREDENTIAL_ANCHORING, the credential anchor worker.
+ * Runs as the mas_worker login (DATABASE_WORKER_URL), never as owner.
+ */
 async function main(): Promise<void> {
   const env = process.env.MAS_ENV ?? 'local';
   if (!['local', 'test', 'demo'].includes(env)) throw new Error(`MAS_ENV=${env} is not configured`);
@@ -12,6 +17,7 @@ async function main(): Promise<void> {
   const pool = new Pool({ connectionString: url, max: 2 });
   const log = (line: string) => process.stdout.write(`${line}\n`);
   const relay = new OutboxRelay(pool, [simulatedNotifications(log)], DEFAULT_RELAY_OPTIONS);
+  const anchoring = new AnchorRuntime(pool, loadAnchoringConfig(), log);
 
   let stopping = false;
   const stop = () => {
@@ -31,6 +37,21 @@ async function main(): Promise<void> {
           ts: new Date().toISOString(),
           level: 'error',
           msg: 'outbox_batch_failed',
+          error: err instanceof Error ? err.name : 'Error',
+        }),
+      );
+    }
+    try {
+      const counts = await anchoring.runOnce();
+      if (counts && Object.values(counts).some((n) => n > 0)) {
+        log(JSON.stringify({ ts: new Date().toISOString(), msg: 'anchor_batch', ...counts }));
+      }
+    } catch (err) {
+      log(
+        JSON.stringify({
+          ts: new Date().toISOString(),
+          level: 'error',
+          msg: 'anchor_run_failed',
           error: err instanceof Error ? err.name : 'Error',
         }),
       );

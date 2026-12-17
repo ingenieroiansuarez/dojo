@@ -83,6 +83,14 @@ async function main(): Promise<void> {
     // sanctioned delete, for demo tenants only and inside this transaction.
     await db.query("SELECT set_config('app.demo_reset', 'on', true)");
     // Credentials (E01-03) are history too and point at the promotions: same sanctioned delete.
+    // Anchor proofs go first; a batch left with no proof is dropped (its root may stay on chain).
+    await db.query(
+      'DELETE FROM credential_anchor WHERE credential_id IN (SELECT id FROM credential WHERE tenant_id = ANY($1))',
+      [demoTenants],
+    );
+    await db.query(
+      'DELETE FROM anchor_batch b WHERE NOT EXISTS (SELECT 1 FROM credential_anchor ca WHERE ca.batch_id = b.id)',
+    );
     await db.query('DELETE FROM credential WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM rank_record WHERE tenant_id = ANY($1)', [demoTenants]);
     await db.query('DELETE FROM promotion WHERE tenant_id = ANY($1)', [demoTenants]);

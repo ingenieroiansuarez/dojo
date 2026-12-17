@@ -6,8 +6,10 @@
  * provably wrong (tampering, bad signature, wrong window); UNKNOWN when the verifier lacks what it
  * needs to decide (issuer key list unavailable, unknown key, status service unreachable).
  */
+import { checkAnchor, credentialDigest, type AnchorChainRef, type AnchorProof } from './anchor';
 import { publicKeyFromDidKeyVm } from './keys';
 import { verifyProof, type DataIntegrityProof, type JsonObject } from './eddsa-jcs-2022';
+import { findRegistry, type AnchorRegistry } from './rpc';
 
 export const VC_V2_CONTEXT = 'https://www.w3.org/ns/credentials/v2';
 const XSD_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
@@ -52,17 +54,33 @@ export interface VerificationResult {
     issuerKey: 'trusted' | 'retired' | 'unknown' | 'unavailable' | 'not_checked';
     validity: 'ok' | 'not_yet_valid' | 'expired' | 'not_checked';
     status: 'not_applicable' | 'unchecked';
-    anchor: 'not_anchored';
+    /**
+     * not_anchored: no anchor proof given. pending: the batch has no chain reference yet.
+     * anchored: the registry holds the batch root. mismatch: the proof is false or tampered.
+     * unavailable: the registry list or the chain could not be read.
+     */
+    anchor: 'not_anchored' | 'pending' | 'anchored' | 'mismatch' | 'unavailable' | 'not_checked';
   };
   issuer?: string;
   environment?: string;
   proof?: DataIntegrityProof;
+  /** Where the credential's batch root was found, when checks.anchor is anchored. */
+  anchor?: AnchorChainRef;
 }
 
 export interface VerifyOptions {
   /** Keys the verifier trusts for the issuer. null or undefined means the list could not be fetched. */
   trustedKeys?: IssuerKey[] | null;
   now?: Date;
+  /** The holder's anchor proof (bundle.anchor), if any. */
+  anchorProof?: unknown;
+  /** Registries the issuer publishes. null means the list could not be fetched. */
+  anchorRegistries?: AnchorRegistry[] | null;
+  /**
+   * Reads the root the registry holds for a batch (null when none). Throwing means the chain could
+   * not be read, which makes the answer UNKNOWN. Without it an anchored proof cannot be confirmed.
+   */
+  lookupRoot?: (registry: AnchorRegistry, batchId: string) => Promise<string | null>;
 }
 
 function isObject(value: unknown): value is JsonObject {
@@ -106,7 +124,7 @@ export async function verifyCredential(
       issuerKey: 'not_checked',
       validity: 'not_checked',
       status: 'not_applicable',
-      anchor: 'not_anchored',
+      anchor: 'not_checked',
     },
   };
   const invalid = (reason: string) => {
@@ -194,8 +212,74 @@ export async function verifyCredential(
     result.reasons.push('status_unchecked');
   }
 
+  const anchorFailure = await checkCredentialAnchor(credential, options, result);
+  if (anchorFailure) return invalid(anchorFailure);
+
   result.status = result.reasons.length === 0 ? 'VERIFIED' : 'UNKNOWN';
   return result;
+}
+
+/**
+ * Anchor step (08_BLOCKCHAIN/design.md). Runs only after the signature is valid. Returns a reason
+ * when the proof is provably false (INVALID); pushes a reason for UNKNOWN when it cannot decide.
+ */
+async function checkCredentialAnchor(
+  credential: JsonObject,
+  options: VerifyOptions,
+  result: VerificationResult,
+): Promise<string | undefined> {
+  const proof = options.anchorProof;
+  if (proof === undefined || proof === null) {
+    result.checks.anchor = 'not_anchored';
+    return undefined;
+  }
+  const digest = await credentialDigest(credential);
+  const offChain = await checkAnchor(proof, digest, undefined);
+  if (offChain.status === 'mismatch') {
+    result.checks.anchor = 'mismatch';
+    return offChain.reason;
+  }
+  if (offChain.status === 'not_anchored') {
+    result.checks.anchor = 'pending';
+    return undefined;
+  }
+  const chain = (proof as AnchorProof).chain!;
+  if (!options.anchorRegistries) {
+    result.checks.anchor = 'unavailable';
+    result.reasons.push('anchor_registries_unavailable');
+    return undefined;
+  }
+  const registry = findRegistry(options.anchorRegistries, chain);
+  if (!registry) {
+    // Anyone can deploy a contract holding any root: only the issuer's own registries count.
+    result.checks.anchor = 'mismatch';
+    return 'anchor_registry_unknown';
+  }
+  if (registry.kind !== chain.kind) {
+    result.checks.anchor = 'mismatch';
+    return 'anchor_network_kind_differs';
+  }
+  let onChainRoot: string | null | undefined;
+  try {
+    onChainRoot = options.lookupRoot
+      ? await options.lookupRoot(registry, (proof as AnchorProof).batchId)
+      : undefined;
+  } catch {
+    onChainRoot = undefined;
+  }
+  const onChain = await checkAnchor(proof, digest, onChainRoot);
+  if (onChain.status === 'anchored') {
+    result.checks.anchor = 'anchored';
+    result.anchor = { ...onChain.chain, kind: registry.kind };
+    return undefined;
+  }
+  if (onChain.status === 'mismatch') {
+    result.checks.anchor = 'mismatch';
+    return onChain.reason;
+  }
+  result.checks.anchor = 'unavailable';
+  result.reasons.push('anchor_lookup_unavailable');
+  return undefined;
 }
 
 /** What a holder exports (D02-14): the credential plus what an offline verifier needs. */
@@ -205,6 +289,10 @@ export interface CredentialBundle {
   issuerKeys: IssuerKey[];
   /** Where the issuer publishes its key history, to cross-check issuerKeys. */
   issuerKeysUrl?: string;
+  /** Merkle proof that the credential is in an anchored batch (E01-04); absent before batching. */
+  anchor?: AnchorProof;
+  /** The issuer's anchor registries, to cross-check against issuerKeysUrl like the keys. */
+  anchorRegistries?: AnchorRegistry[];
   instructions: Record<string, string>;
 }
 
