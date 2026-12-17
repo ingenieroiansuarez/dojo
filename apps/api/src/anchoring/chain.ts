@@ -3,8 +3,8 @@
  *
  * - local: Anvil (chain 31337) with its unlocked development account, through eth_sendTransaction,
  *   so no private key exists anywhere. The adapter refuses any other network.
- * - testnet: not wired yet. Sending to Base Sepolia needs transaction signing (secp256k1 + keccak);
- *   hand-rolled signing is ruled out (08_BLOCKCHAIN/design.md) and a library needs approval.
+ * - signed: viem signs with the ANCHOR_SIGNER_KEY secret (testnet, or Anvil in tests); see
+ *   signer.ts. The signer must be the registry's issuer.
  */
 import {
   ANCHOR_SELECTOR,
@@ -16,6 +16,7 @@ import {
   type AnchorRegistry,
   type FetchLike,
 } from '@mas/vc';
+import { signingSender, TESTNETS, type TxSender } from './signer';
 
 /** demoIssuer() */
 const DEMO_ISSUER_SELECTOR = '0xabe11e45';
@@ -49,13 +50,53 @@ function quantity(value: unknown): number {
   return Number(BigInt(value));
 }
 
+/** Reads demoIssuer() from the registry: the only address allowed to anchor there. */
+async function registryIssuer(
+  registry: AnchorRegistry,
+  rpcUrl: string,
+  fetchImpl?: FetchLike,
+): Promise<string> {
+  const opts = { fetch: fetchImpl };
+  if ((await networkOf(rpcUrl, opts)) !== registry.network) throw new RpcError('rpc_wrong_network');
+  const word = await jsonRpc<string>(
+    rpcUrl,
+    'eth_call',
+    [{ to: registry.contract, data: DEMO_ISSUER_SELECTOR }, 'latest'],
+    opts,
+  );
+  if (typeof word !== 'string' || !/^0x[0-9a-f]{64}$/i.test(word))
+    throw new RpcError('registry_not_found');
+  return `0x${word.slice(-40).toLowerCase()}`;
+}
+
 export class JsonRpcAnchorChain implements AnchorChain {
   private constructor(
     readonly registry: AnchorRegistry,
     private readonly rpcUrl: string,
     private readonly from: string,
     private readonly fetchImpl?: FetchLike,
+    private readonly sender?: TxSender,
   ) {}
+
+  /**
+   * Signs with viem (testnet, or Anvil in tests). The signer must be the registry's issuer, and
+   * the endpoint must serve the registry's network.
+   */
+  static async signed(
+    registry: AnchorRegistry,
+    rpcUrl: string,
+    key: string,
+    fetchImpl?: FetchLike,
+  ): Promise<JsonRpcAnchorChain> {
+    const allowed =
+      (registry.kind === 'testnet' && (TESTNETS as readonly string[]).includes(registry.network)) ||
+      (registry.kind === 'local' && registry.network === 'eip155:31337');
+    if (!allowed) throw new Error('signed anchoring only on Anvil or a known testnet');
+    const sender = signingSender(registry.network, rpcUrl, key);
+    const issuer = await registryIssuer(registry, rpcUrl, fetchImpl);
+    if (issuer !== sender.address) throw new Error('signer_not_registry_issuer');
+    return new JsonRpcAnchorChain(registry, rpcUrl, issuer, fetchImpl, sender);
+  }
 
   /** Connects to a local Anvil registry; checks the network and finds the issuer account. */
   static async local(
@@ -65,18 +106,7 @@ export class JsonRpcAnchorChain implements AnchorChain {
   ): Promise<JsonRpcAnchorChain> {
     if (registry.kind !== 'local' || registry.network !== 'eip155:31337')
       throw new Error('the local adapter only sends to Anvil (eip155:31337)');
-    const opts = { fetch: fetchImpl };
-    if ((await networkOf(rpcUrl, opts)) !== registry.network)
-      throw new RpcError('rpc_wrong_network');
-    const word = await jsonRpc<string>(
-      rpcUrl,
-      'eth_call',
-      [{ to: registry.contract, data: DEMO_ISSUER_SELECTOR }, 'latest'],
-      opts,
-    );
-    if (typeof word !== 'string' || !/^0x[0-9a-f]{64}$/i.test(word))
-      throw new RpcError('registry_not_found');
-    const from = `0x${word.slice(-40).toLowerCase()}`;
+    const from = await registryIssuer(registry, rpcUrl, fetchImpl);
     return new JsonRpcAnchorChain(registry, rpcUrl, from, fetchImpl);
   }
 
@@ -87,9 +117,12 @@ export class JsonRpcAnchorChain implements AnchorChain {
   async send(batchId: string, root: string): Promise<string> {
     if (!HEX32.test(batchId) || !HEX32.test(root))
       throw new Error('batch id and root are 32-byte hex');
-    const tx = await this.call<string>('eth_sendTransaction', [
-      { from: this.from, to: this.registry.contract, data: ANCHOR_SELECTOR + batchId + root },
-    ]);
+    const data = ANCHOR_SELECTOR + batchId + root;
+    const tx = this.sender
+      ? await this.sender.send({ to: this.registry.contract, data })
+      : await this.call<string>('eth_sendTransaction', [
+          { from: this.from, to: this.registry.contract, data },
+        ]);
     if (typeof tx !== 'string' || !TX_HASH.test(tx.toLowerCase()))
       throw new RpcError('rpc_bad_tx_hash');
     return tx.toLowerCase();

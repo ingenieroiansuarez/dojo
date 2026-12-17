@@ -713,3 +713,20 @@ Evidencia:
 Deuda:
 - Base Sepolia real y benchmark (gate de testnet: tx en explorador). Necesita decisión de Ian, billetera de faucet y acceso de red (este entorno bloquea los RPC públicos).
 - Evento `credential.anchored` del catálogo: no se emite aún (el worker no escribe al outbox y no hay consumidor).
+
+## Sesión 2026-12-17 · E01-04 parte 2: firma para testnet con viem y benchmark (rama `claude/project-thread-uxpjk2`)
+PR 30 (parte 1) mergeado el 2026-12-17. Ian eligió en tarjeta de decisión agregar `viem` a la API para firmar (frente a `cast` en Actions). E01-04 sigue READY: falta la transacción real en Base Sepolia y el benchmark en las dos redes, que necesitan una billetera nueva con fondos de faucet oficial y su llave como secreto `ANCHOR_SIGNER_KEY` (entorno `testnet` de GitHub). Este entorno bloquea los RPC públicos.
+
+Hecho:
+- `viem` 2.58.13 fijado en `apps/api` (`pnpm audit --prod --audit-level high` sin hallazgos nuevos). `ox` se iza y se mapea en `tsconfig` a sus tipos compilados (con resolución node10 TypeScript revisaba sus fuentes `.ts`).
+- `src/anchoring/signer.ts`: redes permitidas Anvil, Base Sepolia, Polygon Amoy y Sepolia; cualquier otra (mainnet incluida) lanza error. `JsonRpcAnchorChain.signed` exige que la llave sea el emisor del contrato (`signer_not_registry_issuer`) y que el RPC sirva la red del registro.
+- Worker: `CREDENTIAL_ANCHORING=testnet` exige `ANCHOR_SIGNER_KEY` válida y un registro activo de tipo `testnet`; la llave no se registra en logs ni errores.
+- `pnpm --filter @mas/api anchor:testnet`: despliega el registro firmado, verifica que `ANCHOR_PUBLIC_RPC_URL` sirva la misma red y lo publica; imprime el enlace al explorador.
+- `pnpm --filter @mas/api anchor:benchmark` y workflow manual `anchor benchmark (testnet)`: lotes sintéticos (hojas aleatorias, sin base ni personas), registro dedicado, reporte JSON `mas-anchor-benchmark/1` con gas, comisión por credencial, latencias, fallas RPC y estimación de mainnet solo si se dan supuestos de precio. El workflow sube el reporte como artefacto y lo resume en el job.
+
+Evidencia:
+- `anchoring-signed.int-spec.ts` (3, Anvil real con llave aleatoria): guardas de configuración y de mainnet, `parsePlan`, despliegue firmado, firmante equivocado y red equivocada rechazados, benchmark 1x2 + 8x1 con 2 confirmaciones, `from` de la transacción = firmante, input = selector + batch id + raíz, raíz leída igual.
+- Benchmark contra Anvil (plan 1x3,10x1,100x1): 0 fallas, ~46.6k gas por lote sin importar el tamaño; con supuestos 1 gwei y 3000 USD/ETH, 0.1398, 0.0140 y 0.0014 USD por credencial (estimación, no medida en mainnet).
+
+Deuda:
+- Correr el workflow en Base Sepolia y Amoy con la billetera de faucet, enlazar las transacciones del explorador y comparar (D08-06, D02-12).
