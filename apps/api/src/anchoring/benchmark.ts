@@ -42,7 +42,13 @@ export interface BenchmarkRow {
   txHash: string | null;
   gasUsed: string | null;
   effectiveGasPriceWei: string | null;
+  /** gasUsed x effectiveGasPrice (L2 execution on rollups). */
+  executionFeeWei: string | null;
+  /** L1 data-publication fee charged by OP-stack rollups such as Base; 0 on other chains. */
+  l1DataFeeWei: string | null;
+  /** executionFeeWei + l1DataFeeWei: what the signer paid, minus any unaccounted operator fee. */
   feeWei: string | null;
+  operatorFeeUnaccounted: boolean;
   feePerCredentialWei: string | null;
   receiptMs: number | null;
   finalityMs: number | null;
@@ -69,7 +75,10 @@ export interface BenchmarkReport {
     batches: number;
     failed: number;
     avgGasUsed: number | null;
+    /** Execution plus L1 data fee (see BenchmarkRow.feeWei). */
     avgFeePerCredentialWei: string | null;
+    /** True if any batch had a non-zero OP-stack operator fee left out of the fee. */
+    operatorFeeUnaccounted: boolean;
     medianReceiptMs: number | null;
     medianFinalityMs: number | null;
     rpcFailures: number;
@@ -136,7 +145,10 @@ export async function runBenchmark(
         txHash: null,
         gasUsed: null,
         effectiveGasPriceWei: null,
+        executionFeeWei: null,
+        l1DataFeeWei: null,
         feeWei: null,
+        operatorFeeUnaccounted: false,
         feePerCredentialWei: null,
         receiptMs: null,
         finalityMs: null,
@@ -182,10 +194,14 @@ export async function runBenchmark(
         }
         if (row.finalityMs === null) throw new Error('confirmation_timeout');
         const cost = await sender.costOf(row.txHash);
-        const fee = cost.gasUsed * cost.effectiveGasPrice;
+        const execution = cost.gasUsed * cost.effectiveGasPrice;
+        const fee = execution + cost.l1Fee;
         row.gasUsed = cost.gasUsed.toString();
         row.effectiveGasPriceWei = cost.effectiveGasPrice.toString();
+        row.executionFeeWei = execution.toString();
+        row.l1DataFeeWei = cost.l1Fee.toString();
         row.feeWei = fee.toString();
+        row.operatorFeeUnaccounted = cost.operatorFeeUnaccounted;
         row.feePerCredentialWei = (fee / BigInt(item.size)).toString();
         // The root on chain and one holder proof must check out.
         const pick = Math.floor(Math.random() * item.size);
@@ -195,6 +211,8 @@ export async function runBenchmark(
           path: paths[pick]!,
         });
         row.rootVerified = (await chain.rootOf(batchId)) === root && recomputed === root;
+        // A missing or different root (reorg, testnet reset) is a failed batch, not a success.
+        if (!row.rootVerified) throw new Error('root_not_verified');
       } catch (err) {
         row.error = errorCode(err);
       }
@@ -216,6 +234,7 @@ export async function runBenchmark(
       avgFeePerCredentialWei: perCred.length
         ? (perCred.reduce((a, b) => a + b, 0n) / BigInt(perCred.length)).toString()
         : null,
+      operatorFeeUnaccounted: ok.some((r) => r.operatorFeeUnaccounted),
       medianReceiptMs: median(ok.map((r) => r.receiptMs!)),
       medianFinalityMs: median(ok.map((r) => r.finalityMs!)),
       rpcFailures: mine.reduce((a, r) => a + r.rpcFailures, 0),

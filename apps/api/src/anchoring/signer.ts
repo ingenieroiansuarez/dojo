@@ -47,10 +47,36 @@ export interface TxSender {
   /** Lowercase address that signs. */
   readonly address: string;
   send(tx: { to?: string; data: string }): Promise<string>;
-  /** Gas used and the price actually paid, for the benchmark. */
-  costOf(
-    hash: string,
-  ): Promise<{ gasUsed: bigint; effectiveGasPrice: bigint; blockNumber: bigint }>;
+  /** Gas used and the fees actually charged, for the benchmark. */
+  costOf(hash: string): Promise<TxCost>;
+}
+
+export interface TxCost {
+  gasUsed: bigint;
+  effectiveGasPrice: bigint;
+  blockNumber: bigint;
+  /** OP-stack chains (Base) also charge an L1 data fee, reported on the receipt; 0 elsewhere. */
+  l1Fee: bigint;
+  /**
+   * OP-stack operator fee parameters are on the receipt but their formula changes between network
+   * upgrades, so it is not computed: true means a non-zero operator fee is not in the total.
+   */
+  operatorFeeUnaccounted: boolean;
+}
+
+function toBig(v: unknown): bigint {
+  if (typeof v === 'bigint') return v;
+  if (typeof v === 'number') return BigInt(v);
+  if (typeof v === 'string' && v !== '') return BigInt(v);
+  return 0n;
+}
+
+/** Reads the extra OP-stack fee fields from a receipt, whether viem formatted them or not. */
+export function opStackFees(receipt: object): { l1Fee: bigint; operatorFeeUnaccounted: boolean } {
+  const r = receipt as Record<string, unknown>;
+  const scalar = toBig(r.operatorFeeScalar);
+  const constant = toBig(r.operatorFeeConstant);
+  return { l1Fee: toBig(r.l1Fee), operatorFeeUnaccounted: scalar !== 0n || constant !== 0n };
 }
 
 export function signingSender(network: string, rpcUrl: string, key: string): TxSender {
@@ -77,6 +103,7 @@ export function signingSender(network: string, rpcUrl: string, key: string): TxS
         gasUsed: r.gasUsed,
         effectiveGasPrice: r.effectiveGasPrice,
         blockNumber: r.blockNumber,
+        ...opStackFees(r),
       };
     },
   };

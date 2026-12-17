@@ -6,7 +6,7 @@ import { parsePlan, runBenchmark } from '../../src/anchoring/benchmark';
 import { JsonRpcAnchorChain } from '../../src/anchoring/chain';
 import { loadAnchoringConfig } from '../../src/anchoring/config';
 import { deploySignedRegistry, REGISTRY_ARTIFACT } from '../../src/anchoring/deploy-local';
-import { chainFor } from '../../src/anchoring/signer';
+import { chainFor, opStackFees } from '../../src/anchoring/signer';
 
 /**
  * E01-04 part 2: the viem-signed path that a testnet uses, run against Anvil with a throwaway
@@ -57,6 +57,17 @@ describe('anchoring config and network guards', () => {
     ]);
     expect(() => parsePlan('0x1')).toThrow();
     expect(() => parsePlan('5')).toThrow();
+  });
+
+  it('counts the L1 data fee of OP-stack receipts and flags an operator fee it cannot compute', () => {
+    expect(opStackFees({ gasUsed: 46_000n })).toEqual({ l1Fee: 0n, operatorFeeUnaccounted: false });
+    expect(
+      opStackFees({ l1Fee: 1234n, operatorFeeScalar: '0x0', operatorFeeConstant: '0x0' }),
+    ).toEqual({ l1Fee: 1234n, operatorFeeUnaccounted: false });
+    expect(opStackFees({ l1Fee: '0x10', operatorFeeScalar: '0x3e8' })).toEqual({
+      l1Fee: 16n,
+      operatorFeeUnaccounted: true,
+    });
   });
 });
 
@@ -124,6 +135,9 @@ describeChain('E01-04 signed anchoring with viem (Anvil standing in for a testne
     for (const row of report.rows) {
       expect(row).toMatchObject({ error: null, rootVerified: true });
       expect(Number(row.gasUsed)).toBeGreaterThan(21_000);
+      // Anvil is not a rollup: no L1 data fee, so the total is the execution fee.
+      expect(row.l1DataFeeWei).toBe('0');
+      expect(row.feeWei).toBe(row.executionFeeWei);
       expect(row.finalityMs).toBeGreaterThanOrEqual(row.receiptMs!);
     }
     const [one, eight] = report.summary;
